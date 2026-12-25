@@ -30,6 +30,17 @@ import { wave } from "../lib/audio";
 import { list, remove, save, type Memory } from "../lib/archive";
 import Trail, { samples, useSamples } from "./trail";
 import useWalk from "./use-walk";
+import {
+  ChartNoAxesColumn,
+  Flower2,
+  UsersRound,
+  Headphones,
+  Sparkles,
+} from "lucide-react";
+import { useSharedDays } from "./growth";
+import Together from "./together";
+import Parent from "./parent";
+import "./shell.css";
 import Tour from "./tour";
 import { FamilySheet, PairCard, useFamily } from "./family";
 import Relay, { ready } from "./relay";
@@ -182,7 +193,11 @@ export default function Journal({
   const available = all.filter(
     (m) =>
       eligible(m) &&
-      (isSample(m) ? walk.day.unlocked.includes(m.id) : !walk.demo),
+      (isSample(m)
+        ? walk.day.unlocked.includes(m.id) ||
+          (!walk.demo &&
+            Object.values(walk.days).some((d) => d.unlocked.includes(m.id)))
+        : !walk.demo),
   );
   const auto = live && supported(draft.locale);
   const dictation = useRef<AbortController | null>(null);
@@ -216,9 +231,20 @@ export default function Journal({
   useEffect(() => {
     const sync = () =>
       setTab(
-        ["#ask", "#relay", "#journal"].includes(location.hash)
-          ? location.hash.slice(1)
-          : "walk",
+        location.hash.startsWith("#circle=")
+          ? "together"
+          : [
+                "#ask",
+                "#relay",
+                "#journal",
+                "#together",
+                "#insights",
+                "#garden",
+                "#studio",
+                "#amma",
+              ].includes(location.hash)
+            ? location.hash.slice(1)
+            : "walk",
       );
     sync();
     window.addEventListener("hashchange", sync);
@@ -241,6 +267,20 @@ export default function Journal({
       setStorageError(true);
     }
   };
+  const [guideCode, chooseGuide] = useState("en");
+  useEffect(() => {
+    try {
+      chooseGuide(localStorage.getItem("amma:guide") || "en");
+    } catch {}
+  }, []);
+  useEffect(() => {
+    const receive = (e: Event) => {
+      chooseGuide((e as CustomEvent).detail);
+      setTab("amma");
+    };
+    window.addEventListener("amma-invite", receive);
+    return () => window.removeEventListener("amma-invite", receive);
+  }, []);
   const [dailyGoal, setDailyGoal] = useState(1500),
     [tour, setTour] = useState(false);
   const family = useFamily(
@@ -250,6 +290,7 @@ export default function Journal({
     dailyGoal,
     refresh,
   );
+  useSharedDays(walk.days, walk.today, family.partner?.steps);
   function showTour() {
     document
       .querySelectorAll<HTMLMediaElement>("main audio,main video")
@@ -534,75 +575,172 @@ export default function Journal({
     (x) => x.id === (view === "story" ? selected : draft).replyTo,
   );
   const replies = usable.filter((x) => x.replyTo === selected.id);
+  if (tab === "amma")
+    return (
+      <Parent
+        w={walk}
+        family={family}
+        stories={usable}
+        stock={stock}
+        refresh={refresh}
+        live={live}
+        initial={guideCode}
+        exit={() => navigate("walk")}
+      />
+    );
+  const area =
+    tab === "ask" || tab === "studio"
+      ? "journal"
+      : tab === "relay"
+        ? "together"
+        : tab;
+  const navItems = [
+    ["walk", "Today", Footprints],
+    ["together", "Together", UsersRound],
+    ["journal", "Memories", BookOpen],
+    ["garden", "Garden", Flower2],
+    ["insights", "Insights", ChartNoAxesColumn],
+  ] as const;
+  const memoryItems = [
+    ["journal", "Stories", BookOpen],
+    ["ask", "Ask", MessagesSquare],
+    ["studio", "Studio", Sparkles],
+  ] as const;
   return (
     <>
-      <header>
+      <header className="appHead">
         <div className="wrap top">
           <button className="brand" onClick={() => navigate("walk")}>
             <Mark />
             EchoRoots
           </button>
-          <nav>
-            <button
-              aria-pressed={tab === "walk"}
-              onClick={() => navigate("walk")}
-            >
-              <Footprints />
-              Today
-            </button>
-            <button
-              aria-pressed={tab === "journal"}
-              onClick={() => navigate("journal")}
-            >
-              <BookOpen />
-              Stories
-            </button>
-            <button
-              aria-pressed={tab === "ask"}
-              onClick={() => navigate("ask")}
-            >
-              <MessagesSquare />
-              Ask
-            </button>
-            <button
-              aria-pressed={tab === "relay"}
-              onClick={() => navigate("relay")}
-            >
-              <HeartHandshake />
-              Relay
-            </button>
+          <nav aria-label="Main">
+            {navItems.map(([id, label, Icon]) => (
+              <button
+                key={id}
+                aria-pressed={id === area}
+                onClick={() => navigate(id)}
+              >
+                <Icon />
+                {label}
+              </button>
+            ))}
           </nav>
-          <button className="ink" onClick={() => begin()}>
-            <Mic />
-            Record<span className="wide"> a story</span>
-          </button>
+          <div className="headTools">
+            <button
+              className="parentSwitch"
+              onClick={() => {
+                if (walk.demo) walk.toggleDemo();
+                navigate("amma");
+              }}
+            >
+              <Headphones size={17} /> Amma mode
+            </button>
+            <button className="ink" onClick={() => begin()}>
+              <Mic />
+              Record
+            </button>
+          </div>
         </div>
       </header>
       <main className="wrap">
-        {tab !== "walk" && (walk.active || walk.demo) && (
-          <div className="walkstatus">
-            {walk.demo
-              ? "Demo · simulated steps"
-              : "Walking · " + walk.day.steps + " steps"}{" "}
-            <button
-              onClick={() => {
-                if (walk.demo) walk.toggleDemo();
-                else walk.pause();
-                navigate("walk");
-              }}
-            >
-              {walk.demo ? "Exit demo" : "Pause walk"}
-            </button>
-          </div>
-        )}
+        {tab !== "walk" &&
+          (tab !== "together" || walk.demo || !family.partner) &&
+          (walk.active || walk.demo) && (
+            <div className="walkstatus">
+              {walk.demo
+                ? "Demo · simulated steps"
+                : "Walking · " + walk.day.steps + " steps"}{" "}
+              <button
+                onClick={() => {
+                  if (walk.demo) walk.toggleDemo();
+                  else walk.pause();
+                  navigate("walk");
+                }}
+              >
+                {walk.demo ? "Exit demo" : "Pause walk"}
+              </button>
+            </div>
+          )}
         {storageError && (
           <p role="alert">
             Device storage is unavailable. Open in a regular browser window to
             save memories.
           </p>
         )}
-        {tab === "walk" ? (
+        {area === "journal" && (
+          <div className="memoryNav" aria-label="Memory tools">
+            {memoryItems.map(([id, label, Icon]) => (
+              <button
+                key={id}
+                aria-pressed={id === tab}
+                onClick={() => navigate(id)}
+              >
+                <Icon size={17} />
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+        {family.incomingQuestion && (area === "walk" || tab === "together") && (
+          <div className="askRibbon">
+            <MessagesSquare />
+            <div>
+              <small>{family.partner?.name} asked</small>
+              <strong>{family.incomingQuestion}</strong>
+            </div>
+            <button
+              className="ink"
+              onClick={() =>
+                begin(undefined, guideCode, family.incomingQuestion)
+              }
+            >
+              Record reply
+            </button>
+            <button
+              aria-label="Dismiss question"
+              onClick={family.dismissQuestion}
+            >
+              <X />
+            </button>
+          </div>
+        )}
+        {tab === "together" ? (
+          <>
+            {family.session?.outgoing && (
+              <div className="askRibbon">
+                <MessagesSquare />
+                <div>
+                  <small>Your latest question · Shared on sync</small>
+                  <strong>{family.session.outgoing.text}</strong>
+                </div>
+                <button onClick={() => family.changeQuestion()}>
+                  Clear question
+                </button>
+              </div>
+            )}
+            <Together
+              notice={walk.notice}
+              family={family}
+              total={walk.total}
+              active={walk.active}
+              onWalk={() => {
+                if (walk.demo) walk.toggleDemo();
+                if (walk.active) walk.pause();
+                else void walk.start();
+              }}
+            />
+            <button className="linkrow" onClick={() => navigate("relay")}>
+              <HeartHandshake />
+              Relay · Send or receive a file
+              <ArrowRight />
+            </button>
+          </>
+        ) : ["walk", "garden", "insights", "studio"].includes(tab) ? (
           <Trail
+            screen={tab}
+            navigate={navigate}
+            chooseGuide={chooseGuide}
             family={family}
             dailyGoal={dailyGoal}
             onGoal={setDailyGoal}
@@ -640,6 +778,7 @@ export default function Journal({
         ) : tab === "ask" ? (
           available.length ? (
             <Ask
+              family={family}
               key={focus + usable.map((m) => m.id).join(",")}
               focus={focus}
               memories={available}
@@ -785,11 +924,11 @@ export default function Journal({
                 autoPlay
                 preload="metadata"
                 aria-label="Family relay walkthrough"
-                src="/demo.mp4?v=family2"
+                src="/demo.mp4?v=journey3"
               >
                 <track
                   kind="captions"
-                  src="/demo.vtt?v=family2"
+                  src="/demo.vtt?v=journey3"
                   label="English"
                   srcLang="en"
                   default
@@ -859,6 +998,15 @@ export default function Journal({
                 someone you trust and compare your pairing codes. Either device
                 can end the connection. Pairing expires after 30 days. Delivered
                 notes and shared files remain on the receiving phone.
+              </p>
+              <p>
+                Voice cheers replace the sender’s last cheer and expire within a
+                day. A shared question replaces the previous one. It can be
+                cleared in Together. Marathon members see nicknames and
+                contributions from joining. A marathon ends after 30 days or
+                when the host closes it. Step file imports are local and count
+                toward shared totals. Optional storyboarding sends the selected
+                text to Sarvam. Films and postcards are made on this device.
               </p>
               <p>
                 For a Sunday Letter, you choose which excerpts to include with

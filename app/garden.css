@@ -1,0 +1,454 @@
+.familyGarden {
+  margin: 34px 0;
+  overflow-wrap: anywhere;
+}
+.familyGarden h1,
+.familyGarden h2,
+.familyGarden h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.familyGarden h1 {
+  font-size: clamp(34px, 5vw, 59px);
+  margin: 6px 0 8px;
+}
+.familyGarden h2 {
+  font-size: clamp(25px, 2.8vw, 34px);
+}
+.familyGarden h3 {
+  font-size: clamp(22px, 2.4vw, 28px);
+}
+.familyGarden p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+.gardenHead,
+.gardenRow,
+.gardenTally,
+.gardenPages,
+.gardenTag,
+.gardenEntry small,
+.gardenDates button,
+.gardenEmpty a,
+.gardenPill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.gardenHead,
+.gardenRow {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.gardenHead {
+  margin-bottom: 22px;
+  gap: 20px;
+}
+.gardenTally {
+  gap: 0;
+  min-width: 180px;
+  text-align: center;
+}
+.gardenTally span {
+  padding: 0 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.gardenTally span + span {
+  border-left: 1px solid var(--line);
+}
+.gardenTally b {
+  display: block;
+  font: 500 34px/1.22 var(--serif);
+  color: var(--ink);
+}
+.gardenRows {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+}
+.gardenPicture,
+.gardenAlbum {
+  min-width: 0;
+  border-radius: 25px;
+  overflow: hidden;
+}
+.gardenPicture {
+  border: 1px solid var(--line);
+  background: #fffefa;
+}
+.gardenFrame {
+  position: relative;
+  aspect-ratio: 1.8;
+  overflow: hidden;
+  background: #ffeab4;
+}
+.gardenTag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #fffbea;
+  color: #164b37;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.plotArt {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gardenAfter,
+.gardenAlbum {
+  padding: clamp(17px, 2.35vw, 27px);
+}
+.gardenPill {
+  border-radius: 99px;
+  font-size: 14px;
+  padding: 9px 14px;
+  min-height: 42px;
+  background: #f7f2de;
+}
+.gardenPill:hover {
+  background: #f0e9d1;
+}
+.gardenStages {
+  margin: 18px -4px -3px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  position: relative;
+  isolation: isolate;
+}
+.gardenStages:before {
+  content: "";
+  height: 2px;
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  top: 14px;
+  background: #d9dac9;
+  z-index: -1;
+}
+.gardenStages button {
+  display: grid;
+  grid-template-rows: 30px auto;
+  justify-items: center;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  min-height: 48px;
+  color: #68716a;
+  min-width: 0;
+}
+.gardenStages i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: #fffefa;
+  box-shadow: 0 0 0 2px #babfa9;
+  border-radius: 50%;
+  border: 2px solid #fffefa;
+}
+.gardenStages button[data-earned="true"] i {
+  background: #236553;
+  box-shadow: 0 0 0 2px #236553;
+}
+.gardenStages button[aria-pressed="true"] i,
+.gardenStages button:hover i {
+  background: #c65424;
+  box-shadow: 0 0 0 2px #c65424;
+  width: 22px;
+  height: 22px;
+}
+.gardenStages button[aria-pressed="true"] {
+  color: var(--red);
+}
+.gardenAlbum {
+  background:
+    radial-gradient(circle at 95% -30%, #39774f, transparent 55%), #103e34;
+  color: #fff9e9;
+}
+.gardenAlbum h2 {
+  margin-top: 14px;
+}
+.gardenAlbum > .gardenRow .kicker,
+.gardenAlbum > .gardenRow .kicker svg,
+.gardenEmpty b {
+  color: #ffd592;
+}
+.gardenAlbum .kicker {
+  font-size: 11px;
+  letter-spacing: 1.55px;
+}
+.gardenAlbum .kicker svg {
+  width: 17px;
+  height: 17px;
+}
+.gardenAlbum > p,
+.gardenEmpty p {
+  color: #d6e5d3;
+  font-size: 14px;
+}
+.gardenEmpty {
+  text-align: center;
+  padding: 22px 0 5px;
+}
+.gardenEmpty p {
+  max-width: 310px;
+  margin: 10px auto;
+}
+.gardenStem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 22px;
+}
+.gardenStem > svg {
+  width: 37px;
+  height: 37px;
+}
+.gardenStem > svg:nth-child(2) {
+  width: 66px;
+  height: 66px;
+}
+.gardenEmpty progress {
+  display: block;
+  margin: 25px auto 8px;
+  width: 85%;
+  accent-color: #ffc076;
+  height: 7px;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #497565;
+}
+.gardenEmpty progress::-webkit-progress-bar {
+  background: #497565;
+}
+.gardenEmpty progress::-webkit-progress-value {
+  background: #ffc076;
+}
+.gardenEmpty b {
+  font-size: 14px;
+}
+.gardenEmpty a {
+  text-decoration: none;
+  justify-content: center;
+  margin: 22px auto 0;
+  min-height: 46px;
+  padding: 10px 22px;
+  background: #fff5db;
+  border-radius: 99px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  width: fit-content;
+}
+.gardenPages {
+  gap: 7px;
+}
+.gardenPages button {
+  border-radius: 100%;
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  color: #fff9e9;
+  background: #ffffff20;
+}
+.gardenPages button:hover {
+  background: #ffffff32;
+}
+.gardenDates {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 18px -4px;
+  gap: 2px;
+}
+.gardenDates button {
+  min-height: 66px;
+  gap: 7px;
+  justify-content: center;
+  padding: 7px 0;
+  color: #f6f3e2;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  border-radius: 12px;
+}
+.gardenDates button[aria-pressed="true"],
+.gardenDates button:hover {
+  background: #ffffff24;
+  color: #ffda99;
+}
+.gardenDates span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.gardenDates span[data-shared="true"] {
+  outline: 1.5px solid #ffcd6d;
+  outline-offset: 1px;
+}
+.gardenDates svg {
+  width: 29px;
+  height: 29px;
+}
+.gardenEntry {
+  border-radius: 17px;
+  background: #fff9eb;
+  padding: 18px;
+  color: var(--ink);
+  min-width: 0;
+}
+.gardenEntry b {
+  font-size: 15px;
+}
+.gardenEntry small {
+  font-size: 13px;
+  margin-top: 2px;
+  gap: 6px;
+}
+.gardenNote {
+  padding-top: 13px;
+  margin-top: 11px;
+  border-top: 1px solid #193d3922;
+}
+.gardenNote h3 {
+  margin: 6px 0 12px;
+}
+.gardenNote audio {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 43px;
+  margin: 10px 0;
+}
+.gardenNote summary {
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gardenNote .text {
+  min-height: 40px;
+  margin-bottom: -6px;
+  font-size: 14px;
+}
+.familyGarden .gardenFoot {
+  margin: 15px 0 0;
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plotArt {
+    animation: gardenOpen 0.55s ease-out;
+  }
+  .gardenBirds {
+    animation: gardenFlight 12s ease-in-out alternate infinite;
+  }
+  .gardenButterfly {
+    animation: gardenFloat 5s ease-in-out alternate infinite;
+  }
+  .gardenDates button:is([aria-pressed="true"], :hover) svg {
+    transform: rotate(14deg);
+    transition: transform 0.3s;
+  }
+  @keyframes gardenOpen {
+    from {
+      opacity: 0.72;
+      transform: scale(1.03);
+    }
+  }
+  @keyframes gardenFlight {
+    to {
+      transform: translate(100px, 8px);
+    }
+  }
+  @keyframes gardenFloat {
+    to {
+      transform: translate(48px, -18px) rotate(-15deg) scaleX(0.7);
+    }
+  }
+}
+@media (max-width: 960px) {
+  .gardenRows {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .gardenFrame {
+    aspect-ratio: 1.6;
+  }
+  .gardenPill {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .familyGarden {
+    margin: 22px 0;
+  }
+  .gardenRows {
+    grid-template-columns: 1fr;
+  }
+  .gardenHead {
+    gap: 10px;
+    margin-bottom: 13px;
+  }
+  .gardenPicture,
+  .gardenAlbum {
+    border-radius: 20px;
+  }
+  .gardenTag {
+    left: 10px;
+    top: 10px;
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+  .gardenTally span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 13px;
+  }
+  .gardenTally span:first-child {
+    padding-left: 0;
+  }
+  .gardenTally b {
+    font-size: 23px;
+  }
+  .familyGarden p {
+    font-size: 14px;
+  }
+  .gardenPill {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .gardenEntry {
+    padding: 14px;
+  }
+}
+@media (max-width: 390px) {
+  .gardenDates button {
+    font-size: 11px;
+  }
+  .gardenFrame {
+    aspect-ratio: 1.55;
+  }
+  .gardenEntry {
+    padding: 12px;
+  }
+  .gardenAfter,
+  .gardenAlbum {
+    padding: 14px;
+  }
+}

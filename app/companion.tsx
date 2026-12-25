@@ -60,6 +60,7 @@ async function pageImage(blob: Blob) {
   }
 }
 export default function Companion({
+  compact,
   language,
   total,
   days,
@@ -79,6 +80,7 @@ export default function Companion({
   record: (lang: string, topic: string) => void;
   quiet: () => void;
   voice: boolean;
+  compact?: boolean;
   live: boolean;
   weekSteps: number;
   today: string;
@@ -135,41 +137,46 @@ export default function Companion({
   const progress = pin ? Math.max(0, Math.min(500, total - pin.start)) : 0;
   return (
     <>
-      <button
-        className="envelope"
-        onClick={() => {
-          quiet();
-          set("Amma’s Sunday Letter");
-        }}
-      >
-        <MailOpen />
-        <span>
-          Amma’s Sunday Letter
-          <small>Keep your week · Plan your next walk</small>
-        </span>
-        <ChevronRight />
-      </button>
-      {live && (
-        <div className="companions" aria-label="Walk ideas">
-          {choices.map(([name, Icon, subtitle]) =>
-            name === "Talk to Mira" && !voice ? null : (
-              <button
-                key={name}
-                onClick={() => {
-                  quiet();
-                  set(name);
-                }}
-              >
-                <Icon />
-                <span>
-                  {name}
-                  <small>{subtitle}</small>
-                </span>
-                <ChevronRight size={16} />
-              </button>
-            ),
+      {!compact && (
+        <>
+          {" "}
+          <button
+            className="envelope"
+            onClick={() => {
+              quiet();
+              set("Amma’s Sunday Letter");
+            }}
+          >
+            <MailOpen />
+            <span>
+              Amma’s Sunday Letter
+              <small>Keep your week · Plan your next walk</small>
+            </span>
+            <ChevronRight />
+          </button>
+          {live && (
+            <div className="companions" aria-label="Walk ideas">
+              {choices.map(([name, Icon, subtitle]) =>
+                name === "Talk to Mira" && !voice ? null : (
+                  <button
+                    key={name}
+                    onClick={() => {
+                      quiet();
+                      set(name);
+                    }}
+                  >
+                    <Icon />
+                    <span>
+                      {name}
+                      <small>{subtitle}</small>
+                    </span>
+                    <ChevronRight size={16} />
+                  </button>
+                ),
+              )}
+            </div>
           )}
-        </div>
+        </>
       )}
       {warning && <small role="status">{warning}</small>}
       {pin && (

@@ -1,7 +1,14 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { advance, dayKey, pedometer, interval, goal } from "../lib/walk.mjs";
-type Day = { steps: number; unlocked: string[] };
+import { mergeSteps } from "../lib/step-file.mjs";
+import { recordMotion } from "../lib/fitness.mjs";
+type Day = {
+  steps: number;
+  unlocked: string[];
+  movingMs?: number;
+  intervals?: number;
+};
 export type Days = Record<string, Day>;
 const fresh = (): Day => ({ steps: 0, unlocked: [] });
 const storage = "amma:steps:v1";
@@ -13,6 +20,7 @@ export default function useWalk(ids: string[]) {
     [today, setToday] = useState(""),
     [demo, setDemo] = useState<Day | null>(null);
   const [active, setActive] = useState(false),
+    [autoPaused, still] = useState(false),
     [loading, setLoading] = useState(false),
     [notice, setNotice] = useState(""),
     [storageError, setStorageError] = useState(false);
@@ -28,6 +36,7 @@ export default function useWalk(ids: string[]) {
     cancel.current();
     cancel.current = () => {};
     setActive(false);
+    still(false);
     setLoading(false);
   }, []);
   useEffect(() => {
@@ -97,7 +106,10 @@ export default function useWalk(ids: string[]) {
         );
       if (token !== version.current || document.hidden) return;
       const peak = pedometer();
-      let seen = performance.now();
+      let seen = performance.now(),
+        moved = seen,
+        prior: number | undefined,
+        lastDay = "";
       const sensor = (e: DeviceMotionEvent) => {
         if (document.hidden || token !== version.current) return;
         const a = e.accelerationIncludingGravity;
@@ -112,7 +124,19 @@ export default function useWalk(ids: string[]) {
         if (!delta) return;
         const key = dayKey(),
           old = data.current[key] || fresh();
-        const next = advance(old, delta, pool.current);
+        moved = seen;
+        still(false);
+        const next = {
+          ...advance(old, delta, pool.current),
+          ...recordMotion(
+            old,
+            e.timeStamp,
+            key === lastDay ? prior : undefined,
+            delta,
+          ),
+        };
+        prior = e.timeStamp;
+        lastDay = key;
         const saved = { ...data.current, [key]: next };
         data.current = saved;
         setDays(saved);
@@ -130,6 +154,9 @@ export default function useWalk(ids: string[]) {
         if (performance.now() - seen > 5200) {
           pause();
           setNotice(unavailable);
+        } else if (performance.now() - moved > 5000) {
+          // Keep the foreground sensor subscribed to catch the next real pace.
+          still(true);
         }
       }, 1000);
       let lock: WakeLockSentinel | undefined;
@@ -164,6 +191,21 @@ export default function useWalk(ids: string[]) {
     today,
     day,
     active,
+    importDay: (raw: string) => {
+      if (demo) throw Error();
+      pause();
+      const date = dayKey();
+      const prior = data.current[date] || fresh();
+      const saved = {
+        ...data.current,
+        [date]: mergeSteps(prior, raw, date, pool.current),
+      };
+      localStorage.setItem(storage, JSON.stringify(saved));
+      data.current = saved;
+      setDays(saved);
+      setToday(date);
+    },
+    autoPaused,
     pause,
     start,
     notice,

@@ -1,0 +1,428 @@
+dialog.fjJourney {
+  --dark: #123e34;
+  --gold: #ffbc70;
+  --spice: #ad4018;
+  --paper: #fffaf0;
+  --inset: clamp(16px, 5vw, 28px);
+  width: min(560px, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+  border-radius: 26px;
+  background: var(--paper);
+  color: var(--dark);
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+dialog.fjJourney::backdrop {
+  background: #042a25a8;
+  backdrop-filter: blur(7px);
+}
+.fjHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 12px 4px var(--inset);
+}
+.fjHead h2 {
+  font: 500 clamp(23px, 6.7vw, 35px)/1.18 var(--serif);
+  letter-spacing: -0.055em;
+  margin: 0;
+  color: var(--dark);
+}
+.fjHead button {
+  display: grid;
+  place-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ecefe4;
+  flex: none;
+}
+.fjJourney > select {
+  width: calc(100% - 2 * var(--inset));
+  margin: 0 var(--inset) 12px;
+  padding: 6px 12px;
+  border: 1px solid #dfe2d0;
+  background: #f5f2e6;
+  color: var(--dark);
+  text-overflow: ellipsis;
+  height: 40px;
+}
+.fjPicture {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #ffd38b;
+}
+.fjScene {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: fjArrive 0.6s ease-out both;
+}
+.fjPicture > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  bottom: 11px;
+  left: var(--inset);
+  color: #fff8e6;
+  padding: 6px 10px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #103f36f5;
+  font-variant-numeric: tabular-nums;
+}
+.fjPicture > span svg {
+  color: var(--gold);
+}
+.fjInner {
+  padding: 0 var(--inset) 14px;
+}
+.fjStops {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 -8px;
+}
+.fjStops button {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  flex-flow: column;
+  gap: 4px;
+  width: 44px;
+  padding: 12px 0 6px;
+  color: #476358;
+  position: relative;
+  z-index: 1;
+}
+.fjStops button > span {
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  background: #d5e9d7;
+  color: #135145;
+  border: 2px solid #fffaf0;
+  border-radius: 50%;
+}
+.fjStops button > span > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.fjStops button:disabled {
+  opacity: 1;
+  color: #7a7063;
+}
+.fjStops button:disabled > span,
+.fjStops button[aria-current] ~ button > span {
+  background: #eee7d5;
+  color: #635e53;
+}
+.fjStops button[aria-current] {
+  color: var(--spice);
+}
+.fjStops button[aria-current] > span {
+  background: #c94d1a;
+  color: white;
+  outline: 1px solid #eab385;
+}
+.fjStops button:hover:enabled > span {
+  box-shadow: 0 0 0 2px #d78542;
+}
+.fjTrack {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 25px;
+  height: 3px;
+  background: #e8e4cf;
+}
+.fjTrack i {
+  display: block;
+  height: 100%;
+  background: #33775e;
+  transition: width 0.3s linear;
+}
+.fjText {
+  text-align: center;
+  padding: 7px 0 13px;
+  animation: fjArrive 0.4s ease-out both;
+}
+.fjText small {
+  font:
+    bold 11px "DM Sans",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--spice);
+}
+.fjText h3 {
+  font: 500 clamp(24px, 6vw, 32px)/1.16 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 5px 0 4px;
+}
+.fjJourney p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #42574c;
+  margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.fjText p {
+  margin: auto;
+  max-width: 400px;
+}
+.fjJourney .fjMain,
+.fjJourney .fjAlt {
+  border-radius: 15px;
+  padding: 11px 14px;
+  min-height: 48px;
+  justify-content: center;
+  font-size: 15px;
+  gap: 7px;
+  display: flex;
+  align-items: center;
+  line-height: 1.25;
+  text-align: center;
+}
+.fjJourney .fjMain {
+  background: var(--dark);
+  color: #fff9e8;
+  width: 100%;
+}
+.fjJourney .fjAlt {
+  color: var(--dark);
+  background: #f1e6d2;
+}
+.fjJourney .fjMain:hover {
+  background: #1d5d4b;
+}
+.fjJourney .fjAlt:hover {
+  background: #ead3ab;
+}
+.fjJourney .fjMain em {
+  margin-left: auto;
+  color: #ffe2b5;
+  font-size: 13px;
+  font-style: normal;
+}
+.fjControls {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+}
+.fjLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  align-items: center;
+  justify-content: space-between;
+  color: #5f655a;
+  font-size: 13px;
+  min-height: 44px;
+}
+.fjLinks button,
+.fjAI > button:not(.fjAlt) {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--spice);
+  min-height: 44px;
+  gap: 4px;
+}
+.fjAI {
+  border-top: 1px solid #e3dfcc;
+  font-size: 14px;
+  padding-top: 3px;
+}
+.fjJourney .fjAI > summary,
+.fjVoice > details > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-height: 42px;
+  list-style: none;
+  color: #37584b;
+  font-size: 14px;
+  font-weight: bold;
+}
+.fjJourney .fjAI > summary::-webkit-details-marker,
+.fjVoice > details > summary::-webkit-details-marker {
+  display: none;
+}
+.fjJourney .fjAI > summary:after,
+.fjVoice > details > summary:after {
+  content: "+";
+  margin-left: auto;
+  font-size: 18px;
+}
+.fjJourney .fjAI[open] > summary:after,
+.fjVoice > details[open] > summary:after {
+  content: "−";
+}
+.fjJourney .fjAI label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fjJourney .fjAI input {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: 1px 0 0;
+  accent-color: var(--dark);
+}
+.fjJourney .fjAI .fjAlt {
+  width: 100%;
+}
+.fjWave {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  margin-left: auto;
+  height: 25px;
+}
+.fjWave i {
+  width: 2px;
+  border-radius: 2px;
+}
+.fjJourney audio {
+  display: none;
+}
+@keyframes fjArrive {
+  from {
+    opacity: 0.2;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fjFly {
+  from {
+    transform: translate(-55px, 6px);
+  }
+  to {
+    transform: translate(72px, -17px);
+  }
+}
+@keyframes fjRipple {
+  to {
+    transform: translateX(12px);
+  }
+}
+@keyframes fjRock {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes fjDrops {
+  to {
+    transform: translate(-14px, 46px);
+  }
+}
+@keyframes fjSteam {
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+@keyframes fjStep {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-4px);
+  }
+}
+@keyframes fjPetal {
+  from {
+    transform: scale(0.15) rotate(-30deg);
+  }
+  to {
+    transform: scale(1) rotate(4deg);
+  }
+}
+.fjBirds {
+  animation: fjFly 11s ease-in-out infinite alternate;
+}
+.fjRipple {
+  animation: fjRipple 2.4s ease-in-out infinite alternate;
+}
+.fjSway {
+  animation: fjRock 3.5s ease-in-out infinite alternate;
+}
+.fjRain {
+  animation: fjDrops 0.57s linear infinite;
+}
+.fjSteam {
+  animation: fjSteam 2.2s ease-in-out infinite;
+}
+.fjBloom {
+  animation: fjPetal 1.2s ease-out both;
+}
+.fjMoving .fjStride {
+  transform-origin: 0 -24px;
+  animation: fjStep 0.9s ease-in-out infinite;
+}
+.fjMoving .fjOther {
+  animation-delay: -0.45s;
+}
+@media (max-width: 375px) {
+  .fjWave {
+    display: none;
+  }
+  .fjControls .fjAlt,
+  .fjControls .fjMain {
+    padding: 8px;
+    font-size: 14px;
+  }
+  .fjLinks,
+  .fjLinks button {
+    font-size: 12px;
+  }
+}
+@media (max-height: 790px) and (min-width: 540px) {
+  dialog.fjJourney {
+    width: 456px;
+  }
+  .fjText {
+    padding-top: 0;
+  }
+  .fjHead h2 {
+    font-size: 29px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fjJourney * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.fjPicture > span.fjPreviewBadge {
+  top: 10px;
+  bottom: auto;
+}
+@media (max-width: 360px) {
+  .fjPicture > span {
+    font-size: 11px;
+    gap: 3px;
+    left: 10px;
+    padding: 5px 7px;
+  }
+}

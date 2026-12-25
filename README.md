@@ -2,17 +2,53 @@
 
 **EchoRoots · Sarvam Year-End Hackathon 2026 · Hit the Gym**
 
-[Experience the walk in 30 seconds](https://walk-with-amma.vercel.app/#experience) · [Open the app](https://walk-with-amma.vercel.app) · [Watch the 90-second demo of all 11 products](https://walk-with-amma.vercel.app/demo.mp4?v=family2) · [Open the Day 1 blueprint](docs/blueprint.png)
+[Experience the walk in 30 seconds](https://walk-with-amma.vercel.app/#experience) · [Open the app](https://walk-with-amma.vercel.app) · [Watch the 90-second demo of all 11 products](https://walk-with-amma.vercel.app/demo.mp4?v=journey3) · [Open the Day 1 blueprint](docs/blueprint.png)
 
 Two relatives can walk together even if they live in different cities and keep different hours. One walks 500 steps and sends a voice story. The other walks 500 to hear it and can send a reply on the next walk.
 
-## Start here
+## Walk in her footsteps
+
+[Open the illustrated walk](https://walk-with-amma.vercel.app/#footsteps) and tap **Try a preview → Play preview**. On a phone, choose **My walk → Start walking** for motion tracking. Keep the page visible and stop before interacting. The preview uses fictional samples and contributes zero steps.
+
+The first story takes you through a temple street at 100 steps, past a river at 250, and into a jasmine garden at 400. At 500, listen to Amma’s original clip. Pick **Tea in the rain** for a different route. Illustrations interpret the memory and do not reconstruct real places. The source audio stays unchanged.
+
+<p>
+<img src="docs/walk-jasmine.jpg" width="23%" alt="Jasmine at 400 steps on the illustrated walk">
+<img src="docs/meeting.jpg" width="23%" alt="Two walkers meet under the banyan tree">
+<img src="docs/ammaTA.jpg" width="23%" alt="The three controls of Amma mode in Tamil">
+<img src="docs/garden.jpg" width="23%" alt="Garden after 32 active days of simulated sensor data">
+</p>
+
+**Try your own memory.** Record a short story with permission. Save it and select it in the walk. [Local text matching](lib/journey.mjs) chooses three scenes. **Personalize with Sarvam** asks for permission to use the selected story’s text. With permission, [Sarvam 105B](app/api/journey/route.ts) selects three distinct landmarks from nine illustrated motifs and writes short prompts. Invalid results leave the local version in place. All walks use the same daily steps. A received recording must unlock before it becomes available here.
+
+## What keeps the family walking
+
+| Destination | What to try |
+| --- | --- |
+| [Together](https://walk-with-amma.vercel.app/#together) | Pair the phones and select **Join live sync** on both. The two walkers move toward a banyan tree. Record a five-second cheer and review it before sending. At 500 steps each, download a postcard. |
+| [Family marathon](https://walk-with-amma.vercel.app/#together) | Start a private virtual 42.195 km route along the Coromandel Coast. Invite up to seven other people, one private invitation at a time. Only steps contributed since joining count. The route assumes 0.70 m per step for everyone and uses no GPS. |
+| [Amma mode](https://walk-with-amma.vercel.app/#amma) | Choose Tamil, Hindi or English. Hear the guide, walk, record or listen with large controls. Caption manually or opt into Saaras. To invite a parent, expand **Invite someone in Amma mode** in the pairing dialog and share the selected language link privately, for example via WhatsApp. |
+| [Ask](https://walk-with-amma.vercel.app/#ask) | Ask across up to 20 eligible recordings. After a verified miss, review the question and choose **Send question**. The paired walker can record a reply, then share it with permission. Only the latest question is shared. Clear it in Together. |
+| [Garden](https://walk-with-amma.vercel.app/#garden) | A flower remembers a day. Tap it to replay a story. Growth milestones come at 1, 3, 7, 14, 30 and 100 days reaching 500 steps. Days off never erase progress. **Preview growth** does not change history. |
+| [Insights](https://walk-with-amma.vercel.app/#insights) | Review moving time, cadence, distance, weekly changes and a suggested challenge. Adjust your step length. Spoken summaries use available local voices. Five seconds of stillness pauses moving time. A new walking rhythm resumes it while the page stays visible. |
+| [Memory studio](https://walk-with-amma.vercel.app/#studio) | Turn one or two voice notes into a vertical film. Your week’s flowers grow into a garden. Illustrated scenes follow the first story, then a handwritten question closes the film. The sample offers 11 caption languages. Personal clips use their saved captions or available translation. |
+
+<p>
+<img src="docs/marathon.jpg" width="23%" alt="Coastal virtual marathon on two profiles">
+<img src="docs/incoming.jpg" width="23%" alt="Question received by the paired walker">
+<img src="docs/insights.jpg" width="23%" alt="Movement and step estimates from a simulated walk">
+<img src="docs/reel.jpg" width="23%" alt="On-device voice film with captions">
+</p>
+
+**Tracking limits.** Browser motion pauses on screen lock or tab changes. An optional [Android 14 companion](android) can read a total already recorded by a separate Health Connect provider. Export a private JSON file and import it in Insights. The higher of the two totals wins. Moving time and cadence only use measured browser intervals. Counts are estimates, and imported files are user-controlled.
+
+## Two ways to try it
 
 **One phone, 30 seconds.** Tap **Experience the walk** on Today. Watch both walkers unlock a memory, hear the Tamil source and try the follow-up. This guided preview plays recorded results with fictional voices and simulated steps. No mic, motion permission or API credit is needed.
 
 **Two phones, one real walk.** Use two separate browser profiles with storage enabled. Open [Today](https://walk-with-amma.vercel.app) on the first phone.
 
-1. Choose **Walk with family**. Enter a nickname, review what will be shared and create a private invite. The other walker can scan the QR or open the link privately within 15 minutes.
+1. Choose **Together → Walk with family**. Enter a nickname, review what will be shared and create a private invite. The other walker can scan the QR or open the link privately within 15 minutes.
 2. Compare the six characters by phone or in person. Only approve if they match. Check for both nicknames. Each device shares its chosen goal and up to seven daily step totals, starting with the day it joined.
 3. On each phone, tap **Start walking**, grant motion access and keep the page visible. Walk at different times if you like. After 500 steps, the sender can save a recording, select it in the family panel and give separate permission to send it.
 4. The other phone picks it up when the app is open. Tap **Sync now** to check. Open received notes in **Relay**. Today’s steps already count toward the 500 needed to listen. Record a reply for the next walk.
@@ -28,9 +64,9 @@ Screens from two test profiles with simulated motion, a sample week and an actua
 
 ## Give the next walk a reason
 
-- **Five walks in seven days.** Tap a bar to inspect a day. Each day you walk 500 steps earns a flower. When paired, both walkers need to reach 500 that day. Keep five flowers in a rolling week. Each device uses its local calendar.
+- **Five walks in seven days.** Open **Insights** and tap a bar to inspect a day. Each day you walk 500 steps earns a flower. When paired, both walkers need to reach 500 that day. Keep five flowers in a rolling week. Each device uses its local calendar.
 - **Set your pace.** Edit the default 1,500-step target or take a rest day until midnight. After three active days in the last seven complete days, try the suggested goal based on your median, rounded to 50. Personal goals and the story unlock are independent.
-- **Keep a voice.** Open **Make a family reel**. Try the sample, or use **My week** to select one or two unlocked recordings with permission. The device creates an 18-second vertical video with captions and original audio. Download MP4 or WebM depending on the browser. Review it before sharing. The app never posts it automatically.
+- **Keep a voice.** Open **Memories → Studio → Make a family reel**. Try the sample, or use **My week** to select one or two unlocked recordings with permission. The device creates a vertical video (about 18 seconds for the sample) with captions and original audio. Download MP4 or WebM depending on the browser. Review it before sharing. The app never posts it automatically.
 - **See what ran.** Expand **How this worked** beside a live result. The server returns service names and measured operation times in a response header. Some calls overlap. Voice Agents shows session setup, Content Studio shows the browser’s wait for the job, and Cowork is a manual handoff. A cached guide is labelled separately.
 
 ## Amma’s Sunday Letter
@@ -66,7 +102,7 @@ Open the [solo relay](https://walk-with-amma.vercel.app/#relay) and take both ha
 
 ### Make your own listening track
 
-Save a single-language voice story of 1–25 seconds. Open it in **Stories → Hear in another language**. Choose one of the ten other supported languages and confirm the speaker's permission. This sends the recording and language settings to [Sarvam Content Studio](https://docs.sarvam.ai/creative/api/dubbing/overview). Sarvam may retain audio. Dubbing uses the Ishita preset with voice cloning explicitly disabled. Translations can contain errors.
+Save a single-language voice story of 1–25 seconds. Open it in **Memories → Stories → Hear in another language**. Choose one of the ten other supported languages and confirm the speaker's permission. This sends the recording and language settings to [Sarvam Content Studio](https://docs.sarvam.ai/creative/api/dubbing/overview). Sarvam may retain audio. Dubbing uses the Ishita preset with voice cloning explicitly disabled. Translations can contain errors.
 
 While it processes, you can close the story and reopen it in the same tab to resume checking. Reloading before completion loses the session ticket. A completed track stays in IndexedDB until replaced or removed. The original alone is used for word timing, answers and relay audio. Mixed and manual-only languages are excluded.
 
@@ -74,7 +110,7 @@ The English versions of [The river path](public/amma0-en.wav), [Jasmine in my ha
 
 ## From a letter to a walk
 
-Try the three cards below the story milestones on **Today**. These are live in the app. The film shows all three in the same family story.
+Open **Memories → Studio** to try these three tools. These are live in the app. The film shows all three in the same family story.
 
 1. **Talk to Mira** from a quiet place. Try “I found jasmine near my office today.” Mira is an AI conversation partner who asks a follow-up. Pausing after “Amma” can trigger an early reply, so try speaking in one sentence. End the chat, then choose **Record in my own voice** to make a separate note. This is a one-minute browser conversation. No phone number is involved. Live audio goes to Sarvam, which may retain audio and transcripts. Keep private details out of the rehearsal.
 2. **Read a letter → Try Amma’s sample letter → Read page**. Look for the bicycle bell by the tea stall. Review and correct the words, then read them aloud or make a challenge. With your own page, crop out addresses first. Only **Read page** uploads the resized JPEG to Sarvam. The sample uses a handwriting font. Check real handwriting carefully.
@@ -88,21 +124,21 @@ Try the three cards below the story milestones on **Today**. These are live in t
 
 | Time | What to look for |
 | --- | --- |
-| [0:05](https://walk-with-amma.vercel.app/demo.mp4?v=family2#t=5) | Two phones pair privately. The inviter confirms a matching code. |
-| [0:08](https://walk-with-amma.vercel.app/demo.mp4?v=family2#t=8) | Bulbul reads the walking guide in Hindi. The two walkers each take 500 simulated steps to unlock the note. |
-| [0:20](https://walk-with-amma.vercel.app/demo.mp4?v=family2#t=20) | Saaras transcribes a spoken English question. Prism checks the answer. Listen for 0.48–5.14 seconds of the Tamil source. |
-| [0:29](https://walk-with-amma.vercel.app/demo.mp4?v=family2#t=29) | Without another tap, Sarvam 105B uses the previous question to understand “And what did she pick on the way?” The app plays 6.47–8.71 seconds of [the same recording](public/amma0.wav). |
-| [0:36](https://walk-with-amma.vercel.app/demo.mp4?v=family2#t=36) | Content Studio plays the jasmine line in English. Voice Agents lets the daughter rehearse with Mira. |
-| [0:50](https://walk-with-amma.vercel.app/demo.mp4?v=family2#t=50) | Dictate creates an editable diary entry. She reviews Mayura’s Tamil translation before saving. |
-| [1:01](https://walk-with-amma.vercel.app/demo.mp4?v=family2#t=61) | Document AI reads a page. Token Factory turns the selected words into a sensory walking game. |
-| [1:12](https://walk-with-amma.vercel.app/demo.mp4?v=family2#t=72) | Cowork turns the selected memories into a letter. Pin the challenge to bring a question on the next walk. |
-| [1:21](https://walk-with-amma.vercel.app/demo.mp4?v=family2#t=81) | Check the seven-day challenge and watch an excerpt from the downloadable family reel. |
+| [0:05](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=5) | See the shared banyan tree and a family marathon with two walkers. |
+| [0:08](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=8) | Bulbul reads the walking guide in Hindi. The two walkers each take 500 simulated steps to unlock the note. |
+| [0:20](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=20) | Saaras transcribes a spoken English question. Prism checks the answer. Listen for 0.48–5.14 seconds of the Tamil source. |
+| [0:29](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=29) | Without another tap, Sarvam 105B uses the previous question to understand “And what did she pick on the way?” The app plays 6.47–8.71 seconds of [the same recording](public/amma0.wav). |
+| [0:36](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=36) | Content Studio plays the jasmine line in English. Voice Agents lets the daughter rehearse with Mira. |
+| [0:50](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=50) | Dictate creates an editable diary entry. She reviews Mayura’s Tamil translation before saving. |
+| [1:01](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=61) | Document AI reads a page. Token Factory turns the selected words into a sensory walking game. |
+| [1:12](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=72) | Cowork turns the selected memories into a letter. Pin the challenge to bring a question on the next walk. |
+| [1:21](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=81) | Visit the garden and watch an excerpt from the downloadable family reel. |
 
 [English captions](public/demo.vtt). The film uses edited screen captures of the live app, the built-in solo relay and prerecorded English microphone input. We shortened the waits. Sound generated the fictional family voices and instrumental score. Bulbul speaks the Hindi guide. Both answers come from the original demo file. In the reply, the automatic translation and suggested question treated jasmine as a name. We corrected those fields in the app before saving.
 
 ## Try it in a minute
 
-1. Open **Relay** and take both halves of the solo demo. You’ll hear a Tamil story about a walk to the river. The narrator is fictional and AI-generated.
+1. Open **Today → Try the relay** and take both halves of the solo demo. You’ll hear a Tamil story about a walk to the river. The narrator is fictional and AI-generated.
 2. Choose **Ask about the river path**, then **Start conversation**. Ask “Where did she walk as a child?” After the recording plays, ask “What did she pick on the way?” Listen for the two different passages. Say “stop” to release the microphone. Typed questions also work.
 3. Go to **Today**. In the demo, tap **+500 steps** for the next voice note. **Exit demo** returns to your actual step count. Simulated steps never advance your history, jasmine chain or a received family walk.
 
@@ -118,15 +154,19 @@ Choose Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Pun
 | --- | --- | --- |
 | ![Walking instructions in Hindi](docs/guide-hi.jpg) | ![Dictate draft alongside the timed transcript](docs/diary-hi.jpg) | ![Prism-checked answer in the original Hindi audio](docs/answer-hi.jpg) |
 
-These screenshots use the synthetic Hindi guide as test input. The [video](https://walk-with-amma.vercel.app/demo.mp4?v=family2) follows a mother and daughter in Madurai and Chennai.
+These screenshots use the synthetic Hindi guide as test input. The [video](https://walk-with-amma.vercel.app/demo.mp4?v=journey3) follows a mother and daughter in Madurai and Chennai.
 
 ## Walk with a file instead of pairing
 
 On an HTTPS phone browser, tap **Start walking**, grant motion access and keep the page visible. A cadence filter estimates steps from accelerometer readings. Each 500 steps reveals a recording. The first 500 also add a jasmine flower to the seven-day view and advance a cycle of prompts to ask your family. The default daily goal is 1,500 steps. The next day starts at local midnight. Personal notes take priority and the queue repeats after the last story.
 
-Use **Record** to add a voice note up to 25 seconds. Review the transcript, translation and question before saving. Once you have 500 steps today, open **Relay** and choose a recording you have permission to share. Share or download the file and send it privately with your app link. On another device, open **Relay → Receive a walk** and choose the file. Only steps taken after import count toward the recipient’s half. Open the unlocked story to add a reply. A reply is a new voice note and can travel back as its own relay.
+Use **Record** to add a voice note up to 25 seconds. Review the transcript, translation and question before saving. Once you have 500 steps today, open **Together → Relay** and choose a recording you have permission to share. Share or download the file and send it privately with your app link. On another device, open **Relay → Receive a walk** and choose the file. Only steps taken after import count toward the recipient’s half. Open the unlocked story to add a reply. A reply is a new voice note and can travel back as its own relay.
 
 ### What stays on the device
+
+- **Live walking** uses foreground checks about every five seconds while active on Together. The latest encrypted cheer in each direction expires within 24 hours. Questions travel in the encrypted paired profile and remain until replaced, cleared or the pairing ends. A dismissal only hides the question locally.
+- **Marathon** uses an independent 30-day group and a separate shared secret. Other participants see your nickname and contribution. Open Together to sync. Leaving removes your contribution. The host can close the group. An invitation lasts 15 minutes and can be redeemed once. Shared totals cannot be independently verified.
+- **Journeys and video** run on the device except for explicitly selected text processing. Anyone receiving a video can keep it. Record or export only with permission.
 
 - **Private pairing** uses a single-use invitation. Its link fragment carries the shared secret, so treat the link and QR like a password. The app clears the fragment when opening it. Credentials remain in the browser. [Web Crypto](lib/pair-client.mjs) encrypts the profile and selected note with AES-GCM before sync. [The pairing service](lib/pair-server.mjs) keeps token digests, pairing status, expiry and encrypted data in private Vercel Blob. It can see request metadata, sizes and timing. Processing a recording through Sarvam is a separate choice.
 - **Delivery** checks roughly every 20 seconds in the foreground. Each walker can have one pending note. The receiving phone stores it locally before acknowledging delivery. The service removes acknowledged envelopes. Pairing expires after 30 days. Disconnect ends access for both phones and requests removal of pending notes. Stored objects also have expiry rules. Already delivered copies remain on each device. Disconnect before clearing browser data.
@@ -143,7 +183,7 @@ Use **Record** to add a voice note up to 25 seconds. Review the transcript, tran
 | Cowork | The [Sunday Letter skill](cowork/amma-sunday-letter/SKILL.md) returns a reflection, question and sensory prompt. [The app](app/sunday.tsx) renders a downloadable keepsake and starts a 500-step challenge. |
 | Saaras v4 | [Transcribes](app/api/transcribe/route.ts) recordings and spoken questions, with word times for excerpt playback. |
 | Mayura v1 | Translates Indian-language stories and candidate passages into English. English stories receive a Tamil translation. |
-| Sarvam 105B | [Suggests titles and questions](app/api/story/route.ts), resolves follow-ups and selects a candidate sentence from multiple choices. |
+| Sarvam 105B | [Suggests titles and questions](app/api/story/route.ts), plots illustrated story walks, resolves follow-ups and selects a candidate sentence from multiple choices. |
 | Bulbul v4 Flash | [Speaks preset cues and questions](app/api/guide/route.ts) using a voice selected for the guide language. |
 | Sarvam Prism | [Checks each candidate](lib/sarvam.mjs) with the Decisions API before playback. A single sentence goes straight to verification with its translation. |
 | Dictate | [Cleans a short voice note](app/api/dictate/route.ts) for a private, editable diary while Saaras separately preserves word timing. |
@@ -160,7 +200,7 @@ The three sample WAVs use a fictional Tamil voice created with Sound. Their word
 
 ## Verification
 
-Run `npm test` for 72 automated checks. They include [pair approval, delivery and expiry](tests/pair.test.mjs), [weekly activity](tests/fitness.test.mjs), [tour playback](tests/tour.test.mjs) and [reel composition](tests/reel.test.mjs). The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
+Run `npm test` for 90 automated checks. They include [pair approval, delivery and expiry](tests/pair.test.mjs), [weekly activity](tests/fitness.test.mjs), [tour playback](tests/tour.test.mjs) and [reel composition](tests/reel.test.mjs). The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
 
 For a live check, use the fictional [Tamil story](public/amma0.wav) under Record, save it with Tamil as the source and create a Hindi listening track. Reopen the story, play both tracks separately, then remove the translation. Confirm the Tamil recording is still playable. Live jobs consume credits. The app limits new dubbing attempts to three per IP per ten minutes on each warm server instance. This is a best-effort limit.
 
@@ -177,6 +217,8 @@ npm start
 ```
 
 For a disposable two-browser test, start with `LOCAL_PAIR_TEST=1 npm start`. Use two separate profiles on the same localhost origin. This in-memory store resets on restart and is disabled on Vercel. For persistent pairing attach a private Vercel Blob store to the walking project and keep `BLOB_READ_WRITE_TOKEN` server-side. The [route](app/api/pair/route.ts) uses conditional writes and expiring records. Without a store, use a file relay.
+
+For an end-to-end exercise, create an invite in one browser profile and join it in a second profile. Check that the invite cannot be reused. Compare the codes, approve the connection and share a voice note. Confirm that an unopened note stays locked through demo mode. Test disconnect from both sides.
 
 Use [localhost](http://localhost:3000) for desktop tests and HTTPS for mobile motion and microphone access. For Mira, create a separate Indus Voice Agents web agent, enable English, Tamil and Hindi, and publish a version. Ask the agent to help rehearse a family voice note by asking one short follow-up about a sensory detail. Configure your own public embed IDs and version in [lib/mira.mjs](lib/mira.mjs) and set `SARVAM_VOICE_KEY` on the server. The browser gets a signed session URL. The [build loader](build-tools/voice-privacy.cjs) removes SDK diagnostics that print that URL. The hosted app uses separate production-only secrets. No production credential is present in this branch. The API has best-effort per-instance limits. Use shared quotas before a larger rollout.
 

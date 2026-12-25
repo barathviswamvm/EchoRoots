@@ -1,0 +1,412 @@
+.appHead {
+  background: #fffcf5;
+}
+.appHead .top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 74px;
+  height: auto;
+  justify-content: space-between;
+}
+.appHead .brand {
+  font-size: 24px;
+  gap: 5px;
+}
+.appHead .brand svg {
+  width: 32px;
+}
+.appHead .top nav {
+  position: static;
+  transform: none;
+  gap: clamp(12px, 1.65vw, 23px);
+  height: 72px;
+}
+.appHead .top nav button {
+  font-size: 15px;
+  gap: 7px;
+  padding-inline: 1px;
+}
+.headTools,
+.headTools .parentSwitch,
+.memoryNav,
+.askRibbon,
+.homePair,
+.quickFoot {
+  display: flex;
+  align-items: center;
+}
+.headTools {
+  gap: 18px;
+}
+.headTools .parentSwitch {
+  font-size: 14px;
+  gap: 6px;
+  min-height: 44px;
+}
+.headTools .ink {
+  font-size: 15px;
+}
+.appHead .top .ink {
+  padding: 12px 16px;
+}
+.memoryNav {
+  gap: 6px;
+  width: fit-content;
+  margin: 25px auto 4px;
+  border: 1px solid #dedfd2;
+  border-radius: 32px;
+  padding: 4px;
+  background: #f2efe5;
+}
+.memoryNav button {
+  padding: 11px 18px;
+  gap: 7px;
+  border-radius: 24px;
+  font-size: 15px;
+}
+.memoryNav [aria-pressed="true"] {
+  color: #fff9e8;
+  background: #164038;
+}
+.askRibbon {
+  gap: 14px;
+  flex-wrap: wrap;
+  background: #ffe8c6;
+  padding: 18px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+.askRibbon div {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.sectionLedger {
+  padding-block: 34px 12px;
+  text-align: center;
+}
+.sectionLedger h1 {
+  font-size: clamp(32px, 4.4vw, 56px);
+  letter-spacing: -0.045em;
+  margin: 12px 0;
+}
+.sectionLedger p {
+  margin: 0 auto;
+  max-width: 520px;
+}
+.sectionLedger .kicker {
+  justify-content: center;
+}
+.homePair {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  margin: 18px 0 10px;
+  align-items: stretch;
+}
+.homePair > button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  gap: 16px;
+  border-radius: 20px;
+  padding: 22px 24px;
+  min-width: 0;
+}
+.homePair > button > span:nth-child(2) {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.homePair > button > svg {
+  margin-left: auto;
+  transition: transform 0.25s;
+}
+.homePair > button:hover > svg {
+  transform: translateX(4px);
+}
+.homePair strong {
+  font: 500 27px/1.15 var(--serif);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.homePair em {
+  font:
+    400 15px/1.35 "DM Sans",
+    sans-serif;
+}
+.homePair small {
+  letter-spacing: 1.6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pathBadge {
+  display: grid;
+  place-items: center;
+  background: #fff8d719;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.homePair .pathway {
+  color: #fff7e5;
+  background: linear-gradient(115deg, #0a362e, #235b45);
+}
+.pathway small,
+.pathway .pathBadge {
+  color: #ffd39a;
+}
+.pathway em {
+  color: #dfebdf;
+}
+.homePair .homeTogether {
+  background: #f5ecda;
+  border: 1px solid #ebdbc0;
+  color: #203f33;
+}
+.homeTogether small,
+.homeTogether .pathBadge {
+  color: #9a3a17;
+}
+.homeTogether .pathBadge {
+  background: #ffe0b6;
+}
+.homePair button:after {
+  content: "";
+  width: 220px;
+  height: 220px;
+  border: 1px solid currentColor;
+  border-radius: 53% 47% 65% 35%;
+  box-shadow:
+    0 0 0 12px transparent,
+    0 0 0 13px currentColor,
+    0 0 0 30px transparent,
+    0 0 0 31px currentColor,
+    0 0 0 53px transparent,
+    0 0 0 54px currentColor;
+  position: absolute;
+  transform: rotate(-32deg);
+  right: -139px;
+  top: -35px;
+  opacity: 0.13;
+  z-index: -1;
+}
+.quickFoot {
+  gap: 14px 26px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+.quickFoot button {
+  font-size: 15px;
+  padding: 8px 0;
+  color: #99411e;
+}
+.quickFoot button:last-child {
+  margin-left: auto;
+}
+@media (max-width: 1130px) {
+  .appHead .top nav button {
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .appHead .top nav {
+    gap: 15px;
+  }
+  .headTools {
+    gap: 12px;
+  }
+}
+@media (max-width: 920px) {
+  .appHead .top {
+    min-height: 68px;
+    padding: 11px 0;
+    gap: 8px;
+  }
+  .appHead .top nav {
+    position: fixed;
+    z-index: 70;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #fffcf5fa;
+    border-top: 1px solid #e1dfd2;
+    gap: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    height: calc(66px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 20px #14342a09;
+  }
+  .appHead .top nav button {
+    flex: 1;
+    font-size: clamp(11px, 3vw, 13px);
+    gap: 5px;
+    border-bottom: 0;
+    padding: 0;
+  }
+  .appHead .top nav button[aria-pressed="true"] {
+    color: #ab3916;
+    background: linear-gradient(#fae7ce, transparent);
+  }
+  .appHead .top nav svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+  .appHead ~ main {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  .homePair {
+    gap: 10px;
+  }
+  .homePair > button {
+    padding: 18px;
+    gap: 12px;
+  }
+  .homePair strong {
+    font-size: 23px;
+  }
+  .homePair em {
+    font-size: 14px;
+  }
+  .pathBadge {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 720px) {
+  .homePair {
+    grid-template-columns: 100%;
+    margin: 13px 0 8px;
+  }
+  .homePair > button {
+    border-radius: 17px;
+    padding: 16px 14px;
+  }
+  .homePair small {
+    font-size: 10px;
+    letter-spacing: 1.45px;
+  }
+  .homePair strong {
+    font-size: 22px;
+  }
+  .appHead .top {
+    min-height: 61px;
+  }
+  .appHead .brand {
+    font-size: 21px;
+  }
+  .appHead .brand svg {
+    width: 25px;
+    height: 30px;
+  }
+  .headTools .parentSwitch {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .appHead .top .ink {
+    font-size: 13px;
+    padding: 11px 13px;
+  }
+  .appHead .top .ink svg {
+    width: 16px;
+    margin: 0;
+  }
+  .quickFoot {
+    gap: 3px 13px;
+  }
+  .quickFoot button {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .memoryNav {
+    width: 100%;
+    justify-content: space-evenly;
+    margin-top: 17px;
+  }
+  .memoryNav button {
+    font-size: 14px;
+    padding: 11px 8px;
+    justify-content: center;
+    flex: auto;
+  }
+  .quickFoot button:last-child {
+    margin-left: 0;
+  }
+  .sectionLedger {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 389px) {
+  .headTools .parentSwitch svg,
+  .appHead .brand svg {
+    display: none;
+  }
+  .appHead .top .ink {
+    padding: 11px 9px;
+  }
+  .memoryNav button {
+    gap: 3px;
+    padding: 9px 5px;
+  }
+  .headTools {
+    gap: 8px;
+  }
+  .homePair > button {
+    gap: 9px;
+    padding: 14px 11px;
+  }
+  .homePair strong {
+    font-size: 20px;
+  }
+  .homePair em {
+    font-size: 13px;
+  }
+  .homePair > button > svg {
+    width: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homePair > button:hover > svg {
+    transform: none;
+  }
+}
+.askFamily {
+  background: #f5efdf;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 16px;
+}
+.askFamily summary {
+  color: var(--ink);
+  font-weight: 700;
+}
+.askFamily textarea {
+  min-height: 98px;
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+}
+.stepImport {
+  border: 1px solid var(--line);
+  padding: 18px 22px;
+  border-radius: 18px;
+  margin-block: 22px;
+  line-height: 1.6;
+}
+.stepImport summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+.stepImport input {
+  width: 100%;
+  height: auto;
+}
+.stepImport a {
+  color: #a53918;
+}

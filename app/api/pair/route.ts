@@ -25,7 +25,11 @@ const storage = {
   },
 };
 // Opt-in, disposable local test double. Never use it on Vercel.
-const local = new Map<string, { data: unknown; version: string }>();
+const local = ((
+  globalThis as typeof globalThis & {
+    ammaTestPairs?: Map<string, { data: unknown; version: string }>;
+  }
+).ammaTestPairs ??= new Map());
 const memory = {
   async read(id: string) {
     return structuredClone(local.get(id));

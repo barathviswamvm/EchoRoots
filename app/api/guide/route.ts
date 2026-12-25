@@ -1,3 +1,4 @@
+import { parentCopy } from "../../../lib/parent";
 import { measure } from "../../../lib/measurement.mjs";
 import { guard, failure, bulbul, Problem } from "../../../lib/sarvam.mjs";
 import { guides } from "../../../lib/guides";
@@ -15,17 +16,19 @@ async function handle(req: Request) {
       throw new Problem("Unknown language or cue.");
     const g = guides[language];
     const text =
-      cue === "start"
-        ? g.intro
-        : cue === "again"
-          ? g.unlocked
-          : cue === "goal"
-            ? g.goal
-            : /^day[0-6]$/.test(cue)
-              ? g.prompts[Number(cue[3])]
-              : cue === "500" || cue === "1000"
-                ? cue + " " + g.steps + ". " + g.unlocked
-                : "";
+      cue === "parent" && Object.hasOwn(parentCopy, language)
+        ? parentCopy[language as keyof typeof parentCopy].talk
+        : cue === "start"
+          ? g.intro
+          : cue === "again"
+            ? g.unlocked
+            : cue === "goal"
+              ? g.goal
+              : /^day[0-6]$/.test(cue)
+                ? g.prompts[Number(cue[3])]
+                : cue === "500" || cue === "1000"
+                  ? cue + " " + g.steps + ". " + g.unlocked
+                  : "";
     if (!text) throw new Problem("Unknown cue.");
     const id = language + ":" + cue;
     let task = cache.get(id);

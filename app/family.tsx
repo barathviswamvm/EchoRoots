@@ -98,9 +98,20 @@ export function useFamily(
     };
     const link = () => {
       if (!location.hash.startsWith("#pair=")) return;
-      const data = parseLink(location.hash);
+      const [fragment, mode] = location.hash.split("~");
+      const data = parseLink(fragment);
       history.replaceState(null, "", location.pathname);
       setInvite(data);
+      if (
+        data &&
+        !localStorage.getItem(storageKey) &&
+        ["en", "ta", "hi"].includes(mode)
+      ) {
+        history.replaceState(null, "", location.pathname + "#amma");
+        window.dispatchEvent(new CustomEvent("amma-invite", { detail: mode }));
+        show(false);
+        return;
+      }
       if (!data) warn("This invitation is incomplete. Ask for a new link.");
       show(true);
     };
@@ -179,6 +190,7 @@ export function useFamily(
         profile.parse({
           name: d.name,
           goal: w.goal,
+          question: d.outgoing,
           days: recentWeek(w.today)
             .filter((k: string) => k >= d.since)
             .map((k: string) => [k, w.days[k]?.steps || 0]),
@@ -286,6 +298,26 @@ export function useFamily(
           ),
         }
       : undefined;
+  function changeQuestion(text?: string, dismiss = false) {
+    if (!session || status?.status !== "active") return false;
+    try {
+      const stored = device.parse(
+        JSON.parse(localStorage.getItem(storageKey) || "null"),
+      );
+      if (stored.token !== session.token) return false;
+      const next = device.parse({
+        ...stored,
+        ...(dismiss
+          ? { dismissed: peer?.question?.id }
+          : { outgoing: text ? { text, id: random() } : undefined }),
+      });
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      connect(next);
+      return true;
+    } catch {
+      return false;
+    }
+  }
   function close() {
     setInvite(null);
     show(false);
@@ -293,6 +325,12 @@ export function useFamily(
   }
   return {
     visible,
+    changeQuestion,
+    incomingQuestion:
+      peer?.question && peer.question.id !== session?.dismissed
+        ? peer.question.text
+        : "",
+    dismissQuestion: () => changeQuestion(undefined, true),
     storyId,
     open: () => {
       pick("");
@@ -667,6 +705,43 @@ export function FamilySheet({
                     </button>
                   )}
                 </div>
+                <details>
+                  <summary>Invite someone in Amma mode</summary>
+                  <p>
+                    Choose a language for the simpler screen. Only share this
+                    private invitation with someone you trust. WhatsApp will
+                    receive the link if you choose it.
+                  </p>
+                  <div className="pairActions">
+                    {(["ta", "hi", "en"] as const).map((code, i) => (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={async () => {
+                          const url = link + "~" + code;
+                          try {
+                            if (navigator.share)
+                              await navigator.share({
+                                title: "Walk with Amma",
+                                url,
+                              });
+                            else {
+                              await navigator.clipboard.writeText(url);
+                              f.say(
+                                "Private Amma mode invite copied. Paste it in your personal chat.",
+                              );
+                            }
+                          } catch {
+                            f.say("Invite not shared.");
+                          }
+                        }}
+                      >
+                        <Share2 size={15} />
+                        {["தமிழ்", "हिन्दी", "English"][i]}
+                      </button>
+                    ))}
+                  </div>
+                </details>
                 <details>
                   <summary>View private link</summary>
                   <input

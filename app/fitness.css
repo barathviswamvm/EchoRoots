@@ -335,3 +335,139 @@
     padding: 18px;
   }
 }
+.moveSummary,
+.moveTrial {
+  grid-column: 1/-1;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(16px, 3vw, 28px);
+  min-width: 0;
+}
+.moveSummary {
+  background: linear-gradient(112deg, #fff4dd, #fffdf7 72%);
+}
+.moveHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.moveHeading h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: -0.04em;
+  margin: 5px 0;
+}
+.moveTrial h2 {
+  font-size: clamp(24px, 2.8vw, 31px);
+}
+.summaryVoice button {
+  color: #fffaef;
+  background: #153f38;
+  padding: 12px 18px;
+}
+.summaryVoice button:hover {
+  background: #21614d;
+  color: white;
+}
+.moveStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid #d8d4c2;
+  margin: 15px 0;
+  padding: 16px 0;
+}
+.moveStats > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: center;
+  padding-left: clamp(12px, 4vw, 55px);
+}
+.moveStats > div:first-child {
+  padding-left: 0;
+}
+.moveStats > div + div {
+  border-left: 1px solid #d8d4c2;
+}
+.moveStats svg {
+  grid-row: span 2;
+  color: #ac481e;
+}
+.moveStats span {
+  font-size: 15px;
+  color: #49645f;
+}
+.moveStats b {
+  font-size: clamp(21px, 2.6vw, 32px);
+  line-height: 1.2;
+  font-weight: 500;
+  font-family: var(--serif);
+  letter-spacing: -0.025em;
+}
+.moveSummary details {
+  max-width: 760px;
+  font-size: 14px;
+}
+.moveSummary summary {
+  cursor: pointer;
+  color: #275749;
+  font-weight: 700;
+}
+.moveSummary details p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.moveSummary details label {
+  display: block;
+  margin: 16px 0;
+}
+.moveSummary input[type="range"] {
+  display: block;
+  width: min(100%, 340px);
+  margin-top: 4px;
+  accent-color: var(--red);
+  padding: 0;
+}
+.moveTrial progress {
+  width: 100%;
+  accent-color: var(--red);
+  height: 14px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #eee9d9;
+}
+.moveTrial progress::-webkit-progress-bar {
+  background: #eee9d9;
+}
+.moveTrial progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #b8421c, #ed9d4c);
+  border-radius: 20px;
+}
+@media (max-width: 700px) {
+  .moveStats > div {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 0 3px;
+    align-content: start;
+  }
+  .moveStats svg {
+    grid-row: auto;
+    width: 18px;
+    height: 18px;
+  }
+  .moveStats span {
+    font-size: clamp(11px, 2.9vw, 14px);
+  }
+  .moveStats b {
+    font-size: clamp(16px, 4vw, 24px);
+  }
+  .moveSummary summary {
+    font-size: 13px;
+  }
+}

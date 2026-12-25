@@ -25,6 +25,28 @@ import {
   voiceTrack,
 } from "../lib/reel.mjs";
 import "./reel.css";
+import "@fontsource/caveat/latin-500.css";
+import { GardenArt } from "./garden-art";
+import { Landscape } from "./footsteps-landscape";
+import { illustratedRoute } from "../lib/journey.mjs";
+import { stageFor } from "../lib/garden.mjs";
+
+async function snapshot(node: SVGSVGElement) {
+  const copy = node.cloneNode(true) as SVGSVGElement;
+  const { width, height } = node.viewBox.baseVal;
+  copy.setAttribute("width", String(width * 2));
+  copy.setAttribute("height", String(height * 2));
+  const url = URL.createObjectURL(
+    new Blob([new XMLSerializer().serializeToString(copy)], {
+      type: "image/svg+xml;charset=utf-8",
+    }),
+  );
+  try {
+    return await art(url);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 
 type Props = {
   steps: number[];
@@ -152,6 +174,13 @@ function ReelStudio({
     sample ? sampleDays : steps,
     !sample && include ? partner?.steps : undefined,
   );
+  const plates = useRef<HTMLDivElement>(null);
+  const chaptersArt = illustratedRoute(
+    sample
+      ? { translated: "A temple, the river and jasmine." }
+      : notes[0] || { title: "Our walk" },
+  );
+  const flowers = week.flowers.filter(Boolean).length;
   const [type] = useState(() =>
     typeof MediaRecorder === "undefined" ||
     typeof HTMLCanvasElement.prototype.captureStream !== "function" ||
@@ -208,6 +237,8 @@ function ReelStudio({
       const pictures = await Promise.all([
         art("/river.webp"),
         art("/paati.webp"),
+        ...Array.from(plates.current!.querySelectorAll("svg")).map(snapshot),
+        document.fonts.load("500 44px Caveat"),
         document.fonts.load('500 39px "DM Sans"'),
         document.fonts.load("500 39px Fraunces"),
         document.fonts.load('400 39px "Noto Sans Tamil"', "அம்மா"),
@@ -345,6 +376,13 @@ function ReelStudio({
         <button aria-label="Close reel" onClick={onClose}>
           <X size={20} />
         </button>
+      </div>
+      <div ref={plates} hidden aria-hidden="true">
+        <GardenArt stage={0} />
+        <GardenArt stage={stageFor(flowers)} />
+        {chaptersArt.map(({ motif }) => (
+          <Landscape key={motif} motif={motif} moving={false} />
+        ))}
       </div>
       <div className="reelLayout">
         <div className="reelPreview">
@@ -619,7 +657,7 @@ export default function Reel(props: Props) {
         </span>
         <span>
           <strong>Make a family reel</strong>
-          <small>Seven days, a voice note and a question for tomorrow.</small>
+          <small>Your garden, a story walk and a letter for tomorrow.</small>
         </span>
         <ArrowRight size={21} />
       </button>

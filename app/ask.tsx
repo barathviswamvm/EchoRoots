@@ -311,14 +311,92 @@ function Answer({
     </>
   );
 }
+import type { Family } from "./family";
+function AskFamily({
+  family: f,
+  text,
+  stop,
+}: {
+  family: Family;
+  text: string;
+  stop: () => void;
+}) {
+  const [edit, write] = useState(text.slice(0, 240)),
+    [done, mark] = useState(false),
+    [error, report] = useState(false);
+  if (!f.partner)
+    return (
+      <button
+        className="ink"
+        onClick={() => {
+          stop();
+          f.open();
+        }}
+      >
+        Pair to ask someone
+      </button>
+    );
+  return (
+    <details
+      className="askFamily"
+      onToggle={(e) => {
+        if (e.currentTarget.open) stop();
+      }}
+    >
+      <summary>Ask {f.partner.name} directly</summary>
+      <p>
+        Only the text below will sync with {f.partner.name}. It replaces your
+        last question. They can reply with their own recording.
+      </p>
+      <textarea
+        aria-label="Question for family"
+        maxLength={240}
+        value={edit}
+        onChange={(e) => {
+          write(e.target.value);
+          mark(false);
+        }}
+      />
+      <button
+        className="ink"
+        disabled={done || edit.trim().length < 2}
+        onClick={() => {
+          const ok = f.changeQuestion(edit.trim());
+          mark(ok);
+          report(!ok);
+        }}
+      >
+        {done ? "Queued for sync" : "Send question"}
+      </button>
+      {done && (
+        <p role="status">
+          Keep this page open to sync. Check Together for your latest question.
+        </p>
+      )}
+      {(error || f.error) && (
+        <p role="alert">
+          {f.error || "Could not save the question. Check the connection."}
+        </p>
+      )}
+    </details>
+  );
+}
 type Props = {
+  family: Family;
   memories: Memory[];
   focus?: string;
   live: boolean;
   begin: () => void;
   covered: boolean;
 };
-export default function Ask({ memories, live, begin, covered, focus }: Props) {
+export default function Ask({
+  family,
+  memories,
+  live,
+  begin,
+  covered,
+  focus,
+}: Props) {
   const available = memories.filter(eligible);
   const [questionLocale, setQuestionLocale] = useState("en-IN");
   const [scope, setScope] = useState(
@@ -923,6 +1001,14 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
                 <Copy />
                 {copied ? "Copied" : "Copy question"}
               </button>
+              <AskFamily
+                key={question}
+                family={family}
+                text={question}
+                stop={() => {
+                  if (talk) endTalk();
+                }}
+              />
             </>
           ) : example ? (
             <>

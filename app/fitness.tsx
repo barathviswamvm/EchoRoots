@@ -1,8 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, Check, Leaf, Pencil, Target, X } from "lucide-react";
+import SummaryVoice from "./summary-voice";
 import {
+  Clock3,
+  Activity,
+  Route,
+  Sparkles,
+  CalendarDays,
+  Check,
+  Leaf,
+  Pencil,
+  Target,
+  X,
+} from "lucide-react";
+import {
+  movement,
+  challengeTarget,
+  stepLength,
+  stepLengthKey,
   fitnessWeek,
   maximum,
   minimum,
@@ -18,6 +34,8 @@ import "./fitness.css";
 type Props = {
   days: Record<string, { steps: number }>;
   today: string;
+  language?: string;
+  active?: boolean;
   partner?: { id?: string; steps: number[]; name: string; goal: number };
   onGoal: (goal: number) => void;
   onRest?: (resting: boolean) => void;
@@ -58,11 +76,14 @@ export default function Fitness({
   days,
   today,
   partner,
+  language = "en",
+  active: recording = false,
   onGoal,
   onRest,
 }: Props) {
   const [plan, update] = useState<ReturnType<typeof readPlan> | null>(null);
   const [selected, select] = useState("");
+  const [cm, setCm] = useState(70);
   const [draft, setDraft] = useState("");
   const [saveError, warn] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -72,6 +93,7 @@ export default function Fitness({
     const load = () => {
       try {
         update(readPlan(localStorage.getItem(planKey)));
+        setCm(stepLength(localStorage.getItem(stepLengthKey)));
         warn(false);
       } catch {
         update(readPlan(null));
@@ -79,7 +101,8 @@ export default function Fitness({
       }
     };
     const changed = (e: StorageEvent) => {
-      if (e.key === planKey || e.key === null) load();
+      if (e.key === planKey || e.key === stepLengthKey || e.key === null)
+        load();
     };
     load();
     window.addEventListener("storage", changed);
@@ -143,6 +166,19 @@ export default function Fitness({
       ? "Goal reached"
       : num(goal - active.steps) + " to goal";
   const candidate = Number(draft);
+  const { seconds, cadence, metres } = movement(days[detail.key], cm);
+  const trial = challengeTarget(days, today, goal, resting);
+  const distance =
+    metres < 1000 ? num(metres) + " m" : (metres / 1000).toFixed(2) + " km";
+  const time =
+    seconds === null
+      ? "—"
+      : seconds < 60
+        ? seconds + " s"
+        : Math.floor(seconds / 60) +
+          "m " +
+          String(seconds % 60).padStart(2, "0") +
+          "s";
 
   return (
     <section
@@ -150,6 +186,80 @@ export default function Fitness({
       id="pace"
       aria-label="Walking goals and weekly activity"
     >
+      <div className="moveSummary">
+        <div className="moveHeading">
+          <div>
+            <span className="kicker">
+              <Activity />{" "}
+              {detail.key === today ? "Today’s walk" : dateLabel(detail.key)}
+            </span>
+            <h2>{num(detail.steps)} steps</h2>
+          </div>
+          {detail.steps > 0 && !recording && (
+            <SummaryVoice
+              key={detail.key}
+              language={language}
+              steps={detail.steps}
+              metres={metres}
+            />
+          )}
+        </div>
+        <div className="moveStats">
+          <div>
+            <Clock3 />
+            <span>Moving time</span>
+            <b>{time}</b>
+          </div>
+          <div>
+            <Route />
+            <span>Est. distance</span>
+            <b>{distance}</b>
+          </div>
+          <div>
+            <Activity />
+            <span>Steps / min</span>
+            <b>{cadence ?? "—"}</b>
+          </div>
+        </div>
+        <details>
+          <summary>How we measure · {cm} cm per step</summary>
+          <p>
+            Steps × your step length gives an estimate without GPS. Set your
+            average by dividing the distance in centimetres by the steps you
+            counted. The default is 70 cm. Changing it updates previous
+            estimates too.
+          </p>
+          <label>
+            Step length · {cm} cm
+            <input
+              type="range"
+              min="25"
+              max="120"
+              value={cm}
+              onChange={(e) => {
+                const length = stepLength(e.target.value);
+                setCm(length);
+                try {
+                  localStorage.setItem(stepLengthKey, String(length));
+                } catch {
+                  warn(true);
+                }
+              }}
+            />
+          </label>
+          <p>
+            Moving time starts after three regular footfalls. Gaps pause the
+            timer automatically. Steps per minute are averaged over measured
+            intervals. Earlier walks without timing show a dash. Keep this page
+            visible. Locking the screen or switching tabs stops tracking until
+            you resume.
+          </p>
+          <p>
+            Spoken summaries use an installed voice in the guide language or
+            English.
+          </p>
+        </details>
+      </div>
       <div className="paceChart">
         <div className="paceTop">
           <div>
@@ -283,6 +393,43 @@ export default function Fitness({
         <small>{challengeMessage()}</small>
       </div>
 
+      <div className="moveTrial">
+        <div className="moveHeading">
+          <div>
+            <span className="kicker">
+              <Sparkles /> Today’s personal challenge
+            </span>
+            <h2>
+              {!trial
+                ? "A day to rest"
+                : active.steps >= trial.steps
+                  ? "Challenge complete"
+                  : num(trial.steps - active.steps) + " steps to go"}
+            </h2>
+          </div>
+          {trial && (
+            <b>
+              {num(Math.min(active.steps, trial.steps))} / {num(trial.steps)}
+            </b>
+          )}
+        </div>
+        {trial && (
+          <progress
+            value={Math.min(active.steps, trial.steps)}
+            max={trial.steps}
+            aria-label="Personal challenge"
+          />
+        )}
+        <small>
+          {!trial
+            ? "Come back tomorrow for a fresh challenge."
+            : trial.usual
+              ? "Your recent median of " +
+                num(trial.usual) +
+                " steps plus 50, capped at your daily goal."
+              : "Start with 500 steps or your daily goal, whichever is lower. After three active days in a week, this adapts to your walks."}
+        </small>
+      </div>
       <dialog ref={dialog} aria-labelledby="paceTitle">
         <form
           className="sheet"

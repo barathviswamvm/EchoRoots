@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '8.4.1' }
+android {
+    namespace 'app.walkwithamma'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'app.walkwithamma'
+        minSdk 34
+        targetSdk 34
+        versionCode 1
+        versionName '0.1'
+    }
+}

@@ -1,0 +1,1037 @@
+"use client";
+import { useState, useEffect, useRef, type RefObject } from "react";
+import { type z } from "zod";
+import {
+  CloudSun,
+  Copy,
+  Download,
+  Footprints,
+  Goal,
+  Heart,
+  LockKeyhole,
+  MapPin,
+  Mic,
+  Pause,
+  RefreshCw,
+  Send,
+  Square,
+  Users,
+  X,
+} from "lucide-react";
+import { type Family, PairCard } from "./family";
+import { random, seal, unseal } from "../lib/pair-client.mjs";
+import {
+  member,
+  runner,
+  meeting,
+  marathon,
+  stops,
+  circleLink,
+} from "../lib/group.mjs";
+import { wave } from "../lib/audio";
+import "./together.css";
+
+type Runner = z.infer<typeof runner>;
+type Person = z.infer<typeof member>;
+type Props = {
+  family: Family;
+  total: number;
+  active: boolean;
+  onWalk: () => void;
+  notice?: string;
+};
+const storage = "amma:marathon:v1";
+const fmt = (n: number) => n.toLocaleString("en-IN");
+async function api(op: string, fields: object) {
+  const r = await fetch("/api/group", {
+    method: "POST",
+    headers: { "x-echo-request": "family", "content-type": "application/json" },
+    body: JSON.stringify({ op, ...fields }),
+    signal: AbortSignal.timeout(18000),
+  });
+  const data = await r.json();
+  if (!r.ok) throw Object.assign(new Error(data.error), { status: r.status });
+  return data;
+}
+
+function Walker({ reverse, moving }: { reverse?: boolean; moving: boolean }) {
+  return (
+    <g transform={reverse ? "scale(-1 1)" : ""}>
+      <g className={moving ? "ttWalk" : ""}>
+        <path
+          d="M-3 -26L-7 -13L-15 -5M2 -26L11 -3"
+          fill="none"
+          stroke="#4d3530"
+          strokeWidth="6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M-5 -46Q-15 -42 -17 -25M2 -47L8 -33L18 -39"
+          fill="none"
+          stroke="#7d462f"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M-6 -47Q1 -55 7 -46L8 -34L11 -16Q2 -11 -14 -18L-8 -36Z"
+          fill={reverse ? "#116c65" : "#bc371e"}
+        />
+        <path
+          d="M-7 -44L8 -35L12 -25L-8 -39Z"
+          fill={reverse ? "#99d2bd" : "#ffba51"}
+        />
+        <circle cy="-55" r="8" fill="#88432b" />
+        <path d="M-7 -49Q-13 -67 5 -63L9 -58Q0 -59 -4 -49" fill="#2f2926" />
+        <circle cx="-9" cy="-55" r="5" fill="#2f2926" />
+        <circle cx="-7" cy="-51" r="2.8" fill="#fff5ce" />
+      </g>
+    </g>
+  );
+}
+function Landscape({
+  steps,
+  other,
+  active,
+  refArt,
+}: {
+  steps: number;
+  other: number;
+  active: boolean;
+  refArt: RefObject<SVGSVGElement | null>;
+}) {
+  const [a, b] = meeting(steps, other);
+  const met = a === 1 && b === 1;
+  return (
+    <svg
+      ref={refArt}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 640 300"
+      width="640"
+      height="300"
+      role="img"
+      aria-label="Two walkers approach a banyan tree on a riverside trail."
+      className="ttArt"
+    >
+      <defs>
+        <linearGradient id="ttSky" x2="0" y2="1">
+          <stop stopColor="#edb879" />
+          <stop offset=".57" stopColor="#ffe6ab" />
+          <stop offset="1" stopColor="#fff6d5" />
+        </linearGradient>
+        <linearGradient id="ttRiver" x2="0" y2="1">
+          <stop stopColor="#fdc679" />
+          <stop offset="1" stopColor="#619488" />
+        </linearGradient>
+        <linearGradient id="ttTree" x2=".4" y2="1">
+          <stop stopColor="#70995a" />
+          <stop offset="1" stopColor="#164a3e" />
+        </linearGradient>
+      </defs>
+      <path d="M0 0H640V300H0Z" fill="url(#ttSky)" />
+      <circle cx="464" cy="86" r="55" fill="#fff6b8" opacity=".3" />
+      <circle cx="464" cy="86" r="40" fill="#fff5cc" />
+      <path
+        d="M0 104Q107 64 195 144Q261 99 351 140Q422 156 521 122Q610 86 640 102V183H0"
+        fill="#d49963"
+      />
+      <path
+        d="M0 123Q91 91 197 165Q292 162 438 174Q512 108 640 117V180H0"
+        fill="#76926d"
+      />
+      <path d="M0 175H640V235H0Z" fill="url(#ttRiver)" />
+      {Array.from({ length: 31 }, (_, i) => (
+        <path
+          key={i}
+          d={
+            "M" +
+            ((i * 79) % 620) +
+            " " +
+            (178 + ((i * 13) % 46)) +
+            "h" +
+            ((i % 4) * 12 + 10)
+          }
+          stroke="#fff1ba"
+          strokeWidth="2"
+          opacity=".65"
+        />
+      ))}
+      <g className="ttBird" fill="none" stroke="#75432d" strokeWidth="2">
+        <path d="M122 66q8 -3 12 3q4 -9 14 -8M152 80q6 -3 10 3q3 -8 12 -8M94 47q5 -3 9 3q3 -7 11 -7" />
+      </g>
+      <g fill="#31594b">
+        <path d="M0 146L55 158L82 152L115 167L158 173L0 175ZM482 175L559 154L640 145V175Z" />
+        {[18, 65, 563, 607].map((x, i) => (
+          <g
+            key={x}
+            transform={
+              "translate(" +
+              x +
+              " " +
+              (169 - (i % 2) * 5) +
+              ") scale(" +
+              (i % 2 ? 0.72 : 1) +
+              ")"
+            }
+          >
+            <path d="M-5 0 Q6 -44 0 -90Q11 -60 4 0" />
+            <path d="M0 -85Q-31 -116 -48 -76Q-24 -94 0 -85Q-31 -87 -33 -53Q-13 -78 0 -85Q-14 -125 16 -126Q4 -103 0 -85Q32 -123 47 -82Q27 -101 0 -85Q35 -94 31 -58Q17 -78 0 -85" />
+          </g>
+        ))}
+      </g>
+      <path d="M0 190Q180 217 305 198T640 194V300H0Z" fill="#7d9a4e" />
+      <path
+        d="M0 225Q265 204 316 213Q480 224 640 219L640 278Q438 247 337 253Q65 260 0 271Z"
+        fill="#edbf7b"
+      />
+      <path
+        d="M0 258Q251 221 640 244"
+        fill="none"
+        strokeWidth="5"
+        stroke="#ffdc93"
+        strokeDasharray="26 9 83 4"
+      />
+      <g fill="#62402e">
+        <path d="M287 216Q320 199 304 127L247 88L269 85L317 122L330 72L332 119L385 90L381 105Q329 126 329 161Q331 211 355 215Q324 209 287 216" />
+        {[218, 238, 249, 277, 293, 348, 369, 382, 409].map((x, i) => (
+          <path
+            key={x}
+            d={"M" + x + " 80v" + (67 + (i % 4) * 13)}
+            stroke="#664930"
+            strokeWidth={i % 2 ? 4 : 2}
+          />
+        ))}
+      </g>
+      <g fill="url(#ttTree)">
+        {[
+          [225, 91, 58, 33],
+          [274, 72, 58, 52],
+          [362, 69, 65, 45],
+          [409, 90, 54, 38],
+          [329, 47, 60, 35],
+          [315, 90, 79, 47],
+          [259, 105, 47, 28],
+          [375, 101, 50, 33],
+        ].map(([x, y, w, h], i) => (
+          <ellipse key={i} cx={x} cy={y} rx={w} ry={h} />
+        ))}
+      </g>
+      {Array.from({ length: 62 }, (_, i) => (
+        <ellipse
+          key={i}
+          cx={194 + ((i * 113) % 250)}
+          cy={
+            91 -
+            ((i * 19) %
+              Math.max(15, 66 - Math.abs(((i * 113) % 250) - 125) * 0.4))
+          }
+          rx="4"
+          ry="2"
+          fill="#d6c565"
+          opacity=".51"
+        />
+      ))}
+      {[
+        [a, 0],
+        [b, 1],
+      ].map(([p, i]) => (
+        <g
+          key={i}
+          className="ttPosition"
+          transform={
+            "translate(" +
+            (i ? 590 - 245 * p : 50 + 245 * p) +
+            " " +
+            (247 - p * 11) +
+            ")"
+          }
+        >
+          <ellipse rx="21" ry="4" fill="#654023" opacity=".27" />
+          <Walker reverse={!!i} moving={active && p < 1} />
+        </g>
+      ))}
+      <path
+        fill="#315c43"
+        d="M0 256Q43 231 89 274Q142 255 163 294Q213 274 259 300H0ZM640 241Q569 234 549 277Q482 251 446 300H640Z"
+      />
+      {Array.from({ length: 32 }, (_, i) => (
+        <circle
+          key={i}
+          cx={i % 2 ? 635 - i * 4 : i * 4}
+          cy={265 + ((i * 13) % 18) + i * 0.55}
+          r={(i % 3) + 2}
+          fill={i % 3 ? "#ffdf98" : "#ef743d"}
+        />
+      ))}
+      {met && (
+        <g className="ttMet">
+          <circle cx="320" cy="156" r="22" fill="#fff6dc" />
+          <path
+            d="M320 169C291 149 316 139 320 151C327 137 345 153 320 169"
+            fill="#c84728"
+          />
+        </g>
+      )}
+    </svg>
+  );
+}
+async function postcard(svg: SVGSVGElement, caption: string, steps: string) {
+  const art = new Image();
+  const url = URL.createObjectURL(
+    new Blob([new XMLSerializer().serializeToString(svg)], {
+      type: "image/svg+xml",
+    }),
+  );
+  try {
+    art.src = url;
+    await art.decode();
+    const c = document.createElement("canvas");
+    c.width = 1440;
+    c.height = 1040;
+    const g = c.getContext("2d")!;
+    g.scale(2, 2);
+    g.fillStyle = "#fff6df";
+    g.fillRect(0, 0, 720, 520);
+    g.drawImage(art, 40, 40, 640, 300);
+    g.fillStyle = "#153f38";
+    g.font = "500 34px Fraunces, Georgia";
+    g.fillText(caption, 40, 397, 640);
+    g.font = "18px sans-serif";
+    g.fillText(steps, 40, 438, 640);
+    g.fillStyle = "#a64321";
+    g.font = "bold 14px sans-serif";
+    g.fillText(
+      "WALK WITH AMMA     •     " +
+        new Date().toLocaleDateString("en-IN", { dateStyle: "long" }),
+      40,
+      481,
+    );
+    const a = document.createElement("a");
+    a.href = c.toDataURL("image/png");
+    a.download = "our-banyan-walk.png";
+    a.click();
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function Cheers({
+  session,
+  name,
+}: {
+  session: NonNullable<Family["session"]>;
+  name: string;
+}) {
+  const [draft, setDraft] = useState(""),
+    [received, setReceived] = useState(""),
+    [recording, record] = useState(false),
+    [loading, busy] = useState(false),
+    [notice, tell] = useState(""),
+    [stamp, seen] = useState(0);
+  const own = useRef<MediaRecorder | null>(null),
+    timer = useRef(0),
+    alive = useRef(true);
+  const auth = { room: session.room, token: session.token };
+  useEffect(() => {
+    alive.current = true;
+    const refresh = async () => {
+      if (document.hidden) return;
+      try {
+        const data = await api("live", auth);
+        if (alive.current) seen(data.created);
+      } catch {
+        /* the paired walk shows connectivity errors */
+      }
+    };
+    void refresh();
+    const t = setInterval(refresh, 10000);
+    const stop = () => {
+      if (document.hidden && own.current?.state === "recording")
+        own.current.stop();
+    };
+    document.addEventListener("visibilitychange", stop);
+    return () => {
+      alive.current = false;
+      clearInterval(t);
+      clearTimeout(timer.current);
+      document.removeEventListener("visibilitychange", stop);
+      own.current?.stream.getTracks().forEach((x) => x.stop());
+    };
+  }, [session.room]);
+  useEffect(() => setReceived(""), [stamp]);
+  async function begin() {
+    tell("");
+    busy(true);
+    let stream: MediaStream | undefined;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!alive.current || document.hidden) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      const mic = new MediaRecorder(stream),
+        chunks: Blob[] = [];
+      own.current = mic;
+      mic.ondataavailable = (e) => chunks.push(e.data);
+      mic.onstop = async () => {
+        mic.stream.getTracks().forEach((t) => t.stop());
+        clearTimeout(timer.current);
+        record(false);
+        if (!alive.current) return;
+        busy(true);
+        try {
+          const data = await wave(new Blob(chunks, { type: mic.mimeType }));
+          if (data.size > 205000) throw Error();
+          const bytes = new Uint8Array(await data.arrayBuffer());
+          let str = "";
+          for (let i = 0; i < bytes.length; i += 16384)
+            str += String.fromCharCode(...bytes.subarray(i, i + 16384));
+          setDraft(btoa(str));
+        } catch {
+          tell("Try again with a few clear words.");
+        } finally {
+          busy(false);
+        }
+      };
+      mic.start();
+      record(true);
+      timer.current = window.setTimeout(() => {
+        if (mic.state === "recording") mic.stop();
+      }, 5000);
+    } catch {
+      stream?.getTracks().forEach((t) => t.stop());
+      tell("Allow microphone access to record your cheer.");
+    } finally {
+      busy(false);
+    }
+  }
+  async function send() {
+    busy(true);
+    tell("");
+    try {
+      const voice = await seal(session, "cheer:" + session.role, draft);
+      await api("cheer", { ...auth, voice });
+      setDraft("");
+      tell("Cheer sent. It stays available for up to a day.");
+    } catch {
+      tell("Couldn’t send. Try again.");
+    } finally {
+      busy(false);
+    }
+  }
+  async function load() {
+    busy(true);
+    tell("");
+    try {
+      const data = await api("listen", auth);
+      const clip = await unseal(
+        session,
+        "cheer:" + (session.role === "owner" ? "guest" : "owner"),
+        data.voice,
+      );
+      if (!clip.startsWith("UklGR") || !/^[A-Za-z0-9+/]+=*$/.test(clip))
+        throw Error();
+      setReceived(clip);
+    } catch {
+      tell("This cheer is unavailable.");
+    } finally {
+      busy(false);
+    }
+  }
+  return (
+    <div className="ttCheers">
+      <h3>A little encouragement</h3>
+      <p>
+        Record up to five seconds for {name}. Your encrypted cheer replaces the
+        last one and expires in 24 hours.
+      </p>
+      {stamp > 0 &&
+        !recording &&
+        (!received ? (
+          <button className="ttQuiet" onClick={load} disabled={loading}>
+            <Heart />
+            Open {name}’s cheer
+          </button>
+        ) : (
+          <audio
+            controls
+            aria-label="Partner’s cheer"
+            src={"data:audio/wav;base64," + received}
+          />
+        ))}
+      {draft ? (
+        <>
+          <audio
+            aria-label="Preview your cheer"
+            controls
+            src={"data:audio/wav;base64," + draft}
+          />
+          <div className="ttRow">
+            <button className="ttMain" onClick={send} disabled={loading}>
+              <Send />
+              Send cheer
+            </button>
+            <button
+              className="ttQuiet"
+              onClick={() => setDraft("")}
+              disabled={loading}
+            >
+              Discard
+            </button>
+          </div>
+        </>
+      ) : (
+        <button
+          disabled={loading}
+          className="ttQuiet"
+          onClick={() => (recording ? own.current?.stop() : begin())}
+        >
+          {recording ? (
+            <>
+              <Square />
+              Stop recording
+            </>
+          ) : (
+            <>
+              <Mic />
+              Record a cheer
+            </>
+          )}
+        </button>
+      )}
+      {notice && <p role="status">{notice}</p>}
+    </div>
+  );
+}
+
+function Race({ total }: { total: number }) {
+  const [session, set] = useState<Runner | null>(null),
+    [invite, inv] = useState<ReturnType<typeof circleLink>>(null);
+  const [people, update] = useState<Person[]>([]),
+    [link, setLink] = useState(""),
+    [notice, tell] = useState(""),
+    [busy, work] = useState(false),
+    [name, label] = useState(""),
+    [ok, allow] = useState(false),
+    [confirm, ask] = useState(false),
+    [open, show] = useState(false),
+    [last, at] = useState(0);
+  const running = useRef(false),
+    sent = useRef(-1),
+    pending = useRef(0);
+  useEffect(() => {
+    function restore() {
+      try {
+        const result = runner.safeParse(
+          JSON.parse(localStorage.getItem(storage) || "null"),
+        );
+        set(result.success ? result.data : null);
+      } catch {
+        tell("Enable browser storage to join.");
+      }
+      update([]);
+      setLink("");
+      sent.current = -1;
+      at(0);
+    }
+    function hash() {
+      if (!location.hash.startsWith("#circle=")) return;
+      const data = circleLink(location.hash);
+      inv(data);
+      show(true);
+      allow(false);
+      label("");
+      if (!data) tell("Check the invite or ask for another.");
+      history.replaceState(null, "", location.pathname);
+      requestAnimationFrame(() =>
+        document.getElementById("marathon")?.scrollIntoView({ block: "start" }),
+      );
+    }
+    function changed(e: StorageEvent) {
+      if (e.key === storage) restore();
+    }
+    restore();
+    hash();
+    window.addEventListener("hashchange", hash);
+    window.addEventListener("storage", changed);
+    return () => {
+      window.removeEventListener("hashchange", hash);
+      window.removeEventListener("storage", changed);
+    };
+  }, []);
+  function clear() {
+    localStorage.removeItem(storage);
+    set(null);
+    update([]);
+    setLink("");
+    sent.current = -1;
+    at(0);
+    ask(false);
+    allow(false);
+    label("");
+    show(false);
+  }
+  async function run(
+    op: "join" | "host" | "sync" | "invite" | "leave",
+    quiet = false,
+  ) {
+    if (running.current) return;
+    running.current = true;
+    work(true);
+    if (!quiet) tell("");
+    try {
+      const start = op === "join" || op === "host";
+      if (start) {
+        if (!ok || !name.trim() || session) return;
+        localStorage.setItem("amma:check", "1");
+        localStorage.removeItem("amma:check");
+      }
+      const s = session || {
+        name: name.trim(),
+        token: random(),
+        key: invite?.key || random(32),
+        owner: !invite,
+        start: total,
+        room: invite?.room || "",
+        expires: 0,
+      };
+      // The server assigns the room id on creation. Bind profiles to the unique
+      // circle key and purpose, which are available before the id is returned.
+      const box = { room: "circle", key: s.key };
+      const steps = Math.max(0, total - s.start);
+      const publish = start || (op === "sync" && sent.current !== steps);
+      const ticket =
+        op === "invite" ? random() : op === "join" ? invite?.invite : undefined;
+      const result = await api(op, {
+        room: s.room || undefined,
+        token: s.token,
+        invite: ticket,
+        profile: publish
+          ? await seal(box, "progress", JSON.stringify({ name: s.name, steps }))
+          : undefined,
+      });
+      if (op === "leave") {
+        clear();
+        tell("Marathon closed on this device.");
+        return;
+      }
+      if (start) {
+        const d = runner.parse({
+          ...s,
+          room: result.room || s.room,
+          expires: result.expires,
+        });
+        localStorage.setItem(storage, JSON.stringify(d));
+        set(d);
+        inv(null);
+        allow(false);
+        show(false);
+      }
+      if (
+        JSON.parse(localStorage.getItem(storage) || "null")?.token !== s.token
+      )
+        return;
+      if (publish) sent.current = steps;
+      if (op === "invite") {
+        setLink(
+          location.origin + "/#circle=" + [s.room, ticket, s.key].join("."),
+        );
+        pending.current = result.until;
+      }
+      if (
+        !result.until ||
+        Date.now() >= result.until ||
+        pending.current !== result.until
+      )
+        setLink("");
+      const members: Person[] = await Promise.all(
+        result.profiles.map(async (value: string) =>
+          member.parse(JSON.parse(await unseal(box, "progress", value))),
+        ),
+      );
+      update(members);
+      at(Date.now());
+      if (quiet) tell((old) => (old.startsWith("Sync paused") ? "" : old));
+    } catch (e) {
+      const status = (e as { status?: number }).status;
+      if (session && (status === 410 || status === 403)) clear();
+      tell(
+        quiet
+          ? "Sync paused. Refresh to try again."
+          : status
+            ? (e as Error).message
+            : "Couldn’t sync. Check your connection and storage.",
+      );
+    } finally {
+      running.current = false;
+      work(false);
+    }
+  }
+  const ref = useRef(run);
+  ref.current = run;
+  useEffect(() => {
+    if (!session) return;
+    function tick() {
+      if (!document.hidden) void ref.current("sync", true);
+    }
+    tick();
+    const timer = setInterval(tick, 20000);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [session]);
+  const { steps, km, progress, stop } = marathon(people);
+  return (
+    <section className="ttRace" id="marathon">
+      <div className="ttLabel">
+        <Users /> Family marathon
+      </div>
+      <h2>Along the Coromandel</h2>
+      <p>
+        {session
+          ? "One virtual marathon, shared by your family."
+          : "Invite up to seven more walkers. Travel from Marina Beach to Kovalam over 30 days. Every step moves the whole family."}
+      </p>
+      <div className="ttCoast">
+        <div>
+          <strong>{km.toFixed(2)}</strong> / 42.195 km
+        </div>
+        <svg viewBox="0 0 328 90" aria-hidden="true">
+          <path
+            fill="#b9d6bc"
+            d="M0 0h328v49Q260 29 217 54T105 47Q63 31 0 61Z"
+          />
+          <path
+            fill="#75b1a2"
+            d="M0 70Q66 38 105 56T217 64Q279 38 328 62V90H0Z"
+          />
+          <path
+            fill="none"
+            d="M14 47Q58 23 113 38T214 43Q256 18 314 35"
+            strokeDasharray="3 5"
+            stroke="#15453a"
+            strokeWidth="2"
+          />
+          {[14, 113, 214, 314].map((x, i) => (
+            <circle
+              key={i}
+              cx={x}
+              cy={[47, 38, 43, 35][i]}
+              r="6"
+              stroke="#134437"
+              strokeWidth="2"
+              fill={stop >= i ? "#15453a" : "#fff9df"}
+            />
+          ))}
+          <g
+            transform={
+              "translate(" +
+              (14 + progress * 300) +
+              " " +
+              (progress < 0.34
+                ? 46 - progress * 31
+                : progress < 0.67
+                  ? 37 + (progress - 0.34) * 18
+                  : 43 - (progress - 0.67) * 30) +
+              ")"
+            }
+          >
+            <circle r="11" fill="#ba431e" stroke="#fff6de" strokeWidth="3" />
+            <path
+              d="M-4 0h8m-3 -3 3 3 -3 3"
+              stroke="white"
+              strokeWidth="2"
+              fill="none"
+            />
+          </g>
+        </svg>
+        <div className="ttStops">
+          {stops.map((s, i) => (
+            <span key={s} aria-current={i === stop ? "step" : undefined}>
+              {s}
+            </span>
+          ))}
+        </div>
+      </div>
+      <small>Virtual course · 0.7 m per step · No location tracking</small>
+      {session ? (
+        <>
+          {invite && (
+            <p role="alert">
+              You’re already in a marathon. Leave it before joining another.
+            </p>
+          )}
+          <div className="ttCrew">
+            <b>{fmt(steps)} shared steps</b>
+            {people.map((p, i) => (
+              <div key={i}>
+                <span>{p.name}</span>
+                <strong>{fmt(p.steps)}</strong>
+              </div>
+            ))}
+          </div>
+          {progress === 1 && <h3>We reached Kovalam together!</h3>}
+          <p>
+            Ends {new Date(session.expires).toLocaleDateString("en-GB")} ·
+            Updates here every 20s
+            {last
+              ? " · Last sync " + new Date(last).toLocaleTimeString("en-GB")
+              : ""}
+          </p>
+          {session.owner &&
+            people.length < 8 &&
+            (!link ? (
+              <button
+                className="ttMain"
+                disabled={busy}
+                onClick={() => run("invite")}
+              >
+                <Users />
+                Invite a walker
+              </button>
+            ) : (
+              <>
+                <label>
+                  One-use private invite · 15 minutes
+                  <input
+                    aria-label="Marathon invite link"
+                    readOnly
+                    value={link}
+                    onFocus={(e) => e.target.select()}
+                  />
+                </label>
+                <div className="ttRow">
+                  <button
+                    className="ttMain"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(link);
+                        tell("Link copied. Share only with someone you trust.");
+                      } catch {
+                        tell("Select and copy the link above.");
+                      }
+                    }}
+                  >
+                    <Copy />
+                    Copy link
+                  </button>
+                  <button
+                    className="ttQuiet"
+                    disabled={busy}
+                    onClick={() => run("invite")}
+                  >
+                    Replace link
+                  </button>
+                </div>
+              </>
+            ))}
+          {confirm ? (
+            <>
+              <p>
+                {session.owner
+                  ? "End this marathon for everyone and delete its progress?"
+                  : "Leave and remove your steps from the family total?"}
+              </p>
+              <div className="ttRow">
+                <button className="ttQuiet" onClick={() => ask(false)}>
+                  Cancel
+                </button>
+                <button
+                  className="ttQuiet"
+                  onClick={() => run("leave")}
+                  disabled={busy}
+                >
+                  {session.owner ? "End for everyone" : "Leave marathon"}
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="ttRow">
+              <button
+                className="ttQuiet"
+                disabled={busy}
+                onClick={() => run("sync")}
+              >
+                <RefreshCw />
+                Refresh steps
+              </button>
+              <button className="ttQuiet" onClick={() => ask(true)}>
+                {session.owner ? "End marathon" : "Leave"}
+              </button>
+            </div>
+          )}
+        </>
+      ) : !open ? (
+        <button className="ttMain" onClick={() => show(true)}>
+          <Goal />
+          Start a family marathon
+        </button>
+      ) : (
+        <>
+          <label>
+            Nickname
+            <input
+              maxLength={24}
+              placeholder="e.g. Paati"
+              value={name}
+              onChange={(e) => label(e.target.value)}
+            />
+          </label>
+          <label className="ttPermit">
+            <input
+              type="checkbox"
+              checked={ok}
+              onChange={(e) => allow(e.target.checked)}
+            />
+            Share my nickname and steps since joining with all marathon members.
+            The host can invite others. Only share links with people you trust.
+          </label>
+          <div className="ttRow">
+            <button
+              className="ttMain"
+              disabled={!ok || !name.trim() || busy}
+              onClick={() => run(invite ? "join" : "host")}
+            >
+              <LockKeyhole />
+              {invite ? "Join family marathon" : "Create private marathon"}
+            </button>
+            <button
+              className="ttQuiet"
+              disabled={busy}
+              onClick={() => {
+                show(false);
+                inv(null);
+                allow(false);
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </>
+      )}
+      {notice && <p role="status">{notice}</p>}
+    </section>
+  );
+}
+
+export default function Together({
+  family: f,
+  total,
+  active,
+  onWalk,
+  notice,
+}: Props) {
+  const [live, go] = useState(false),
+    [error, warn] = useState("");
+  const art = useRef<SVGSVGElement>(null);
+  const partner = f.partner,
+    other = partner?.steps[6] || 0;
+  const met = f.daily >= 500 && other >= 500;
+  const sync = useRef(f.sync);
+  sync.current = f.sync;
+  useEffect(() => {
+    if (!partner?.id) {
+      go(false);
+      return;
+    }
+    if (!live && !active) return;
+    const run = () => {
+      if (!document.hidden) void sync.current(true);
+    };
+    run();
+    const timer = setInterval(run, 5000);
+    return () => clearInterval(timer);
+  }, [partner?.id, live, active]);
+  return (
+    <div className="ttTogether">
+      <section className="ttDuo">
+        <div className="ttLabel">
+          <CloudSun /> Live together
+        </div>
+        <h2>{met ? "We made it together!" : "Meet under the banyan"}</h2>
+        <p>
+          {partner
+            ? "Walk 500 steps each today. Your walkers meet in the shade."
+            : "Pair two phones, take 500 steps each and meet at the tree. Walk at the same time or whenever you’re free."}
+        </p>
+        <Landscape steps={f.daily} other={other} active={active} refArt={art} />
+        <div className="ttPair">
+          <div>
+            You<strong>{fmt(f.daily)} steps</strong>
+          </div>
+          <Heart fill={met ? "#b6411b" : "none"} />
+          <div>
+            {partner?.name || "Your partner"}
+            <strong>
+              {partner ? fmt(other) + " steps" : "Waiting to pair"}
+            </strong>
+          </div>
+        </div>
+        {partner && (
+          <>
+            <div className="ttRow">
+              <button className="ttMain" onClick={onWalk}>
+                {active ? (
+                  <>
+                    <Pause />
+                    Pause walk
+                  </>
+                ) : (
+                  <>
+                    <Footprints />
+                    Walk together
+                  </>
+                )}
+              </button>
+              <button
+                className="ttQuiet"
+                aria-pressed={live || active}
+                disabled={active}
+                onClick={() => go(!live)}
+              >
+                <RefreshCw />
+                {live || active ? "Live sync on" : "Join live sync"}
+              </button>
+            </div>
+            <p>
+              {active || live
+                ? "Updates every 5s. Both walkers should keep this screen open."
+                : "Join live sync on both phones to watch each other move."}
+            </p>
+            {(notice || f.error) && <p role="status">{notice || f.error}</p>}
+            {met && (
+              <>
+                <button
+                  className="ttQuiet"
+                  onClick={() => {
+                    if (art.current)
+                      postcard(
+                        art.current,
+                        "Our walk together",
+                        fmt(f.daily + other) +
+                          " steps   •   Two walkers, one banyan tree",
+                      ).catch(() => warn("Couldn’t download. Try again."));
+                  }}
+                >
+                  <Download />
+                  Download our postcard
+                </button>
+                {error && <p role="status">{error}</p>}
+              </>
+            )}
+          </>
+        )}
+        <PairCard f={f} />
+        {partner && f.session && (
+          <Cheers
+            key={f.session.room}
+            session={f.session}
+            name={partner.name}
+          />
+        )}
+      </section>
+      <Race total={total} />
+    </div>
+  );
+}
