@@ -1,0 +1,50 @@
+# EchoRoots
+
+A Tamil and English family voice journal for the Sarvam Year-End Hackathon 2026, **Call Family More** track.
+
+Paati remembers buying her mother a blue sari with her first salary. Why blue? EchoRoots preserves a short voice note, suggests one question to take into a family call and lets you record a separate reply. The call itself stays private.
+
+![EchoRoots journal showing the fictional blue sari story](docs/journal.jpg)
+
+## Try it
+
+Open **Explore the story**, read the two versions, then select **See Paati’s sample reply**. The four fictional examples are editorial text fixtures. No login or live API calls are needed for them.
+
+With a configured key, choose **Record a memory**, name the speaker and select Tamil, English or mixed speech. Record or upload a short, permitted voice note. Listen locally before consenting to transcription. Correct names before translating, review the suggested title and question, then save. Use **Next calls** to copy a question. Add a separate reply after the call. On an unedited transcript, expand **Jump to a word** to hear the original phrasing when timing is available.
+
+## Run locally
+
+Use Node.js 22 and npm. Microphone capture requires localhost or HTTPS.
+
+~~~sh
+npm ci
+cp -n .env.example .env.local
+# Set SARVAM_API_KEY in .env.local, then restart the server.
+npm run dev
+~~~
+
+Open http://localhost:3000. Without a key, the app runs in preview mode. Keep the key server-side. Never prefix it with NEXT_PUBLIC_. For Vercel use the Next.js preset, Node 22, and a sensitive SARVAM_API_KEY environment variable. Redeploy after setting it.
+
+~~~sh
+npm test
+npm run typecheck
+npm run build
+npm start
+~~~
+
+## How the three integrations work
+
+The two route handlers call [lib/sarvam.mjs](lib/sarvam.mjs). Requests use the Sarvam API subscription header on the server.
+
+| Product | Route and model | Visible result |
+| --- | --- | --- |
+| [Saaras](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) | [Transcribe](app/api/transcribe/route.ts) posts audio to /speech-to-text with saaras:v4 and word timestamps | Editable transcript and tap-to-seek audio |
+| [Mayura](https://docs.sarvam.ai/api-reference/text/translate-text) | [Story](app/api/story/route.ts) sends reviewed text to /translate with mayura:v1 | Tamil to English or English to Tamil translation |
+| [Sarvam 105B](https://docs.sarvam.ai/api/token-factory/chat-completions) | Story posts the reviewed note and translation to /v2/chat/completions with sarvam-105b | Editable English title and follow-up question validated with Zod |
+
+## Privacy and scope
+
+- [Browser audio](lib/audio.ts) normalizes a 0.5–25 second clip to mono PCM16 WAV. Uploads are limited to 8 MB before decoding. The server checks the resulting WAV format and length.
+- [Journal storage](lib/archive.ts) uses IndexedDB. Records are local to this origin, device and browser profile. They are accessible to anyone with that profile. No account sync or recovery. Clearing site data removes saved notes. Removing a parent story keeps separately recorded replies.
+- Live audio and reviewed text pass through the app server and Sarvam. The app has no server database. Local deletion does not control provider retention. Only use stories with consent. The illustration is AI-generated and depicts a fictional character.
+- The request guard is a basic per-process throttle. Set a shared gateway quota or firewall rate limit and monitor billing before distributing a live public demo widely. No API key is required for tests. The contract tests use mocked responses and do not demonstrate provider availability.
