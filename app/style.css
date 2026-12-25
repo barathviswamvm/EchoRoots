@@ -860,3 +860,49 @@ summary {
     gap: 10px;
   }
 }
+
+.voice-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 15px;
+  margin: 22px 0;
+}
+.voice-tools .ink {
+  padding: 13px 17px;
+  gap: 8px;
+}
+.voice-tools small {
+  flex: 1 1 145px;
+  line-height: 1.45;
+  font-size: 13px;
+}
+.mic-state,
+.mic-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mic-state {
+  width: 100%;
+  color: var(--red);
+  font-weight: 700;
+}
+.mic-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 5px;
+  background: var(--red);
+}
+.mic-controls .text {
+  padding: 8px 2px;
+}
+@media (max-width: 410px) {
+  .voice-tools .ink:only-of-type {
+    width: 100%;
+  }
+  .voice-tools .mic-controls .ink {
+    width: auto;
+  }
+}

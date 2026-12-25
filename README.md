@@ -16,10 +16,13 @@ On the live site, or locally with a configured key, choose **Record a memory**, 
 
 ## [Ask your journal](https://echoroots-eight.vercel.app/#ask)
 
-Ask “What did Paati buy with her first salary?” in English, choose **Find the moment**, then play the original Tamil excerpt. Expand **Hear the full recording** to check the highlighted passage in context. On a fresh browser, try “Which animals were the first to fly?” with the separate Tamil speech sample.
+Select **Ask by voice**, allow microphone access and ask “What did Paati buy with her first salary?” in English. Pause for about 1.5 seconds or choose **Stop & search**. EchoRoots transcribes the question with Saaras, searches the selected recordings and automatically plays the matching Tamil sentence. If your browser blocks playback, tap **Play excerpt**. You can edit the transcript and search again.
+
+For keyboard search, type a question, choose **Find the moment**, then play the original Tamil excerpt. Expand **Hear the full recording** to check the highlighted passage in context. On a fresh browser, try “Which animals were the first to fly?” with the separate Tamil speech sample.
 
 - Search covers up to 20 recent Tamil or mixed recordings at once. Pick a single recording to search an older one. Edited transcripts, text-only notes and recordings without reliable word timings are excluded.
-- Asking sends the question, selected word sequences and speaker labels through the server to Sarvam. The recording stays local during search. The server maps a selected sentence number back to the original word sequence and checks whether the passage answers the question. The browser uses the saved Saaras offsets to copy that region’s original PCM samples into a short WAV.
+- The mic listens for up to 20 seconds per question. **Cancel** while listening discards the clip. Seven seconds without detectable speech also ends capture. Search never records continuously.
+- Voice search sends the spoken question to Sarvam through the transcription endpoint with English selected. EchoRoots does not save the question audio. Both search modes send the question text, selected word sequences and speaker labels through the server to Sarvam. Saved story audio stays local during search. The server maps a selected sentence number back to the original word sequence and checks whether the passage answers the question. The browser uses the saved Saaras offsets to copy that region’s original PCM samples into a short WAV.
 - A match guarantees the quoted words occur in the transcript. Recognition, timing, translation and relevance can still be wrong. If there is no answer, copy the question for the next call. An invalid sentence number produces no excerpt.
 - [Tamil sample](public/flight.wav) from [Google FLEURS](https://huggingface.co/datasets/google/fleurs), Tamil India dev recording 10232827384701487425, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to mono 16 kHz PCM16. Word timings and sample transcription from Saaras v4.
 

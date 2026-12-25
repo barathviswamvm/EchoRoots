@@ -4,6 +4,8 @@ import {
   ArrowRight,
   AudioLines,
   Mic,
+  Square,
+  LoaderCircle,
   Pause,
   Play,
   Search,
@@ -12,6 +14,11 @@ import {
 } from "lucide-react";
 import type { Memory } from "../lib/archive";
 import { eligible, excerpt } from "../lib/evidence.mjs";
+import {
+  captureQuestion,
+  transcribeQuestion,
+  type MicStatus,
+} from "../lib/question";
 import flight from "../lib/flight.json";
 
 const demo = {
@@ -28,6 +35,7 @@ type Source = Pick<
   "title" | "speaker" | "words" | "clip" | "transcript"
 >;
 type Passage = Awaited<ReturnType<typeof excerpt>> & {
+  autoplay?: AudioContext;
   source: Source;
   translation: string;
   first: number;
@@ -63,12 +71,96 @@ function Answer({ passage, covered }: { passage: Passage; covered: boolean }) {
     [failed, setFailed] = useState(false);
   const url = useAudioUrl(audio),
     whole = useAudioUrl(source.clip);
+  const [blocked, setBlocked] = useState(false);
+  const automatic = useRef<{ stop: () => void } | null>(null);
+  const attempted = useRef(false);
+  useEffect(() => {
+    const a = player.current,
+      other = full.current;
+    function pause() {
+      automatic.current?.stop();
+      a?.pause();
+      other?.pause();
+    }
+    const onHide = () => {
+      if (document.hidden) pause();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      pause();
+    };
+  }, []);
   useEffect(() => {
     if (covered) {
+      automatic.current?.stop();
       player.current?.pause();
       full.current?.pause();
     }
   }, [covered]);
+  useEffect(() => {
+    const context = passage.autoplay;
+    const a = player.current;
+    if (!url || !context || !a || attempted.current) return;
+    attempted.current = true;
+    const release = () => {
+      if (context.state !== "closed") void context.close();
+    };
+    if (covered || document.hidden) return release();
+    // The mic tap activates Web Audio even on browsers that restrict
+    // HTML audio playback after a network round trip.
+    let stale = false;
+    async function playOriginal(ctx: AudioContext, element: HTMLAudioElement) {
+      try {
+        const buffer = await ctx.decodeAudioData(await audio.arrayBuffer());
+        if (
+          stale ||
+          document.hidden ||
+          !element.paused ||
+          !full.current?.paused
+        )
+          return release();
+        if (ctx.state !== "running") throw Error("Playback needs a gesture");
+        const node = ctx.createBufferSource();
+        node.buffer = buffer;
+        node.connect(ctx.destination);
+        const started = ctx.currentTime;
+        const stopped = () => {
+          automatic.current = null;
+          node.disconnect();
+          release();
+          setPlaying(false);
+        };
+        node.onended = stopped;
+        node.start();
+        automatic.current = {
+          stop() {
+            node.onended = null;
+            node.stop();
+            element.currentTime = Math.min(
+              ctx.currentTime - started,
+              buffer.duration,
+            );
+            stopped();
+          },
+        };
+        setPlaying(true);
+      } catch {
+        release();
+        if (stale || document.hidden || !full.current?.paused) return;
+        try {
+          await element.play();
+        } catch {
+          if (!stale) setBlocked(true);
+        }
+      }
+    }
+    void playOriginal(context, a);
+    return () => {
+      stale = true;
+      release();
+    };
+  }, [audio, covered, passage.autoplay, url]);
   const text = (a: number, b?: number) =>
     source.words
       .slice(a, b)
@@ -89,6 +181,11 @@ function Answer({ passage, covered }: { passage: Passage; covered: boolean }) {
           onClick={() => {
             const a = player.current;
             if (!a) return;
+            if (automatic.current) {
+              automatic.current.stop();
+              return;
+            }
+            setBlocked(false);
             if (!a.paused) a.pause();
             else {
               full.current?.pause();
@@ -142,6 +239,11 @@ function Answer({ passage, covered }: { passage: Passage; covered: boolean }) {
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
       />
+      {blocked && (
+        <p role="status">
+          Tap Play to hear the excerpt. Your browser paused automatic playback.
+        </p>
+      )}
       {failed && (
         <p role="alert">
           Couldn’t play this excerpt. Try the full recording below.
@@ -166,7 +268,10 @@ function Answer({ passage, covered }: { passage: Passage; covered: boolean }) {
           controls
           ref={full}
           src={whole}
-          onPlay={() => player.current?.pause()}
+          onPlay={() => {
+            automatic.current?.stop();
+            player.current?.pause();
+          }}
         />
         <p lang="ta">
           {text(0, first)} <mark>{text(first, last + 1)}</mark> {text(last + 1)}
@@ -195,9 +300,28 @@ export default function Ask({ memories, live, begin, covered }: Props) {
     [error, setError] = useState("");
   const [answer, setAnswer] = useState<Passage | null>(),
     [copied, setCopied] = useState(false);
+  const [voice, setVoice] = useState<
+    "permission" | "listening" | "transcribing" | "finding" | null
+  >(null);
+  const [mic, setMic] = useState<MicStatus | null>(null);
   const pending = useRef<AbortController | null>(null),
     input = useRef<HTMLTextAreaElement>(null);
   useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    const interrupt = () => {
+      if (voice) clear();
+    };
+    if (covered) interrupt();
+    const hide = () => {
+      if (document.hidden) interrupt();
+    };
+    document.addEventListener("visibilitychange", hide);
+    window.addEventListener("pagehide", interrupt);
+    return () => {
+      document.removeEventListener("visibilitychange", hide);
+      window.removeEventListener("pagehide", interrupt);
+    };
+  }, [voice, covered]);
   const result = useRef<HTMLElement>(null);
   useEffect(() => {
     if (answer !== undefined && window.matchMedia("(max-width: 760px)").matches)
@@ -205,22 +329,60 @@ export default function Ask({ memories, live, begin, covered }: Props) {
   }, [answer]);
   function clear() {
     pending.current?.abort();
+    setVoice(null);
+    setMic(null);
     setBusy(false);
     setAnswer(undefined);
     setCopied(false);
     setError("");
   }
-  async function search() {
+  async function search(spoken = false) {
     clear();
-    if (!/[a-z]/i.test(question) || question.trim().length < 2) {
+    if (!spoken && (!/[a-z]/i.test(question) || question.trim().length < 2)) {
       setError("Enter your question in English.");
       return;
     }
     const controller = new AbortController();
     pending.current = controller;
     const { signal } = controller;
+    let context: AudioContext | undefined;
+    let retained = false;
     setBusy(true);
     try {
+      let query = question.trim();
+      if (spoken) {
+        if (
+          !navigator.mediaDevices?.getUserMedia ||
+          !window.MediaRecorder ||
+          !window.AudioContext
+        ) {
+          throw Error(
+            "Voice search needs a browser with microphone support. You can type your question here.",
+          );
+        }
+        setVoice("permission");
+        context = new AudioContext();
+        const session = context;
+        signal.addEventListener(
+          "abort",
+          () => {
+            if (session.state !== "closed") void session.close();
+          },
+          { once: true },
+        );
+        void session.resume().catch(() => {});
+        const recording = await captureQuestion(session, signal, (status) => {
+          setVoice("listening");
+          setMic(status);
+        });
+        if (signal.aborted) return;
+        setMic(null);
+        setVoice("transcribing");
+        query = await transcribeQuestion(recording, signal);
+        if (signal.aborted) return;
+        setQuestion(query);
+        setVoice("finding");
+      }
       const res = await fetch("/api/ask", {
         method: "POST",
         signal,
@@ -229,7 +391,7 @@ export default function Ask({ memories, live, begin, covered }: Props) {
           "x-echo-request": "story",
         },
         body: JSON.stringify({
-          question: question.trim(),
+          question: query,
           sources: sources.map((s) => ({
             speaker: s.speaker,
             words: s.words.map((w) => w.text),
@@ -253,21 +415,30 @@ export default function Ask({ memories, live, begin, covered }: Props) {
         : source?.clip;
       if (!clip) throw Error("The original recording is unavailable.");
       const slice = await excerpt(clip, source.words, match.first, match.last);
-      if (!signal.aborted)
+      if (!signal.aborted) {
+        retained = true;
         setAnswer({
+          autoplay: context,
           ...slice,
           source: { ...source, clip },
           first: match.first,
           last: match.last,
           translation: match.translation,
         });
+      }
     } catch (e) {
       if (!signal.aborted)
         setError(
           e instanceof Error ? e.message : "Search failed. Please try again.",
         );
     } finally {
-      if (!signal.aborted) setBusy(false);
+      if (!retained && context && context.state !== "closed")
+        void context.close();
+      if (!signal.aborted) {
+        setBusy(false);
+        setVoice(null);
+        setMic(null);
+      }
     }
   }
   return (
@@ -276,7 +447,10 @@ export default function Ask({ memories, live, begin, covered }: Props) {
         <i /> Voice search
       </div>
       <h1>Ask your journal</h1>
-      <p>Ask in English. Hear the answer in the speaker’s own Tamil words.</p>
+      <p>
+        Speak or type in English. Hear the answer in the speaker’s own Tamil
+        words.
+      </p>
       <div className="ask-grid">
         <form
           onSubmit={(e) => {
@@ -312,10 +486,69 @@ export default function Ask({ memories, live, begin, covered }: Props) {
               </option>
             </select>
           </label>
+          <div className="voice-tools">
+            {voice ? (
+              <>
+                <div className="mic-state" role="status">
+                  {mic ? (
+                    <>
+                      <span
+                        className="mic-dot"
+                        style={{
+                          boxShadow:
+                            "0 0 0 " + (3 + mic.level * 7) + "px #ac402326",
+                        }}
+                      />
+                      Listening · {mic.elapsed}s
+                    </>
+                  ) : (
+                    <>
+                      <LoaderCircle size={17} />
+                      {voice === "permission"
+                        ? "Waiting for mic…"
+                        : voice === "transcribing"
+                          ? "Transcribing…"
+                          : "Searching…"}
+                    </>
+                  )}
+                </div>
+                <div className="mic-controls">
+                  {mic && (
+                    <button type="button" className="ink" onClick={mic.finish}>
+                      <Square size={15} fill="currentColor" />
+                      Stop &amp; search
+                    </button>
+                  )}
+                  <button type="button" className="text" onClick={clear}>
+                    Cancel
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="ink"
+                  disabled={!live || busy}
+                  onClick={() => void search(true)}
+                  aria-describedby="mic-help"
+                >
+                  <Mic />
+                  Ask by voice
+                </button>
+              </>
+            )}
+            <small id="mic-help">
+              {mic
+                ? "Pause to search automatically, or stop now. 20 seconds max."
+                : "Speak in English, then pause. The Tamil answer plays automatically."}
+            </small>
+          </div>
           <label>
             Your question
             <textarea
               ref={input}
+              readOnly={!!voice && voice !== "finding"}
               rows={2}
               maxLength={240}
               value={question}
@@ -335,13 +568,14 @@ export default function Ask({ memories, live, begin, covered }: Props) {
             disabled={!live || busy || !question.trim()}
           >
             <Search />
-            {busy ? "Searching…" : "Find the moment"}
+            {busy && !voice ? "Searching…" : "Find the moment"}
           </button>
           <div className="sharing">
             <LockKeyhole size={16} />
             <small>
-              Search sends your question, selected transcripts and speaker
-              labels to Sarvam. Audio stays on this device.
+              Sarvam receives your question, including mic audio if you speak,
+              plus selected transcripts and speaker labels. Saved recordings
+              stay on this device during search.
             </small>
           </div>
           {!live && (
@@ -352,7 +586,7 @@ export default function Ask({ memories, live, begin, covered }: Props) {
           {error && <p role="alert">{error}</p>}
         </form>
         <article ref={result} aria-live="polite" aria-busy={busy}>
-          {busy ? (
+          {busy && (!voice || voice === "finding") ? (
             <>
               <div className="kicker">
                 <AudioLines /> Searching
@@ -390,8 +624,8 @@ export default function Ask({ memories, live, begin, covered }: Props) {
               </div>
               <h2>The first animals to fly</h2>
               <p>
-                Choose a question or write your own about this short Tamil
-                recording.
+                Say one of these questions into the mic, or choose one to try a
+                text search.
               </p>
               {examples.map((q) => (
                 <button

@@ -587,9 +587,11 @@ export default function Journal({ live }: { live: boolean }) {
                 the audio passes through our server to Sarvam. After review, the
                 transcript goes to Sarvam for translation and a suggested
                 question. Asking a question shares the question, selected
-                transcripts and speaker labels with Sarvam. The audio excerpt is
-                cut on this device. EchoRoots does not store these on its
-                server.
+                transcripts and speaker labels with Sarvam. Voice search also
+                sends your spoken question for English transcription after you
+                pause or stop. It is never added to your journal. The audio
+                excerpt is cut on this device. EchoRoots does not store these on
+                its server.
               </p>
               <p>
                 Only use material you have permission to share with Sarvam. We
