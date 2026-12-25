@@ -2,11 +2,22 @@
 
 **EchoRoots · Sarvam Year-End Hackathon 2026 · Hit the Gym**
 
-[Try Walk with Amma](https://walk-with-amma.vercel.app) · [Watch the 42-second demo](https://walk-with-amma.vercel.app/demo.mp4) · [Open the Day 1 blueprint](docs/blueprint.png)
+[Try Walk with Amma](https://walk-with-amma.vercel.app) · [Watch the 54-second demo](https://walk-with-amma.vercel.app/demo.mp4) · [Open the Day 1 blueprint](docs/blueprint.png)
 
 Two relatives can walk together even if they live in different cities and keep different hours. One walks 500 steps and sends a voice story. The other walks 500 to hear it and can send a reply on the next walk.
 
 ![Walk with Amma, showing the daily step goal and three Tamil story milestones](docs/walk.jpg)
+
+## Watch the relay
+
+| Time | What to look for |
+| --- | --- |
+| [0:08](https://walk-with-amma.vercel.app/demo.mp4#t=8) | Bulbul reads the walking guide in Hindi. The two walkers each take 500 simulated steps to unlock the note. |
+| [0:20](https://walk-with-amma.vercel.app/demo.mp4#t=20) | Saaras transcribes a spoken English question. Prism checks the answer. Listen for 0.48–5.14 seconds of the Tamil source. |
+| [0:29](https://walk-with-amma.vercel.app/demo.mp4#t=29) | Without another tap, Sarvam 105B uses the previous question to understand “And what did she pick on the way?” The app plays 6.47–8.71 seconds of [the same recording](public/amma0.wav). |
+| [0:37](https://walk-with-amma.vercel.app/demo.mp4#t=37) | The daughter prepares her next note. Dictate creates an editable diary entry. She reviews Mayura’s Tamil translation before saving. |
+
+[English captions](public/demo.vtt). The film uses edited screen captures of the live app, the built-in solo relay and prerecorded English microphone input. We shortened the waits. Sound generated the fictional family voices and instrumental score. Bulbul speaks the Hindi guide. Both answers come from the original demo file. In the reply, the automatic translation and suggested question treated jasmine as a name. We corrected those fields in the app before saving.
 
 ## Try it in a minute
 
@@ -26,7 +37,7 @@ Choose Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Pun
 | --- | --- | --- |
 | ![Walking instructions in Hindi](docs/guide-hi.jpg) | ![Dictate draft alongside the timed transcript](docs/diary-hi.jpg) | ![Prism-checked answer in the original Hindi audio](docs/answer-hi.jpg) |
 
-These screenshots use the synthetic Hindi guide as test input. The [video](https://walk-with-amma.vercel.app/demo.mp4) shows the earlier Tamil relay and question flow.
+These screenshots use the synthetic Hindi guide as test input. The [video](https://walk-with-amma.vercel.app/demo.mp4) follows a mother and daughter in Madurai and Chennai.
 
 ## Walk with somebody
 
