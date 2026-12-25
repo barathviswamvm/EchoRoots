@@ -24,10 +24,11 @@ import {
 } from "../lib/question";
 import { playReply, type Reference } from "../lib/conversation";
 import { endCommand } from "../lib/listening.mjs";
+import { languages, htmlLanguage, nameOf } from "../lib/locales.mjs";
 import { questions } from "./trail";
 type Source = Pick<
   Memory,
-  "id" | "title" | "speaker" | "words" | "clip" | "transcript"
+  "id" | "title" | "speaker" | "words" | "clip" | "transcript" | "locale"
 >;
 type Passage = Awaited<ReturnType<typeof excerpt>> & {
   resolved?: string;
@@ -37,18 +38,8 @@ type Passage = Awaited<ReturnType<typeof excerpt>> & {
   first: number;
   last: number;
 };
-// These captions are authored against the three demo scripts. Retrieval
-// still uses the timed Tamil transcript and returns the actual source bytes.
-const captions: Record<string, string> = {
-  "amma0:0:9":
-    "When I was little, I walked to the riverbank with Grandma every day.",
-  "amma0:10:13": "We picked jasmine on the way.",
-  "amma1:0:4": "Grandma made the jasmine into a garland.",
-  "amma1:5:13": "Only on my birthday would she put it in my hair.",
-  "amma2:0:4": "One day it started raining.",
-  "amma2:5:15":
-    "The two of us stood under a big banyan tree and drank hot tea.",
-};
+import { captions as scripts } from "../lib/captions.mjs";
+const captions: Record<string, string> = scripts;
 const seconds = (time: number) => time.toFixed(2) + "s";
 
 function useAudioUrl(blob?: Blob) {
@@ -185,13 +176,14 @@ function Answer({
   return (
     <>
       <div className="kicker">
-        <AudioLines /> Original Tamil · {seconds(start)} – {seconds(end)}
+        <AudioLines /> Original {nameOf(source.locale)} · {seconds(start)} –{" "}
+        {seconds(end)}
       </div>
       {passage.resolved && (
         <p className="resolved">In context · {passage.resolved}</p>
       )}
       <h2>{source.title}</h2>
-      <small>{source.speaker}</small>
+      <small>{source.speaker} · Passage checked by Sarvam Prism</small>
       <div className="soundstrip">
         {conversation ? (
           <AudioLines size={34} color="var(--red)" />
@@ -278,16 +270,18 @@ function Answer({
           Couldn’t play this excerpt. Try the full recording below.
         </p>
       )}
-      <p className="quote" lang="ta">
+      <p className="quote" lang={htmlLanguage(source.locale)}>
         {text(first, last + 1)}
       </p>
-      <small>
-        {translation
-          ? captions[[source.id, first, last].join(":")]
-            ? "English · sample caption"
-            : "English · automatic translation"
-          : "English translation unavailable"}
-      </small>
+      {source.locale !== "en-IN" && (
+        <small>
+          {translation
+            ? captions[[source.id, first, last].join(":")]
+              ? "English · sample caption"
+              : "English · automatic translation"
+            : "English translation unavailable"}
+        </small>
+      )}
       {translation && <p className="interpretation">{translation}</p>}
       {!conversation && (
         <details
@@ -305,7 +299,7 @@ function Answer({
               player.current?.pause();
             }}
           />
-          <p lang="ta">
+          <p lang={htmlLanguage(source.locale)}>
             {text(0, first)} <mark>{text(first, last + 1)}</mark>{" "}
             {text(last + 1)}
           </p>
@@ -323,6 +317,7 @@ type Props = {
 };
 export default function Ask({ memories, live, begin, covered, focus }: Props) {
   const available = memories.filter(eligible);
+  const [questionLocale, setQuestionLocale] = useState("en-IN");
   const [scope, setScope] = useState(
     available.some((m) => m.id === focus) ? focus! : "all",
   );
@@ -422,6 +417,7 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
         history,
         sources: sources.map((s) => ({
           speaker: s.speaker,
+          locale: s.locale,
           words: s.words.map((w) => w.text),
         })),
       }),
@@ -512,7 +508,11 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
         signal.throwIfAborted();
         setMic(null);
         setVoice("transcribing");
-        const query = await transcribeQuestion(recording, signal);
+        const query = await transcribeQuestion(
+          recording,
+          signal,
+          questionLocale,
+        );
         signal.throwIfAborted();
         if (endCommand(query)) {
           endTalk();
@@ -551,8 +551,8 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
   }
   async function search(spoken = false) {
     clear();
-    if (!spoken && (!/[a-z]/i.test(question) || question.trim().length < 2)) {
-      setError("Enter your question in English.");
+    if (!spoken && (!/\p{L}/u.test(question) || question.trim().length < 2)) {
+      setError("Enter a short question.");
       return;
     }
     const controller = new AbortController();
@@ -591,7 +591,7 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
         if (signal.aborted) return;
         setMic(null);
         setVoice("transcribing");
-        query = await transcribeQuestion(recording, signal);
+        query = await transcribeQuestion(recording, signal, questionLocale);
         if (signal.aborted) return;
         setQuestion(query);
         setVoice("finding");
@@ -623,8 +623,7 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
       </div>
       <h1>Ask a story</h1>
       <p>
-        Speak or type in English. Hear the answer in the speaker’s own Tamil
-        words.
+        Ask across languages. Hear the answer in the speaker’s original voice.
       </p>
       <div className="ask-grid">
         <form
@@ -660,6 +659,25 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
               ))}
             </select>
           </label>
+          <label>
+            Microphone language
+            <select
+              disabled={busy || talk}
+              value={questionLocale}
+              onChange={(e) => {
+                clear();
+                setQuestionLocale(e.target.value);
+              }}
+            >
+              {languages
+                .filter(([v]) => v !== "mixed")
+                .map(([v, label]) => (
+                  <option key={v} value={v}>
+                    {label}
+                  </option>
+                ))}
+            </select>
+          </label>
           {talk ? (
             <div className="talk-panel">
               <div className="kicker">
@@ -679,7 +697,7 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
                     {mic.elapsed}s
                   </>
                 ) : voice === "playing" ? (
-                  "Playing Tamil · Mic muted"
+                  "Playing answer · Mic muted"
                 ) : voice === "permission" ? (
                   "Waiting for mic…"
                 ) : voice === "finding" ? (
@@ -705,7 +723,7 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
               </div>
               <small>
                 {mic
-                  ? "Ask in English, or say “stop” to finish."
+                  ? "Speak now, or tap End conversation."
                   : "Wait for Listening before speaking again."}
               </small>
               {answer === null && mic && (
@@ -733,8 +751,9 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
                   Start conversation
                 </button>
                 <small id="talk-help">
-                  Ask in English. After each answer, the mic listens again. Say
-                  “stop” to finish. Ends after 7 quiet seconds or 3 minutes.
+                  After each answer, the mic listens again. Tap End conversation
+                  or say “stop” in English. Ends after 7 quiet seconds or 3
+                  minutes.
                 </small>
               </div>
               {notice && (
@@ -801,7 +820,7 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
                 <small id="mic-help">
                   {mic
                     ? "Pause to search automatically, or stop now. 20 seconds max."
-                    : "Ask once. The Tamil answer plays automatically."}
+                    : "Ask once. The recorded answer plays automatically."}
                 </small>
               </div>
               <label>
@@ -942,11 +961,11 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
         <div>
           <small>
             {!available.length
-              ? "To search your own stories, record a Tamil memory and transcribe it. "
+              ? "To search your own stories, record a memory and transcribe it. "
               : ""}
-            Search includes Tamil and mixed recordings with intact word timings.
-            Editing a transcript removes its timings. Word boundaries and
-            translations can be approximate.
+            Search works across ten Indian languages and English with intact
+            word timings. Editing a transcript removes its timings. Word
+            boundaries and translations can be approximate.
           </small>
         </div>
         <button className="text" onClick={begin}>

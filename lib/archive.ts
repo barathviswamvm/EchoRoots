@@ -9,6 +9,7 @@ export type Memory = {
   locale: string;
   clip?: Blob;
   words: { text: string; start: number; end: number }[];
+  diary?: string;
   replyTo?: string;
   relayStart?: number;
 };

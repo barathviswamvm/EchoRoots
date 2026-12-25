@@ -15,7 +15,7 @@ const request = {
   sources: [{ speaker: "Reader", words: words.map((w) => w.text) }],
 };
 
-test("only intact timed Tamil and mixed recordings are searchable", () => {
+test("intact timed Tamil and mixed recordings are searchable, mislabeled clips are rejected", () => {
   assert(eligible(story));
   assert(eligible({ ...story, locale: "mixed" }));
   for (const patch of [
@@ -85,19 +85,18 @@ test("translates the selected sentence, checks relevance and preserves original 
         translated_text: "Insects were the first animals to fly.",
       });
     }
-    const prompt = JSON.parse(data.messages[1].content);
-    if (prompt.sentences) assert.equal(prompt.sentences.length, 3);
-    else
-      assert.equal(
-        prompt.passage,
-        offline ? original : "Insects were the first animals to fly.",
-      );
-    const content = prompt.sentences
-      ? String(sentence)
-      : supported
-        ? "YES"
-        : "NO";
-    return Response.json({ choices: [{ message: { content } }] });
+    if (url.endsWith("/v2/systemone")) {
+      assert.equal(data.model, "sarvam-prism");
+      assert.equal(data.questions.answers.type, "noul");
+      assert.equal(JSON.parse(data.state).passage, original);
+      return Response.json({
+        answers: { answers: { noul: supported ? 0.95 : 0.12 } },
+      });
+    }
+    assert.equal(JSON.parse(data.messages[1].content).sentences.length, 3);
+    return Response.json({
+      choices: [{ message: { content: String(sentence) } }],
+    });
   });
   const { match } = await ask(body);
   assert.deepEqual(match, {
@@ -142,6 +141,10 @@ test("resolve follow-ups against previous passages before independent retrieval 
         });
       assert.equal(body.input, request.sources[0].words.slice(5).join(" "));
       return Response.json({ translated_text: "They could escape." });
+    }
+    if (url.endsWith("/v2/systemone")) {
+      assert.equal(JSON.parse(body.state).context.question, request.question);
+      return Response.json({ answers: { answers: { noul: 0.96 } } });
     }
     const data = JSON.parse(body.messages[1].content);
     const resolved = "How does flying help insects?";

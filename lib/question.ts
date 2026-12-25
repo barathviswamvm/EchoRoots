@@ -111,15 +111,22 @@ export async function captureQuestion(
   }
 }
 
-export async function transcribeQuestion(blob: Blob, signal: AbortSignal) {
+export async function transcribeQuestion(
+  blob: Blob,
+  signal: AbortSignal,
+  locale = "en-IN",
+) {
   const body = await wave(blob);
   signal.throwIfAborted();
-  const response = await fetch("/api/transcribe?locale=en-IN", {
-    method: "POST",
-    body,
-    signal,
-    headers: { "Content-Type": "audio/wav", "x-echo-request": "story" },
-  });
+  const response = await fetch(
+    "/api/transcribe?locale=" + encodeURIComponent(locale),
+    {
+      method: "POST",
+      body,
+      signal,
+      headers: { "Content-Type": "audio/wav", "x-echo-request": "story" },
+    },
+  );
   const { transcript, error } = await response.json();
   if (!response.ok)
     throw Error(
@@ -127,10 +134,10 @@ export async function transcribeQuestion(blob: Blob, signal: AbortSignal) {
     );
   if (
     typeof transcript !== "string" ||
-    !/[a-z]/i.test(transcript) ||
+    !/\p{L}/u.test(transcript) ||
     transcript.trim().length < 2
   )
-    throw Error("I didn’t catch that. Ask in English or type your question.");
+    throw Error("I didn’t catch that. Speak again or type your question.");
   if (transcript.trim().length > 240)
     throw Error("Please ask a shorter question, up to 240 characters.");
   return transcript.trim();

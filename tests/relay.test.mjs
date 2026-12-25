@@ -18,6 +18,7 @@ async function fixture(i) {
     id: randomUUID(),
     created: 1,
     replyTo: "private",
+    diary: "private note",
     clip: new Blob([
       await readFile(new URL("../public/amma" + i + ".wav", import.meta.url)),
     ]),
@@ -29,6 +30,8 @@ test("relay roundtrip preserves the recording, drops private links, and starts a
     m = await unpack(file, 123);
   assert.equal(m.relayStart, 123);
   assert.equal(m.replyTo, undefined);
+  assert.equal(m.diary, undefined);
+  assert(!(await file.text()).includes("private note"));
   assert.equal(m.id, "relay-" + note.id);
   assert.ok(eligible(m));
   assert.deepEqual(await m.clip.arrayBuffer(), await note.clip.arrayBuffer());

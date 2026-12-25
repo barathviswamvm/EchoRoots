@@ -4,6 +4,7 @@ type Guide = {
   name: string;
   native: string;
   intro: string;
+  unlocked: string;
   steps: string;
   start: string;
   pause: string;
@@ -21,6 +22,7 @@ export const guides: Record<string, Guide> = {
   en: {
     name: "English",
     native: "English",
+    unlocked: "Well done! A new story is ready.",
     intro: "Every 500 steps unlock a family story.",
     steps: "steps",
     start: "Start walking",
@@ -50,6 +52,7 @@ export const guides: Record<string, Guide> = {
   ta: {
     name: "Tamil",
     native: "தமிழ்",
+    unlocked: "அருமை! ஒரு புதிய கதை தயாராக உள்ளது.",
     intro: "ஒவ்வொரு 500 அடிக்கும் ஒரு குடும்பக் கதை.",
     steps: "அடிகள்",
     start: "நடக்கலாம்",
@@ -79,6 +82,7 @@ export const guides: Record<string, Guide> = {
   hi: {
     name: "Hindi",
     native: "हिन्दी",
+    unlocked: "शाबाश! एक नई कहानी तैयार है।",
     intro: "हर 500 कदम पर परिवार की एक कहानी सुनें।",
     steps: "कदम",
     start: "चलें",
@@ -108,6 +112,7 @@ export const guides: Record<string, Guide> = {
   te: {
     name: "Telugu",
     native: "తెలుగు",
+    unlocked: "శభాష్! కొత్త కథ సిద్ధంగా ఉంది.",
     intro: "ప్రతి 500 అడుగులకు ఒక కుటుంబ కథ వినండి.",
     steps: "అడుగులు",
     start: "నడుద్దాం",
@@ -137,6 +142,7 @@ export const guides: Record<string, Guide> = {
   kn: {
     name: "Kannada",
     native: "ಕನ್ನಡ",
+    unlocked: "ಭೇಷ್! ಹೊಸ ಕಥೆ ಸಿದ್ಧವಾಗಿದೆ.",
     intro: "ಪ್ರತಿ 500 ಹೆಜ್ಜೆಗಳಿಗೆ ಒಂದು ಕುಟುಂಬದ ಕಥೆ ಕೇಳಿ.",
     steps: "ಹೆಜ್ಜೆಗಳು",
     start: "ನಡೆಯೋಣ",
@@ -166,6 +172,7 @@ export const guides: Record<string, Guide> = {
   ml: {
     name: "Malayalam",
     native: "മലയാളം",
+    unlocked: "നന്നായി! പുതിയ കഥ തയ്യാറാണ്.",
     intro: "ഓരോ 500 ചുവടിലും ഒരു കുടുംബകഥ കേൾക്കാം.",
     steps: "ചുവടുകൾ",
     start: "നടക്കാം",
@@ -195,6 +202,7 @@ export const guides: Record<string, Guide> = {
   mr: {
     name: "Marathi",
     native: "मराठी",
+    unlocked: "छान! नवीन गोष्ट तयार आहे.",
     intro: "दर 500 पावलांनी कुटुंबाची एक गोष्ट ऐका.",
     steps: "पावले",
     start: "चला",
@@ -224,6 +232,7 @@ export const guides: Record<string, Guide> = {
   bn: {
     name: "Bengali",
     native: "বাংলা",
+    unlocked: "দারুণ! নতুন গল্প তৈরি।",
     intro: "প্রতি 500 কদমে শুনুন পরিবারের একটি গল্প।",
     steps: "কদম",
     start: "হাঁটুন",
@@ -253,6 +262,7 @@ export const guides: Record<string, Guide> = {
   gu: {
     name: "Gujarati",
     native: "ગુજરાતી",
+    unlocked: "શાબાશ! નવી વાર્તા તૈયાર છે.",
     intro: "દર 500 પગલે પરિવારની એક વાર્તા સાંભળો.",
     steps: "પગલાં",
     start: "ચાલો",
@@ -282,6 +292,7 @@ export const guides: Record<string, Guide> = {
   pa: {
     name: "Punjabi",
     native: "ਪੰਜਾਬੀ",
+    unlocked: "ਸ਼ਾਬਾਸ਼! ਨਵੀਂ ਕਹਾਣੀ ਤਿਆਰ ਹੈ।",
     intro: "ਹਰ 500 ਕਦਮਾਂ ਮਗਰੋਂ ਪਰਿਵਾਰ ਦੀ ਇੱਕ ਕਹਾਣੀ ਸੁਣੋ।",
     steps: "ਕਦਮ",
     start: "ਚੱਲੋ",
@@ -311,6 +322,7 @@ export const guides: Record<string, Guide> = {
   or: {
     name: "Odia",
     native: "ଓଡ଼ିଆ",
+    unlocked: "ସାବାସ! ନୂଆ କାହାଣୀ ପ୍ରସ୍ତୁତ।",
     intro: "ପ୍ରତି 500 ପାଦରେ ପରିବାରର ଗୋଟିଏ କାହାଣୀ ଶୁଣନ୍ତୁ।",
     steps: "ପାଦ",
     start: "ଚାଲନ୍ତୁ",

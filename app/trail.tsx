@@ -25,6 +25,7 @@ import chapters from "../lib/amma.json";
 import { eligible } from "../lib/evidence.mjs";
 import { guides } from "../lib/guides";
 import { Languages } from "lucide-react";
+import { useSpoken } from "./spoken";
 import { ready } from "./relay";
 const info = [
   [
@@ -83,6 +84,8 @@ export function useSamples() {
 }
 export default function Trail({
   walk: w,
+  live,
+  covered,
   library,
   ids,
   ask,
@@ -90,6 +93,8 @@ export default function Trail({
   begin,
 }: {
   walk: Walk;
+  live: boolean;
+  covered: boolean;
   library: Memory[];
   ids: string[];
   ask: (m: Memory) => void;
@@ -103,6 +108,7 @@ export default function Trail({
       if (locale && Object.hasOwn(guides, locale)) setLanguage(locale);
     } catch {}
   }, []);
+  const { controls, enabled, speak, stop } = useSpoken(language, covered);
   const guide = guides[language],
     prompts = guide.prompts;
   const [pick, select] = useState<number | null>(null);
@@ -128,28 +134,55 @@ export default function Trail({
     const changed =
       previous.current.latest !== unlocked.length ||
       previous.current.demo !== demo;
-    const unlock =
-      changed && unlocked.length > 0 && (demo || (w.active && autoplay));
+    const milestone = changed && unlocked.length > 0 && (demo || w.active);
+    const unlock = milestone && (demo || autoplay);
     previous.current = { latest: unlocked.length, demo };
-    if (!chosen || !player.current) return;
+    if (changed) stop();
     const a = player.current;
     if (
-      (unlock || playNow.current) &&
-      !document.hidden &&
-      !document.querySelector("dialog[open]")
-    ) {
-      playNow.current = false;
-      if (demo) storyBox.current?.scrollIntoView({ block: "nearest" });
-      requestAnimationFrame(() => {
-        if (
-          player.current === a &&
-          !document.hidden &&
-          !document.querySelector("dialog[open]")
-        )
-          void a.play().catch(() => {});
+      !chosen ||
+      !a ||
+      document.hidden ||
+      document.querySelector("dialog[open]")
+    )
+      return;
+    const shouldPlay = unlock || playNow.current;
+    playNow.current = false;
+    if (demo && shouldPlay)
+      storyBox.current?.scrollIntoView({ block: "nearest" });
+    const play = () => {
+      if (shouldPlay)
+        requestAnimationFrame(() => {
+          if (
+            player.current === a &&
+            !document.hidden &&
+            !document.querySelector("dialog[open]")
+          )
+            void a.play().catch(() => {});
+        });
+    };
+    if (milestone && enabled) {
+      void speak(
+        unlocked.length === 3
+          ? "goal"
+          : unlocked.length > 3
+            ? "again"
+            : String(unlocked.length * interval),
+      ).then((ok) => {
+        if (ok) play();
       });
-    }
-  }, [demo, chosen, unlocked.length, autoplay, w.active, current]);
+    } else play();
+  }, [
+    demo,
+    chosen,
+    unlocked.length,
+    autoplay,
+    w.active,
+    current,
+    enabled,
+    speak,
+    stop,
+  ]);
   useEffect(() => {
     const onHide = () => {
       if (document.hidden) player.current?.pause();
@@ -279,6 +312,7 @@ export default function Trail({
           </div>
         </div>
       </section>
+      {live && controls(prompts.indexOf(prompt))}
       {(demo || w.notice || w.active || w.storageError) && (
         <div className="walkstatus" role="status">
           {w.storageError
@@ -517,7 +551,9 @@ function Listen({
             ? " · Fictional AI voice"
             : " · Original recording"}
         </b>
-        <p lang={m.locale.split("-")[0]}>{m.transcript}</p>
+        <p lang={m.locale === "mixed" ? "ta" : m.locale.split("-")[0]}>
+          {m.transcript}
+        </p>
         {m.id.startsWith("amma") && language !== "en" && (
           <p className="nativeCaption" lang={language}>
             {guides[language].captions[Number(m.id.slice(-1))]}

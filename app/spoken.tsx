@@ -1,0 +1,111 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Volume2, VolumeX, LoaderCircle, ListMusic } from "lucide-react";
+import { playReply } from "../lib/conversation";
+import { guides } from "../lib/guides";
+
+export function useSpoken(language: string, covered: boolean) {
+  const [enabled, setEnabled] = useState(false),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState(false);
+  const context = useRef<AudioContext | null>(null);
+  const pending = useRef<AbortController | null>(null);
+  const stop = useCallback(() => {
+    pending.current?.abort();
+    pending.current = null;
+    setBusy(false);
+  }, []);
+  useEffect(() => {
+    const hide = () => {
+      if (document.hidden) stop();
+    };
+    const interrupt = (e: Event) => {
+      if (e.target instanceof HTMLMediaElement) stop();
+    };
+    document.addEventListener("visibilitychange", hide);
+    document.addEventListener("play", interrupt, true);
+    return () => {
+      document.removeEventListener("visibilitychange", hide);
+      document.removeEventListener("play", interrupt, true);
+      pending.current?.abort();
+      void context.current?.close();
+      context.current = null;
+    };
+  }, [stop]);
+  useEffect(() => {
+    stop();
+    setError(false);
+  }, [language, covered, stop]);
+  const speak = useCallback(
+    async (cue: string) => {
+      stop();
+      if (document.hidden || document.querySelector("dialog[open]"))
+        return false;
+      const controller = new AbortController();
+      pending.current = controller;
+      const { signal } = controller;
+      setBusy(true);
+      setError(false);
+      try {
+        const ctx = (context.current ??= new AudioContext());
+        void ctx.resume().catch(() => {});
+        document
+          .querySelectorAll("main audio")
+          .forEach((el) => (el as HTMLAudioElement).pause());
+        const res = await fetch("/api/guide", {
+          method: "POST",
+          signal,
+          body: JSON.stringify({ language, cue }),
+          headers: {
+            "Content-Type": "application/json",
+            "x-echo-request": "story",
+          },
+        });
+        if (!res.ok) throw Error();
+        await playReply(ctx, await res.blob(), signal);
+      } catch {
+        if (!signal.aborted) setError(true);
+      } finally {
+        if (!signal.aborted) {
+          setBusy(false);
+          pending.current = null;
+        }
+      }
+      return !signal.aborted;
+    },
+    [stop, language],
+  );
+  const controls = (day: number) => (
+    <div className="spoken">
+      <button
+        aria-pressed={enabled}
+        onClick={() => {
+          if (enabled) stop();
+          else void speak("start");
+          setEnabled(!enabled);
+        }}
+      >
+        {busy ? (
+          <LoaderCircle className="turning" />
+        ) : enabled ? (
+          <Volume2 />
+        ) : (
+          <VolumeX />
+        )}
+        Voice cues{enabled ? " on" : ""} · {guides[language].native}
+      </button>
+      <button onClick={() => (busy ? stop() : void speak("day" + day))}>
+        <ListMusic />
+        {busy ? "Stop audio" : "Hear today’s question"}
+      </button>
+      <small role="status">
+        {error
+          ? "Audio unavailable. Try again or follow the text."
+          : enabled
+            ? "Bulbul · Spoken milestones every 500 steps"
+            : "Bulbul · AI walking guide"}
+      </small>
+    </div>
+  );
+  return { controls, enabled, stop, speak };
+}

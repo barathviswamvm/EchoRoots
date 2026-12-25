@@ -31,22 +31,15 @@ import useWalk from "./use-walk";
 import Relay, { ready } from "./relay";
 import { Footprints, HeartHandshake, MessagesSquare } from "lucide-react";
 import { eligible } from "../lib/evidence.mjs";
-const languages = [
-  ["ta-IN", "Tamil"],
-  ["mixed", "Tamil + English"],
-  ["en-IN", "English"],
-  ["hi-IN", "Hindi · manual"],
-  ["te-IN", "Telugu · manual"],
-  ["kn-IN", "Kannada · manual"],
-  ["ml-IN", "Malayalam · manual"],
-  ["bn-IN", "Bengali · manual"],
-  ["pa-IN", "Punjabi · manual"],
-  ["or-IN", "Odia · manual"],
-  ["gu-IN", "Gujarati · manual"],
-  ["mr-IN", "Marathi · manual"],
-  ["other", "Other · manual"],
-];
-const lang = (val: string) => languages.find((x) => x[0] === val)?.[1];
+import {
+  languages as automatic,
+  supported,
+  nameOf,
+  htmlLanguage,
+} from "../lib/locales.mjs";
+import { captureQuestion, QuietMic } from "../lib/question";
+const languages = [...automatic, ["other", "Other · manual"]];
+const lang = nameOf;
 const isSample = (m: Memory) => m.id.startsWith("amma");
 const empty: Memory = {
   id: "",
@@ -109,7 +102,7 @@ function Player({ m }: { m: Memory }) {
           onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         />
       )}
-      <p className="transcript" lang={m.locale.split("-")[0]}>
+      <p className="transcript" lang={htmlLanguage(m.locale)}>
         {m.transcript}
       </p>
       {url && !!m.words.length && (
@@ -180,7 +173,20 @@ export default function Journal({ live }: { live: boolean }) {
       eligible(m) &&
       (isSample(m) ? walk.day.unlocked.includes(m.id) : !walk.demo),
   );
-  const auto = live && ["ta-IN", "mixed", "en-IN"].includes(draft.locale);
+  const auto = live && supported(draft.locale);
+  const dictation = useRef<AbortController | null>(null);
+  const [diaryNotice, setDiaryNotice] = useState("");
+  const [listening, setListening] = useState(false);
+  useEffect(() => {
+    function cancel() {
+      if (document.hidden) dictation.current?.abort();
+    }
+    document.addEventListener("visibilitychange", cancel);
+    return () => {
+      document.removeEventListener("visibilitychange", cancel);
+      dictation.current?.abort();
+    };
+  }, []);
   function askStory(m: Memory) {
     close();
     navigate("ask");
@@ -239,12 +245,18 @@ export default function Journal({ live }: { live: boolean }) {
   const [promptText, setPromptText] = useState("");
   function begin(parent?: Memory, guide?: string, topic = "") {
     setPromptText(topic);
+    setDiaryNotice("");
+    if (!guide)
+      try {
+        guide = localStorage.getItem("amma:guide") || "en";
+      } catch {}
     setDraft({
       ...empty,
       replyTo: parent?.id,
       speaker: parent?.speaker || "",
       locale:
-        parent?.locale || (guide && guide !== "en" ? guide + "-IN" : "ta-IN"),
+        parent?.locale ||
+        (guide && supported(guide + "-IN") ? guide + "-IN" : "ta-IN"),
     });
     setConsent(false);
     if (walk.demo) walk.toggleDemo();
@@ -263,7 +275,10 @@ export default function Journal({ live }: { live: boolean }) {
     setRecording(false);
   }
   function close() {
-    if (busy) return;
+    if (busy) {
+      dictation.current?.abort();
+      return;
+    }
     stop(true);
     setView(null);
     setDraft(empty);
@@ -283,7 +298,13 @@ export default function Journal({ live }: { live: boolean }) {
   async function load(b: Blob) {
     await run("Preparing your clip", async () => {
       const clip = await wave(b);
-      setDraft((d) => ({ ...d, clip, transcript: "", words: [] }));
+      setDraft((d) => ({
+        ...d,
+        clip,
+        transcript: "",
+        words: [],
+        diary: undefined,
+      }));
       setSeconds(0);
     });
   }
@@ -332,7 +353,82 @@ export default function Journal({ live }: { live: boolean }) {
       }
     });
   }
+  async function diary() {
+    if (!auto || !consent || busy || recording || !draft.speaker.trim()) return;
+    setDiaryNotice("");
+    await run("Preparing diary", async () => {
+      let clip = draft.clip;
+      if (!clip) {
+        const ctl = new AbortController();
+        dictation.current = ctl;
+        setListening(true);
+        try {
+          const ctx = new AudioContext();
+          try {
+            void ctx.resume().catch(() => {});
+            setBusy("Waiting for the microphone");
+            const blob = await captureQuestion(ctx, ctl.signal, ({ elapsed }) =>
+              setBusy("Listening · " + elapsed + "s · Pause to finish"),
+            );
+            ctl.signal.throwIfAborted();
+            clip = await wave(blob);
+            ctl.signal.throwIfAborted();
+            setDraft({
+              ...draft,
+              clip,
+              diary: undefined,
+              words: [],
+              transcript: "",
+            });
+          } finally {
+            void ctx.close();
+          }
+        } catch (e) {
+          if (ctl.signal.aborted) return;
+          if (e instanceof QuietMic)
+            throw Error("No speech detected. Try dictating again.");
+          throw Error(
+            "Couldn’t record. Allow the microphone or upload a voice note.",
+          );
+        } finally {
+          dictation.current = null;
+          setListening(false);
+        }
+      }
+      setBusy(
+        "Writing a diary note with Dictate and timing the recording with Saaras",
+      );
+      const [note, timing] = await Promise.allSettled([
+        request("dictate?locale=" + draft.locale, clip),
+        request("transcribe?locale=" + draft.locale, clip),
+      ]);
+      if (note.status === "rejected" && timing.status === "rejected")
+        throw note.reason;
+      const timed =
+        timing.status === "fulfilled"
+          ? timing.value
+          : { transcript: "", words: [] };
+      const clean = note.status === "fulfilled" ? note.value : null;
+      setDraft({ ...draft, clip, ...timed, diary: clean?.diary });
+      setDiaryNotice(
+        [
+          clean
+            ? clean.raw
+              ? "Dictate returned raw text. Review the wording."
+              : ""
+            : "Dictate unavailable. Your timed transcript is still here.",
+          timed.words?.length
+            ? ""
+            : "Timing unavailable. Enter the transcript below for full playback.",
+        ]
+          .filter(Boolean)
+          .join(" "),
+      );
+      setView("review");
+    });
+  }
   function transcribe() {
+    setDiaryNotice("");
     if (!draft.clip || !consent) return;
     const clip = draft.clip;
     void run("Transcribing with Saaras", async () => {
@@ -447,6 +543,8 @@ export default function Journal({ live }: { live: boolean }) {
         {tab === "walk" ? (
           <Trail
             walk={walk}
+            live={live}
+            covered={!!view}
             library={[...memories, ...stock]}
             ids={ids}
             ask={askStory}
@@ -488,8 +586,8 @@ export default function Journal({ live }: { live: boolean }) {
               </div>
               <h1>Ask a story</h1>
               <p>
-                Walk 500 steps to unlock your first Tamil chapter, or record a
-                Tamil story with timed transcription.
+                Walk 500 steps to unlock your first sample, or record a story in
+                any of the 11 supported languages.
               </p>
               <div className="actions">
                 <button className="ink" onClick={() => navigate("walk")}>
@@ -591,12 +689,15 @@ export default function Journal({ live }: { live: boolean }) {
               </p>
               <p>
                 Recordings are previewed locally. When you choose to transcribe,
-                the audio passes through EchoRoots to Sarvam. After review, the
-                transcript goes to Sarvam for translation and a suggested
-                question. Asking a question shares the question, selected
-                transcripts and speaker labels with Sarvam. Voice search also
-                sends your spoken question for English transcription after you
-                pause or stop. It is never added to your journal. In
+                the audio goes to Sarvam. The optional diary sends the clip to
+                Dictate and Saaras when you pause or choose a recorded clip.
+                Diary notes stay out of relay files. Bulbul reads only built-in
+                prompts and walking cues. After review, the transcript goes to
+                Sarvam for translation and a suggested question. Asking a
+                question shares the question, selected transcripts and speaker
+                labels with Sarvam, including Prism for passage verification.
+                Voice search also sends your spoken question for transcription
+                after you pause or stop. It is never added to your journal. In
                 conversation mode, the mic mutes between questions. Up to four
                 recent answered questions and their matching passages go to
                 Sarvam for context. Ending the conversation clears this context.
@@ -627,6 +728,14 @@ export default function Journal({ live }: { live: boolean }) {
                 </button>
               )}
               <Player key={selected.id} m={selected} />
+              {selected.diary && (
+                <div className="diaryBox">
+                  <small>Walk diary · Only on this device</small>
+                  <span lang={htmlLanguage(selected.locale)}>
+                    {selected.diary}
+                  </span>
+                </div>
+              )}
               <div className="by">
                 <Languages size={15} />{" "}
                 {selected.locale === "en-IN" ? "Tamil" : "English"} translation
@@ -737,6 +846,7 @@ export default function Journal({ live }: { live: boolean }) {
                         setDraft({
                           ...draft,
                           locale: e.target.value,
+                          diary: undefined,
                           words: [],
                           transcript: "",
                         });
@@ -759,6 +869,7 @@ export default function Journal({ live }: { live: boolean }) {
                             setDraft({
                               ...draft,
                               clip: undefined,
+                              diary: undefined,
                               transcript: "",
                               words: [],
                             })
@@ -826,7 +937,7 @@ export default function Journal({ live }: { live: boolean }) {
                     <p className="notice">
                       Record in any language and write your transcript,
                       translation and question locally. Automatic processing
-                      supports Tamil, Tamil + English and English with a live
+                      supports ten Indian languages and English with a live
                       connection.
                     </p>
                   )}
@@ -840,6 +951,26 @@ export default function Journal({ live }: { live: boolean }) {
                     >
                       Transcribe with Saaras <ArrowRight />
                     </button>
+                  )}
+                  {auto && !recording && (
+                    <div className="diaryBox">
+                      <small>Walk diary · Sarvam Dictate</small>
+                      <button
+                        className="text"
+                        disabled={!consent || !draft.speaker.trim()}
+                        onClick={diary}
+                      >
+                        <Mic />
+                        {draft.clip ? "Make a diary note" : "Dictate a walk"}
+                      </button>
+                      <p>
+                        {draft.clip
+                          ? "Turn this clip into an editable note."
+                          : "Speak for up to 20 seconds. Pause to send automatically."}{" "}
+                        Dictate cleans up the note. Saaras keeps the original
+                        words for playback.
+                      </p>
+                    </div>
                   )}
                   {draft.clip && (
                     <button
@@ -868,6 +999,27 @@ export default function Journal({ live }: { live: boolean }) {
                       return () => URL.revokeObjectURL(url);
                     }}
                   />
+                  {diaryNotice && <p role="status">{diaryNotice}</p>}
+                  {draft.diary !== undefined && (
+                    <div className="diaryBox">
+                      <label>
+                        Private diary note · Dictate
+                        <textarea
+                          lang={htmlLanguage(draft.locale)}
+                          maxLength={1500}
+                          rows={3}
+                          value={draft.diary}
+                          onChange={(e) =>
+                            setDraft({ ...draft, diary: e.target.value })
+                          }
+                        />
+                      </label>
+                      <small>
+                        Editable without changing audio search. Excluded from
+                        family relay files.
+                      </small>
+                    </div>
+                  )}
                   <label>
                     Transcript
                     <textarea
@@ -966,6 +1118,11 @@ export default function Journal({ live }: { live: boolean }) {
                 </button>
               )}
             </fieldset>
+          )}
+          {listening && (
+            <button className="text" onClick={() => dictation.current?.abort()}>
+              Cancel dictation
+            </button>
           )}
           {busy && (
             <div role="status">
