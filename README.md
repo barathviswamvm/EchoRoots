@@ -52,7 +52,7 @@ The three route handlers call [lib/sarvam.mjs](lib/sarvam.mjs). Requests use the
 | [Saaras](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) | [Transcribe](app/api/transcribe/route.ts) posts audio to /speech-to-text with saaras:v4 and word timestamps | Editable transcript and tap-to-seek audio |
 | [Mayura](https://docs.sarvam.ai/api-reference/text/translate-text) | [Story](app/api/story/route.ts) sends reviewed text to /translate with mayura:v1 | Tamil to English or English to Tamil translation |
 | [Sarvam 105B](https://docs.sarvam.ai/api/token-factory/chat-completions) | Story posts the reviewed note and translation to /v2/chat/completions with sarvam-105b | Editable English title and follow-up question validated with Zod |
-| Sarvam 105B + Mayura | [Ask](app/api/ask/route.ts) selects a timed sentence, translates it and checks relevance | English search with original Tamil playback |
+| Sarvam 105B Conversations + Mayura | [Ask](app/api/ask/route.ts) selects a timed sentence, translates it and checks relevance | English search with original Tamil playback |
 
 ## Privacy and scope
 
