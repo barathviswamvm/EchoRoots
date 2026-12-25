@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { eligible, locate, excerpt } from "../lib/evidence.mjs";
+import { eligible, excerpt } from "../lib/evidence.mjs";
 import { ask, validWave } from "../lib/sarvam.mjs";
 
 const { words, transcript } = JSON.parse(
@@ -51,78 +51,53 @@ test("exact passage preserves PCM bytes and ends at the selected boundary", asyn
   await assert.rejects(() => excerpt(clip, words, 0, 17));
   await assert.rejects(() => excerpt(new Blob(["abc"]), words, 0, 1));
 });
-test("unique whole words required, punctuation optional", () => {
-  const text = ["பூ", "மலர்.", "பூ"];
-  assert.equal(locate(text, "பூ"), null);
-  assert.equal(locate(text, "பூ பூ"), null);
-  assert.equal(locate(text, "மல"), null);
-  assert.deepEqual(locate(text, "மலர் பூ"), { first: 1, last: 2 });
-});
-test("unsupported, invented or multi-sentence quotes never reach translation", async (t) => {
+test("invalid, missing and out-of-range choices never reach translation", async (t) => {
   process.env.SARVAM_API_KEY = "mock";
-  let answer;
+  let content;
   t.mock.method(globalThis, "fetch", async (url) => {
     assert(url.endsWith("/v2/chat/completions"));
-    return Response.json({
-      choices: [{ message: { content: JSON.stringify(answer) } }],
-    });
+    return Response.json({ choices: [{ message: { content } }] });
   });
-  for (answer of [
-    { sentence: 0, quote: "" },
-    { sentence: 1, quote: "நீலப் புடவை" },
-    { sentence: 93, quote: transcript },
-  ]) {
+  for (content of ["0", "3", "-1", "2, 1", "invented quote"]) {
     assert.equal((await ask(request)).match, null);
   }
 });
-test("translates only the identified source passage and ignores provider offsets", async (t) => {
+test("translates the selected sentence, checks relevance and preserves original word offsets", async (t) => {
   process.env.SARVAM_API_KEY = "mock";
   const body = {
     ...request,
     sources: [{ speaker: "Other", words: ["மழை"] }, ...request.sources],
   };
-  const quote = words
-    .slice(0, 5)
-    .map((w) => w.text)
-    .join(" ");
   let offline = false,
-    supported = true;
+    supported = true,
+    sentence = 2;
   t.mock.method(globalThis, "fetch", async (url, opts) => {
     const data = JSON.parse(opts.body);
+    const original = words
+      .slice(sentence === 2 ? 0 : 5, sentence === 2 ? 5 : undefined)
+      .map((w) => w.text)
+      .join(" ");
     if (url.endsWith("/translate")) {
-      assert.equal(data.input, quote);
+      assert.equal(data.input, original);
       assert.equal(data.target_language_code, "en-IN");
       if (offline) return new Response("", { status: 503 });
       return Response.json({
         translated_text: "Insects were the first animals to fly.",
       });
     }
-    if (data.response_format.json_schema.name === "support") {
+    const prompt = JSON.parse(data.messages[1].content);
+    if (prompt.sentences) assert.equal(prompt.sentences.length, 3);
+    else
       assert.equal(
-        JSON.parse(data.messages[1].content).passage,
-        offline ? quote : "Insects were the first animals to fly.",
+        prompt.passage,
+        offline ? original : "Insects were the first animals to fly.",
       );
-      return Response.json({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                answer: supported ? (offline ? "பூச்சிகளே" : "Insects") : "",
-              }),
-            },
-          },
-        ],
-      });
-    }
-    return Response.json({
-      choices: [
-        {
-          message: {
-            content: JSON.stringify({ sentence: 2, quote, start: 0, end: 999 }),
-          },
-        },
-      ],
-    });
+    const content = prompt.sentences
+      ? String(sentence)
+      : supported
+        ? "YES"
+        : "NO";
+    return Response.json({ choices: [{ message: { content } }] });
   });
   const { match } = await ask(body);
   assert.deepEqual(match, {
@@ -135,7 +110,13 @@ test("translates only the identified source passage and ignores provider offsets
   assert.equal((await ask(body)).match, null);
   supported = true;
   offline = true;
-  assert.deepEqual((await ask(body)).match, { ...match, translation: "" });
+  sentence = 3;
+  assert.deepEqual((await ask(body)).match, {
+    source: 1,
+    first: 5,
+    last: 16,
+    translation: "",
+  });
 });
 test("reject unexpected audio, oversized archives and empty questions before an API call", async () => {
   for (const extra of [
