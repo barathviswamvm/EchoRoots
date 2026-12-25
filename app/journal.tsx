@@ -25,6 +25,8 @@ import {
   ShieldCheck,
   LoaderCircle,
 } from "lucide-react";
+import Ask from "./ask";
+import { Search } from "lucide-react";
 import { wave } from "../lib/audio";
 import { list, remove, save, type Memory } from "../lib/archive";
 const samples: Memory[] = [
@@ -187,7 +189,7 @@ async function request(route: string, body: Blob | string) {
 }
 export default function Journal({ live }: { live: boolean }) {
   const [memories, setMemories] = useState<Memory[]>([]),
-    [calls, setCalls] = useState(false),
+    [tab, setTab] = useState("journal"),
     [view, setView] = useState<View | null>(null);
   const [draft, setDraft] = useState(empty),
     [selected, setSelected] = useState(samples[0]);
@@ -208,6 +210,27 @@ export default function Journal({ live }: { live: boolean }) {
     (m) => !memories.some((r) => r.replyTo === m.id),
   );
   const rest = all.slice(1);
+  function navigate(next: string) {
+    history.replaceState(
+      null,
+      "",
+      location.pathname +
+        location.search +
+        (next === "journal" ? "" : "#" + next),
+    );
+    setTab(next);
+  }
+  useEffect(() => {
+    const sync = () =>
+      setTab(
+        ["#ask", "#calls"].includes(location.hash)
+          ? location.hash.slice(1)
+          : "journal",
+      );
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const refresh = async () => {
     try {
       setMemories(await list());
@@ -377,16 +400,29 @@ export default function Journal({ live }: { live: boolean }) {
     <>
       <header>
         <div className="wrap top">
-          <button className="brand" onClick={() => setCalls(false)}>
+          <button className="brand" onClick={() => navigate("journal")}>
             <Mark />
             EchoRoots
           </button>
           <nav>
-            <button aria-pressed={!calls} onClick={() => setCalls(false)}>
+            <button
+              aria-pressed={tab === "journal"}
+              onClick={() => navigate("journal")}
+            >
               <BookOpen />
               Journal
             </button>
-            <button aria-pressed={calls} onClick={() => setCalls(true)}>
+            <button
+              aria-pressed={tab === "ask"}
+              onClick={() => navigate("ask")}
+            >
+              <Search />
+              Ask
+            </button>
+            <button
+              aria-pressed={tab === "calls"}
+              onClick={() => navigate("calls")}
+            >
               <Phone />
               Next calls
             </button>
@@ -404,7 +440,15 @@ export default function Journal({ live }: { live: boolean }) {
             save memories.
           </p>
         )}
-        {calls ? (
+        {tab === "ask" ? (
+          <Ask
+            key={memories.map((m) => m.id).join(",")}
+            memories={memories}
+            live={live}
+            begin={() => begin()}
+            covered={!!view}
+          />
+        ) : tab === "calls" ? (
           <>
             <div className="section">
               <div>
@@ -542,12 +586,16 @@ export default function Journal({ live }: { live: boolean }) {
                 Recordings are previewed locally. When you choose to transcribe,
                 the audio passes through our server to Sarvam. After review, the
                 transcript goes to Sarvam for translation and a suggested
-                question. EchoRoots does not store these on its server.
+                question. Asking a question shares the question, selected
+                transcripts and speaker labels with Sarvam. The audio excerpt is
+                cut on this device. EchoRoots does not store these on its
+                server.
               </p>
               <p>
                 Only use material you have permission to share with Sarvam. We
-                never record calls. Sample stories are fictional. Deleting a
-                story removes its local copy only.
+                never record calls. Journal samples are fictional. Ask uses a
+                licensed Tamil speech sample. Deleting a story removes its local
+                copy only.
               </p>
             </>
           )}

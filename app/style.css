@@ -685,3 +685,178 @@ summary {
     transition: none !important;
   }
 }
+
+.ask {
+  margin: 52px auto 0;
+  max-width: 1040px;
+}
+.ask > p {
+  margin: -8px 0 30px;
+  font-size: 18px;
+  color: var(--muted);
+}
+.ask-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 22px;
+  align-items: start;
+}
+.ask-grid form,
+.ask-grid article {
+  min-width: 0;
+  border-radius: 23px;
+  padding: clamp(21px, 3vw, 36px);
+  overflow-wrap: anywhere;
+}
+.ask-grid form {
+  background: #f3ecde;
+}
+.ask-grid label:first-child {
+  margin-top: 0;
+}
+.ask-grid label {
+  margin-bottom: 20px;
+}
+.ask-grid textarea {
+  min-height: 94px;
+}
+.ask-grid .primary {
+  width: 100%;
+}
+.sharing {
+  display: flex;
+  gap: 9px;
+  margin-top: 19px;
+  align-items: baseline;
+  color: var(--muted);
+}
+.sharing svg {
+  transform: translateY(3px);
+}
+.ask-grid article {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  min-height: 100%;
+}
+.ask-grid h2 {
+  margin: 21px 0 8px;
+  font-size: clamp(27px, 3vw, 35px);
+}
+.ask-grid article > p {
+  color: var(--muted);
+}
+.try,
+.source {
+  width: 100%;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+}
+.try {
+  color: var(--red);
+}
+.ask-notes {
+  margin-top: 24px;
+  display: flex;
+  gap: 25px;
+  justify-content: space-between;
+  align-items: start;
+}
+.ask-notes small {
+  display: block;
+  margin-bottom: 6px;
+  max-width: 700px;
+}
+.ask-notes a {
+  color: inherit;
+}
+.ask-notes button {
+  white-space: nowrap;
+  color: var(--red);
+}
+.soundstrip {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin: 22px 0;
+  padding: 14px;
+  background: var(--paper);
+  border-radius: 15px;
+}
+.listen {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--red);
+  color: white;
+}
+.listen:hover {
+  background: #82341f;
+  color: white;
+}
+.soundstrip div {
+  flex: 1;
+  min-width: 0;
+}
+.soundstrip div svg {
+  display: block;
+  width: 100%;
+  height: 50px;
+}
+.soundstrip small {
+  font-size: 13px;
+}
+.ask-grid article .quote {
+  font-size: 18px;
+  color: var(--ink);
+  line-height: 1.9;
+  border-left: 3px solid var(--red);
+  padding-left: 15px;
+}
+.ask-grid article .interpretation {
+  color: var(--ink);
+  font: 400 22px/1.4 var(--serif);
+  margin-top: 5px;
+}
+.ask-grid mark {
+  background: #fae2ba;
+  color: inherit;
+}
+.ask-grid details {
+  margin-top: 18px;
+  line-height: 1.9;
+}
+.ask-grid audio[controls] {
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .ask {
+    margin-top: 28px;
+  }
+  .ask-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .ask-grid article {
+    min-height: 0;
+  }
+  .ask-notes {
+    flex-direction: column;
+    gap: 12px;
+  }
+  nav {
+    gap: 15px;
+  }
+}
+@media (max-width: 390px) {
+  nav button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  nav {
+    gap: 10px;
+  }
+}

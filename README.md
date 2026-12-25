@@ -14,6 +14,15 @@ Open **Explore the story**, read the two versions, then select **See Paati’s s
 
 On the live site, or locally with a configured key, choose **Record a memory**, name the speaker and select Tamil, English or mixed speech. Record or upload a short, permitted voice note. Listen locally before consenting to transcription. Correct names before translating, review the suggested title and question, then save. Use **Next calls** to copy a question. Add a separate reply after the call. On an unedited transcript, expand **Jump to a word** to hear the original phrasing when timing is available.
 
+## [Ask your journal](https://echoroots-eight.vercel.app/#ask)
+
+Ask “What did Paati buy with her first salary?” in English, choose **Find the moment**, then play the original Tamil excerpt. Expand **Hear the full recording** to check the highlighted passage in context. On a fresh browser, try “Which animals were the first to fly?” with the separate Tamil speech sample.
+
+- Search covers up to 20 recent Tamil or mixed recordings at once. Pick a single recording to search an older one. Edited transcripts, text-only notes and recordings without reliable word timings are excluded.
+- Asking sends the question, selected word sequences and speaker labels through the server to Sarvam. The recording stays local during search. The server matches the chosen quote to a unique, continuous sequence of whole words. The browser uses the saved Saaras offsets to copy that region’s original PCM samples into a short WAV.
+- A match guarantees the quoted words occur in the transcript. Recognition, timing, translation and relevance can still be wrong. If there is no answer, copy the question for the next call. An ambiguous or unverifiable quote produces no excerpt.
+- [Tamil sample](public/flight.wav) from [Google FLEURS](https://huggingface.co/datasets/google/fleurs), Tamil India dev recording 10232827384701487425, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to mono 16 kHz PCM16. Word timings and sample transcription from Saaras v4.
+
 ## Run locally
 
 Use Node.js 22 and npm. Microphone capture requires localhost or HTTPS.
@@ -36,13 +45,14 @@ npm start
 
 ## How the three integrations work
 
-The two route handlers call [lib/sarvam.mjs](lib/sarvam.mjs). Requests use the Sarvam API subscription header on the server.
+The three route handlers call [lib/sarvam.mjs](lib/sarvam.mjs). Requests use the Sarvam API subscription header on the server.
 
 | Product | Route and model | Visible result |
 | --- | --- | --- |
 | [Saaras](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) | [Transcribe](app/api/transcribe/route.ts) posts audio to /speech-to-text with saaras:v4 and word timestamps | Editable transcript and tap-to-seek audio |
 | [Mayura](https://docs.sarvam.ai/api-reference/text/translate-text) | [Story](app/api/story/route.ts) sends reviewed text to /translate with mayura:v1 | Tamil to English or English to Tamil translation |
 | [Sarvam 105B](https://docs.sarvam.ai/api/token-factory/chat-completions) | Story posts the reviewed note and translation to /v2/chat/completions with sarvam-105b | Editable English title and follow-up question validated with Zod |
+| Sarvam 105B + Mayura | [Ask](app/api/ask/route.ts) selects a quote, checks it against the timed words, then translates only that passage | English search with original Tamil playback |
 
 ## Privacy and scope
 
