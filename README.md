@@ -1,5 +1,7 @@
 # EchoRoots
 
+[Open the live journal](https://echoroots-eight.vercel.app) · [Try a short voice note](#try-it) · [Sarvam integration map](#how-the-three-integrations-work)
+
 A Tamil and English family voice journal for the Sarvam Year-End Hackathon 2026, **Call Family More** track.
 
 Paati remembers buying her mother a blue sari with her first salary. Why blue? EchoRoots preserves a short voice note, suggests one question to take into a family call and lets you record a separate reply. The call itself stays private.
@@ -10,7 +12,7 @@ Paati remembers buying her mother a blue sari with her first salary. Why blue? E
 
 Open **Explore the story**, read the two versions, then select **See Paati’s sample reply**. The four fictional examples are editorial text fixtures. No login or live API calls are needed for them.
 
-With a configured key, choose **Record a memory**, name the speaker and select Tamil, English or mixed speech. Record or upload a short, permitted voice note. Listen locally before consenting to transcription. Correct names before translating, review the suggested title and question, then save. Use **Next calls** to copy a question. Add a separate reply after the call. On an unedited transcript, expand **Jump to a word** to hear the original phrasing when timing is available.
+On the live site, or locally with a configured key, choose **Record a memory**, name the speaker and select Tamil, English or mixed speech. Record or upload a short, permitted voice note. Listen locally before consenting to transcription. Correct names before translating, review the suggested title and question, then save. Use **Next calls** to copy a question. Add a separate reply after the call. On an unedited transcript, expand **Jump to a word** to hear the original phrasing when timing is available.
 
 ## Run locally
 
@@ -23,7 +25,7 @@ cp -n .env.example .env.local
 npm run dev
 ~~~
 
-Open http://localhost:3000. Without a key, the app runs in preview mode. Keep the key server-side. Never prefix it with NEXT_PUBLIC_. For Vercel use the Next.js preset, Node 22, and a sensitive SARVAM_API_KEY environment variable. Redeploy after setting it.
+Open http://localhost:3000. Without a key, you can record locally, enter your own transcript, translation and question, and save and replay the memory. Keep the key server-side. Never prefix it with NEXT_PUBLIC_. For Vercel use the Next.js preset, Node 22, and a sensitive SARVAM_API_KEY environment variable. Redeploy after setting it.
 
 ~~~sh
 npm test
@@ -48,3 +50,14 @@ The two route handlers call [lib/sarvam.mjs](lib/sarvam.mjs). Requests use the S
 - [Journal storage](lib/archive.ts) uses IndexedDB. Records are local to this origin, device and browser profile. They are accessible to anyone with that profile. No account sync or recovery. Clearing site data removes saved notes. Removing a parent story keeps separately recorded replies.
 - Live audio and reviewed text pass through the app server and Sarvam. The app has no server database. Local deletion does not control provider retention. Only use stories with consent. The illustration is AI-generated and depicts a fictional character.
 - The request guard is a basic per-process throttle. Set a shared gateway quota or firewall rate limit and monitor billing before distributing a live public demo widely. No API key is required for tests. The contract tests use mocked responses and do not demonstrate provider availability.
+
+
+## Day 1 production checks
+
+Verified on December 25, 2026 with live Sarvam responses. A public English speech test clip returned 22 timed words. The mobile browser flow translated the English transcript into Tamil, generated a question, saved a story, reloaded it, sought to the chosen word and deleted it. A separate Tamil story test returned an English translation and the question “What was the feeling when you handed the saree to your mother?” Generated wording can vary. The audio test used [the public JFK speech fixture](https://github.com/openai/whisper/blob/main/tests/jfk.flac). No private recordings are included.
+
+To reproduce the family example, record the following fictional line, choose Tamil, then check the transcript before continuing.
+
+> என் முதல் சம்பளத்துல அம்மாவுக்கு ஒரு நீலப் புடவை வாங்கினேன்.
+
+Check that the translation preserves the gift, the recipient and the first salary. A question should invite a new detail. If the wording is wrong, edit it before saving.
