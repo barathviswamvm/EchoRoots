@@ -1,4 +1,5 @@
 "use client";
+import Proof, { operations, type ProofItem } from "./proof";
 import { useState, useEffect, useRef } from "react";
 import {
   Download,
@@ -312,6 +313,7 @@ export default function Sunday({
               <b>Next 500 steps</b>
               <p>{letter.notice}</p>
             </article>
+            <Proof items={[{ service: "Cowork", ms: 0 }]} />
             <div className="postActions">
               <button className="ink" onClick={() => pin(letter, code)}>
                 <Footprints size={17} />

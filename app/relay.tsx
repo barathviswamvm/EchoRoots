@@ -19,6 +19,7 @@ import { interval } from "../lib/walk.mjs";
 export const ready = (m: Memory, total: number) =>
   m.relayStart === undefined || total - m.relayStart >= interval;
 export default function Relay({
+  pairCard,
   memories,
   sampleAsk,
   tour,
@@ -30,6 +31,7 @@ export default function Relay({
   home,
   erase,
 }: {
+  pairCard: React.ReactNode;
   memories: Memory[];
   sampleAsk: () => void;
   tour: () => void;
@@ -119,6 +121,7 @@ export default function Relay({
         Walk 500 steps each to share a story across 1,000 steps. You can walk at
         different times.
       </p>
+      {pairCard}
       <RelayPreview ask={sampleAsk} />
       <div className="relaygrid">
         <div>
@@ -255,8 +258,8 @@ export default function Relay({
         </p>
       )}
       <p className="relayfoot">
-        <Download size={17} /> No account or live syncing. Demo steps never
-        count toward a relay.
+        <Download size={17} /> File relays work without linking phones. Demo
+        steps never count toward a relay.
       </p>
     </section>
   );

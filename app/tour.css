@@ -1,0 +1,584 @@
+dialog.walkTour {
+  --pine: #103e34;
+  --light: #fff7df;
+  --peach: #ffbe82;
+  width: min(890px, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0;
+  color: var(--pine);
+  background: var(--pine);
+  border: none;
+  border-radius: 26px;
+  box-shadow: 0 30px 140px #061d1e70;
+  overscroll-behavior: contain;
+}
+.walkTour::backdrop {
+  background: #041f1cb8;
+  backdrop-filter: blur(8px);
+}
+.walkTour button {
+  min-height: 40px;
+  min-width: 40px;
+  justify-content: center;
+  color: inherit;
+  border-radius: 22px;
+}
+.walkTour button:hover:not(:disabled) {
+  background: #ffffff24;
+  color: var(--peach);
+}
+.tourTop,
+.tourConsole {
+  background: var(--pine);
+  color: var(--light);
+  padding: 10px 24px;
+}
+.tourTop,
+.tourTop > div,
+.tourControls,
+.tourOrigin,
+.tourChoices,
+.tourCities,
+.tourSeal,
+.tourEyebrow {
+  display: flex;
+  align-items: center;
+}
+.tourTop,
+.tourOrigin {
+  justify-content: space-between;
+}
+.tourTop > div {
+  font: 500 21px/1.2 var(--serif);
+  letter-spacing: -0.7px;
+  gap: 11px;
+}
+.tourTop button {
+  background: #ffffff17;
+}
+.tourSpread {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  background: #fff8e9;
+  min-height: 416px;
+}
+.tourLandscape {
+  position: relative;
+  background:
+    linear-gradient(0deg, #07382fee 0%, #07382fa0 21%, transparent 45%),
+    url(/river.webp) 82% 54% / cover no-repeat,
+    #facd8b;
+  display: flex;
+  align-items: end;
+}
+.tourCities {
+  gap: 8px;
+  width: 100%;
+  padding: 24px;
+  color: #fffdf6;
+  text-shadow: 0 1px 6px #0f2b28;
+}
+.tourCities > div:last-of-type {
+  text-align: right;
+}
+.tourCities b,
+.tourCities em,
+.tourCities div > span {
+  display: block;
+}
+.tourCities b {
+  font: 500 24px/1.2 var(--serif);
+  letter-spacing: -0.8px;
+}
+.tourCities span {
+  font-size: 13px;
+  opacity: 0.95;
+}
+.tourCities em {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffd4a3;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.tourThread {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: #fffbef75;
+  color: #ffdcab;
+  margin: 0 4px;
+}
+.tourThread i {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  background: #ffb778;
+  height: 4px;
+  border-radius: 2px;
+}
+.tourThread i + i {
+  left: auto;
+  right: 0;
+  background: #f9f0ce;
+}
+.tourThread:before,
+.tourThread:after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  background: #ffb778;
+}
+.tourThread:after {
+  left: auto;
+  right: 0;
+  background: #f9f0ce;
+}
+.tourCities .tourThread > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #103e34;
+  border: 1px solid #ffffff4d;
+  border-radius: 50%;
+  opacity: 1;
+}
+.tourSheet {
+  padding: 34px clamp(28px, 4vw, 42px);
+  display: grid;
+  align-items: center;
+}
+.tourPage {
+  animation: tourEnter 0.35s ease-out both;
+}
+@keyframes tourEnter {
+  from {
+    opacity: 0.32;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tourEyebrow {
+  color: #a33813;
+  text-transform: uppercase;
+  font-size: 11px;
+  gap: 7px;
+  letter-spacing: 1.7px;
+  font-weight: 700;
+}
+.walkTour h2 {
+  font: 500 clamp(32px, 4.3vw, 43px)/1.09 var(--serif);
+  letter-spacing: -0.045em;
+  margin: 16px 0;
+  text-wrap: balance;
+}
+.walkTour p {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 10px 0 18px;
+}
+.walkTour p.tourNote {
+  font-size: 15px;
+  color: #4b6054;
+  margin-bottom: 0;
+}
+.tourSeal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4e8ce;
+  border-radius: 18px;
+  padding: 8px 14px;
+  color: #793419;
+  font-size: 14px;
+  font-weight: 700;
+}
+.tourExchange h2 {
+  font-size: clamp(30px, 3.4vw, 37px);
+}
+.tourWave {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 10px 0 6px;
+}
+.tourWave i {
+  border-radius: 3px;
+  flex: 1;
+}
+.tourOrigin {
+  font-size: 13px;
+  color: #506755;
+  font-variant-numeric: tabular-nums;
+}
+.walkTour .tourExchange p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 15px 0 0;
+}
+.walkTour .tourExchange .tourTranslation {
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.tourWord {
+  background: #ffdcad;
+  border-radius: 4px;
+}
+.tourAnticipate {
+  color: #526258;
+}
+.tourPaper {
+  padding: 19px 20px 16px;
+  background: #f9ebc9;
+  border-block: 3px double #cfa667;
+}
+.tourPaper b {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #93411c;
+  text-transform: uppercase;
+}
+.tourPaper p {
+  margin: 9px 0 0;
+  font: 500 21px/1.4 var(--serif);
+  letter-spacing: -0.5px;
+}
+.tourChoices {
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.tourChoices button {
+  background: #ede7d7;
+  padding: 12px 18px;
+}
+.tourChoices button:first-child {
+  background: var(--pine);
+  color: white;
+}
+.tourChoices button:hover:not(:disabled) {
+  background: #902e0c;
+  color: #fff;
+}
+.tourConsole {
+  padding: 0 22px 12px;
+}
+.tourMeter {
+  height: 31px;
+  position: relative;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.tourMeter div {
+  height: 4px;
+  background: #ffffff3a;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.tourMeter i {
+  display: block;
+  height: 100%;
+  background: var(--peach);
+}
+.walkTour .tourMeter input[type="range"] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.tourMeter:focus-within {
+  outline: 2px solid var(--peach);
+  outline-offset: 1px;
+}
+.tourControls {
+  gap: 5px;
+}
+.tourControls span {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin: 0 8px;
+}
+.tourControls button svg {
+  width: 19px;
+}
+.tourControls .tourToggle {
+  background: var(--light);
+  color: var(--pine);
+  width: 43px;
+  height: 43px;
+}
+.tourControls .tourToggle:hover:not(:disabled) {
+  color: var(--pine);
+  background: var(--peach);
+}
+.tourVolume {
+  margin-left: auto;
+}
+.tourControls .tourFilm {
+  font-size: 14px;
+  padding: 0 12px;
+  background: #ffffff12;
+}
+.tourInfo {
+  font-size: 12px;
+  color: #d7e5d4;
+  text-align: center;
+  padding-top: 4px;
+}
+@media (max-width: 720px) {
+  dialog.walkTour {
+    width: min(462px, 96vw);
+    border-radius: 21px;
+  }
+  .tourSpread {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .tourTop {
+    padding: 7px 14px 7px 19px;
+  }
+  .tourTop > div {
+    font-size: 19px;
+  }
+  .tourLandscape {
+    height: clamp(118px, 23dvh, 195px);
+    background-image:
+      linear-gradient(0deg, #07382ff2 0%, #07382f90 33%, transparent 72%),
+      url(/river.webp);
+    background-position: 50% 50%;
+  }
+  .tourCities {
+    padding: 12px 18px;
+  }
+  .tourCities b {
+    font-size: 19px;
+  }
+  .tourCities span {
+    font-size: 12px;
+  }
+  .tourCities em {
+    font-size: 13px;
+    margin-top: 1px;
+  }
+  .tourSheet {
+    padding: 19px 23px;
+    min-height: 318px;
+  }
+  .walkTour h2 {
+    font-size: 32px;
+    margin: 12px 0;
+  }
+  .tourExchange h2 {
+    font-size: 27px;
+    line-height: 1.1;
+  }
+  .walkTour p {
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 8px 0 12px;
+  }
+  .walkTour .tourExchange p {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-top: 10px;
+  }
+  .walkTour .tourExchange .tourTranslation {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .tourWave {
+    height: 38px;
+    margin: 4px 0;
+  }
+  .tourWave i {
+    max-height: 37px;
+  }
+  .tourPaper {
+    padding: 12px 15px;
+  }
+  .tourPaper p {
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+  .tourPaper b {
+    font-size: 11px;
+  }
+  .tourConsole {
+    padding: 0 13px 12px;
+  }
+  .tourControls {
+    gap: 0;
+  }
+  .tourControls span {
+    font-size: 13px;
+    margin: 0 6px;
+  }
+  .tourControls .tourFilm {
+    font-size: 13px;
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .tourInfo {
+    font-size: 11px;
+    margin-top: 5px;
+  }
+  .tourChoices {
+    margin-top: 13px;
+  }
+  .tourChoices button {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+}
+@media (max-width: 365px), (max-height: 685px) and (max-width: 720px) {
+  .tourTop {
+    padding: 4px 9px 4px 14px;
+  }
+  .tourLandscape {
+    height: 96px;
+  }
+  .tourCities {
+    padding: 9px 14px;
+  }
+  .tourSheet {
+    padding: 13px 17px;
+    min-height: 275px;
+  }
+  .walkTour h2 {
+    font-size: 26px;
+    margin: 8px 0;
+  }
+  .tourExchange h2 {
+    font-size: 23px;
+  }
+  .walkTour p,
+  .walkTour p.tourNote {
+    font-size: 14px;
+  }
+  .walkTour .tourExchange p,
+  .walkTour .tourExchange .tourTranslation {
+    font-size: 13px;
+  }
+  .tourChoices button {
+    font-size: 13px;
+    padding: 8px 11px;
+  }
+  .tourConsole {
+    padding: 0 8px 9px;
+  }
+  .tourMeter {
+    height: 25px;
+  }
+  .tourControls .tourFilm svg {
+    display: none;
+  }
+  .tourControls span {
+    font-size: 12px;
+    margin: 0 2px;
+  }
+  .tourInfo {
+    font-size: 10px;
+  }
+}
+@media (min-width: 721px) and (max-height: 640px) {
+  .tourSheet {
+    padding-block: 18px;
+  }
+  .tourSpread {
+    min-height: 345px;
+  }
+  .walkTour h2 {
+    font-size: 30px;
+  }
+  .walkTour p {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tourPage {
+    animation: none;
+  }
+  .walkTour * {
+    transition: none;
+  }
+}
+.tourControls span,
+.tourFilm {
+  white-space: nowrap;
+}
+.tourCities b {
+  min-width: 72px;
+}
+@media (max-width: 365px) {
+  .tourControls span {
+    font-size: 11px;
+  }
+  .tourControls .tourFilm {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  .tourControls button:not(.tourToggle) {
+    min-width: 36px;
+  }
+  .tourCities b {
+    min-width: 68px;
+  }
+}
+@media (min-width: 721px) and (max-height: 540px) {
+  .tourTop {
+    padding: 3px 14px;
+  }
+  .tourSheet {
+    padding: 12px 20px;
+  }
+  .tourSpread {
+    min-height: 280px;
+  }
+  .walkTour h2 {
+    font-size: 26px;
+    margin: 8px 0;
+  }
+  .tourWave {
+    height: 32px;
+  }
+  .tourWave i {
+    max-height: 30px;
+  }
+  .walkTour .tourExchange p,
+  .walkTour .tourExchange .tourTranslation {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .tourConsole {
+    padding: 0 16px 8px;
+  }
+  .tourMeter {
+    height: 22px;
+  }
+  .tourInfo {
+    padding-top: 2px;
+  }
+}

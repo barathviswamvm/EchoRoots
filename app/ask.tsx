@@ -1,4 +1,5 @@
 "use client";
+import Proof, { operations, type ProofItem } from "./proof";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -31,6 +32,7 @@ type Source = Pick<
   "id" | "title" | "speaker" | "words" | "clip" | "transcript" | "locale"
 >;
 type Passage = Awaited<ReturnType<typeof excerpt>> & {
+  proof: ProofItem[];
   resolved?: string;
   autoplay?: AudioContext;
   source: Source;
@@ -270,6 +272,7 @@ function Answer({
           Couldn’t play this excerpt. Try the full recording below.
         </p>
       )}
+      <Proof items={passage.proof} />
       <p className="quote" lang={htmlLanguage(source.locale)}>
         {text(first, last + 1)}
       </p>
@@ -404,6 +407,7 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
     query: string,
     signal: AbortSignal,
     history: Reference[] = [],
+    speech: ProofItem[] = [],
   ) {
     const res = await fetch("/api/ask", {
       method: "POST",
@@ -437,6 +441,7 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
     signal.throwIfAborted();
     const passage: Passage = {
       ...slice,
+      proof: [...speech, ...operations(res)],
       resolved,
       source: { ...source, clip },
       first: match.first,
@@ -508,10 +513,12 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
         signal.throwIfAborted();
         setMic(null);
         setVoice("transcribing");
+        let speech: ProofItem[] = [];
         const query = await transcribeQuestion(
           recording,
           signal,
           questionLocale,
+          (r) => (speech = operations(r)),
         );
         signal.throwIfAborted();
         if (endCommand(query)) {
@@ -519,7 +526,7 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
           return;
         }
         setVoice("finding");
-        const found = await findPassage(query, signal, history);
+        const found = await findPassage(query, signal, history, speech);
         signal.throwIfAborted();
         setQuestion(query);
         setTurns((previous) => [...previous, query].slice(-4));
@@ -562,6 +569,7 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
     let retained = false;
     setBusy(true);
     try {
+      let speech: ProofItem[] = [];
       let query = question.trim();
       if (spoken) {
         if (
@@ -591,12 +599,17 @@ export default function Ask({ memories, live, begin, covered, focus }: Props) {
         if (signal.aborted) return;
         setMic(null);
         setVoice("transcribing");
-        query = await transcribeQuestion(recording, signal, questionLocale);
+        query = await transcribeQuestion(
+          recording,
+          signal,
+          questionLocale,
+          (r) => (speech = operations(r)),
+        );
         if (signal.aborted) return;
         setQuestion(query);
         setVoice("finding");
       }
-      const found = await findPassage(query, signal);
+      const found = await findPassage(query, signal, [], speech);
       if (!signal.aborted) {
         retained = !!found;
         setAnswer(found ? { ...found.passage, autoplay: context } : null);

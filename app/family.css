@@ -1,0 +1,298 @@
+.pairCard,
+.familyShelf {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.familyShelf {
+  margin: 20px 0 14px;
+  align-items: stretch;
+}
+.pairCard {
+  background: linear-gradient(112deg, #123b32, #20584c);
+  color: #fff9e9;
+  flex: 1;
+  width: 100%;
+  padding: 19px 22px;
+  border-radius: 20px;
+  min-width: 0;
+  margin: 16px 0;
+}
+.familyShelf .pairCard {
+  margin: 0;
+}
+.pairCard:hover {
+  color: #fff;
+  background: #1b5244;
+}
+.pairCard strong {
+  font: 500 24px/1.25 var(--serif);
+  display: block;
+  letter-spacing: -0.7px;
+  overflow-wrap: anywhere;
+}
+.pairCard small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #d6e9db;
+  margin-top: 4px;
+}
+.pairCard > svg {
+  margin-left: auto;
+}
+.heartSeal,
+.pairPetals {
+  display: flex;
+  gap: 6px;
+  color: #ffc989;
+}
+.heartSeal {
+  padding: 13px;
+  background: #ffffff13;
+  border-radius: 50%;
+}
+.pairPetals svg {
+  opacity: 0.55;
+}
+.pairPetals .bloomed {
+  fill: #fff7dd;
+  opacity: 1;
+}
+.familyShelf .cityInvite {
+  background: #f3e8d1;
+  color: var(--ink);
+  border: 1px solid #e9d9b8;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  padding: 19px 22px;
+  gap: 14px;
+}
+.familyShelf .inviteCopy span {
+  color: var(--muted);
+}
+.familyShelf .cityPair {
+  display: none;
+}
+.familyShelf .openRelay {
+  background: #fffaf0;
+}
+.familyShelf .routeSeal {
+  display: none;
+}
+.familyShelf .cityInvite:hover {
+  border-color: #c78756;
+}
+.pairing {
+  overflow-wrap: anywhere;
+}
+.pairing h2 {
+  letter-spacing: -1px;
+  margin-bottom: 14px;
+}
+.pairing label {
+  margin: 15px 0;
+}
+.pairing .consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.pairing .consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0;
+  padding: 0;
+  accent-color: var(--ink);
+}
+.pairing .ink,
+.pairLink {
+  width: 100%;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.pairing small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 9px 0;
+}
+.pairing .pairCode {
+  font-size: 30px;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: #124136;
+  background: #e3ecdd;
+  padding: 13px;
+  border-radius: 15px;
+}
+.pairing [role="status"],
+.pairing [role="alert"] {
+  padding: 10px 13px;
+  font-size: 14px;
+  background: #e3ecdd;
+  border-radius: 12px;
+}
+.pairing [role="alert"] {
+  color: #852708;
+  background: #f7e9d5;
+}
+.pairing img {
+  display: block;
+  margin: auto;
+  border-radius: 16px;
+}
+.pairStats {
+  padding: 18px;
+  border-radius: 18px;
+  background: #e3ecdd;
+}
+.pairStats > div {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.pairStats > div + div {
+  margin-top: 15px;
+}
+.pairStats progress {
+  accent-color: #156751;
+  height: 10px;
+  width: 100%;
+}
+.pairStats div + div progress {
+  accent-color: #ac421f;
+}
+.pairActions {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.pairActions button {
+  min-height: 40px;
+  font-size: 14px;
+  flex: auto;
+  justify-content: center;
+  width: auto !important;
+}
+.pairing details {
+  font-size: 14px;
+  cursor: pointer;
+}
+.land .launchTour {
+  display: flex;
+  position: absolute;
+  bottom: 21px;
+  right: 23px;
+  gap: 10px;
+  padding: 11px 18px 11px 12px;
+  background: #fffbef;
+  color: #163e34;
+  box-shadow: 0 4px 24px #1a281e30;
+  border-radius: 40px;
+  font-size: 15px;
+}
+.land .launchTour span {
+  border-radius: 50%;
+  width: 29px;
+  height: 29px;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+  color: #ffe2a5;
+}
+.land .launchTour:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+.land .launchTour b {
+  font-size: 13px;
+  color: #8c391b;
+  border-left: 1px solid #decfb9;
+  padding-left: 10px;
+}
+@media (max-width: 960px) {
+  .familyShelf {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .familyShelf .cityPair {
+    display: flex;
+  }
+}
+@media (max-width: 680px) {
+  .familyShelf .cityPair {
+    display: none;
+  }
+  .pairCard,
+  .familyShelf .cityInvite {
+    border-radius: 17px;
+    padding: 15px;
+    gap: 10px;
+  }
+  .familyShelf .inviteCopy strong,
+  .pairCard strong {
+    font-size: 20px;
+  }
+  .familyShelf .inviteCopy span,
+  .pairCard small {
+    font-size: 13px;
+  }
+  .familyShelf .openRelay {
+    padding: 8px 11px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .heartSeal {
+    padding: 10px;
+  }
+  .land .launchTour {
+    font-size: 13px;
+    bottom: 13px;
+    right: 13px;
+    gap: 7px;
+    padding: 7px 11px 7px 7px;
+  }
+  .land .launchTour span {
+    width: 24px;
+    height: 24px;
+  }
+  .pairing .ink {
+    padding: 13px 14px;
+  }
+}
+.pairDialog .pairStats strong {
+  font:
+    700 16px/1.5 "DM Sans",
+    sans-serif;
+  margin: 0;
+  letter-spacing: 0;
+}
+.familyShelf .cityInvite .openRelay {
+  color: var(--ink);
+  flex: none;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .familyShelf .cityInvite .openRelay {
+    font-size: 12px;
+    padding: 5px 0;
+    background: none;
+  }
+  .familyShelf .cityInvite {
+    gap: 8px;
+  }
+  .familyShelf .cityInvite .inviteCopy span {
+    font-size: 12px;
+  }
+}

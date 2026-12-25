@@ -1,4 +1,5 @@
 "use client";
+import Proof, { operations, type ProofItem } from "./proof";
 import { useEffect, useRef, useState } from "react";
 import {
   Mic,
@@ -29,6 +30,8 @@ import { wave } from "../lib/audio";
 import { list, remove, save, type Memory } from "../lib/archive";
 import Trail, { samples, useSamples } from "./trail";
 import useWalk from "./use-walk";
+import Tour from "./tour";
+import { FamilySheet, PairCard, useFamily } from "./family";
 import Relay, { ready } from "./relay";
 import { Footprints, HeartHandshake, MessagesSquare } from "lucide-react";
 import { eligible } from "../lib/evidence.mjs";
@@ -144,7 +147,7 @@ async function request(route: string, body: Blob | string) {
   });
   const data = await r.json();
   if (!r.ok) throw Error(data.error || "Please try again.");
-  return data;
+  return { ...data, proof: operations(r) };
 }
 export default function Journal({
   live,
@@ -238,6 +241,38 @@ export default function Journal({
       setStorageError(true);
     }
   };
+  const [dailyGoal, setDailyGoal] = useState(1500),
+    [tour, setTour] = useState(false);
+  const family = useFamily(
+    walk.days,
+    walk.today,
+    walk.total,
+    dailyGoal,
+    refresh,
+  );
+  function showTour() {
+    document
+      .querySelectorAll<HTMLMediaElement>("main audio,main video")
+      .forEach((a) => a.pause());
+    setTour(true);
+  }
+  useEffect(() => {
+    const launch = () => {
+      if (location.hash === "#experience") {
+        history.replaceState(null, "", location.pathname);
+        showTour();
+      }
+    };
+    launch();
+    window.addEventListener("hashchange", launch);
+    return () => window.removeEventListener("hashchange", launch);
+  }, []);
+  useEffect(() => {
+    if (family.visible)
+      document
+        .querySelectorAll<HTMLMediaElement>("main audio")
+        .forEach((a) => a.pause());
+  }, [family.visible]);
   useEffect(() => {
     void refresh();
     return () => {
@@ -429,7 +464,13 @@ export default function Journal({
           ? timing.value
           : { transcript: "", words: [] };
       const clean = note.status === "fulfilled" ? note.value : null;
-      setDraft({ ...draft, clip, ...timed, diary: clean?.diary });
+      setDraft({
+        ...draft,
+        clip,
+        ...timed,
+        proof: [...(timed.proof || []), ...(clean?.proof || [])],
+        diary: clean?.diary,
+      });
       setDiaryNotice(
         [
           clean
@@ -453,7 +494,7 @@ export default function Journal({
     const clip = draft.clip;
     void run("Transcribing with Saaras", async () => {
       const r = await request("transcribe?locale=" + draft.locale, clip);
-      setDraft({ ...draft, ...r });
+      setDraft({ ...draft, ...r, proof: [...(draft.proof || []), ...r.proof] });
       setView("review");
     });
   }
@@ -463,7 +504,7 @@ export default function Journal({
         "story",
         JSON.stringify({ locale: draft.locale, transcript: draft.transcript }),
       );
-      setDraft({ ...draft, ...r });
+      setDraft({ ...draft, ...r, proof: [...(draft.proof || []), ...r.proof] });
       setView("confirm");
     });
   }
@@ -562,10 +603,14 @@ export default function Journal({
         )}
         {tab === "walk" ? (
           <Trail
+            family={family}
+            dailyGoal={dailyGoal}
+            onGoal={setDailyGoal}
+            tour={showTour}
             voice={voice}
             walk={walk}
             live={live}
-            covered={!!view}
+            covered={!!view || tour || family.visible}
             library={[...memories, ...stock]}
             ids={ids}
             ask={askStory}
@@ -574,6 +619,7 @@ export default function Journal({
           />
         ) : tab === "relay" ? (
           <Relay
+            pairCard={<PairCard f={family} />}
             tour={() => setView("tour")}
             sampleAsk={() => {
               if (!walk.demo) walk.toggleDemo();
@@ -599,7 +645,7 @@ export default function Journal({
               memories={available}
               live={live}
               begin={() => begin()}
-              covered={!!view}
+              covered={!!view || tour || family.visible}
             />
           ) : (
             <section className="relay">
@@ -677,6 +723,32 @@ export default function Journal({
           </button>
         </footer>
       </main>
+      {tour && (
+        <Tour
+          close={() => setTour(false)}
+          pair={() => {
+            setTour(false);
+            family.open();
+          }}
+          film={() => {
+            setTour(false);
+            setView("tour");
+          }}
+          walk={() => {
+            setTour(false);
+            navigate("walk");
+            if (!walk.demo) walk.toggleDemo();
+          }}
+        />
+      )}
+      {family.visible && (
+        <FamilySheet
+          f={family}
+          stories={memories}
+          record={() => begin()}
+          relay={() => navigate("relay")}
+        />
+      )}
       <dialog
         className={view === "tour" ? "film" : undefined}
         ref={modal}
@@ -713,11 +785,11 @@ export default function Journal({
                 autoPlay
                 preload="metadata"
                 aria-label="Family relay walkthrough"
-                src="/demo.mp4?v=11"
+                src="/demo.mp4?v=family2"
               >
                 <track
                   kind="captions"
-                  src="/demo.vtt?v=11"
+                  src="/demo.vtt?v=family2"
                   label="English"
                   srcLang="en"
                   default
@@ -734,8 +806,9 @@ export default function Journal({
                   "Send a reply",
                   "Paper to walk",
                   "Sunday Letter",
+                  "Week & reel",
                 ].map((text, i) => {
-                  const start = [0, 8, 20, 29, 36, 39, 50, 61, 72][i];
+                  const start = [0, 8, 20, 29, 36, 39, 50, 61, 72, 81][i];
                   return (
                     <button
                       key={i}
@@ -777,6 +850,15 @@ export default function Journal({
                 one readable file when you choose to share. Deleting the local
                 story cannot recall exported copies. Anyone with access to this
                 browser profile can read them. Clearing site data erases them.
+              </p>
+              <p>
+                Pairing shares your nickname, daily goal and step totals
+                starting on the day you join. Voice notes require another
+                opt-in. The app encrypts these items on your device. Your
+                private invite contains the key. Only share it directly with
+                someone you trust and compare your pairing codes. Either device
+                can end the connection. Pairing expires after 30 days. Delivered
+                notes and shared files remain on the receiving phone.
               </p>
               <p>
                 For a Sunday Letter, you choose which excerpts to include with
@@ -830,6 +912,21 @@ export default function Journal({
                 </button>
               )}
               <Player key={selected.id} m={selected} />
+              {family.status?.status === "active" &&
+                selected.clip &&
+                selected.relayStart === undefined &&
+                !isSample(selected) && (
+                  <button
+                    className="pairLink"
+                    onClick={() => {
+                      close();
+                      family.openStory(selected.id);
+                    }}
+                  >
+                    <HeartHandshake size={18} />
+                    Share in our family walk
+                  </button>
+                )}
               {live && !isSample(selected) && (
                 <Translation
                   key={"dub" + selected.id}
@@ -850,6 +947,7 @@ export default function Journal({
                 {selected.locale === "en-IN" ? "Tamil" : "English"} translation
               </div>
               <p>{selected.translated}</p>
+              <Proof items={selected.proof || []} />
               {eligible(selected) && !walk.demo && (
                 <button className="text" onClick={() => askStory(selected)}>
                   <MessagesSquare />

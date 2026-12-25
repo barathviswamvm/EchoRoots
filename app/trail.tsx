@@ -28,6 +28,9 @@ import { Languages } from "lucide-react";
 import { useSpoken } from "./spoken";
 import Lines from "./lines";
 import Duet from "./duet";
+import { PairCard, type Family } from "./family";
+import Fitness from "./fitness";
+import Reel from "./reel";
 import Companion from "./companion";
 import { ready } from "./relay";
 const info = [
@@ -86,6 +89,10 @@ export function useSamples() {
   return clips;
 }
 export default function Trail({
+  family,
+  dailyGoal,
+  onGoal,
+  tour,
   walk: w,
   voice,
   live,
@@ -96,6 +103,10 @@ export default function Trail({
   relay,
   begin,
 }: {
+  family: Family;
+  dailyGoal: number;
+  onGoal: (goal: number) => void;
+  tour: () => void;
   walk: Walk;
   voice: boolean;
   live: boolean;
@@ -119,6 +130,23 @@ export default function Trail({
   const [pick, select] = useState<number | null>(null);
   const { day, today, days, demo } = w;
   const { steps, unlocked } = day;
+  const [resting, onRest] = useState(false);
+  const target = demo ? goal : dailyGoal;
+  const paused = resting && !demo;
+  const before = useRef(steps);
+  useEffect(() => {
+    if (
+      !demo &&
+      !paused &&
+      w.active &&
+      enabled &&
+      before.current < target &&
+      steps >= target &&
+      target % 500 !== 0
+    )
+      void speak("goal");
+    before.current = steps;
+  }, [steps, demo, paused, target, w.active, speak, enabled]);
   const path = route(demo ? [] : ids, unlocked);
   const latest = Math.max(0, unlocked.length - 1);
   const start = Math.max(0, Math.floor(latest / 3) * 3);
@@ -168,9 +196,9 @@ export default function Trail({
     };
     if (milestone && enabled) {
       void speak(
-        unlocked.length === 3
+        !paused && unlocked.length * interval === target
           ? "goal"
-          : unlocked.length > 3
+          : unlocked.length >= 3
             ? "again"
             : String(unlocked.length * interval),
       ).then((ok) => {
@@ -195,7 +223,7 @@ export default function Trail({
     document.addEventListener("visibilitychange", onHide);
     return () => document.removeEventListener("visibilitychange", onHide);
   }, []);
-  const done = steps >= goal;
+  const done = steps >= target;
   const gap = interval - (steps % interval);
   const activeDays = Object.values(days).filter(
     (d) => d.steps >= interval,
@@ -249,37 +277,41 @@ export default function Trail({
             <Footprints />
             <b>{num(steps)}</b>{" "}
             <span lang={language}>
-              / {num(goal)} {guide.steps}
+              / {num(target)} {guide.steps}
             </span>
           </div>
           <div
             className="meter"
             aria-label="Daily step goal"
             role="progressbar"
-            aria-valuenow={Math.min(steps, goal)}
+            aria-valuenow={Math.min(steps, target)}
             aria-valuemin={0}
-            aria-valuemax={goal}
+            aria-valuemax={target}
           >
             {[0, 1, 2].map((i) => (
               <span key={i}>
                 <i
                   style={{
                     width:
-                      Math.min(100, Math.max(0, (steps - interval * i) / 5)) +
-                      "%",
+                      Math.min(
+                        100,
+                        Math.max(0, ((steps / target) * 3 - i) * 100),
+                      ) + "%",
                   }}
                 />
               </span>
             ))}
           </div>
           <div className="remaining" lang={language}>
-            {done
-              ? guide.goal
-              : gap +
-                " " +
-                (language === "en" && !unlocked.length
-                  ? "steps to your first story"
-                  : guide.more)}
+            {paused
+              ? "Rest day · Walk only if you feel like it"
+              : done
+                ? guide.goal
+                : gap +
+                  " " +
+                  (language === "en" && !unlocked.length
+                    ? "steps to your first story"
+                    : guide.more)}
           </div>
           <div className="walkbuttons" lang={language}>
             {demo ? (
@@ -318,27 +350,40 @@ export default function Trail({
             )}
           </div>
         </div>
+        {!demo && !w.active && (
+          <button className="launchTour" onClick={tour}>
+            <span>
+              <Play size={13} fill="currentColor" />
+            </span>
+            Experience the walk <b>30s</b>
+          </button>
+        )}
       </section>
-      {live && controls(prompts.indexOf(prompt))}
-      {!demo && !w.active && !incoming && (
-        <button className="cityInvite" onClick={relay}>
-          <span className="routeSeal">
-            <HeartHandshake size={26} />
-          </span>
-          <span className="inviteCopy">
-            <strong>One walk, two cities</strong>
-            <span>Walk 500 steps each. Unlock a voice note together.</span>
-          </span>
-          <span className="cityPair" aria-hidden="true">
-            Madurai <i />
-            <Footprints size={16} />
-            <i /> Chennai
-          </span>
-          <span className="openRelay">
-            Try the relay <ArrowRight size={17} />
-          </span>
-        </button>
+      {!demo && (
+        <div className="familyShelf">
+          <PairCard f={family} />
+          {!demo && !w.active && !incoming && (
+            <button className="cityInvite" onClick={relay}>
+              <span className="routeSeal">
+                <HeartHandshake size={26} />
+              </span>
+              <span className="inviteCopy">
+                <strong>One walk, two cities</strong>
+                <span>Walk 500 steps each. Unlock a voice note together.</span>
+              </span>
+              <span className="cityPair" aria-hidden="true">
+                Madurai <i />
+                <Footprints size={16} />
+                <i /> Chennai
+              </span>
+              <span className="openRelay">
+                Try the relay <ArrowRight size={17} />
+              </span>
+            </button>
+          )}
+        </div>
       )}
+      {live && controls(prompts.indexOf(prompt))}
       {(demo || w.notice || w.active || w.storageError) && (
         <div className="walkstatus" role="status">
           {w.storageError
@@ -370,6 +415,15 @@ export default function Trail({
             : interval + incoming.relayStart! - w.total + " steps left"}{" "}
           <ArrowRight />
         </button>
+      )}
+      {!demo && (
+        <Fitness
+          days={days}
+          today={today}
+          partner={family.partner}
+          onGoal={onGoal}
+          onRest={onRest}
+        />
       )}
       <section className="today">
         <div className="trailhead" aria-live="polite">
@@ -480,55 +534,19 @@ export default function Trail({
         record={begin}
       />
 
-      <div className="lower">
-        <div className="garland">
-          <div className="trailhead">
-            <h2>Your jasmine chain</h2>
-            <span>
-              {run} day{run !== 1 ? "s" : ""} in a row
-            </span>
-          </div>
-          <p>
-            {days[today]?.steps >= interval
-              ? "You earned today’s flower. Come back tomorrow."
-              : interval -
-                (days[today]?.steps || 0) +
-                " more steps for today’s flower."}
-          </p>
-          <div className="week">
-            {week.map((k) => (
-              <div
-                key={k}
-                className={k === today ? "now" : ""}
-                title={k + " · " + (days[k]?.steps || 0) + " steps"}
-              >
-                <span className={days[k]?.steps >= interval ? "bloom" : ""}>
-                  <Flower2 />
-                </span>
-                {k === today
-                  ? "Today"
-                  : new Date(k + "T12:00:00").toLocaleDateString("en-US", {
-                      weekday: "short",
-                    })}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="pass">
-          <span className="kicker">
-            <Footprints />
-            Last 7 days
-          </span>
-          <strong>{num(weekSteps)} steps</strong>
-          <span>
-            <Flower2 size={17} />
-            {flowers === 7
-              ? "A full week in bloom"
-              : flowers + " of 7 flowers earned"}
-          </span>
-          {demo && <small>Demo steps are excluded.</small>}
-        </div>
-      </div>
+      <Reel
+        steps={week.map((k) => days[k]?.steps || 0)}
+        today={today}
+        language={language}
+        stories={library.filter(
+          (m) => !m.id.startsWith("amma") && ready(m, w.total),
+        )}
+        partner={family.partner}
+        quiet={() => {
+          stop();
+          player.current?.pause();
+        }}
+      />
       <div className="prompt">
         <div>
           <div className="kicker">

@@ -1,4 +1,5 @@
 "use client";
+import Proof, { operations, type ProofItem } from "./proof";
 import { useEffect, useRef, useState } from "react";
 import { Mic, PhoneOff, AudioLines } from "lucide-react";
 import { mira } from "../lib/mira.mjs";
@@ -10,6 +11,7 @@ export default function Mira({ record }: { record: (topic: string) => void }) {
   const [status, setStatus] = useState(""),
     [turns, setTurns] = useState<string[]>([]),
     [active, setActive] = useState(false);
+  const [proof, mark] = useState<ProofItem[]>([]);
   const current = useRef<AbortController | null>(null);
   function finish(message = "Conversation ended.") {
     current.current?.abort();
@@ -103,12 +105,16 @@ export default function Mira({ record }: { record: (topic: string) => void }) {
           if (!signal.aborted) finish();
         },
       });
+      mark([]);
+      const started = performance.now();
       await agent.start();
       if (signal.aborted) {
         await agent.stop();
         return;
       }
       if (!(await agent.waitForConnect(16)) && !signal.aborted) finish(offline);
+      else if (!signal.aborted)
+        mark([{ service: "Voice Agents", ms: performance.now() - started }]);
     } catch {
       if (!signal.aborted) finish(offline);
     }
@@ -144,6 +150,7 @@ export default function Mira({ record }: { record: (topic: string) => void }) {
         )}
       </button>
       {status && <p role="status">{status}</p>}
+      <Proof items={proof} />
       {turns.map((line, i) => (
         <p className="speechline" key={i}>
           {line}

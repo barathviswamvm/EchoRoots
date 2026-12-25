@@ -1,0 +1,373 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { CalendarDays, Check, Leaf, Pencil, Target, X } from "lucide-react";
+import {
+  fitnessWeek,
+  maximum,
+  minimum,
+  planKey,
+  readPlan,
+  suggestGoal,
+  targetDays,
+  validGoal,
+} from "../lib/fitness.mjs";
+import { interval } from "../lib/walk.mjs";
+import "./fitness.css";
+
+type Props = {
+  days: Record<string, { steps: number }>;
+  today: string;
+  partner?: { id?: string; steps: number[]; name: string; goal: number };
+  onGoal: (goal: number) => void;
+  onRest?: (resting: boolean) => void;
+};
+
+const num = (n: number) => n.toLocaleString("en-IN");
+const weekday = (key: string) =>
+  new Date(key + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short" });
+const dateLabel = (key: string) =>
+  new Date(key + "T12:00:00").toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+  });
+
+function Jasmine({ filled }: { filled: boolean }) {
+  return (
+    <svg viewBox="0 0 44 44" aria-hidden="true">
+      <g
+        stroke={filled ? "#fffcdf" : "#abc6b7"}
+        fill={filled ? "#fff6d9" : "none"}
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      >
+        {Array.from({ length: 6 }, (_, i) => (
+          <path
+            key={i}
+            d="M22 21 C14 14 16 6 22 2 C28 6 30 14 22 21Z"
+            transform={"rotate(" + i * 60 + " 22 22)"}
+          />
+        ))}
+      </g>
+      <circle cx="22" cy="22" r="5" fill={filled ? "#ec9c45" : "#6c9280"} />
+    </svg>
+  );
+}
+
+export default function Fitness({
+  days,
+  today,
+  partner,
+  onGoal,
+  onRest,
+}: Props) {
+  const [plan, update] = useState<ReturnType<typeof readPlan> | null>(null);
+  const [selected, select] = useState("");
+  const [draft, setDraft] = useState("");
+  const [saveError, warn] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const load = () => {
+      try {
+        update(readPlan(localStorage.getItem(planKey)));
+        warn(false);
+      } catch {
+        update(readPlan(null));
+        warn(true);
+      }
+    };
+    const changed = (e: StorageEvent) => {
+      if (e.key === planKey || e.key === null) load();
+    };
+    load();
+    window.addEventListener("storage", changed);
+    return () => window.removeEventListener("storage", changed);
+  }, []);
+
+  const goal = plan?.goal;
+  const resting = !!today && plan?.rest === today;
+  useEffect(() => {
+    if (goal !== undefined) onGoal(goal);
+  }, [goal, onGoal]);
+  useEffect(() => {
+    if (goal !== undefined) onRest?.(resting);
+  }, [goal, resting, onRest]);
+
+  function save(next: ReturnType<typeof readPlan>) {
+    update(next);
+    try {
+      localStorage.setItem(planKey, JSON.stringify(next));
+      warn(false);
+    } catch {
+      warn(true);
+    }
+  }
+
+  if (!today || !plan || goal === undefined) return null;
+
+  const suggested = suggestGoal(days, today);
+  const { walk, total, previous, flowerCount, run } = fitnessWeek(
+    days,
+    today,
+    partner?.steps,
+  );
+  const detail = walk.find((d) => d.key === selected) || walk[6];
+  const active = walk[6];
+  const peak = Math.max(
+    interval,
+    ...walk.map((d) => Math.max(d.steps, d.other)),
+  );
+  const height = (steps: number) =>
+    steps ? Math.max(6, (steps / peak) * 100) + "%" : "3px";
+  const achieved = flowerCount >= targetDays;
+  const left = Math.max(0, interval - active.steps);
+  const missed = Math.max(0, interval - active.other);
+  const intro = partner
+    ? "Collect a flower each day you both reach 500 steps."
+    : "Walk 500 steps to grow a flower. Pair up to grow them together.";
+  function challengeMessage() {
+    if (achieved) return "Weekly challenge complete. You did it!";
+    if (resting) return "Rest today. Your goal returns tomorrow.";
+    if (active.earned) return "Today’s jasmine has opened.";
+    if (!partner) return num(left) + " more steps for today’s flower.";
+    if (left) return num(left) + " more steps for your half of today’s walk.";
+    return (
+      "You’re there. " + partner.name + " has " + num(missed) + " steps to go."
+    );
+  }
+  const currentGoal = resting
+    ? "Rest day"
+    : active.steps >= goal
+      ? "Goal reached"
+      : num(goal - active.steps) + " to goal";
+  const candidate = Number(draft);
+
+  return (
+    <section
+      className="pace"
+      id="pace"
+      aria-label="Walking goals and weekly activity"
+    >
+      <div className="paceChart">
+        <div className="paceTop">
+          <div>
+            <span className="kicker">
+              <CalendarDays /> Last 7 days
+            </span>
+            <h2>{num(total)} steps</h2>
+          </div>
+          <button
+            className="paceEdit"
+            onClick={() => {
+              setDraft(String(goal));
+              dialog.current?.showModal();
+              input.current?.focus({ preventScroll: true });
+              input.current?.select();
+            }}
+          >
+            <Pencil size={15} /> Edit goal
+          </button>
+        </div>
+        <small>
+          {previous
+            ? total === previous
+              ? "Level with the previous 7 days"
+              : num(Math.abs(total - previous)) +
+                " " +
+                (total > previous ? "more" : "fewer") +
+                " than the previous 7 days"
+            : total
+              ? "Tap a day for step counts"
+              : "Your first walk will appear here"}{" "}
+          · Demo steps excluded
+        </small>
+
+        <div
+          className="paceWeek"
+          role="group"
+          aria-label="Select a day to read step counts"
+        >
+          {walk.map((d) => (
+            <button
+              key={d.key}
+              aria-pressed={detail.key === d.key}
+              onClick={() => select(d.key === today ? "" : d.key)}
+              aria-label={
+                dateLabel(d.key) +
+                ", you walked " +
+                num(d.steps) +
+                " steps" +
+                (partner
+                  ? ", " + partner.name + " walked " + num(d.other) + " steps"
+                  : "") +
+                (d.earned ? ", flower earned" : "")
+              }
+            >
+              <span className="paceBars" aria-hidden>
+                <i style={{ height: height(d.steps) }} />
+                {partner && <i style={{ height: height(d.other) }} />}
+              </span>
+              <span>{d.key === today ? "Today" : weekday(d.key)}</span>
+            </button>
+          ))}
+        </div>
+        <div className="paceLegend">
+          <b>{dateLabel(detail.key)}</b>
+          <span>
+            You · {num(detail.steps)}
+            {partner && detail.key === today ? " / " + num(goal) : ""}
+          </span>
+          {partner && (
+            <span>
+              {partner.name} · {num(detail.other)}
+              {detail.key === today && validGoal(partner.goal)
+                ? " / " + num(partner.goal)
+                : ""}
+            </span>
+          )}
+        </div>
+        <div className="paceSettings">
+          <div>
+            <Target size={18} />{" "}
+            <span>
+              {num(goal)} daily<small>{currentGoal}</small>
+            </span>
+          </div>
+          <button
+            aria-pressed={resting}
+            onClick={() => save({ ...plan, rest: resting ? "" : today })}
+          >
+            <Leaf size={16} />
+            {resting ? "End rest day" : "Rest today"}
+          </button>
+        </div>
+        {saveError && (
+          <small role="alert">
+            This device could not save preferences. Changes apply here until you
+            leave.
+          </small>
+        )}
+      </div>
+
+      <div className="paceChallenge">
+        <div className="kicker">
+          {partner ? "Family challenge" : "7-day challenge"}
+        </div>
+        <h2>Five walks in seven days</h2>
+        <p>{intro} Two days are yours to rest.</p>
+        <div className="paceChain" aria-hidden="true">
+          {walk.map((d) => (
+            <span
+              key={d.key}
+              title={dateLabel(d.key) + (d.earned ? " · Flower earned" : "")}
+              className={d.earned ? "grown" : ""}
+            >
+              <Jasmine filled={d.earned} />
+              {d.key === today ? "Today" : weekday(d.key)}
+            </span>
+          ))}
+        </div>
+        <div className="paceSummary" aria-live="polite" aria-atomic="true">
+          <b>
+            {achieved ? <Check size={16} /> : null}
+            {flowerCount} {partner ? "shared " : ""}flower
+            {flowerCount === 1 ? "" : "s"}
+          </b>
+          <span>
+            {run === 7 ? "7+" : run} day{run === 1 ? "" : "s"}{" "}
+            {partner ? "in a row together" : "in a row"}
+          </span>
+        </div>
+        <small>{challengeMessage()}</small>
+      </div>
+
+      <dialog ref={dialog} aria-labelledby="paceTitle">
+        <form
+          className="sheet"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!validGoal(candidate)) return;
+            save({ ...plan, goal: candidate });
+            dialog.current?.close();
+          }}
+        >
+          <div className="bar">
+            <span className="kicker">
+              <Target /> Daily goal
+            </span>
+            <button
+              type="button"
+              className="round"
+              onClick={() => dialog.current?.close()}
+              aria-label="Close goal settings"
+            >
+              <X />
+            </button>
+          </div>
+          <h2 id="paceTitle">Choose your pace</h2>
+          <p>
+            Pick a comfortable number. Every 500 steps still unlocks a story,
+            whatever goal you choose.
+          </p>
+          <label>
+            Steps per day
+            <input
+              ref={input}
+              type="number"
+              inputMode="numeric"
+              min={minimum}
+              max={maximum}
+              step="1"
+              required
+              aria-describedby="paceRange"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+            />
+          </label>
+          <small id="paceRange">
+            Choose {num(minimum)} to {num(maximum)} steps.
+          </small>
+          <div className="paceOptions">
+            {[250, 500, 1500].map((n) => (
+              <button
+                type="button"
+                key={n}
+                aria-pressed={n === candidate}
+                onClick={() => setDraft(String(n))}
+              >
+                {num(n)}
+              </button>
+            ))}
+          </div>
+          {suggested !== null ? (
+            <button
+              className="paceSuggestion"
+              type="button"
+              onClick={() => setDraft(String(suggested))}
+            >
+              Use my usual pace · {num(suggested)}
+              <small>
+                Median daily steps on walk days over the last seven full days,
+                rounded to the nearest 50.
+              </small>
+            </button>
+          ) : (
+            <small>
+              After three walk days in a week, you’ll see a suggestion based on
+              your own pace.
+            </small>
+          )}
+          <button
+            className="ink"
+            type="submit"
+            disabled={!validGoal(candidate)}
+          >
+            Save goal <Check />
+          </button>
+        </form>
+      </dialog>
+    </section>
+  );
+}

@@ -1,10 +1,11 @@
 "use client";
+import Proof, { operations, type ProofItem } from "./proof";
 import { useEffect, useRef, useState } from "react";
 import { Languages, LoaderCircle, AudioLines, Trash2 } from "lucide-react";
 import { languages, nameOf } from "../lib/locales.mjs";
 import { updateDub, type Memory } from "../lib/archive";
 
-type Pending = { ticket: Promise<string>; lang: string };
+type Pending = { started: number; ticket: Promise<string>; lang: string };
 const pending = new Map<string, Pending>();
 export function forgetDub(id: string) {
   pending.delete(id);
@@ -97,7 +98,11 @@ export function Translation({
           throw Error("Audio unavailable. Check again.");
         const audio = await res.blob();
         if (closed) return;
-        const next = { audio, lang: item.lang };
+        const next = {
+          audio,
+          lang: item.lang,
+          ms: performance.now() - item.started,
+        };
         await updateDub(id, next);
         forgetDub(id);
         await refresh();
@@ -138,6 +143,7 @@ export function Translation({
     }
     const next: Pending = {
       lang,
+      started: performance.now(),
       ticket: call("?from=" + locale + "&to=" + lang, clip).then(async (r) => {
         const { ticket } = await r.json();
         if (!ticket) throw Error("Missing translation ticket.");
@@ -169,6 +175,9 @@ export function Translation({
         {dub && url && (
           <>
             <b>{nameOf(dub.lang)} · AI translation</b>
+            {dub.ms !== undefined && (
+              <Proof items={[{ service: "Content Studio", ms: dub.ms }]} />
+            )}
             <audio aria-label="Translated story" controls src={url} />
             <small>
               Only on this device. Answers and shared walks use the original.

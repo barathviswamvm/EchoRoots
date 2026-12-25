@@ -1,0 +1,337 @@
+.pace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 26px;
+  scroll-margin-top: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.paceChart,
+.paceChallenge {
+  min-width: 0;
+  border-radius: 22px;
+  padding: 26px 28px;
+  overflow-wrap: anywhere;
+}
+.paceChart {
+  background: #fffef9;
+  border: 1px solid var(--line);
+}
+.paceTop,
+.paceSettings,
+.paceSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pace .kicker {
+  font-size: 11px;
+  letter-spacing: 1.65px;
+  gap: 7px;
+  line-height: 20px;
+}
+.pace .kicker svg {
+  width: 16px;
+  height: 16px;
+}
+.paceChart h2,
+.paceChallenge h2 {
+  font-size: clamp(25px, 3vw, 33px);
+  letter-spacing: -0.04em;
+  margin: 6px 0;
+}
+.pace small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.paceEdit,
+.paceSettings button,
+.paceOptions button {
+  font-size: 14px;
+  min-height: 42px;
+  background: #f3f2e8;
+  border-radius: 24px;
+  padding: 8px 14px;
+  gap: 7px;
+}
+.paceEdit:hover,
+.paceSettings button:hover,
+.paceOptions button:hover {
+  background: #fbe9d0;
+}
+.paceSettings button[aria-pressed="true"],
+.paceOptions button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.paceWeek {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 16px 0 7px;
+  position: relative;
+}
+.paceWeek::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  height: 72px;
+  width: 100%;
+  z-index: -1;
+  background: repeating-linear-gradient(#e9ece1 0 1px, transparent 1px 24px);
+  border-bottom: 1px solid #e9ece1;
+}
+.paceWeek button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px 0 5px;
+  gap: 7px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.paceWeek button:hover {
+  background: #ecf4ea99;
+}
+.paceWeek button[aria-pressed="true"] {
+  background: #ffe5c699;
+  color: var(--red);
+  font-weight: 700;
+}
+.paceBars {
+  width: 86%;
+  height: 72px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+.paceBars i {
+  display: block;
+  width: min(15px, 40%);
+  border-radius: 8px 8px 3px 3px;
+  background: #236353;
+}
+.paceBars i + i {
+  background: #c45e2a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paceBars i {
+    transition: height 0.28s ease;
+  }
+}
+.paceLegend {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  font-size: 13px;
+}
+.paceLegend span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background: #236353;
+}
+.paceLegend span + span::before {
+  background: #c45e2a;
+  border-radius: 2px;
+}
+.paceBars i + i {
+  border-radius: 2px;
+}
+.paceSettings {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.paceSettings > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.paceSettings svg {
+  color: var(--red);
+}
+.paceSettings button svg {
+  color: inherit;
+}
+.paceChallenge {
+  display: flex;
+  flex-direction: column;
+  color: #fffdf2;
+  background:
+    radial-gradient(
+      ellipse 135px 120px at 102% -4%,
+      transparent 0 65%,
+      #95c3a435 65.5% 66%,
+      transparent 66.5% 78%,
+      #95c3a435 78.5% 79%,
+      transparent 79.5% 91%,
+      #95c3a435 91.5% 92%,
+      transparent 92.5%
+    ),
+    linear-gradient(120deg, #103e37, #205746);
+}
+.paceChallenge .kicker,
+.paceChallenge .paceSummary b {
+  color: #ffcf8b;
+}
+.paceChallenge p {
+  font-size: 15px;
+  color: #e0eadd;
+  margin: 4px 0 0;
+  line-height: 1.48;
+}
+.paceChain {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: auto 0;
+  isolation: isolate;
+  position: relative;
+  padding: 24px 0;
+}
+.paceChain::before {
+  content: "";
+  position: absolute;
+  width: 86%;
+  top: calc(50% - 13px);
+  left: 7%;
+  border-top: 1px dashed #8bb09d;
+  z-index: -1;
+}
+.paceChain span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #d2ded3;
+  font-size: 12px;
+  gap: 7px;
+}
+.paceChain svg {
+  width: min(44px, 95%);
+  height: auto;
+  background: #1b4e40;
+  border-radius: 50%;
+}
+.paceChain .grown {
+  color: #fff6d9;
+}
+.paceChain .grown svg {
+  background: transparent;
+}
+.paceChain span:last-child {
+  font-weight: 700;
+  color: #ffd398;
+}
+.paceSummary {
+  font-size: 15px;
+  border-top: 1px solid #ffffff35;
+  padding: 14px 0 3px;
+}
+.paceSummary b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.paceChallenge small {
+  color: #e0eadd;
+}
+.pace dialog label {
+  margin-bottom: 6px;
+}
+.paceOptions {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+.paceOptions button {
+  justify-content: center;
+  flex: 1;
+}
+.paceSuggestion {
+  display: block;
+  padding: 14px;
+  background: #e7f2e7;
+  border-radius: 15px;
+  width: 100%;
+}
+.paceSuggestion small {
+  margin-top: 4px;
+}
+.pace dialog .ink {
+  margin-top: 20px;
+  width: 100%;
+}
+@media (max-width: 980px) {
+  .pace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .paceChart,
+  .paceChallenge {
+    padding: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .pace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .paceChart,
+  .paceChallenge {
+    padding: 19px 17px;
+  }
+  .paceChain {
+    padding: 18px 0;
+  }
+  .paceEdit,
+  .paceSettings button {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .paceWeek button,
+  .paceChain span {
+    font-size: 11px;
+  }
+  .paceLegend {
+    gap: 2px 9px;
+  }
+  .paceChart small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .paceChart,
+  .paceChallenge {
+    padding: 16px 13px;
+  }
+  .paceSettings > div,
+  .paceSummary {
+    font-size: 13px;
+  }
+  .paceSettings button,
+  .paceEdit {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .paceChart h2 {
+    font-size: 23px;
+  }
+  .pace .sheet {
+    padding: 18px;
+  }
+}

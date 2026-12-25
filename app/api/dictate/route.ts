@@ -1,6 +1,7 @@
+import { measure } from "../../../lib/measurement.mjs";
 import { guard, failure, dictate } from "../../../lib/sarvam.mjs";
 export const maxDuration = 35;
-export async function POST(req: Request) {
+async function handle(req: Request) {
   try {
     guard(req, 800044);
     const data = await dictate(
@@ -11,4 +12,8 @@ export async function POST(req: Request) {
   } catch (e) {
     return failure(e);
   }
+}
+
+export function POST(req: Request): Promise<Response> {
+  return measure(() => handle(req), "");
 }

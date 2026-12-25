@@ -1,4 +1,5 @@
 "use client";
+import Proof, { operations, type ProofItem } from "./proof";
 import { useState, useRef, useEffect } from "react";
 import {
   X,
@@ -322,6 +323,7 @@ function Ideas({
       wait("");
     }
   }
+  const [proof, mark] = useState<ProofItem[]>([]);
   async function send(path: string, body: Blob | string) {
     const r = await fetch("/api/" + path, {
       method: "POST",
@@ -337,10 +339,17 @@ function Ideas({
       .json()
       .catch(() => ({ error: "No response. Please retry." }));
     if (!r.ok || data.error) throw Error(data.error || "Please retry.");
+    mark((old) => [
+      ...old.filter(
+        (item) => path === "challenge" && item.service === "Document AI",
+      ),
+      ...operations(r),
+    ]);
     return data;
   }
   function prepare(file?: File) {
     void run("Preparing page…", async () => {
+      mark([]);
       picture(null);
       edit("");
       cut(false);
@@ -373,6 +382,7 @@ function Ideas({
           {busy}
         </p>
       )}
+      <Proof items={proof} />
       <fieldset disabled={!!busy}>
         {game ? (
           <>

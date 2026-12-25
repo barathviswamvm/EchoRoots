@@ -1,4 +1,5 @@
 "use client";
+import Proof, { operations, type ProofItem } from "./proof";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX, LoaderCircle, ListMusic } from "lucide-react";
 import { playReply } from "../lib/conversation";
@@ -8,6 +9,7 @@ export function useSpoken(language: string, covered: boolean) {
   const [enabled, setEnabled] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(false);
+  const [proof, mark] = useState<ProofItem[]>([]);
   const context = useRef<AudioContext | null>(null);
   const pending = useRef<AbortController | null>(null);
   const stop = useCallback(() => {
@@ -62,6 +64,7 @@ export function useSpoken(language: string, covered: boolean) {
           },
         });
         if (!res.ok) throw Error();
+        mark(operations(res));
         await playReply(ctx, await res.blob(), signal);
       } catch {
         if (!signal.aborted) setError(true);
@@ -105,6 +108,7 @@ export function useSpoken(language: string, covered: boolean) {
             ? "Bulbul · Spoken milestones every 500 steps"
             : "Bulbul · AI walking guide"}
       </small>
+      <Proof items={proof} />
     </div>
   );
   return { controls, enabled, stop, speak };

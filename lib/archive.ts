@@ -10,7 +10,8 @@ export type Memory = {
   clip?: Blob;
   words: { text: string; start: number; end: number }[];
   diary?: string;
-  dub?: { audio: Blob; lang: string };
+  proof?: { service: string; ms: number }[];
+  dub?: { audio: Blob; lang: string; ms?: number };
   replyTo?: string;
   relayStart?: number;
 };

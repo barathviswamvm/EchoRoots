@@ -115,6 +115,7 @@ export async function transcribeQuestion(
   blob: Blob,
   signal: AbortSignal,
   locale = "en-IN",
+  received?: (response: Response) => void,
 ) {
   const body = await wave(blob);
   signal.throwIfAborted();
@@ -127,6 +128,7 @@ export async function transcribeQuestion(
       headers: { "Content-Type": "audio/wav", "x-echo-request": "story" },
     },
   );
+  received?.(response);
   const { transcript, error } = await response.json();
   if (!response.ok)
     throw Error(
