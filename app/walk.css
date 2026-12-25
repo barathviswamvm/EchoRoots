@@ -1524,3 +1524,143 @@ nav {
     font-size: 13px;
   }
 }
+.envelope {
+  display: flex;
+  width: 100%;
+  gap: 18px;
+  margin: 20px 0;
+  padding: 18px 22px;
+  border-radius: 18px;
+  border: 1px solid #e7cf9d;
+  background: linear-gradient(105deg, #fff9eb, #faebc9);
+  font: 500 23px/1.3 var(--serif);
+  text-align: left;
+}
+.envelope small {
+  display: block;
+  font:
+    14px/1.6 "DM Sans",
+    sans-serif;
+  color: var(--muted);
+}
+.envelope svg:first-child {
+  width: 50px;
+  height: 54px;
+  flex: none;
+  color: var(--red);
+  padding: 9px;
+  transform: rotate(-6deg);
+  border: 2px dashed #c1874b;
+  background: #fff8e8;
+}
+.envelope svg:last-child {
+  margin-left: auto;
+  flex: none;
+}
+.envelope:hover {
+  border-color: var(--red);
+}
+.sunday .postPaper {
+  border-block: 3px double #be904c;
+  background: linear-gradient(112deg, #fff9e9, #f9edcf);
+  padding: 18px 21px;
+  margin-bottom: 15px;
+}
+.sunday h2 {
+  font: 500 clamp(23px, 6vw, 32px)/1.16 var(--serif);
+  margin: 7px 0;
+}
+.postPaper small,
+.postPaper b {
+  display: block;
+  color: #93461d;
+  font:
+    700 11px/1.4 "DM Sans",
+    sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.postCount {
+  font-size: 13px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-bottom: 1px solid #ddc798;
+  padding: 5px 0 12px;
+  margin-bottom: 13px;
+}
+.postPaper p {
+  white-space: pre-line;
+  font: 16px/1.45 var(--serif);
+  margin: 4px 0 15px;
+}
+.postPaper b + p {
+  font:
+    15px/1.4 "DM Sans",
+    sans-serif;
+}
+.postPaper p:last-child {
+  margin-bottom: 0;
+}
+.sunday .postActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.sunday button,
+.sunday a {
+  gap: 6px;
+  font:
+    700 14px/1.35 "DM Sans",
+    sans-serif;
+  color: var(--ink);
+}
+.sunday .ink,
+.sunday .compose {
+  background: var(--ink);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 24px;
+}
+.sunday .compose {
+  background: var(--red);
+  width: 100%;
+  justify-content: center;
+  margin: 10px 0;
+}
+.sunday label {
+  display: block;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.sunday pre {
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.sunday details {
+  cursor: pointer;
+  font-size: 14px;
+}
+.sunday textarea {
+  min-height: 68px;
+}
+@media (max-width: 540px) {
+  .envelope {
+    gap: 10px;
+    padding: 15px 12px;
+    font-size: 20px;
+  }
+  .envelope small {
+    font-size: 12px;
+  }
+  .sunday .postPaper {
+    padding: 15px;
+  }
+  .sunday .postActions {
+    gap: 9px;
+  }
+  .sunday .ink {
+    padding: 11px 12px;
+  }
+}

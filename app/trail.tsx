@@ -455,24 +455,30 @@ export default function Trail({
           </label>
         )}
       </section>
-      {live && (
-        <Companion
-          voice={voice}
-          language={language}
-          total={w.total}
-          days={flowers}
-          stories={library.filter(
-            (m) =>
-              ready(m, w.total) &&
-              (!m.id.startsWith("amma") || unlocked.includes(m.id)),
-          )}
-          quiet={() => {
-            stop();
-            player.current?.pause();
-          }}
-          record={begin}
-        />
-      )}
+      <Companion
+        live={live}
+        weekSteps={weekSteps}
+        today={today}
+        weekly={library.filter(
+          (m) =>
+            ready(m, w.total) &&
+            week.some((k) => days[k]?.unlocked.includes(m.id)),
+        )}
+        voice={voice}
+        language={language}
+        total={w.total}
+        days={flowers}
+        stories={library.filter(
+          (m) =>
+            ready(m, w.total) &&
+            (!m.id.startsWith("amma") || unlocked.includes(m.id)),
+        )}
+        quiet={() => {
+          stop();
+          player.current?.pause();
+        }}
+        record={begin}
+      />
 
       <div className="lower">
         <div className="garland">

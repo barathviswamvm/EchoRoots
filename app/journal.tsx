@@ -670,7 +670,7 @@ export default function Journal({
         <footer>
           <button onClick={() => setView("tour")}>
             <Play size={16} />
-            Watch the 54s tour
+            Watch the 90s tour
           </button>
           <button onClick={() => setView("privacy")}>
             <ShieldCheck /> Privacy &amp; storage
@@ -713,11 +713,11 @@ export default function Journal({
                 autoPlay
                 preload="metadata"
                 aria-label="Family relay walkthrough"
-                src="/demo.mp4"
+                src="/demo.mp4?v=11"
               >
                 <track
                   kind="captions"
-                  src="/demo.vtt"
+                  src="/demo.vtt?v=11"
                   label="English"
                   srcLang="en"
                   default
@@ -729,9 +729,13 @@ export default function Journal({
                   "A Hindi guide",
                   "Ask in English",
                   "Follow up",
+                  "English dub",
+                  "Talk to Mira",
                   "Send a reply",
+                  "Paper to walk",
+                  "Sunday Letter",
                 ].map((text, i) => {
-                  const start = [0, 8, 20, 29, 37][i];
+                  const start = [0, 8, 20, 29, 36, 39, 50, 61, 72][i];
                   return (
                     <button
                       key={i}
@@ -743,7 +747,8 @@ export default function Journal({
                         }
                       }}
                     >
-                      0:{String(start).padStart(2, "0")} · {text}
+                      {Math.floor(start / 60)}:
+                      {String(start % 60).padStart(2, "0")} · {text}
                     </button>
                   );
                 })}
@@ -767,11 +772,19 @@ export default function Journal({
             <>
               <h2 id="heading">Your voice, your choice</h2>
               <p>
-                Steps and saved stories stay in this browser on this device.
+                This browser stores your steps and saved stories on this device.
                 Motion is processed locally without GPS. A family relay exports
                 one readable file when you choose to share. Deleting the local
                 story cannot recall exported copies. Anyone with access to this
                 browser profile can read them. Clearing site data erases them.
+              </p>
+              <p>
+                For a Sunday Letter, you choose which excerpts to include with
+                your weekly totals, ending date and language. Sending the copied
+                request in Sarvam Cowork shares that text with Sarvam. The app
+                never attaches your audio or diary. Saved letters, pinned
+                challenges, downloaded files and Cowork chats are separate
+                copies. Remove them separately.
               </p>
               <p>
                 Recordings are previewed locally. When you choose to transcribe,

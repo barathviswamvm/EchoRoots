@@ -13,10 +13,15 @@ import {
 } from "lucide-react";
 import type { Memory } from "../lib/archive";
 import { languages } from "../lib/locales.mjs";
+import Sunday from "./sunday";
 import Mira from "./mira";
 type Game = { title: string; notice: string; question: string };
 type Pin = Game & { start: number; lang: string };
-type Choice = "Talk to Mira" | "Read a letter" | "Make a challenge";
+type Choice =
+  | "Amma’s Sunday Letter"
+  | "Talk to Mira"
+  | "Read a letter"
+  | "Make a challenge";
 const choices = [
   ["Talk to Mira", Headphones, "Rehearse a voice note"],
   ["Read a letter", MailOpen, "Bring a page on your walk"],
@@ -61,6 +66,10 @@ export default function Companion({
   record,
   quiet,
   voice,
+  live,
+  weekSteps,
+  today,
+  weekly,
 }: {
   language: string;
   total: number;
@@ -69,12 +78,21 @@ export default function Companion({
   record: (lang: string, topic: string) => void;
   quiet: () => void;
   voice: boolean;
+  live: boolean;
+  weekSteps: number;
+  today: string;
+  weekly: Memory[];
 }) {
   const [choice, set] = useState<Choice | null>(null),
     [pin, setPin] = useState<Pin | null>(null),
     [warning, warn] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
+    const open = () => {
+      if (location.hash === "#sunday") set("Amma’s Sunday Letter");
+    };
+    open();
+    window.addEventListener("hashchange", open);
     try {
       const p = JSON.parse(localStorage.getItem(pinKey) || "null");
       if (
@@ -87,6 +105,7 @@ export default function Companion({
       )
         setPin(p);
     } catch {}
+    return () => window.removeEventListener("hashchange", open);
   }, []);
   useEffect(() => {
     if (choice) dialog.current?.showModal();
@@ -103,6 +122,8 @@ export default function Companion({
   }
   function close() {
     dialog.current?.close();
+    if (location.hash === "#sunday")
+      history.replaceState(null, "", location.pathname + location.search);
     set(null);
   }
   function capture(text: string, lang = language) {
@@ -113,26 +134,42 @@ export default function Companion({
   const progress = pin ? Math.max(0, Math.min(500, total - pin.start)) : 0;
   return (
     <>
-      <div className="companions" aria-label="Walk ideas">
-        {choices.map(([name, Icon, subtitle]) =>
-          name === "Talk to Mira" && !voice ? null : (
-            <button
-              key={name}
-              onClick={() => {
-                quiet();
-                set(name);
-              }}
-            >
-              <Icon />
-              <span>
-                {name}
-                <small>{subtitle}</small>
-              </span>
-              <ChevronRight size={16} />
-            </button>
-          ),
-        )}
-      </div>
+      <button
+        className="envelope"
+        onClick={() => {
+          quiet();
+          set("Amma’s Sunday Letter");
+        }}
+      >
+        <MailOpen />
+        <span>
+          Amma’s Sunday Letter
+          <small>Keep your week · Plan your next walk</small>
+        </span>
+        <ChevronRight />
+      </button>
+      {live && (
+        <div className="companions" aria-label="Walk ideas">
+          {choices.map(([name, Icon, subtitle]) =>
+            name === "Talk to Mira" && !voice ? null : (
+              <button
+                key={name}
+                onClick={() => {
+                  quiet();
+                  set(name);
+                }}
+              >
+                <Icon />
+                <span>
+                  {name}
+                  <small>{subtitle}</small>
+                </span>
+                <ChevronRight size={16} />
+              </button>
+            ),
+          )}
+        </div>
+      )}
       {warning && <small role="status">{warning}</small>}
       {pin && (
         <section className="dailyGame">
@@ -174,11 +211,13 @@ export default function Companion({
             <div className="sheet idea">
               <div className="bar">
                 <span className="kicker">
-                  {choice === "Talk to Mira"
-                    ? "Sarvam Voice Agents"
-                    : choice === "Read a letter"
-                      ? "Sarvam Document AI"
-                      : "Sarvam Token Factory"}
+                  {choice === "Amma’s Sunday Letter"
+                    ? "Sarvam Cowork"
+                    : choice === "Talk to Mira"
+                      ? "Sarvam Voice Agents"
+                      : choice === "Read a letter"
+                        ? "Sarvam Document AI"
+                        : "Sarvam Token Factory"}
                 </span>
                 <button
                   className="round"
@@ -188,7 +227,28 @@ export default function Companion({
                   <X />
                 </button>
               </div>
-              {choice === "Talk to Mira" ? (
+              {choice === "Amma’s Sunday Letter" ? (
+                today && (
+                  <Sunday
+                    today={today}
+                    steps={weekSteps}
+                    flowers={days}
+                    stories={weekly}
+                    language={language}
+                    pinned={!!pin}
+                    pin={({ notice, question }, lang) => {
+                      save({
+                        title: "Sunday walk",
+                        notice,
+                        question,
+                        lang,
+                        start: total,
+                      });
+                      close();
+                    }}
+                  />
+                )
+              ) : choice === "Talk to Mira" ? (
                 <Mira record={capture} />
               ) : (
                 <Ideas

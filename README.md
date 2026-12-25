@@ -2,9 +2,26 @@
 
 **EchoRoots · Sarvam Year-End Hackathon 2026 · Hit the Gym**
 
-[Try Walk with Amma](https://walk-with-amma.vercel.app) · [Watch the 54-second demo](https://walk-with-amma.vercel.app/demo.mp4) · [Open the Day 1 blueprint](docs/blueprint.png)
+[Try Walk with Amma](https://walk-with-amma.vercel.app) · [Watch the 90-second demo of all 11 products](https://walk-with-amma.vercel.app/demo.mp4?v=11) · [Open the Day 1 blueprint](docs/blueprint.png)
 
 Two relatives can walk together even if they live in different cities and keep different hours. One walks 500 steps and sends a voice story. The other walks 500 to hear it and can send a reply on the next walk.
+
+## Amma’s Sunday Letter
+
+[Open the sample letter](https://walk-with-amma.vercel.app/#sunday) to read the [actual Cowork response](lib/sample-letter.json) to a [fictional week](lib/sample-week.json). Download the keepsake to read offline or print it. Choose **Pin to Today** to look for jasmine. After 500 new steps, the question becomes a recording prompt. The demo counter cannot complete it.
+
+| Choose memories | Bring the reply back | Read and pin |
+| --- | --- | --- |
+| ![Review the fictional week](docs/week.jpg) | ![Paste a Cowork reply and preview](docs/import.jpg) | ![The generated keepsake](docs/sunday.jpg) |
+
+### Reproduce the Cowork run
+
+1. Unzip the [skill](public/amma-sunday-letter.zip). In [Cowork Skills](https://indus.sarvam.ai/indus/skills), select **New skill → Upload** and choose [SKILL.md](cowork/amma-sunday-letter/SKILL.md). This setup is per workspace.
+2. In the sample, select **Try the sample in Cowork**. Or select **Create my letter** for the last seven days, choose one of eleven languages and optionally add up to two short memories. You can edit the excerpts before copying.
+3. Review the exact request. **Copy request → Open Cowork**. Paste it into a new chat and send. If Cowork offers the skill, select **Use → Continue**. Return to the same tab and paste the JSON reply into **Cowork reply → Preview letter**. The sample button works with the linked response above even without a Cowork account.
+4. Review the AI’s wording. A personal letter can replace the single saved copy on this browser. A pin replaces the current challenge. An offline download is a separate, unencrypted HTML file.
+
+This is a user-operated Cowork skill integration. The browser never calls an undocumented Cowork endpoint or connects to your workspace. The [exporter](lib/sunday.mjs) includes only date, step and flower totals, language and selected words. Only use excerpts you may share. The clipboard and Cowork chat can retain copies. The app validates the date, schema and size of returned text, renders it as text and supplies the totals itself. No automatic sending, background sync or impersonation of a relative.
 
 ## Hear the same walk in two languages
 
@@ -30,7 +47,7 @@ The English versions of [The river path](public/amma0-en.wav), [Jasmine in my ha
 
 ## From a letter to a walk
 
-Try the three cards below the story milestones on **Today**. These are live in the app. The short film below covers the original family relay.
+Try the three cards below the story milestones on **Today**. These are live in the app. The film shows all three in the same family story.
 
 1. **Talk to Mira** from a quiet place. Try “I found jasmine near my office today.” Mira is an AI conversation partner who asks a follow-up. Pausing after “Amma” can trigger an early reply, so try speaking in one sentence. End the chat, then choose **Record in my own voice** to make a separate note. This is a one-minute browser conversation. No phone number is involved. Live audio goes to Sarvam, which may retain audio and transcripts. Keep private details out of the rehearsal.
 2. **Read a letter → Try Amma’s sample letter → Read page**. Look for the bicycle bell by the tea stall. Review and correct the words, then read them aloud or make a challenge. With your own page, crop out addresses first. Only **Read page** uploads the resized JPEG to Sarvam. The sample uses a handwriting font. Check real handwriting carefully.
@@ -40,14 +57,17 @@ Try the three cards below the story milestones on **Today**. These are live in t
 | --- | --- | --- |
 | ![Mira in a browser voice session](docs/mira.jpg) | ![Fictional family letter ready to read](docs/letter.jpg) | ![AI-generated observation prompt and reflection question](docs/challenge.jpg) |
 
-## Watch the relay
+## Watch the family’s week
 
 | Time | What to look for |
 | --- | --- |
-| [0:08](https://walk-with-amma.vercel.app/demo.mp4#t=8) | Bulbul reads the walking guide in Hindi. The two walkers each take 500 simulated steps to unlock the note. |
-| [0:20](https://walk-with-amma.vercel.app/demo.mp4#t=20) | Saaras transcribes a spoken English question. Prism checks the answer. Listen for 0.48–5.14 seconds of the Tamil source. |
-| [0:29](https://walk-with-amma.vercel.app/demo.mp4#t=29) | Without another tap, Sarvam 105B uses the previous question to understand “And what did she pick on the way?” The app plays 6.47–8.71 seconds of [the same recording](public/amma0.wav). |
-| [0:37](https://walk-with-amma.vercel.app/demo.mp4#t=37) | The daughter prepares her next note. Dictate creates an editable diary entry. She reviews Mayura’s Tamil translation before saving. |
+| [0:08](https://walk-with-amma.vercel.app/demo.mp4?v=11#t=8) | Bulbul reads the walking guide in Hindi. The two walkers each take 500 simulated steps to unlock the note. |
+| [0:20](https://walk-with-amma.vercel.app/demo.mp4?v=11#t=20) | Saaras transcribes a spoken English question. Prism checks the answer. Listen for 0.48–5.14 seconds of the Tamil source. |
+| [0:29](https://walk-with-amma.vercel.app/demo.mp4?v=11#t=29) | Without another tap, Sarvam 105B uses the previous question to understand “And what did she pick on the way?” The app plays 6.47–8.71 seconds of [the same recording](public/amma0.wav). |
+| [0:36](https://walk-with-amma.vercel.app/demo.mp4?v=11#t=36) | Content Studio plays the jasmine line in English. Voice Agents lets the daughter rehearse with Mira. |
+| [0:50](https://walk-with-amma.vercel.app/demo.mp4?v=11#t=50) | Dictate creates an editable diary entry. She reviews Mayura’s Tamil translation before saving. |
+| [1:01](https://walk-with-amma.vercel.app/demo.mp4?v=11#t=61) | Document AI reads a page. Token Factory turns the selected words into a sensory walking game. |
+| [1:12](https://walk-with-amma.vercel.app/demo.mp4?v=11#t=72) | Cowork turns the selected memories into a letter. Pin the challenge to bring a question on the next walk. |
 
 [English captions](public/demo.vtt). The film uses edited screen captures of the live app, the built-in solo relay and prerecorded English microphone input. We shortened the waits. Sound generated the fictional family voices and instrumental score. Bulbul speaks the Hindi guide. Both answers come from the original demo file. In the reply, the automatic translation and suggested question treated jasmine as a name. We corrected those fields in the app before saving.
 
@@ -69,7 +89,7 @@ Choose Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Pun
 | --- | --- | --- |
 | ![Walking instructions in Hindi](docs/guide-hi.jpg) | ![Dictate draft alongside the timed transcript](docs/diary-hi.jpg) | ![Prism-checked answer in the original Hindi audio](docs/answer-hi.jpg) |
 
-These screenshots use the synthetic Hindi guide as test input. The [video](https://walk-with-amma.vercel.app/demo.mp4) follows a mother and daughter in Madurai and Chennai.
+These screenshots use the synthetic Hindi guide as test input. The [video](https://walk-with-amma.vercel.app/demo.mp4?v=11) follows a mother and daughter in Madurai and Chennai.
 
 ## Walk with somebody
 
@@ -84,10 +104,11 @@ Use **Record** to add a voice note up to 25 seconds. Review the transcript, tran
 - The private diary field is excluded from exports. The matching recording and transcript are shared when you send a relay. A relay is a readable JSON file with one audio clip, the speaker label, title, text, word timings and a question. There is no live sync, encryption or verified fitness attestation. Import files only from trusted people. Someone who opens the raw file can access its contents. Deleting a story locally cannot revoke a copy.
 - Motion readings depend on phone placement and browser support. This prototype is a habit tracker. Simulated motion tests do not establish accuracy against a physical pedometer.
 
-## How the ten Sarvam products work
+## How the eleven Sarvam products work
 
 | Service | Role |
 | --- | --- |
+| Cowork | The [Sunday Letter skill](cowork/amma-sunday-letter/SKILL.md) returns a reflection, question and sensory prompt. [The app](app/sunday.tsx) renders a downloadable keepsake and starts a 500-step challenge. |
 | Saaras v4 | [Transcribes](app/api/transcribe/route.ts) recordings and spoken questions, with word times for excerpt playback. |
 | Mayura v1 | Translates Indian-language stories and candidate passages into English. English stories receive a Tamil translation. |
 | Sarvam 105B | [Suggests titles and questions](app/api/story/route.ts), resolves follow-ups and selects a candidate sentence from multiple choices. |
@@ -107,7 +128,7 @@ The three sample WAVs use a fictional Tamil voice created with Sound. Their word
 
 ## Verification
 
-Run `npm test` for 46 automated checks. The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
+Run `npm test` for 51 automated checks. The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
 
 For a live check, use the fictional [Tamil story](public/amma0.wav) under Record, save it with Tamil as the source and create a Hindi listening track. Reopen the story, play both tracks separately, then remove the translation. Confirm the Tamil recording is still playable. Live jobs consume credits. The app limits new dubbing attempts to three per IP per ten minutes on each warm server instance. This is a best-effort limit.
 
