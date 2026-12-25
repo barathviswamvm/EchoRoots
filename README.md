@@ -19,7 +19,7 @@ The first story takes you through a temple street at 100 steps, past a river at 
 <img src="docs/garden.jpg" width="23%" alt="Garden after 32 active days of simulated sensor data">
 </p>
 
-**Try your own memory.** Record a short story with permission. Save it and select it in the walk. [Local text matching](lib/journey.mjs) chooses three scenes. **Personalize with Sarvam** asks for permission to use the selected story’s text. With permission, [Sarvam 105B](app/api/journey/route.ts) selects three distinct landmarks from nine illustrated motifs and writes short prompts. Invalid results leave the local version in place. All walks use the same daily steps. A received recording must unlock before it becomes available here.
+**Try your own memory.** Record a short story with permission. Save it and select it in the walk. [Local text matching](lib/journey.mjs) chooses three scenes. **Personalize with Sarvam** asks for permission to use the selected story’s text. With permission, [Sarvam 105B](app/api/journey/route.ts) selects three distinct landmarks from nine illustrated motifs and writes short prompts. Repeated stops are replaced locally. Narrative claims fall back to built-in prompts. Invalid results leave the local version in place. All walks use the same daily steps. A received recording must unlock before it becomes available here.
 
 ## What keeps the family walking
 
@@ -200,7 +200,7 @@ The three sample WAVs use a fictional Tamil voice created with Sound. Their word
 
 ## Verification
 
-Run `npm test` for 90 automated checks. They include [pair approval, delivery and expiry](tests/pair.test.mjs), [weekly activity](tests/fitness.test.mjs), [tour playback](tests/tour.test.mjs) and [reel composition](tests/reel.test.mjs). The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
+Run `npm test` for 91 automated checks. They include [pair approval, delivery and expiry](tests/pair.test.mjs), [weekly activity](tests/fitness.test.mjs), [tour playback](tests/tour.test.mjs) and [reel composition](tests/reel.test.mjs). The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
 
 For a live check, use the fictional [Tamil story](public/amma0.wav) under Record, save it with Tamil as the source and create a Hindi listening track. Reopen the story, play both tracks separately, then remove the translation. Confirm the Tamil recording is still playable. Live jobs consume credits. The app limits new dubbing attempts to three per IP per ten minutes on each warm server instance. This is a best-effort limit.
 

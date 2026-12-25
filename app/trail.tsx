@@ -480,7 +480,9 @@ export default function Trail({
               {demo
                 ? "Demo walk · Steps and sample unlocks disappear when you exit."
                 : w.active
-                  ? "Counting motion on this phone. Keep this page visible and the screen on. Tracking pauses in the background."
+                  ? w.autoPaused
+                    ? "Resting · Moving time resumes when your steps return. Keep this page visible."
+                    : "Counting motion on this phone. Keep this page visible and the screen on. Tracking pauses in the background."
                   : w.notice}
             </div>
           )}

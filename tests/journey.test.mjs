@@ -86,3 +86,19 @@ test("generated prompts must use distinct known motifs and bounded plain text", 
       false,
     );
 });
+
+import { curateScenes } from "../lib/journey.mjs";
+test("Storyboard repairs repeated stops and drops invented narration", () => {
+  const a = curateScenes(
+    [
+      { motif: "river", cue: "We went every day." },
+      { motif: "river", cue: "I loved it." },
+      { motif: "tea", cue: "What scent do you remember?" },
+    ],
+    "Tea by the river",
+  );
+  assert.equal(checkStoryboard(a), true);
+  assert(!JSON.stringify(a).includes("every day"));
+  assert.equal(a[2].cue, "What scent do you remember?");
+  assert.equal(curateScenes([{ motif: "bogus" }, null, null], ""), null);
+});
