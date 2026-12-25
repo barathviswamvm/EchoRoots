@@ -2,6 +2,8 @@
 
 **EchoRoots · Sarvam Year-End Hackathon 2026 · Hit the Gym**
 
+[Try Walk with Amma](https://walk-with-amma.vercel.app) · [Watch the 42-second demo](https://walk-with-amma.vercel.app/demo.mp4) · [Open the Day 1 blueprint](docs/blueprint.png)
+
 Two relatives can walk together even if they live in different cities and keep different hours. One walks 500 steps and sends a voice story. The other walks 500 to hear it and can send a reply on the next walk.
 
 ![Walk with Amma, showing the daily step goal and three Tamil story milestones](docs/walk.jpg)
@@ -11,6 +13,18 @@ Two relatives can walk together even if they live in different cities and keep d
 1. Open **Relay** and take both halves of the solo demo. You’ll hear a Tamil story about a walk to the river. The narrator is fictional and AI-generated.
 2. Choose **Ask about the river path**, then **Start conversation**. Ask “Where did she walk as a child?” After the recording plays, ask “What did she pick on the way?” Listen for the two different passages. Say “stop” to release the microphone. Typed questions also work.
 3. Go to **Today**. In the demo, tap **+500 steps** for the next voice note. **Exit demo** returns to your actual step count. Simulated steps never advance your history, jasmine chain or a received family walk.
+
+## Walking guide in ten Indian languages
+
+On **Today**, open the language picker in the top right of the landscape. Try **हिन्दी**, then the demo. Your walking controls, milestones, three story captions and seven daily questions follow your choice. The recorded Tamil stays the same. Use the daily question to start a recording with its language preselected.
+
+| Walking guide | Supported features |
+| --- | --- |
+| Tamil, Hindi, Telugu, Kannada, Malayalam | Step guidance, captions, family prompts and manual recording |
+| Marathi, Bengali, Gujarati, Punjabi, Odia | Step guidance, captions, family prompts and manual recording |
+| English | Default guide, voice and typed questions |
+
+These are local translations in [guides.ts](lib/guides.ts). Speech recognition in the recording flow is enabled for Tamil, mixed Tamil and English, and English. The language picker changes the walking experience. Navigation and the voice search interface stay in English.
 
 ## Walk with somebody
 
@@ -49,6 +63,6 @@ npm run build
 npm start
 ```
 
-Use [localhost](http://localhost:3000) for desktop tests and HTTPS for mobile motion and microphone access. The project owner’s preview uses the existing EchoRoots API server for its three processing routes when the server-only preview flag is enabled. No production credential is present in this branch. The API has best-effort per-instance limits. Use shared quotas before a larger rollout.
+Use [localhost](http://localhost:3000) for desktop tests and HTTPS for mobile motion and microphone access. The hosted walking app sends its three processing requests through the existing EchoRoots API. Independent deployments should provide their own Sarvam key. No production credential is present in this branch. The API has best-effort per-instance limits. Use shared quotas before a larger rollout.
 
-The original family journal remains on the [main branch](https://github.com/barathviswamvm/EchoRoots/tree/main). This branch is the walking prototype.
+The [original EchoRoots journal](https://echoroots-eight.vercel.app) remains available separately. Its source is preserved on [main](https://github.com/barathviswamvm/EchoRoots/tree/main). The default branch for this hackathon project is walk-with-amma.

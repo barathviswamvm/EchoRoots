@@ -39,6 +39,11 @@ const languages = [
   ["te-IN", "Telugu · manual"],
   ["kn-IN", "Kannada · manual"],
   ["ml-IN", "Malayalam · manual"],
+  ["bn-IN", "Bengali · manual"],
+  ["pa-IN", "Punjabi · manual"],
+  ["or-IN", "Odia · manual"],
+  ["gu-IN", "Gujarati · manual"],
+  ["mr-IN", "Marathi · manual"],
   ["other", "Other · manual"],
 ];
 const lang = (val: string) => languages.find((x) => x[0] === val)?.[1];
@@ -231,12 +236,15 @@ export default function Journal({ live }: { live: boolean }) {
     modal.current?.scrollTo(0, 0);
     setCopied(false);
   }
-  function begin(parent?: Memory) {
+  const [promptText, setPromptText] = useState("");
+  function begin(parent?: Memory, guide?: string, topic = "") {
+    setPromptText(topic);
     setDraft({
       ...empty,
       replyTo: parent?.id,
       speaker: parent?.speaker || "",
-      locale: parent?.locale || "ta-IN",
+      locale:
+        parent?.locale || (guide && guide !== "en" ? guide + "-IN" : "ta-IN"),
     });
     setConsent(false);
     if (walk.demo) walk.toggleDemo();
@@ -443,7 +451,7 @@ export default function Journal({ live }: { live: boolean }) {
             ids={ids}
             ask={askStory}
             relay={() => navigate("relay")}
-            begin={() => begin()}
+            begin={(guide, topic) => begin(undefined, guide, topic)}
           />
         ) : tab === "relay" ? (
           <Relay
@@ -708,6 +716,7 @@ export default function Journal({ live }: { live: boolean }) {
                     {parent ? "Record a reply" : "New memory"}
                   </h2>
                   {parent && <p>{parent.question}</p>}
+                  {promptText && <p>{promptText}</p>}
                   <label>
                     Who’s speaking?
                     <input

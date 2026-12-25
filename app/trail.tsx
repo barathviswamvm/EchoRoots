@@ -23,6 +23,8 @@ import { interval, goal, streak, recentWeek, route } from "../lib/walk.mjs";
 import type useWalk from "./use-walk";
 import chapters from "../lib/amma.json";
 import { eligible } from "../lib/evidence.mjs";
+import { guides } from "../lib/guides";
+import { Languages } from "lucide-react";
 import { ready } from "./relay";
 const info = [
   [
@@ -55,15 +57,6 @@ export const questions = [
   "Where did she walk as a child?",
   "What did she do with the jasmine?",
   "What did they drink?",
-];
-const prompts = [
-  "Who walked you to school?",
-  "What could you smell on the way home?",
-  "Who shared an umbrella with you?",
-  "Where did you stop for a snack?",
-  "Which road changed the most?",
-  "What did you carry home from the market?",
-  "Where should we walk together next?",
 ];
 const num = (x: number) => x.toLocaleString("en-IN");
 type Walk = ReturnType<typeof useWalk>;
@@ -101,8 +94,17 @@ export default function Trail({
   ids: string[];
   ask: (m: Memory) => void;
   relay: () => void;
-  begin: () => void;
+  begin: (lang: string, prompt: string) => void;
 }) {
+  const [language, setLanguage] = useState("en");
+  useEffect(() => {
+    try {
+      const locale = localStorage.getItem("amma:guide");
+      if (locale && Object.hasOwn(guides, locale)) setLanguage(locale);
+    } catch {}
+  }, []);
+  const guide = guides[language],
+    prompts = guide.prompts;
   const [pick, select] = useState<number | null>(null);
   const { day, today, days, demo } = w;
   const { steps, unlocked } = day;
@@ -168,6 +170,28 @@ export default function Trail({
   return (
     <>
       <section className="land">
+        <label className="guidePicker">
+          <Languages size={17} />
+          <span lang={language}>{guide.native}</span>
+          <span aria-hidden>⌄</span>
+          <select
+            aria-label="Walking guide and story captions"
+            value={language}
+            onChange={(e) => {
+              setLanguage(e.target.value);
+              try {
+                localStorage.setItem("amma:guide", e.target.value);
+              } catch {}
+            }}
+          >
+            {Object.entries(guides).map(([code, g]) => (
+              <option key={code} value={code}>
+                {g.native}
+                {code !== "en" ? " · " + g.name : ""}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="landcopy">
           <div className="kicker">
             <Sun />
@@ -180,10 +204,13 @@ export default function Trail({
                 }) || "Today’s walk"}
           </div>
           <h1>Walk with Amma</h1>
-          <p>Every 500 steps unlock a family story.</p>
+          <p lang={language}>{guide.intro}</p>
           <div className="numbers">
             <Footprints />
-            <b>{num(steps)}</b> <span>/ {num(goal)} steps</span>
+            <b>{num(steps)}</b>{" "}
+            <span lang={language}>
+              / {num(goal)} {guide.steps}
+            </span>
           </div>
           <div
             className="meter"
@@ -205,24 +232,25 @@ export default function Trail({
               </span>
             ))}
           </div>
-          <div className="remaining">
+          <div className="remaining" lang={language}>
             {done
-              ? demo
-                ? "Daily goal reached!"
-                : "Goal reached · " + gap + " to the next story"
+              ? guide.goal
               : gap +
-                " steps to your " +
-                (unlocked.length ? "next" : "first") +
-                " story"}
+                " " +
+                (language === "en" && !unlocked.length
+                  ? "steps to your first story"
+                  : guide.more)}
           </div>
-          <div className="walkbuttons">
+          <div className="walkbuttons" lang={language}>
             {demo ? (
               <>
                 <button className="primary" onClick={w.simulate}>
                   <Footprints />
-                  {done ? "Replay demo" : "+500 steps"}
+                  {done ? "Replay demo" : "+500 " + guide.steps}
                 </button>
-                <button onClick={w.toggleDemo}>Exit demo</button>
+                <button onClick={w.toggleDemo} lang={language}>
+                  {guide.exit}
+                </button>
               </>
             ) : (
               <>
@@ -235,15 +263,15 @@ export default function Trail({
                   {w.loading
                     ? "Connecting…"
                     : w.active
-                      ? "Pause walk"
+                      ? guide.pause
                       : steps
-                        ? "Resume walk"
-                        : "Start walking"}
+                        ? guide.resume
+                        : guide.start}
                 </button>
                 {!w.active && (
                   <button onClick={w.toggleDemo}>
                     <Play size={16} fill="currentColor" />
-                    Try demo
+                    {guide.demo}
                   </button>
                 )}
               </>
@@ -285,7 +313,7 @@ export default function Trail({
       )}
       <section className="today">
         <div className="trailhead" aria-live="polite">
-          <h2>Today’s stories</h2>
+          <h2 lang={language}>{guide.stories}</h2>
           <span>
             <Headphones />
             {unlocked.length} unlocked
@@ -295,6 +323,7 @@ export default function Trail({
           <div ref={storyBox}>
             <Listen
               story={chosen}
+              language={language}
               key={chosen.id + current}
               player={player}
               ask={ask}
@@ -410,11 +439,15 @@ export default function Trail({
           <div className="kicker">
             Day {prompts.indexOf(prompt) + 1} of 7 · Ask your family
           </div>
-          <h2>{prompt}</h2>
+          <h2 lang={language}>{prompt}</h2>
         </div>
-        <button className="ink" onClick={begin}>
+        <button
+          lang={language}
+          className="ink"
+          onClick={() => begin(language, prompt)}
+        >
           <Mic />
-          Record a story
+          {guide.record}
         </button>
       </div>
       <details className="rules">
@@ -436,12 +469,14 @@ export default function Trail({
   );
 }
 function Listen({
+  language,
   player,
   story: m,
   ask,
 }: {
   player: React.RefObject<HTMLAudioElement | null>;
   story: Memory;
+  language: string;
   ask: (m: Memory) => void;
 }) {
   useEffect(() => {
@@ -483,6 +518,11 @@ function Listen({
             : " · Original recording"}
         </b>
         <p lang={m.locale.split("-")[0]}>{m.transcript}</p>
+        {m.id.startsWith("amma") && language !== "en" && (
+          <p className="nativeCaption" lang={language}>
+            {guides[language].captions[Number(m.id.slice(-1))]}
+          </p>
+        )}
         <p>{m.translated}</p>
       </div>
     </div>
