@@ -1044,3 +1044,91 @@ nav {
     font-size: 12px;
   }
 }
+.companions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.companions button {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 15px 17px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: #fffdf7;
+  gap: 13px;
+}
+.companions button:first-child {
+  background: #e6f1eb;
+}
+.companions button > svg:first-child {
+  color: var(--red);
+}
+.companions button > svg:last-child {
+  margin-left: auto;
+}
+.companions small,
+.idea .smallprint {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.companions button:hover {
+  border-color: var(--red);
+}
+.idea fieldset {
+  min-inline-size: 0;
+}
+.idea .speechline {
+  padding: 10px 14px;
+  background: #eef2e8;
+  border-radius: 13px;
+  font-size: 15px;
+}
+.letterPage {
+  display: block;
+  margin: 15px auto 0;
+  max-height: 210px;
+  max-width: 100%;
+  border-radius: 10px;
+}
+.pageOptions {
+  display: flex;
+  gap: 10px;
+}
+.pageOptions label {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 5px;
+}
+.dailyGame {
+  background: #f5ecd7;
+  padding: 22px 24px;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.dailyGame progress {
+  accent-color: var(--red);
+  width: 100%;
+  height: 9px;
+}
+.dailyGame .bar {
+  margin-bottom: 5px;
+}
+.dailyGame h2 {
+  margin-top: 12px;
+}
+@media (max-width: 540px) {
+  .companions {
+    gap: 5px;
+  }
+  .companions button {
+    padding: 11px 15px;
+  }
+  .idea {
+    padding: 20px;
+  }
+}

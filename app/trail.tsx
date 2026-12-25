@@ -26,6 +26,7 @@ import { eligible } from "../lib/evidence.mjs";
 import { guides } from "../lib/guides";
 import { Languages } from "lucide-react";
 import { useSpoken } from "./spoken";
+import Companion from "./companion";
 import { ready } from "./relay";
 const info = [
   [
@@ -84,6 +85,7 @@ export function useSamples() {
 }
 export default function Trail({
   walk: w,
+  voice,
   live,
   covered,
   library,
@@ -93,6 +95,7 @@ export default function Trail({
   begin,
 }: {
   walk: Walk;
+  voice: boolean;
   live: boolean;
   covered: boolean;
   library: Memory[];
@@ -313,6 +316,24 @@ export default function Trail({
         </div>
       </section>
       {live && controls(prompts.indexOf(prompt))}
+      {live && (
+        <Companion
+          voice={voice}
+          language={language}
+          total={w.total}
+          days={week.filter((key) => days[key]?.steps >= interval).length}
+          stories={library.filter(
+            (m) =>
+              ready(m, w.total) &&
+              (!m.id.startsWith("amma") || unlocked.includes(m.id)),
+          )}
+          quiet={() => {
+            stop();
+            player.current?.pause();
+          }}
+          record={begin}
+        />
+      )}
       {(demo || w.notice || w.active || w.storageError) && (
         <div className="walkstatus" role="status">
           {w.storageError

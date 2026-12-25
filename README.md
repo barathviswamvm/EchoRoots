@@ -8,6 +8,18 @@ Two relatives can walk together even if they live in different cities and keep d
 
 ![Walk with Amma, showing the daily step goal and three Tamil story milestones](docs/walk.jpg)
 
+## From a letter to a walk
+
+Try the three new cards under **Today**. These are live in the app. The short film below covers the original family relay.
+
+1. **Talk to Mira** from a quiet place. Try “I found jasmine near my office today.” Mira is an AI conversation partner who asks a follow-up. Pausing after “Amma” can trigger an early reply, so try speaking in one sentence. End the chat, then choose **Record in my own voice** to make a separate note. This is a one-minute browser conversation. No phone number is involved. Live audio goes to Sarvam, which may retain audio and transcripts. Keep private details out of the rehearsal.
+2. **Read a letter → Try Amma’s sample letter → Read page**. Look for the bicycle bell by the tea stall. Review and correct the words, then read them aloud or make a challenge. With your own page, crop out addresses first. Only **Read page** uploads the resized JPEG to Sarvam. The sample uses a handwriting font. Check real handwriting carefully.
+3. **Make a challenge** from a letter, an unlocked story or the jasmine example. The app sends the reviewed excerpt, guide language and number of active days this week to Sarvam. **Pin to Today** saves the prompt on this device. Walk 500 new steps to open **Record a reflection**. The demo counter cannot unlock it.
+
+| Voice rehearsal | Sample page | Walking challenge |
+| --- | --- | --- |
+| ![Mira in a browser voice session](docs/mira.jpg) | ![Fictional family letter ready to read](docs/letter.jpg) | ![AI-generated observation prompt and reflection question](docs/challenge.jpg) |
+
 ## Watch the relay
 
 | Time | What to look for |
@@ -52,7 +64,7 @@ Use **Record** to add a voice note up to 25 seconds. Review the transcript, tran
 - The private diary field is excluded from exports. The matching recording and transcript are shared when you send a relay. A relay is a readable JSON file with one audio clip, the speaker label, title, text, word timings and a question. There is no live sync, encryption or verified fitness attestation. Import files only from trusted people. Someone who opens the raw file can access its contents. Deleting a story locally cannot revoke a copy.
 - Motion readings depend on phone placement and browser support. This prototype is a habit tracker. Simulated motion tests do not establish accuracy against a physical pedometer.
 
-## How the voice features work
+## How the nine Sarvam products work
 
 | Service | Role |
 | --- | --- |
@@ -62,6 +74,9 @@ Use **Record** to add a voice note up to 25 seconds. Review the transcript, tran
 | Bulbul v4 Flash | [Speaks preset cues and questions](app/api/guide/route.ts) using a voice selected for the guide language. |
 | Sarvam Prism | [Checks each candidate](lib/sarvam.mjs) with the Decisions API before playback. A single sentence goes straight to verification with its translation. |
 | Dictate | [Cleans a short voice note](app/api/dictate/route.ts) for a private, editable diary while Saaras separately preserves word timing. |
+| Voice Agents | [Mira](app/mira.tsx) connects through a [server-side session route](app/api/mira/%5B...path%5D/route.ts). [Session cleanup](lib/session.mjs) releases the mic and connection on exit. |
+| Document AI | [Reads a page](app/api/letter/route.ts) in printed, handwritten or mixed mode and returns up to 1,200 characters for review. |
+| Token Factory | [Generates a prompt](app/api/challenge/route.ts) with Gemma 4. The [server validates the output](lib/inspiration.mjs) and the [browser tracks the walk](app/companion.tsx). |
 
 The browser cuts the excerpt from [original PCM samples](lib/evidence.mjs). No family member’s voice is cloned. The mic mutes during conversational playback. Search sends the question, selected speaker labels, word sequences and up to four recent answered turns for inference. Spoken questions also go to transcription. Diary mode sends the audio to Dictate and Saaras. Other languages can be recorded and manually captioned.
 
@@ -81,6 +96,6 @@ npm run build
 npm start
 ```
 
-Use [localhost](http://localhost:3000) for desktop tests and HTTPS for mobile motion and microphone access. The hosted walking app uses its own production-only server secret and sends requests directly to Sarvam from its server. Independent deployments should provide their own Sarvam key. No production credential is present in this branch. The API has best-effort per-instance limits. Use shared quotas before a larger rollout.
+Use [localhost](http://localhost:3000) for desktop tests and HTTPS for mobile motion and microphone access. For Mira, create a separate Indus Voice Agents web agent, enable English, Tamil and Hindi, and publish a version. Ask the agent to help rehearse a family voice note by asking one short follow-up about a sensory detail. Configure your own public embed IDs and version in [lib/mira.mjs](lib/mira.mjs) and set `SARVAM_VOICE_KEY` on the server. The browser gets a signed session URL. The [build loader](build-tools/voice-privacy.cjs) removes SDK diagnostics that print that URL. The hosted app uses separate production-only secrets. No production credential is present in this branch. The API has best-effort per-instance limits. Use shared quotas before a larger rollout.
 
 The [original EchoRoots journal](https://echoroots-eight.vercel.app) remains available separately. Its source is preserved on [main](https://github.com/barathviswamvm/EchoRoots/tree/main). The default branch for this hackathon project is walk-with-amma.

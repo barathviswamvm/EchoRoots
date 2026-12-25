@@ -1,5 +1,15 @@
+import { fileURLToPath } from "node:url";
 export default {
   poweredByHeader: false,
+  webpack(config) {
+    config.module.rules.push({
+      test: /voice-agents-sdk[\\/].*socket-manager\.js$/,
+      use: fileURLToPath(
+        new URL("./build-tools/voice-privacy.cjs", import.meta.url),
+      ),
+    });
+    return config;
+  },
   async headers() {
     return [
       {

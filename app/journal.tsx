@@ -144,7 +144,13 @@ async function request(route: string, body: Blob | string) {
   if (!r.ok) throw Error(data.error || "Please try again.");
   return data;
 }
-export default function Journal({ live }: { live: boolean }) {
+export default function Journal({
+  live,
+  voice,
+}: {
+  live: boolean;
+  voice: boolean;
+}) {
   const [memories, setMemories] = useState<Memory[]>([]),
     [tab, setTab] = useState("walk"),
     [view, setView] = useState<View | null>(null);
@@ -542,6 +548,7 @@ export default function Journal({ live }: { live: boolean }) {
         )}
         {tab === "walk" ? (
           <Trail
+            voice={voice}
             walk={walk}
             live={live}
             covered={!!view}
