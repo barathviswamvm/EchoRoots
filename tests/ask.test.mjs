@@ -128,7 +128,7 @@ test("reject unexpected audio, oversized archives and empty questions before an 
   }
 });
 
-test("a follow-up uses only previous questions and original sentences in both decisions", async (t) => {
+test("resolve follow-ups against previous passages before independent retrieval and verification", async (t) => {
   process.env.SARVAM_API_KEY = "mock";
   const history = [{ question: request.question, source: 0, first: 0 }];
   const question = "How did that help them?";
@@ -140,14 +140,20 @@ test("a follow-up uses only previous questions and original sentences in both de
       return Response.json({ translated_text: "They could escape." });
     }
     const data = JSON.parse(body.messages[1].content);
-    assert.equal(data.question, question);
-    assert.deepEqual(data.previous, [
-      {
-        question: request.question,
-        speaker: "Reader",
-        quote: request.sources[0].words.slice(0, 5).join(" "),
-      },
-    ]);
+    const resolved = "How does flying help insects?";
+    if (data.followUp) {
+      assert.equal(data.followUp, question);
+      assert.deepEqual(data.previous, [
+        {
+          question: request.question,
+          speaker: "Reader",
+          quote: request.sources[0].words.slice(0, 5).join(" "),
+        },
+      ]);
+      return Response.json({ choices: [{ message: { content: resolved } }] });
+    }
+    assert.equal(data.question, resolved);
+    assert.equal(data.previous, undefined);
     checks++;
     return Response.json({
       choices: [{ message: { content: data.sentences ? "2" : "YES" } }],
@@ -155,6 +161,7 @@ test("a follow-up uses only previous questions and original sentences in both de
   });
   const result = await ask({ ...request, question, history });
   assert.equal(checks, 2);
+  assert.equal(result.resolved, "How does flying help insects?");
   assert.deepEqual(result.match, {
     source: 0,
     first: 5,

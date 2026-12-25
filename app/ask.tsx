@@ -40,6 +40,7 @@ type Source = Pick<
   "title" | "speaker" | "words" | "clip" | "transcript"
 >;
 type Passage = Awaited<ReturnType<typeof excerpt>> & {
+  resolved?: string;
   autoplay?: AudioContext;
   source: Source;
   translation: string;
@@ -184,6 +185,9 @@ function Answer({
       <div className="kicker">
         <AudioLines /> Original Tamil · {seconds(start)} – {seconds(end)}
       </div>
+      {passage.resolved && (
+        <p className="resolved">In context · {passage.resolved}</p>
+      )}
       <h2>{source.title}</h2>
       <small>{source.speaker}</small>
       <div className="soundstrip">
@@ -403,7 +407,7 @@ export default function Ask({ memories, live, begin, covered }: Props) {
         })),
       }),
     });
-    const { match, error, unverified } = await res.json();
+    const { match, error, unverified, resolved } = await res.json();
     signal.throwIfAborted();
     if (!res.ok) throw Error(error || "Search unavailable. Try again.");
     if (unverified)
@@ -420,6 +424,7 @@ export default function Ask({ memories, live, begin, covered }: Props) {
     signal.throwIfAborted();
     const passage: Passage = {
       ...slice,
+      resolved,
       source: { ...source, clip },
       first: match.first,
       last: match.last,
