@@ -6,11 +6,31 @@
 
 Two relatives can walk together even if they live in different cities and keep different hours. One walks 500 steps and sends a voice story. The other walks 500 to hear it and can send a reply on the next walk.
 
-![Walk with Amma, showing the daily step goal and three Tamil story milestones](docs/walk.jpg)
+## Hear the same walk in two languages
+
+Open the [solo relay](https://walk-with-amma.vercel.app/#relay) and take both halves of the walk. No login, motion permission or microphone is required for this preview.
+
+1. Tap **Walk Amma’s 500 steps**, then **Walk my 500 steps**. These steps are simulated. The Tamil story starts first.
+2. Tap **Play both**. Listen for *mallippū* in Tamil, then jasmine in the English dub. Tap the second sentence to replay it in either language. The waveform is measured from that track.
+3. Choose **Ask about the river path**. Ask where Amma walked as a child, then “What did she pick on the way?” The answer comes from seconds 6.47–8.71 of the original Tamil file, even if you were listening in English.
+
+![Walk with Amma, showing the daily step goal and the family relay](docs/today.jpg)
+
+| Tamil and English together | Dubbing permission | A personal story in Hindi |
+| --- | --- | --- |
+| ![Switch tracks or replay one sentence](docs/duet.jpg) | ![Choose another language and confirm permission](docs/permission.jpg) | ![The original and a separate Hindi dub of the fictional sample](docs/dubbed.jpg) |
+
+### Make your own listening track
+
+Save a single-language voice story of 1–25 seconds. Open it in **Stories → Hear in another language**. Choose one of the ten other supported languages and confirm the speaker's permission. This sends the recording and language settings to [Sarvam Content Studio](https://docs.sarvam.ai/creative/api/dubbing/overview). Sarvam may retain audio. Dubbing uses the Ishita preset with voice cloning explicitly disabled. Translations can contain errors.
+
+While it processes, you can close the story and reopen it in the same tab to resume checking. Reloading before completion loses the session ticket. A completed track stays in IndexedDB until replaced or removed. The original alone is used for word timing, answers and relay audio. Mixed and manual-only languages are excluded.
+
+The English versions of [The river path](public/amma0-en.wav), [Jasmine in my hair](public/amma1-en.wav) and [Tea in the rain](public/amma2-en.wav) were generated through this API in advance. They play without a new job or credit charge. Story captions are reviewed translations of the source, so the dub may phrase them differently. To regenerate the peaks and mono WAVs from new stereo exports, run `node build-tools/sample-tracks.mjs /path/to/exports` with files named `amma0-en.wav` through `amma2-en.wav`.
 
 ## From a letter to a walk
 
-Try the three new cards under **Today**. These are live in the app. The short film below covers the original family relay.
+Try the three cards below the story milestones on **Today**. These are live in the app. The short film below covers the original family relay.
 
 1. **Talk to Mira** from a quiet place. Try “I found jasmine near my office today.” Mira is an AI conversation partner who asks a follow-up. Pausing after “Amma” can trigger an early reply, so try speaking in one sentence. End the chat, then choose **Record in my own voice** to make a separate note. This is a one-minute browser conversation. No phone number is involved. Live audio goes to Sarvam, which may retain audio and transcripts. Keep private details out of the rehearsal.
 2. **Read a letter → Try Amma’s sample letter → Read page**. Look for the bicycle bell by the tea stall. Review and correct the words, then read them aloud or make a challenge. With your own page, crop out addresses first. Only **Read page** uploads the resized JPEG to Sarvam. The sample uses a handwriting font. Check real handwriting carefully.
@@ -64,7 +84,7 @@ Use **Record** to add a voice note up to 25 seconds. Review the transcript, tran
 - The private diary field is excluded from exports. The matching recording and transcript are shared when you send a relay. A relay is a readable JSON file with one audio clip, the speaker label, title, text, word timings and a question. There is no live sync, encryption or verified fitness attestation. Import files only from trusted people. Someone who opens the raw file can access its contents. Deleting a story locally cannot revoke a copy.
 - Motion readings depend on phone placement and browser support. This prototype is a habit tracker. Simulated motion tests do not establish accuracy against a physical pedometer.
 
-## How the nine Sarvam products work
+## How the ten Sarvam products work
 
 | Service | Role |
 | --- | --- |
@@ -74,6 +94,7 @@ Use **Record** to add a voice note up to 25 seconds. Review the transcript, tran
 | Bulbul v4 Flash | [Speaks preset cues and questions](app/api/guide/route.ts) using a voice selected for the guide language. |
 | Sarvam Prism | [Checks each candidate](lib/sarvam.mjs) with the Decisions API before playback. A single sentence goes straight to verification with its translation. |
 | Dictate | [Cleans a short voice note](app/api/dictate/route.ts) for a private, editable diary while Saaras separately preserves word timing. |
+| Content Studio | [Opt-in player](app/translation.tsx) → [server job endpoint](app/api/dub/route.ts) → [create, upload, start, poll and downmix](lib/studio.mjs). The [bilingual player](app/duet.tsx) also supports immediate playback on all three demo stories. |
 | Voice Agents | [Mira](app/mira.tsx) connects through a [server-side session route](app/api/mira/%5B...path%5D/route.ts). [Session cleanup](lib/session.mjs) releases the mic and connection on exit. |
 | Document AI | [Reads a page](app/api/letter/route.ts) in printed, handwritten or mixed mode and returns up to 1,200 characters for review. |
 | Token Factory | [Generates a prompt](app/api/challenge/route.ts) with Gemma 4. The [server validates the output](lib/inspiration.mjs) and the [browser tracks the walk](app/companion.tsx). |
@@ -83,6 +104,12 @@ The browser cuts the excerpt from [original PCM samples](lib/evidence.mjs). No f
 Prism must return a valid yes probability of at least 0.65. This is a conservative product setting, not an accuracy guarantee. Translation, word boundaries and relevance can be imperfect. Use full playback to check a passage. A rejected answer plays no excerpt. If verification fails, the app reports the error. For exact matches of a bundled demo script, the authored captions accompany the source words during search.
 
 The three sample WAVs use a fictional Tamil voice created with Sound. Their word timings come from Saaras. The English sample captions are authored from the script. [Illustration and prompt](docs/walk-art.md). A separate [test fixture](public/flight.wav) comes from [Google FLEURS](https://huggingface.co/datasets/google/fleurs), Tamil India dev recording 10232827384701487425, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), converted to mono 16 kHz PCM16.
+
+## Verification
+
+Run `npm test` for 46 automated checks. The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
+
+For a live check, use the fictional [Tamil story](public/amma0.wav) under Record, save it with Tamil as the source and create a Hindi listening track. Reopen the story, play both tracks separately, then remove the translation. Confirm the Tamil recording is still playable. Live jobs consume credits. The app limits new dubbing attempts to three per IP per ten minutes on each warm server instance. This is a best-effort limit.
 
 ## Run locally
 

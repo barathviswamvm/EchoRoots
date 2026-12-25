@@ -10,6 +10,7 @@ export type Memory = {
   clip?: Blob;
   words: { text: string; start: number; end: number }[];
   diary?: string;
+  dub?: { audio: Blob; lang: string };
   replyTo?: string;
   relayStart?: number;
 };
@@ -40,3 +41,20 @@ export const list = () =>
   );
 export const save = (memory: Memory) => archive((s) => s.put(memory));
 export const remove = (id: string) => archive((s) => s.delete(id));
+// An async export must never re-create a story deleted while it was processing.
+export function updateDub(id: string, dub: Memory["dub"]) {
+  return archive((s) => {
+    const read = s.get(id);
+    read.onsuccess = () => {
+      if (!read.result) {
+        s.transaction.abort();
+        return;
+      }
+      const story = read.result as Memory;
+      if (dub) story.dub = dub;
+      else delete story.dub;
+      s.put(story);
+    };
+    return read;
+  });
+}

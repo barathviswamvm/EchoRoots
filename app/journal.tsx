@@ -22,6 +22,7 @@ import {
   ShieldCheck,
   LoaderCircle,
 } from "lucide-react";
+import { Translation, forgetDub } from "./translation";
 import Ask from "./ask";
 
 import { wave } from "../lib/audio";
@@ -52,7 +53,8 @@ const empty: Memory = {
   locale: "ta-IN",
   words: [],
 };
-type View = "new" | "review" | "confirm" | "story" | "privacy" | "delete";
+type View =
+  "tour" | "new" | "review" | "confirm" | "story" | "privacy" | "delete";
 function Mark() {
   return (
     <svg
@@ -219,6 +221,16 @@ export default function Journal({
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
+  useEffect(() => {
+    function solo(e: Event) {
+      if (e.target instanceof HTMLAudioElement)
+        document.querySelectorAll<HTMLAudioElement>("audio").forEach((a) => {
+          if (a !== e.target && !a.paused) a.pause();
+        });
+    }
+    document.addEventListener("play", solo, true);
+    return () => document.removeEventListener("play", solo, true);
+  }, []);
   const refresh = async () => {
     try {
       setMemories(await list());
@@ -235,7 +247,9 @@ export default function Journal({
   }, []);
   useEffect(() => {
     if (view) {
-      document.querySelector<HTMLAudioElement>("main audio")?.pause();
+      document
+        .querySelectorAll<HTMLAudioElement>("main audio")
+        .forEach((a) => a.pause());
       modal.current?.showModal();
       modal.current?.scrollTo(0, 0);
     } else modal.current?.close();
@@ -560,6 +574,7 @@ export default function Journal({
           />
         ) : tab === "relay" ? (
           <Relay
+            tour={() => setView("tour")}
             sampleAsk={() => {
               if (!walk.demo) walk.toggleDemo();
               askStory(stock[0]);
@@ -642,6 +657,7 @@ export default function Journal({
                   <small>
                     {m.speaker} · {lang(m.locale)}
                     {m.relayStart !== undefined ? " · Relay" : ""}
+                    {m.dub ? " · " + lang(m.dub.lang) + " dub" : ""}
                   </small>
                 </button>
               ))}
@@ -652,13 +668,17 @@ export default function Journal({
           </section>
         )}
         <footer>
-          <span>Walk with Amma &nbsp; / &nbsp; EchoRoots</span>
+          <button onClick={() => setView("tour")}>
+            <Play size={16} />
+            Watch the 54s tour
+          </button>
           <button onClick={() => setView("privacy")}>
             <ShieldCheck /> Privacy &amp; storage
           </button>
         </footer>
       </main>
       <dialog
+        className={view === "tour" ? "film" : undefined}
         ref={modal}
         aria-labelledby="heading"
         onCancel={(e) => {
@@ -684,6 +704,65 @@ export default function Journal({
               <X />
             </button>
           </div>
+          {view === "tour" && (
+            <>
+              <h2 id="heading">A walk from Madurai to Chennai</h2>
+              <video
+                controls
+                playsInline
+                autoPlay
+                preload="metadata"
+                aria-label="Family relay walkthrough"
+                src="/demo.mp4"
+              >
+                <track
+                  kind="captions"
+                  src="/demo.vtt"
+                  label="English"
+                  srcLang="en"
+                  default
+                />
+              </video>
+              <div className="filmChapters">
+                {[
+                  "Two cities",
+                  "A Hindi guide",
+                  "Ask in English",
+                  "Follow up",
+                  "Send a reply",
+                ].map((text, i) => {
+                  const start = [0, 8, 20, 29, 37][i];
+                  return (
+                    <button
+                      key={i}
+                      onClick={() => {
+                        const video = modal.current?.querySelector("video");
+                        if (video) {
+                          video.currentTime = start;
+                          void video.play().catch(() => {});
+                        }
+                      }}
+                    >
+                      0:{String(start).padStart(2, "0")} · {text}
+                    </button>
+                  );
+                })}
+              </div>
+              <p>
+                Fictional voices and simulated steps. Try the relay to compare
+                the Tamil original with its new English dub.
+              </p>
+              <button
+                className="ink"
+                onClick={() => {
+                  close();
+                  navigate("relay");
+                }}
+              >
+                Open family relay <ArrowRight />
+              </button>
+            </>
+          )}
           {view === "privacy" && (
             <>
               <h2 id="heading">Your voice, your choice</h2>
@@ -712,9 +791,12 @@ export default function Journal({
                 store these on its server.
               </p>
               <p>
-                Only use material you have permission to share with Sarvam. We
-                never record calls. Amma is a fictional AI narrator. Family
-                recordings play in their original voice. Deleting a story
+                Only use material you have permission to share with Sarvam. Mira
+                chats are excluded from your journal. Sarvam may retain live
+                chat audio and transcripts. Amma is a fictional AI narrator.
+                Optional dubbing sends only the chosen recording and language
+                settings to Sarvam Content Studio. It uses a preset voice.
+                Dubbed audio stays out of relays and search. Deleting a story
                 removes its local copy only.
               </p>
             </>
@@ -735,6 +817,13 @@ export default function Journal({
                 </button>
               )}
               <Player key={selected.id} m={selected} />
+              {live && !isSample(selected) && (
+                <Translation
+                  key={"dub" + selected.id}
+                  story={selected}
+                  refresh={refresh}
+                />
+              )}
               {selected.diary && (
                 <div className="diaryBox">
                   <small>Walk diary · Only on this device</small>
@@ -813,6 +902,7 @@ export default function Journal({
                   onClick={() =>
                     run("Removing memory", async () => {
                       await remove(selected.id);
+                      forgetDub(selected.id);
                       await refresh();
                       setSelected(samples[0]);
                       setView(null);

@@ -1,4 +1,6 @@
 "use client";
+import Lines from "./lines";
+import Duet from "./duet";
 import { useState, useRef } from "react";
 import {
   Mic,
@@ -19,6 +21,7 @@ export const ready = (m: Memory, total: number) =>
 export default function Relay({
   memories,
   sampleAsk,
+  tour,
   total,
   today,
   refresh,
@@ -29,6 +32,7 @@ export default function Relay({
 }: {
   memories: Memory[];
   sampleAsk: () => void;
+  tour: () => void;
   total: number;
   today: number;
   refresh: () => Promise<void>;
@@ -104,8 +108,11 @@ export default function Relay({
   }
   return (
     <section className="relay">
-      <div className="kicker">
-        <HeartHandshake /> Family relay
+      <div className="tourRow">
+        <div className="kicker">
+          <HeartHandshake /> Family relay
+        </div>
+        <button onClick={tour}>▷ Watch 54s tour</button>
       </div>
       <h1>One walk, two cities</h1>
       <p>
@@ -257,6 +264,7 @@ export default function Relay({
 
 // Deliberately separate from either person's stored totals.
 function RelayPreview({ ask }: { ask: () => void }) {
+  const player = useRef<HTMLAudioElement>(null);
   const [stage, setStage] = useState(0);
   return (
     <div className="tryrelay">
@@ -288,7 +296,7 @@ function RelayPreview({ ask }: { ask: () => void }) {
         <>
           <p>
             {stage === 0
-              ? "Take both sides of a family walk on one device."
+              ? "Try both halves on one device. Hear the story in Tamil and English, then ask a question."
               : "Amma sent a voice note from her morning walk. Take your half to hear it."}
           </p>
           <button className="primary" onClick={() => setStage(stage + 1)}>
@@ -300,12 +308,18 @@ function RelayPreview({ ask }: { ask: () => void }) {
         <>
           <h2>1,000 steps together</h2>
           <p>The river path · Amma · Fictional AI narrator</p>
-          <audio
-            controls
-            autoPlay
-            src="/amma0.wav"
-            aria-label="Demo relay story"
-          />
+          <div className="relayPlayer">
+            <div>
+              <Duet
+                id="amma0"
+                title="Demo relay story"
+                player={player}
+                autoPlay
+              />
+              <small>Questions always play the Tamil source.</small>
+            </div>
+            <Lines player={player} id="amma0" />
+          </div>
           <button className="linkrow" onClick={ask}>
             Ask about the river path <ArrowRight />
           </button>

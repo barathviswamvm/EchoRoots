@@ -26,6 +26,8 @@ import { eligible } from "../lib/evidence.mjs";
 import { guides } from "../lib/guides";
 import { Languages } from "lucide-react";
 import { useSpoken } from "./spoken";
+import Lines from "./lines";
+import Duet from "./duet";
 import Companion from "./companion";
 import { ready } from "./relay";
 const info = [
@@ -198,6 +200,8 @@ export default function Trail({
   const activeDays = Object.values(days).filter(
     (d) => d.steps >= interval,
   ).length;
+  const weekSteps = week.reduce((sum, k) => sum + (days[k]?.steps || 0), 0);
+  const flowers = week.filter((k) => days[k]?.steps >= interval).length;
   const prompt =
     prompts[
       Math.max(0, activeDays - (days[today]?.steps >= interval ? 1 : 0)) % 7
@@ -316,23 +320,24 @@ export default function Trail({
         </div>
       </section>
       {live && controls(prompts.indexOf(prompt))}
-      {live && (
-        <Companion
-          voice={voice}
-          language={language}
-          total={w.total}
-          days={week.filter((key) => days[key]?.steps >= interval).length}
-          stories={library.filter(
-            (m) =>
-              ready(m, w.total) &&
-              (!m.id.startsWith("amma") || unlocked.includes(m.id)),
-          )}
-          quiet={() => {
-            stop();
-            player.current?.pause();
-          }}
-          record={begin}
-        />
+      {!demo && !w.active && !incoming && (
+        <button className="cityInvite" onClick={relay}>
+          <span className="routeSeal">
+            <HeartHandshake size={26} />
+          </span>
+          <span className="inviteCopy">
+            <strong>One walk, two cities</strong>
+            <span>Walk 500 steps each. Unlock a voice note together.</span>
+          </span>
+          <span className="cityPair" aria-hidden="true">
+            Madurai <i />
+            <Footprints size={16} />
+            <i /> Chennai
+          </span>
+          <span className="openRelay">
+            Try the relay <ArrowRight size={17} />
+          </span>
+        </button>
       )}
       {(demo || w.notice || w.active || w.storageError) && (
         <div className="walkstatus" role="status">
@@ -450,6 +455,25 @@ export default function Trail({
           </label>
         )}
       </section>
+      {live && (
+        <Companion
+          voice={voice}
+          language={language}
+          total={w.total}
+          days={flowers}
+          stories={library.filter(
+            (m) =>
+              ready(m, w.total) &&
+              (!m.id.startsWith("amma") || unlocked.includes(m.id)),
+          )}
+          quiet={() => {
+            stop();
+            player.current?.pause();
+          }}
+          record={begin}
+        />
+      )}
+
       <div className="lower">
         <div className="garland">
           <div className="trailhead">
@@ -458,7 +482,13 @@ export default function Trail({
               {run} day{run !== 1 ? "s" : ""} in a row
             </span>
           </div>
-          <p>Walk 500 steps to add a flower each day.</p>
+          <p>
+            {days[today]?.steps >= interval
+              ? "You earned today’s flower. Come back tomorrow."
+              : interval -
+                (days[today]?.steps || 0) +
+                " more steps for today’s flower."}
+          </p>
           <div className="week">
             {week.map((k) => (
               <div
@@ -478,16 +508,20 @@ export default function Trail({
             ))}
           </div>
         </div>
-        <button className="pass" onClick={relay}>
+        <div className="pass">
           <span className="kicker">
-            <HeartHandshake />
-            Family relay
+            <Footprints />
+            Last 7 days
           </span>
-          <strong>500 steps each, one shared story</strong>
+          <strong>{num(weekSteps)} steps</strong>
           <span>
-            Pass a walk <ArrowRight size={18} />
+            <Flower2 size={17} />
+            {flowers === 7
+              ? "A full week in bloom"
+              : flowers + " of 7 flowers earned"}
           </span>
-        </button>
+          {demo && <small>Demo steps are excluded.</small>}
+        </div>
       </div>
       <div className="prompt">
         <div>
@@ -516,8 +550,9 @@ export default function Trail({
         </p>
         <p>
           Demo mode simulates three milestones without motion access. The sample
-          narrator is fictional and AI-generated. Family clips always use the
-          original recording.
+          narrator is fictional and AI-generated. Answers always use the
+          original clip. For your own recordings, open Stories to make an
+          optional AI translation.
         </p>
       </details>
     </>
@@ -536,12 +571,8 @@ function Listen({
 }) {
   useEffect(() => {
     const a = player.current;
-    if (!a) return;
-    const src = m.id.startsWith("amma")
-      ? "/" + m.id + ".wav"
-      : m.clip
-        ? URL.createObjectURL(m.clip)
-        : "";
+    if (!a || m.id.startsWith("amma")) return;
+    const src = m.clip ? URL.createObjectURL(m.clip) : "";
     a.src = src;
     return () => {
       a.pause();
@@ -557,7 +588,16 @@ function Listen({
           Story unlocked
         </div>
         <h2>{m.title}</h2>
-        <audio controls preload="metadata" ref={player} aria-label={m.title} />
+        {m.id.startsWith("amma") ? (
+          <Duet id={m.id} title={m.title} player={player} />
+        ) : (
+          <audio
+            controls
+            preload="metadata"
+            ref={player}
+            aria-label={m.title}
+          />
+        )}
         {eligible(m) && (
           <button className="text" onClick={() => ask(m)}>
             <MessagesSquare size={19} /> Ask about this story{" "}
@@ -566,21 +606,24 @@ function Listen({
         )}
       </div>
       <div>
-        <b>
-          {m.speaker}
-          {m.id.startsWith("amma")
-            ? " · Fictional AI voice"
-            : " · Original recording"}
-        </b>
-        <p lang={m.locale === "mixed" ? "ta" : m.locale.split("-")[0]}>
-          {m.transcript}
-        </p>
-        {m.id.startsWith("amma") && language !== "en" && (
-          <p className="nativeCaption" lang={language}>
-            {guides[language].captions[Number(m.id.slice(-1))]}
-          </p>
+        {m.id.startsWith("amma") ? (
+          <>
+            <Lines id={m.id} player={player} />
+            {language !== "en" && language !== "ta" && (
+              <p className="nativeCaption" lang={language}>
+                {guides[language].captions[Number(m.id.slice(-1))]}
+              </p>
+            )}
+          </>
+        ) : (
+          <>
+            <b>{m.speaker} · Original recording</b>
+            <p lang={m.locale === "mixed" ? "ta" : m.locale.split("-")[0]}>
+              {m.transcript}
+            </p>
+            <p>{m.translated}</p>
+          </>
         )}
-        <p>{m.translated}</p>
       </div>
     </div>
   );
