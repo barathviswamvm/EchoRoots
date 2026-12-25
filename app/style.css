@@ -906,3 +906,52 @@ summary {
     width: auto;
   }
 }
+
+.talk-start,
+.talk-panel {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+.talk-start {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d9cebb;
+}
+.talk-start .ink {
+  gap: 9px;
+}
+.talk-panel .mic-controls {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.talk-panel .mic-controls button.primary {
+  width: auto;
+}
+.talk-panel ol {
+  padding: 0;
+  margin: 4px 0 0;
+  list-style: none;
+  counter-reset: turn;
+}
+.talk-panel li {
+  padding: 10px 0;
+  border-top: 1px solid #d9cebb;
+  counter-increment: turn;
+  font-size: 15px;
+  display: flex;
+  gap: 12px;
+  color: var(--muted);
+}
+.talk-panel li::before {
+  content: counter(turn, decimal-leading-zero);
+  color: var(--red);
+  font-weight: 700;
+}
+.talk-panel li:last-child {
+  font-weight: 700;
+  color: var(--ink);
+}
+.talk-notice {
+  font-size: 14px;
+  color: var(--red);
+}

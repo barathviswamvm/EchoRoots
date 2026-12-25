@@ -16,7 +16,13 @@ On the live site, or locally with a configured key, choose **Record a memory**, 
 
 ## [Ask your journal](https://echoroots-eight.vercel.app/#ask)
 
-Select **Ask by voice**, allow microphone access and ask “What did Paati buy with her first salary?” in English. Pause for about 1.5 seconds or choose **Stop & search**. EchoRoots transcribes the question with Saaras, searches the selected recordings and automatically plays the matching Tamil sentence. If your browser blocks playback, tap **Play excerpt**. You can edit the transcript and search again.
+Choose **Start conversation** and ask “Which animals were the first to fly?” using the Tamil sample. When **Listening for a follow-up** appears, say “How did that help them?” EchoRoots plays a different part of the same original recording. There is no need to tap the mic between questions.
+
+- The microphone is enabled only while listening. The same stream stays open with its audio track disabled during transcription, search and playback. The next recording starts after the clip ends. A missing answer leaves the previous context intact.
+- While listening, say “stop” or “end conversation”. The **End conversation** button works at any time. Changing the selected recordings, leaving Ask, hiding the page, seven seconds without speech or a three-minute timeout also ends the session.
+- Each follow-up passes the last four answered questions and references to matching sentences. The server resolves those references against the current recordings for Sarvam to interpret the question and verify the answer. No conversation history is written to the journal. Ending the session clears the context and keeps the most recent result available to replay.
+
+For one question, select **Ask by voice**, allow microphone access and ask “What did Paati buy with her first salary?” in English. Pause for about 1.5 seconds or choose **Stop & search**. EchoRoots transcribes the question with Saaras, searches the selected recordings and automatically plays the matching Tamil sentence. If your browser blocks playback, tap **Play excerpt**. You can edit the transcript and search again.
 
 For keyboard search, type a question, choose **Find the moment**, then play the original Tamil excerpt. Expand **Hear the full recording** to check the highlighted passage in context. On a fresh browser, try “Which animals were the first to fly?” with the separate Tamil speech sample.
 

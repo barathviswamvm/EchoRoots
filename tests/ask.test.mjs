@@ -127,3 +127,49 @@ test("reject unexpected audio, oversized archives and empty questions before an 
     await assert.rejects(() => ask({ ...request, ...extra }), { status: 400 });
   }
 });
+
+test("a follow-up uses only previous questions and original sentences in both decisions", async (t) => {
+  process.env.SARVAM_API_KEY = "mock";
+  const history = [{ question: request.question, source: 0, first: 0 }];
+  const question = "How did that help them?";
+  let checks = 0;
+  t.mock.method(globalThis, "fetch", async (url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (url.endsWith("/translate")) {
+      assert.equal(body.input, request.sources[0].words.slice(5).join(" "));
+      return Response.json({ translated_text: "They could escape." });
+    }
+    const data = JSON.parse(body.messages[1].content);
+    assert.equal(data.question, question);
+    assert.deepEqual(data.previous, [
+      {
+        question: request.question,
+        speaker: "Reader",
+        quote: request.sources[0].words.slice(0, 5).join(" "),
+      },
+    ]);
+    checks++;
+    return Response.json({
+      choices: [{ message: { content: data.sentences ? "2" : "YES" } }],
+    });
+  });
+  const result = await ask({ ...request, question, history });
+  assert.equal(checks, 2);
+  assert.deepEqual(result.match, {
+    source: 0,
+    first: 5,
+    last: 16,
+    translation: "They could escape.",
+  });
+});
+test("reject fabricated passages, stale references and excess history before searching", async () => {
+  const turn = { source: 0, first: 0, question: "What flew?" };
+  for (const history of [
+    [{ ...turn, quote: "Fake" }],
+    [{ ...turn, first: 1 }],
+    [{ ...turn, source: 4 }],
+    Array(5).fill(turn),
+  ]) {
+    await assert.rejects(() => ask({ ...request, history }), { status: 400 });
+  }
+});

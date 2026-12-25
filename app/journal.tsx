@@ -589,9 +589,12 @@ export default function Journal({ live }: { live: boolean }) {
                 question. Asking a question shares the question, selected
                 transcripts and speaker labels with Sarvam. Voice search also
                 sends your spoken question for English transcription after you
-                pause or stop. It is never added to your journal. The audio
-                excerpt is cut on this device. EchoRoots does not store these on
-                its server.
+                pause or stop. It is never added to your journal. In
+                conversation mode, the mic mutes between questions. Up to four
+                recent answered questions and their matching passages go to
+                Sarvam for context. Ending the conversation clears this context.
+                The audio excerpt is cut on this device. EchoRoots does not
+                store these on its server.
               </p>
               <p>
                 Only use material you have permission to share with Sarvam. We

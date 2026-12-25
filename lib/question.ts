@@ -3,13 +3,9 @@ import { detectPause } from "./listening.mjs";
 
 export type MicStatus = { elapsed: number; level: number; finish: () => void };
 
-// Keep microphone access scoped to a single question. Stop every track before
-// decoding, uploading or playing any sound, including on permission races.
-export async function captureQuestion(
-  context: AudioContext,
-  signal: AbortSignal,
-  update: (status: MicStatus) => void,
-) {
+export class QuietMic extends Error {}
+
+export async function openMic(signal: AbortSignal) {
   const stream = await navigator.mediaDevices
     .getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true },
@@ -19,10 +15,31 @@ export async function captureQuestion(
         "Couldn’t access the mic. Allow microphone access or type your question.",
       );
     });
+  const stop = () => stream.getTracks().forEach((track) => track.stop());
+  if (signal.aborted) {
+    stop();
+    signal.throwIfAborted();
+  }
+  signal.addEventListener("abort", stop, { once: true });
+  return stream;
+}
+
+// Single questions release the mic. An explicit conversation owns one stream
+// so the browser doesn't prompt between turns. Enable it only for capture.
+export async function captureQuestion(
+  context: AudioContext,
+  signal: AbortSignal,
+  update: (status: MicStatus) => void,
+  shared?: MediaStream,
+) {
+  const stream = shared ?? (await openMic(signal));
+  const track = stream.getAudioTracks()[0];
   let timer: ReturnType<typeof setInterval> | undefined;
   let source: MediaStreamAudioSourceNode | undefined;
   try {
     signal.throwIfAborted();
+    if (track.readyState === "ended") throw Error("Microphone disconnected.");
+    track.enabled = true;
     const recorder = new MediaRecorder(stream);
     const analyser = context.createAnalyser();
     analyser.fftSize = 2048;
@@ -37,8 +54,8 @@ export async function captureQuestion(
         signal.removeEventListener("abort", cancel);
         if (recorder.state !== "inactive") recorder.stop();
       };
-      const fail = (message: string) => {
-        reject(Error(message));
+      const fail = (message: string | Error) => {
+        reject(typeof message === "string" ? Error(message) : message);
         dispose();
       };
       const cancel = () => fail("Question cancelled.");
@@ -73,7 +90,9 @@ export async function captureQuestion(
         const decision = detect(elapsed, rms);
         if (decision === "quiet")
           return fail(
-            "I didn’t hear a question. Move closer to the mic or type it below.",
+            new QuietMic(
+              "I didn’t hear a question. Move closer to the mic or type it below.",
+            ),
           );
         if (decision === "finish") return finish();
         update({
@@ -86,7 +105,9 @@ export async function captureQuestion(
   } finally {
     clearInterval(timer);
     source?.disconnect();
-    stream.getTracks().forEach((track) => track.stop());
+    track.onended = null;
+    track.enabled = false;
+    if (!shared) stream.getTracks().forEach((track) => track.stop());
   }
 }
 

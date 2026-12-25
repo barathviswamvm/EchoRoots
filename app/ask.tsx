@@ -4,6 +4,7 @@ import {
   ArrowRight,
   AudioLines,
   Mic,
+  MessagesSquare,
   Square,
   LoaderCircle,
   Pause,
@@ -16,9 +17,13 @@ import type { Memory } from "../lib/archive";
 import { eligible, excerpt } from "../lib/evidence.mjs";
 import {
   captureQuestion,
+  openMic,
+  QuietMic,
   transcribeQuestion,
   type MicStatus,
 } from "../lib/question";
+import { playReply, type Reference } from "../lib/conversation";
+import { endCommand } from "../lib/listening.mjs";
 import flight from "../lib/flight.json";
 
 const demo = {
@@ -53,7 +58,15 @@ function useAudioUrl(blob?: Blob) {
   }, [blob]);
   return url;
 }
-function Answer({ passage, covered }: { passage: Passage; covered: boolean }) {
+function Answer({
+  passage,
+  covered,
+  conversation,
+}: {
+  passage: Passage;
+  covered: boolean;
+  conversation?: "playing" | "waiting";
+}) {
   const {
     audio,
     start,
@@ -174,32 +187,36 @@ function Answer({ passage, covered }: { passage: Passage; covered: boolean }) {
       <h2>{source.title}</h2>
       <small>{source.speaker}</small>
       <div className="soundstrip">
-        <button
-          className="listen"
-          disabled={!url}
-          aria-label={playing ? "Pause excerpt" : "Play excerpt"}
-          onClick={() => {
-            const a = player.current;
-            if (!a) return;
-            if (automatic.current) {
-              automatic.current.stop();
-              return;
-            }
-            setBlocked(false);
-            if (!a.paused) a.pause();
-            else {
-              full.current?.pause();
-              setFailed(false);
-              void a.play().catch(() => setFailed(true));
-            }
-          }}
-        >
-          {playing ? (
-            <Pause fill="currentColor" />
-          ) : (
-            <Play fill="currentColor" />
-          )}
-        </button>
+        {conversation ? (
+          <AudioLines size={34} color="var(--red)" />
+        ) : (
+          <button
+            className="listen"
+            disabled={!url}
+            aria-label={playing ? "Pause excerpt" : "Play excerpt"}
+            onClick={() => {
+              const a = player.current;
+              if (!a) return;
+              if (automatic.current) {
+                automatic.current.stop();
+                return;
+              }
+              setBlocked(false);
+              if (!a.paused) a.pause();
+              else {
+                full.current?.pause();
+                setFailed(false);
+                void a.play().catch(() => setFailed(true));
+              }
+            }}
+          >
+            {playing ? (
+              <Pause fill="currentColor" />
+            ) : (
+              <Play fill="currentColor" />
+            )}
+          </button>
+        )}
         <div>
           <svg
             viewBox="0 0 336 56"
@@ -227,8 +244,14 @@ function Answer({ passage, covered }: { passage: Passage; covered: boolean }) {
             })}
           </svg>
           <small>
-            {playing ? "Playing" : "Play excerpt"} · {seconds(end - start)} of{" "}
-            {seconds(duration)}
+            {conversation
+              ? conversation === "playing"
+                ? "Playing"
+                : "Last answer"
+              : playing
+                ? "Playing"
+                : "Play excerpt"}{" "}
+            · {seconds(end - start)} of {seconds(duration)}
           </small>
         </div>
       </div>
@@ -258,25 +281,28 @@ function Answer({ passage, covered }: { passage: Passage; covered: boolean }) {
           : "English translation unavailable"}
       </small>
       {translation && <p className="interpretation">{translation}</p>}
-      <details
-        onToggle={(e) => {
-          if (!e.currentTarget.open) full.current?.pause();
-        }}
-      >
-        <summary>Hear the full recording</summary>
-        <audio
-          controls
-          ref={full}
-          src={whole}
-          onPlay={() => {
-            automatic.current?.stop();
-            player.current?.pause();
+      {!conversation && (
+        <details
+          onToggle={(e) => {
+            if (!e.currentTarget.open) full.current?.pause();
           }}
-        />
-        <p lang="ta">
-          {text(0, first)} <mark>{text(first, last + 1)}</mark> {text(last + 1)}
-        </p>
-      </details>
+        >
+          <summary>Hear the full recording</summary>
+          <audio
+            controls
+            ref={full}
+            src={whole}
+            onPlay={() => {
+              automatic.current?.stop();
+              player.current?.pause();
+            }}
+          />
+          <p lang="ta">
+            {text(0, first)} <mark>{text(first, last + 1)}</mark>{" "}
+            {text(last + 1)}
+          </p>
+        </details>
+      )}
     </>
   );
 }
@@ -300,8 +326,11 @@ export default function Ask({ memories, live, begin, covered }: Props) {
     [error, setError] = useState("");
   const [answer, setAnswer] = useState<Passage | null>(),
     [copied, setCopied] = useState(false);
+  const [talk, setTalk] = useState(false);
+  const [turns, setTurns] = useState<string[]>([]);
+  const [notice, setNotice] = useState("");
   const [voice, setVoice] = useState<
-    "permission" | "listening" | "transcribing" | "finding" | null
+    "permission" | "listening" | "transcribing" | "finding" | "playing" | null
   >(null);
   const [mic, setMic] = useState<MicStatus | null>(null);
   const pending = useRef<AbortController | null>(null),
@@ -309,7 +338,8 @@ export default function Ask({ memories, live, begin, covered }: Props) {
   useEffect(() => () => pending.current?.abort(), []);
   useEffect(() => {
     const interrupt = () => {
-      if (voice) clear();
+      if (talk) endTalk();
+      else if (voice) clear();
     };
     if (covered) interrupt();
     const hide = () => {
@@ -321,20 +351,179 @@ export default function Ask({ memories, live, begin, covered }: Props) {
       document.removeEventListener("visibilitychange", hide);
       window.removeEventListener("pagehide", interrupt);
     };
-  }, [voice, covered]);
+  }, [voice, covered, talk]);
   const result = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (answer !== undefined && window.matchMedia("(max-width: 760px)").matches)
+    if (
+      !talk &&
+      answer !== undefined &&
+      window.matchMedia("(max-width: 760px)").matches
+    )
       result.current?.scrollIntoView({ block: "start" });
   }, [answer]);
+  function endTalk(message = "Conversation ended. The microphone is off.") {
+    pending.current?.abort();
+    setTalk(false);
+    setTurns([]);
+    setNotice(message);
+    setVoice(null);
+    setMic(null);
+    setBusy(false);
+  }
   function clear() {
     pending.current?.abort();
+    setTalk(false);
+    setTurns([]);
+    setNotice("");
     setVoice(null);
     setMic(null);
     setBusy(false);
     setAnswer(undefined);
     setCopied(false);
     setError("");
+  }
+  async function findPassage(
+    query: string,
+    signal: AbortSignal,
+    history: Reference[] = [],
+  ) {
+    const res = await fetch("/api/ask", {
+      method: "POST",
+      signal,
+      headers: {
+        "Content-Type": "application/json",
+        "x-echo-request": "story",
+      },
+      body: JSON.stringify({
+        question: query,
+        history,
+        sources: sources.map((s) => ({
+          speaker: s.speaker,
+          words: s.words.map((w) => w.text),
+        })),
+      }),
+    });
+    const { match, error, unverified } = await res.json();
+    signal.throwIfAborted();
+    if (!res.ok) throw Error(error || "Search unavailable. Try again.");
+    if (unverified)
+      throw Error(
+        "I couldn’t locate a unique passage. Try a more specific question.",
+      );
+    if (!match) return null;
+    const source = sources[match.source];
+    const clip = example
+      ? await fetch("/flight.wav", { signal }).then((r) => r.blob())
+      : source?.clip;
+    if (!clip) throw Error("The original recording is unavailable.");
+    const slice = await excerpt(clip, source.words, match.first, match.last);
+    signal.throwIfAborted();
+    const passage: Passage = {
+      ...slice,
+      source: { ...source, clip },
+      first: match.first,
+      last: match.last,
+      translation: match.translation,
+    };
+    return {
+      passage,
+      reference: { source: match.source, first: match.first, question: query },
+    };
+  }
+
+  async function converse() {
+    clear();
+    if (
+      !navigator.mediaDevices?.getUserMedia ||
+      !window.MediaRecorder ||
+      !window.AudioContext
+    ) {
+      setError("Microphone unavailable. Try typing your question.");
+      return;
+    }
+    const controller = new AbortController();
+    pending.current = controller;
+    const { signal } = controller;
+    setTalk(true);
+    setBusy(true);
+    setVoice("permission");
+    setQuestion("");
+    const history: Reference[] = [];
+    const timeout = setTimeout(
+      () =>
+        endTalk(
+          "Three-minute session ended. Start a new conversation when you’re ready.",
+        ),
+      180000,
+    );
+    signal.addEventListener("abort", () => clearTimeout(timeout), {
+      once: true,
+    });
+    try {
+      const context = new AudioContext();
+      signal.addEventListener(
+        "abort",
+        () => {
+          if (context.state !== "closed") void context.close();
+        },
+        { once: true },
+      );
+      void context.resume().catch(() => {});
+      const stream = await openMic(signal);
+      signal.throwIfAborted();
+      while (!signal.aborted) {
+        if (document.hidden) {
+          endTalk();
+          return;
+        }
+        const recording = await captureQuestion(
+          context,
+          signal,
+          (status) => {
+            setVoice("listening");
+            setMic(status);
+          },
+          stream,
+        );
+        signal.throwIfAborted();
+        setMic(null);
+        setVoice("transcribing");
+        const query = await transcribeQuestion(recording, signal);
+        signal.throwIfAborted();
+        if (endCommand(query)) {
+          endTalk();
+          return;
+        }
+        setVoice("finding");
+        const found = await findPassage(query, signal, history);
+        signal.throwIfAborted();
+        setQuestion(query);
+        setTurns((previous) => [...previous, query].slice(-4));
+        if (!found) {
+          setAnswer(null);
+          continue;
+        }
+        history.push(found.reference);
+        if (history.length > 4) history.shift();
+        setAnswer(found.passage);
+        setVoice("playing");
+        await playReply(context, found.passage.audio, signal);
+      }
+    } catch (e) {
+      if (signal.aborted) return;
+      if (e instanceof QuietMic) {
+        endTalk(
+          "Conversation ended after seven quiet seconds. The microphone is off.",
+        );
+        return;
+      }
+      endTalk();
+      setError(
+        e instanceof Error
+          ? e.message
+          : "Conversation interrupted. Please try again.",
+      );
+    }
   }
   async function search(spoken = false) {
     clear();
@@ -383,48 +572,10 @@ export default function Ask({ memories, live, begin, covered }: Props) {
         setQuestion(query);
         setVoice("finding");
       }
-      const res = await fetch("/api/ask", {
-        method: "POST",
-        signal,
-        headers: {
-          "Content-Type": "application/json",
-          "x-echo-request": "story",
-        },
-        body: JSON.stringify({
-          question: query,
-          sources: sources.map((s) => ({
-            speaker: s.speaker,
-            words: s.words.map((w) => w.text),
-          })),
-        }),
-      });
-      const { match, error, unverified } = await res.json();
-      if (signal.aborted) return;
-      if (!res.ok) throw Error(error || "Search unavailable. Try again.");
-      if (unverified)
-        throw Error(
-          "I couldn’t locate a unique passage. Try a more specific question.",
-        );
-      if (!match) {
-        setAnswer(null);
-        return;
-      }
-      const source = sources[match.source];
-      const clip = example
-        ? await fetch("/flight.wav", { signal }).then((r) => r.blob())
-        : source?.clip;
-      if (!clip) throw Error("The original recording is unavailable.");
-      const slice = await excerpt(clip, source.words, match.first, match.last);
+      const found = await findPassage(query, signal);
       if (!signal.aborted) {
-        retained = true;
-        setAnswer({
-          autoplay: context,
-          ...slice,
-          source: { ...source, clip },
-          first: match.first,
-          last: match.last,
-          translation: match.translation,
-        });
+        retained = !!found;
+        setAnswer(found ? { ...found.passage, autoplay: context } : null);
       }
     } catch (e) {
       if (!signal.aborted)
@@ -486,95 +637,184 @@ export default function Ask({ memories, live, begin, covered }: Props) {
               </option>
             </select>
           </label>
-          <div className="voice-tools">
-            {voice ? (
-              <>
-                <div className="mic-state" role="status">
-                  {mic ? (
-                    <>
-                      <span
-                        className="mic-dot"
-                        style={{
-                          boxShadow:
-                            "0 0 0 " + (3 + mic.level * 7) + "px #ac402326",
-                        }}
-                      />
-                      Listening · {mic.elapsed}s
-                    </>
-                  ) : (
-                    <>
-                      <LoaderCircle size={17} />
-                      {voice === "permission"
-                        ? "Waiting for mic…"
-                        : voice === "transcribing"
-                          ? "Transcribing…"
-                          : "Searching…"}
-                    </>
-                  )}
-                </div>
-                <div className="mic-controls">
-                  {mic && (
-                    <button type="button" className="ink" onClick={mic.finish}>
-                      <Square size={15} fill="currentColor" />
-                      Stop &amp; search
-                    </button>
-                  )}
-                  <button type="button" className="text" onClick={clear}>
-                    Cancel
+          {talk ? (
+            <div className="talk-panel">
+              <div className="kicker">
+                <MessagesSquare /> Conversation
+              </div>
+              <div role="status" className="mic-state">
+                {mic ? (
+                  <>
+                    <span
+                      className="mic-dot"
+                      style={{
+                        boxShadow:
+                          "0 0 0 " + (3 + mic.level * 7) + "px #ac402326",
+                      }}
+                    />
+                    {turns.length ? "Listening for a follow-up" : "Listening"} ·{" "}
+                    {mic.elapsed}s
+                  </>
+                ) : voice === "playing" ? (
+                  "Playing Tamil · Mic muted"
+                ) : voice === "permission" ? (
+                  "Waiting for mic…"
+                ) : voice === "finding" ? (
+                  "Searching · Mic muted"
+                ) : (
+                  "Transcribing · Mic muted"
+                )}
+              </div>
+              <div className="mic-controls">
+                <button
+                  type="button"
+                  className="primary"
+                  onClick={() => endTalk()}
+                >
+                  <Square size={14} fill="currentColor" />
+                  End conversation
+                </button>
+                {mic && (
+                  <button type="button" className="text" onClick={mic.finish}>
+                    Search now
                   </button>
-                </div>
-              </>
-            ) : (
-              <>
+                )}
+              </div>
+              <small>
+                {mic
+                  ? "Ask in English, or say “stop” to finish."
+                  : "Wait for Listening before speaking again."}
+              </small>
+              {answer === null && mic && (
+                <small role="status">No match. Try another question.</small>
+              )}
+              {turns.length > 0 && (
+                <ol aria-label="Recent questions">
+                  {turns.map((q, i) => (
+                    <li key={i}>{q}</li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          ) : (
+            <>
+              <div className="talk-start">
                 <button
                   type="button"
                   className="ink"
+                  aria-describedby="talk-help"
                   disabled={!live || busy}
-                  onClick={() => void search(true)}
-                  aria-describedby="mic-help"
+                  onClick={() => void converse()}
                 >
-                  <Mic />
-                  Ask by voice
+                  <MessagesSquare />
+                  Start conversation
                 </button>
-              </>
-            )}
-            <small id="mic-help">
-              {mic
-                ? "Pause to search automatically, or stop now. 20 seconds max."
-                : "Speak in English, then pause. The Tamil answer plays automatically."}
-            </small>
-          </div>
-          <label>
-            Your question
-            <textarea
-              ref={input}
-              readOnly={!!voice && voice !== "finding"}
-              rows={2}
-              maxLength={240}
-              value={question}
-              onChange={(e) => {
-                clear();
-                setQuestion(e.target.value);
-              }}
-              placeholder={
-                example
-                  ? examples[0]
-                  : "What did Paati buy with her first salary?"
-              }
-            />
-          </label>
-          <button
-            className="primary"
-            disabled={!live || busy || !question.trim()}
-          >
-            <Search />
-            {busy && !voice ? "Searching…" : "Find the moment"}
-          </button>
+                <small id="talk-help">
+                  Ask in English. After each answer, the mic listens again. Say
+                  “stop” to finish. Ends after 7 quiet seconds or 3 minutes.
+                </small>
+              </div>
+              {notice && (
+                <p role="status" className="talk-notice">
+                  {notice}
+                </p>
+              )}
+              <div className="voice-tools">
+                {voice ? (
+                  <>
+                    <div className="mic-state" role="status">
+                      {mic ? (
+                        <>
+                          <span
+                            className="mic-dot"
+                            style={{
+                              boxShadow:
+                                "0 0 0 " + (3 + mic.level * 7) + "px #ac402326",
+                            }}
+                          />
+                          Listening · {mic.elapsed}s
+                        </>
+                      ) : (
+                        <>
+                          <LoaderCircle size={17} />
+                          {voice === "permission"
+                            ? "Waiting for mic…"
+                            : voice === "transcribing"
+                              ? "Transcribing…"
+                              : "Searching…"}
+                        </>
+                      )}
+                    </div>
+                    <div className="mic-controls">
+                      {mic && (
+                        <button
+                          type="button"
+                          className="ink"
+                          onClick={mic.finish}
+                        >
+                          <Square size={15} fill="currentColor" />
+                          Stop &amp; search
+                        </button>
+                      )}
+                      <button type="button" className="text" onClick={clear}>
+                        Cancel
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="ink"
+                      disabled={!live || busy}
+                      onClick={() => void search(true)}
+                      aria-describedby="mic-help"
+                    >
+                      <Mic />
+                      Ask by voice
+                    </button>
+                  </>
+                )}
+                <small id="mic-help">
+                  {mic
+                    ? "Pause to search automatically, or stop now. 20 seconds max."
+                    : "Ask once. The Tamil answer plays automatically."}
+                </small>
+              </div>
+              <label>
+                Your question
+                <textarea
+                  ref={input}
+                  readOnly={!!voice && voice !== "finding"}
+                  rows={2}
+                  maxLength={240}
+                  value={question}
+                  onChange={(e) => {
+                    clear();
+                    setQuestion(e.target.value);
+                  }}
+                  placeholder={
+                    example
+                      ? examples[0]
+                      : "What did Paati buy with her first salary?"
+                  }
+                />
+              </label>
+              <button
+                className="primary"
+                disabled={!live || busy || !question.trim()}
+              >
+                <Search />
+                {busy && !voice ? "Searching…" : "Find the moment"}
+              </button>
+            </>
+          )}
           <div className="sharing">
             <LockKeyhole size={16} />
             <small>
               Sarvam receives your question, including mic audio if you speak,
-              plus selected transcripts and speaker labels. Saved recordings
+              plus selected transcripts and speaker labels. Conversations use
+              your last four answered questions for context. Saved recordings
               stay on this device during search.
             </small>
           </div>
@@ -585,7 +825,11 @@ export default function Ask({ memories, live, begin, covered }: Props) {
           )}
           {error && <p role="alert">{error}</p>}
         </form>
-        <article ref={result} aria-live="polite" aria-busy={busy}>
+        <article
+          ref={result}
+          aria-live="polite"
+          aria-busy={busy && (!talk || voice === "finding")}
+        >
           {busy && (!voice || voice === "finding") ? (
             <>
               <div className="kicker">
@@ -594,13 +838,21 @@ export default function Ask({ memories, live, begin, covered }: Props) {
               <h2>Finding the spoken words…</h2>
             </>
           ) : answer ? (
-            <Answer passage={answer} covered={covered} />
+            <Answer
+              passage={answer}
+              covered={covered}
+              conversation={
+                talk ? (voice === "playing" ? "playing" : "waiting") : undefined
+              }
+            />
           ) : answer === null ? (
             <>
               <div className="kicker">No match</div>
               <h2>I couldn’t find an answer in these recordings.</h2>
               <p>
-                Try another detail, or take this question into your next call.
+                {talk
+                  ? "I’m listening. Try another detail."
+                  : "Try another detail, or take this question into your next call."}
               </p>
               <button
                 className="text"
@@ -624,23 +876,25 @@ export default function Ask({ memories, live, begin, covered }: Props) {
               </div>
               <h2>The first animals to fly</h2>
               <p>
-                Say one of these questions into the mic, or choose one to try a
-                text search.
+                {talk
+                  ? "Ask “Which animals were the first to fly?” After the clip, ask “How did that help them?”"
+                  : "Start a conversation and ask “Which animals were the first to fly?” Then follow up with “How did that help them?”"}
               </p>
-              {examples.map((q) => (
-                <button
-                  className="try"
-                  key={q}
-                  onClick={() => {
-                    clear();
-                    setQuestion(q);
-                    input.current?.focus();
-                  }}
-                >
-                  {q}
-                  <ArrowRight size={18} />
-                </button>
-              ))}
+              {!talk &&
+                examples.map((q) => (
+                  <button
+                    className="try"
+                    key={q}
+                    onClick={() => {
+                      clear();
+                      setQuestion(q);
+                      input.current?.focus();
+                    }}
+                  >
+                    {q}
+                    <ArrowRight size={18} />
+                  </button>
+                ))}
             </>
           ) : (
             <>
