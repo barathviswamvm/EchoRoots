@@ -10,6 +10,7 @@ export type Memory = {
   clip?: Blob;
   words: { text: string; start: number; end: number }[];
   replyTo?: string;
+  relayStart?: number;
 };
 function archive<T>(action: (store: IDBObjectStore) => IDBRequest<T>) {
   return new Promise<T>((resolve, reject) => {

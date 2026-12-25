@@ -4,10 +4,11 @@ import "@fontsource/dm-sans/latin-700.css";
 import "@fontsource/fraunces/latin-500.css";
 import "@fontsource/noto-sans-tamil/tamil-400.css";
 import "./style.css";
+import "./walk.css";
 export const metadata = {
-  title: "EchoRoots · Family journal",
+  title: "Walk with Amma · EchoRoots",
   description:
-    "Keep the story. Find the next question to ask on a family call.",
+    "Walk 500 steps to hear a family story. Pass the next walk to someone you love.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

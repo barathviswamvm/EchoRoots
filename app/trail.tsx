@@ -1,0 +1,490 @@
+"use client";
+import { useEffect, useState, useRef } from "react";
+import {
+  Footprints,
+  Play,
+  Pause,
+  Sun,
+  Check,
+  LockKeyhole,
+  ArrowRight,
+  Flower2,
+  HeartHandshake,
+  AudioLines,
+  ChevronRight,
+  TreeDeciduous,
+  Waves,
+  Mic,
+  Headphones,
+  MessagesSquare,
+} from "lucide-react";
+import type { Memory } from "../lib/archive";
+import { interval, goal, streak, recentWeek, route } from "../lib/walk.mjs";
+import type useWalk from "./use-walk";
+import chapters from "../lib/amma.json";
+import { eligible } from "../lib/evidence.mjs";
+import { ready } from "./relay";
+const info = [
+  [
+    "The river path",
+    "When I was little, I walked to the riverbank with Grandma every day. We picked jasmine on the way.",
+    "Where did you walk with Grandma?",
+  ],
+  [
+    "Jasmine in my hair",
+    "Grandma made the jasmine into a garland. Only on my birthday would she put it in my hair.",
+    "What did Grandma make with the flowers?",
+  ],
+  [
+    "Tea in the rain",
+    "One day it started raining. The two of us stood under a big banyan tree and drank hot tea.",
+    "Where did you shelter from the rain?",
+  ],
+];
+export const samples: Memory[] = chapters.map((part, i) => ({
+  ...part,
+  id: "amma" + i,
+  created: 0,
+  locale: "ta-IN",
+  speaker: "Amma",
+  title: info[i][0],
+  translated: info[i][1],
+  question: info[i][2],
+}));
+export const questions = [
+  "Where did she walk as a child?",
+  "What did she do with the jasmine?",
+  "What did they drink?",
+];
+const prompts = [
+  "Who walked you to school?",
+  "What could you smell on the way home?",
+  "Who shared an umbrella with you?",
+  "Where did you stop for a snack?",
+  "Which road changed the most?",
+  "What did you carry home from the market?",
+  "Where should we walk together next?",
+];
+const num = (x: number) => x.toLocaleString("en-IN");
+type Walk = ReturnType<typeof useWalk>;
+export function useSamples() {
+  const [clips, set] = useState(samples);
+  useEffect(() => {
+    let closed = false;
+    void Promise.all(
+      samples.map(async (m) => {
+        const res = await fetch("/" + m.id + ".wav");
+        if (!res.ok) throw Error();
+        return { ...m, clip: await res.blob() };
+      }),
+    )
+      .then((arr) => {
+        if (!closed) set(arr);
+      })
+      .catch(() => {});
+    return () => {
+      closed = true;
+    };
+  }, []);
+  return clips;
+}
+export default function Trail({
+  walk: w,
+  library,
+  ids,
+  ask,
+  relay,
+  begin,
+}: {
+  walk: Walk;
+  library: Memory[];
+  ids: string[];
+  ask: (m: Memory) => void;
+  relay: () => void;
+  begin: () => void;
+}) {
+  const [pick, select] = useState<number | null>(null);
+  const { day, today, days, demo } = w;
+  const { steps, unlocked } = day;
+  const path = route(demo ? [] : ids, unlocked);
+  const latest = Math.max(0, unlocked.length - 1);
+  const start = Math.max(0, Math.floor(latest / 3) * 3);
+  const current = pick !== null && pick < unlocked.length ? pick : latest;
+  const chosen = library.find((m) => m.id === unlocked[current]);
+  const week = today ? recentWeek(today) : [],
+    run = today ? streak(days, today) : 0;
+  const date = today ? new Date(today + "T12:00:00") : null;
+  const incoming =
+    library.find((m) => !ready(m, w.total)) ||
+    library.find((m) => m.relayStart !== undefined);
+  const [autoplay, setAutoplay] = useState(false);
+  const previous = useRef({ demo, latest: unlocked.length });
+  const playNow = useRef(false);
+  const player = useRef<HTMLAudioElement>(null);
+  const storyBox = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const changed =
+      previous.current.latest !== unlocked.length ||
+      previous.current.demo !== demo;
+    const unlock =
+      changed && unlocked.length > 0 && (demo || (w.active && autoplay));
+    previous.current = { latest: unlocked.length, demo };
+    if (!chosen || !player.current) return;
+    const a = player.current;
+    if (
+      (unlock || playNow.current) &&
+      !document.hidden &&
+      !document.querySelector("dialog[open]")
+    ) {
+      playNow.current = false;
+      if (demo) storyBox.current?.scrollIntoView({ block: "nearest" });
+      requestAnimationFrame(() => {
+        if (
+          player.current === a &&
+          !document.hidden &&
+          !document.querySelector("dialog[open]")
+        )
+          void a.play().catch(() => {});
+      });
+    }
+  }, [demo, chosen, unlocked.length, autoplay, w.active, current]);
+  useEffect(() => {
+    const onHide = () => {
+      if (document.hidden) player.current?.pause();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => document.removeEventListener("visibilitychange", onHide);
+  }, []);
+  const done = steps >= goal;
+  const gap = interval - (steps % interval);
+  const activeDays = Object.values(days).filter(
+    (d) => d.steps >= interval,
+  ).length;
+  const prompt =
+    prompts[
+      Math.max(0, activeDays - (days[today]?.steps >= interval ? 1 : 0)) % 7
+    ];
+  useEffect(() => select(null), [unlocked.length, today, demo]);
+  return (
+    <>
+      <section className="land">
+        <div className="landcopy">
+          <div className="kicker">
+            <Sun />
+            {demo
+              ? "Demo · simulated steps"
+              : date?.toLocaleDateString("en-GB", {
+                  weekday: "long",
+                  day: "numeric",
+                  month: "long",
+                }) || "Today’s walk"}
+          </div>
+          <h1>Walk with Amma</h1>
+          <p>Every 500 steps unlock a family story.</p>
+          <div className="numbers">
+            <Footprints />
+            <b>{num(steps)}</b> <span>/ {num(goal)} steps</span>
+          </div>
+          <div
+            className="meter"
+            aria-label="Daily step goal"
+            role="progressbar"
+            aria-valuenow={Math.min(steps, goal)}
+            aria-valuemin={0}
+            aria-valuemax={goal}
+          >
+            {[0, 1, 2].map((i) => (
+              <span key={i}>
+                <i
+                  style={{
+                    width:
+                      Math.min(100, Math.max(0, (steps - interval * i) / 5)) +
+                      "%",
+                  }}
+                />
+              </span>
+            ))}
+          </div>
+          <div className="remaining">
+            {done
+              ? demo
+                ? "Daily goal reached!"
+                : "Goal reached · " + gap + " to the next story"
+              : gap +
+                " steps to your " +
+                (unlocked.length ? "next" : "first") +
+                " story"}
+          </div>
+          <div className="walkbuttons">
+            {demo ? (
+              <>
+                <button className="primary" onClick={w.simulate}>
+                  <Footprints />
+                  {done ? "Replay demo" : "+500 steps"}
+                </button>
+                <button onClick={w.toggleDemo}>Exit demo</button>
+              </>
+            ) : (
+              <>
+                <button
+                  disabled={w.loading || !today}
+                  className="primary"
+                  onClick={w.active ? w.pause : w.start}
+                >
+                  {w.active ? <Pause fill="currentColor" /> : <Footprints />}
+                  {w.loading
+                    ? "Connecting…"
+                    : w.active
+                      ? "Pause walk"
+                      : steps
+                        ? "Resume walk"
+                        : "Start walking"}
+                </button>
+                {!w.active && (
+                  <button onClick={w.toggleDemo}>
+                    <Play size={16} fill="currentColor" />
+                    Try demo
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+      {(demo || w.notice || w.active || w.storageError) && (
+        <div className="walkstatus" role="status">
+          {w.storageError
+            ? "Device storage unavailable. Progress may be lost. "
+            : null}
+          {demo
+            ? "Demo walk · Steps and sample unlocks disappear when you exit."
+            : w.active
+              ? "Counting motion on this phone. Keep this page visible and the screen on. Tracking pauses in the background."
+              : w.notice}
+        </div>
+      )}
+      {w.active && (
+        <label className="consent">
+          <input
+            type="checkbox"
+            checked={autoplay}
+            onChange={(e) => setAutoplay(e.target.checked)}
+          />
+          Play new stories aloud on this page when the browser allows it
+        </label>
+      )}
+      {incoming && !demo && (
+        <button className="linkrow" onClick={relay}>
+          <HeartHandshake />
+          {incoming.speaker}’s relay ·{" "}
+          {ready(incoming, w.total)
+            ? "Story unlocked — listen"
+            : interval + incoming.relayStart! - w.total + " steps left"}{" "}
+          <ArrowRight />
+        </button>
+      )}
+      <section className="today">
+        <div className="trailhead" aria-live="polite">
+          <h2>Today’s stories</h2>
+          <span>
+            <Headphones />
+            {unlocked.length} unlocked
+          </span>
+        </div>
+        {chosen && (
+          <div ref={storyBox}>
+            <Listen
+              story={chosen}
+              key={chosen.id + current}
+              player={player}
+              ask={ask}
+            />
+          </div>
+        )}
+        <div className="chapters">
+          {path.slice(start, start + 3).map((id, i) => {
+            const index = i + start,
+              m = library.find((x) => x.id === id),
+              locked = index >= unlocked.length;
+            const Symbol =
+              (
+                {
+                  amma0: Waves,
+                  amma1: Flower2,
+                  amma2: TreeDeciduous,
+                } as Record<string, typeof Waves>
+              )[id] || AudioLines;
+            return (
+              <button
+                key={index}
+                disabled={locked || !m}
+                aria-pressed={!locked && current === index}
+                className={
+                  "chapter " + (id.startsWith("amma") ? id : "personal")
+                }
+                onClick={() => {
+                  if (index === current && player.current) {
+                    storyBox.current?.scrollIntoView({ block: "nearest" });
+                    void player.current.play().catch(() => {});
+                  } else {
+                    playNow.current = true;
+                    select(index);
+                  }
+                }}
+              >
+                <span className="tile">
+                  <Symbol size={29} strokeWidth={1.6} />
+                </span>
+                <span>
+                  <small>{num((index + 1) * interval)} steps</small>
+                  <strong>{m?.title || "Story removed"}</strong>
+                  <small>
+                    {m?.speaker}
+                    {id.startsWith("amma") ? " · AI sample" : ""}
+                  </small>
+                </span>
+                {locked ? (
+                  <LockKeyhole size={17} />
+                ) : (
+                  <Play size={19} fill="currentColor" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+        {unlocked.length > 3 && (
+          <label>
+            Revisit a milestone
+            <select value={current} onChange={(e) => select(+e.target.value)}>
+              {unlocked.map((id, n) => (
+                <option key={n} value={n}>
+                  {num((n + 1) * interval)} steps ·{" "}
+                  {library.find((m) => m.id === id)?.title || "Story removed"}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </section>
+      <div className="lower">
+        <div className="garland">
+          <div className="trailhead">
+            <h2>Your jasmine chain</h2>
+            <span>
+              {run} day{run !== 1 ? "s" : ""} in a row
+            </span>
+          </div>
+          <p>Walk 500 steps to add a flower each day.</p>
+          <div className="week">
+            {week.map((k) => (
+              <div
+                key={k}
+                className={k === today ? "now" : ""}
+                title={k + " · " + (days[k]?.steps || 0) + " steps"}
+              >
+                <span className={days[k]?.steps >= interval ? "bloom" : ""}>
+                  <Flower2 />
+                </span>
+                {k === today
+                  ? "Today"
+                  : new Date(k + "T12:00:00").toLocaleDateString("en-US", {
+                      weekday: "short",
+                    })}
+              </div>
+            ))}
+          </div>
+        </div>
+        <button className="pass" onClick={relay}>
+          <span className="kicker">
+            <HeartHandshake />
+            Family relay
+          </span>
+          <strong>500 steps each, one shared story</strong>
+          <span>
+            Pass a walk <ArrowRight size={18} />
+          </span>
+        </button>
+      </div>
+      <div className="prompt">
+        <div>
+          <div className="kicker">
+            Day {prompts.indexOf(prompt) + 1} of 7 · Ask your family
+          </div>
+          <h2>{prompt}</h2>
+        </div>
+        <button className="ink" onClick={begin}>
+          <Mic />
+          Record a story
+        </button>
+      </div>
+      <details className="rules">
+        <summary>How walking and story unlocks work</summary>
+        <p>
+          Allow motion on a phone and keep this page open while you walk. Step
+          counts are estimates from your phone’s movement. Each day starts at
+          local midnight. Your own recordings come first, then the Tamil
+          samples. Once you’ve heard the whole queue, stories repeat. You can
+          always revisit your own recordings in Stories.
+        </p>
+        <p>
+          Demo mode simulates three milestones without motion access. The sample
+          narrator is fictional and AI-generated. Family clips always use the
+          original recording.
+        </p>
+      </details>
+    </>
+  );
+}
+function Listen({
+  player,
+  story: m,
+  ask,
+}: {
+  player: React.RefObject<HTMLAudioElement | null>;
+  story: Memory;
+  ask: (m: Memory) => void;
+}) {
+  useEffect(() => {
+    const a = player.current;
+    if (!a) return;
+    const src = m.id.startsWith("amma")
+      ? "/" + m.id + ".wav"
+      : m.clip
+        ? URL.createObjectURL(m.clip)
+        : "";
+    a.src = src;
+    return () => {
+      a.pause();
+      a.removeAttribute("src");
+      if (src.startsWith("blob:")) URL.revokeObjectURL(src);
+    };
+  }, [m.id, player]);
+  return (
+    <div className="listen">
+      <div>
+        <div className="kicker">
+          <Check />
+          Story unlocked
+        </div>
+        <h2>{m.title}</h2>
+        <audio controls preload="metadata" ref={player} aria-label={m.title} />
+        {eligible(m) && (
+          <button className="text" onClick={() => ask(m)}>
+            <MessagesSquare size={19} /> Ask about this story{" "}
+            <ChevronRight size={16} />
+          </button>
+        )}
+      </div>
+      <div>
+        <b>
+          {m.speaker}
+          {m.id.startsWith("amma")
+            ? " · Fictional AI voice"
+            : " · Original recording"}
+        </b>
+        <p lang={m.locale.split("-")[0]}>{m.transcript}</p>
+        <p>{m.translated}</p>
+      </div>
+    </div>
+  );
+}

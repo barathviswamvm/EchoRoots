@@ -783,7 +783,7 @@ summary {
   background: var(--paper);
   border-radius: 15px;
 }
-.listen {
+button.listen {
   display: grid;
   place-items: center;
   width: 54px;
@@ -793,7 +793,7 @@ summary {
   background: var(--red);
   color: white;
 }
-.listen:hover {
+button.listen:hover {
   background: #82341f;
   color: white;
 }

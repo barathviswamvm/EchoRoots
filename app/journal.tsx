@@ -18,64 +18,31 @@ import {
   Square,
   MessageCircle,
   Languages,
-  Feather,
-  Flower2,
-  Radio,
-  TrainFront,
+  Play,
   ShieldCheck,
   LoaderCircle,
 } from "lucide-react";
 import Ask from "./ask";
-import { Search } from "lucide-react";
+
 import { wave } from "../lib/audio";
 import { list, remove, save, type Memory } from "../lib/archive";
-const samples: Memory[] = [
-  [
-    "Paati",
-    "The blue sari",
-    "என் முதல் சம்பளத்துல அம்மாவுக்கு ஒரு நீலப் புடவை வாங்கினேன்.",
-    "With my first salary, I bought my mother a blue sari.",
-    "Paati, why did you choose blue?",
-  ],
-  [
-    "Appa",
-    "The last train home",
-    "ஒவ்வொரு வெள்ளிக்கிழமையும் சென்னையிலிருந்து கடைசி ரயில்ல ஊருக்குப் போவேன்.",
-    "Every Friday I took the last train home from Chennai.",
-    "What could you see from the train window?",
-  ],
-  [
-    "Amma",
-    "Jasmine at dawn",
-    "காலையில பாட்டி கூட மல்லிப்பூ பறிக்கப் போவேன்.",
-    "I used to pick jasmine with my grandmother early in the morning.",
-    "What did you do with all the jasmine?",
-  ],
-  [
-    "Thatha",
-    "A radio on the roof",
-    "எங்க வீட்டில் மொட்டை மாடியில உட்கார்ந்து ரேடியோ கேட்போம்.",
-    "We used to sit together on our terrace and listen to the radio.",
-    "Which programme did you wait for each week?",
-  ],
-].map(([speaker, title, transcript, translated, question], i) => ({
-  id: "sample" + i,
-  speaker,
-  title,
-  transcript,
-  translated,
-  question,
-  locale: "ta-IN",
-  words: [],
-  created: 0,
-}));
+import Trail, { samples, useSamples } from "./trail";
+import useWalk from "./use-walk";
+import Relay, { ready } from "./relay";
+import { Footprints, HeartHandshake, MessagesSquare } from "lucide-react";
+import { eligible } from "../lib/evidence.mjs";
 const languages = [
   ["ta-IN", "Tamil"],
   ["mixed", "Tamil + English"],
   ["en-IN", "English"],
+  ["hi-IN", "Hindi · manual"],
+  ["te-IN", "Telugu · manual"],
+  ["kn-IN", "Kannada · manual"],
+  ["ml-IN", "Malayalam · manual"],
+  ["other", "Other · manual"],
 ];
 const lang = (val: string) => languages.find((x) => x[0] === val)?.[1];
-const isSample = (m: Memory) => m.id.startsWith("sample");
+const isSample = (m: Memory) => m.id.startsWith("amma");
 const empty: Memory = {
   id: "",
   speaker: "",
@@ -87,8 +54,7 @@ const empty: Memory = {
   locale: "ta-IN",
   words: [],
 };
-type View =
-  "new" | "review" | "confirm" | "story" | "privacy" | "delete" | "reply";
+type View = "new" | "review" | "confirm" | "story" | "privacy" | "delete";
 function Mark() {
   return (
     <svg
@@ -111,16 +77,9 @@ function Mark() {
   );
 }
 function Cover({ m }: { m: Memory }) {
-  const I =
-    (
-      { sample1: TrainFront, sample2: Flower2, sample3: Radio } as Record<
-        string,
-        typeof Radio
-      >
-    )[m.id] || AudioLines;
   return (
-    <div className={"cover " + (isSample(m) ? m.id : "original")}>
-      <I size={33} strokeWidth={1.45} />
+    <div className="cover original">
+      {m.relayStart !== undefined ? <HeartHandshake /> : <AudioLines />}
     </div>
   );
 }
@@ -145,7 +104,7 @@ function Player({ m }: { m: Memory }) {
           onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         />
       )}
-      <p className="transcript" lang={m.locale === "en-IN" ? "en" : "ta"}>
+      <p className="transcript" lang={m.locale.split("-")[0]}>
         {m.transcript}
       </p>
       {url && !!m.words.length && (
@@ -189,7 +148,7 @@ async function request(route: string, body: Blob | string) {
 }
 export default function Journal({ live }: { live: boolean }) {
   const [memories, setMemories] = useState<Memory[]>([]),
-    [tab, setTab] = useState("journal"),
+    [tab, setTab] = useState("walk"),
     [view, setView] = useState<View | null>(null);
   const [draft, setDraft] = useState(empty),
     [selected, setSelected] = useState(samples[0]);
@@ -204,28 +163,40 @@ export default function Journal({ live }: { live: boolean }) {
     timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined),
     modal = useRef<HTMLDialogElement>(null),
     file = useRef<HTMLInputElement>(null);
-  const all = [...memories, ...samples],
-    main = all[0];
-  const openQuestions = all.filter(
-    (m) => !memories.some((r) => r.replyTo === m.id),
+  const [focus, setFocus] = useState("");
+  const stock = useSamples();
+  const mine = memories.filter((m) => m.relayStart === undefined);
+  const ids = [...mine.map((m) => m.id), ...stock.map((m) => m.id)];
+  const walk = useWalk(ids);
+  const usable = memories.filter((m) => ready(m, walk.total));
+  const all = [...usable, ...stock];
+  const available = all.filter(
+    (m) =>
+      eligible(m) &&
+      (isSample(m) ? walk.day.unlocked.includes(m.id) : !walk.demo),
   );
-  const rest = all.slice(1);
+  const auto = live && ["ta-IN", "mixed", "en-IN"].includes(draft.locale);
+  function askStory(m: Memory) {
+    close();
+    navigate("ask");
+    setFocus(m.id);
+  }
   function navigate(next: string) {
     history.replaceState(
       null,
       "",
-      location.pathname +
-        location.search +
-        (next === "journal" ? "" : "#" + next),
+      location.pathname + location.search + (next === "walk" ? "" : "#" + next),
     );
+    setFocus("");
     setTab(next);
+    window.scrollTo(0, 0);
   }
   useEffect(() => {
     const sync = () =>
       setTab(
-        ["#ask", "#calls"].includes(location.hash)
+        ["#ask", "#relay", "#journal"].includes(location.hash)
           ? location.hash.slice(1)
-          : "journal",
+          : "walk",
       );
     sync();
     window.addEventListener("hashchange", sync);
@@ -247,6 +218,7 @@ export default function Journal({ live }: { live: boolean }) {
   }, []);
   useEffect(() => {
     if (view) {
+      document.querySelector<HTMLAudioElement>("main audio")?.pause();
       modal.current?.showModal();
       modal.current?.scrollTo(0, 0);
     } else modal.current?.close();
@@ -267,6 +239,7 @@ export default function Journal({ live }: { live: boolean }) {
       locale: parent?.locale || "ta-IN",
     });
     setConsent(false);
+    if (walk.demo) walk.toggleDemo();
     setView("new");
     setSeconds(0);
   }
@@ -395,138 +368,158 @@ export default function Journal({ live }: { live: boolean }) {
   const parent = all.find(
     (x) => x.id === (view === "story" ? selected : draft).replyTo,
   );
-  const replies = memories.filter((x) => x.replyTo === selected.id);
+  const replies = usable.filter((x) => x.replyTo === selected.id);
   return (
     <>
       <header>
         <div className="wrap top">
-          <button className="brand" onClick={() => navigate("journal")}>
+          <button className="brand" onClick={() => navigate("walk")}>
             <Mark />
             EchoRoots
           </button>
           <nav>
             <button
+              aria-pressed={tab === "walk"}
+              onClick={() => navigate("walk")}
+            >
+              <Footprints />
+              Today
+            </button>
+            <button
               aria-pressed={tab === "journal"}
               onClick={() => navigate("journal")}
             >
               <BookOpen />
-              Journal
+              Stories
             </button>
             <button
               aria-pressed={tab === "ask"}
               onClick={() => navigate("ask")}
             >
-              <Search />
+              <MessagesSquare />
               Ask
             </button>
             <button
-              aria-pressed={tab === "calls"}
-              onClick={() => navigate("calls")}
+              aria-pressed={tab === "relay"}
+              onClick={() => navigate("relay")}
             >
-              <Phone />
-              Next calls
+              <HeartHandshake />
+              Relay
             </button>
           </nav>
-          <button className="primary" onClick={() => begin()}>
+          <button className="ink" onClick={() => begin()}>
             <Mic />
-            Record<span className="wide"> a memory</span>
+            Record<span className="wide"> a story</span>
           </button>
         </div>
       </header>
       <main className="wrap">
+        {tab !== "walk" && (walk.active || walk.demo) && (
+          <div className="walkstatus">
+            {walk.demo
+              ? "Demo · simulated steps"
+              : "Walking · " + walk.day.steps + " steps"}{" "}
+            <button
+              onClick={() => {
+                if (walk.demo) walk.toggleDemo();
+                else walk.pause();
+                navigate("walk");
+              }}
+            >
+              {walk.demo ? "Exit demo" : "Pause walk"}
+            </button>
+          </div>
+        )}
         {storageError && (
           <p role="alert">
             Device storage is unavailable. Open in a regular browser window to
             save memories.
           </p>
         )}
-        {tab === "ask" ? (
-          <Ask
-            key={memories.map((m) => m.id).join(",")}
-            memories={memories}
-            live={live}
+        {tab === "walk" ? (
+          <Trail
+            walk={walk}
+            library={[...memories, ...stock]}
+            ids={ids}
+            ask={askStory}
+            relay={() => navigate("relay")}
             begin={() => begin()}
-            covered={!!view}
           />
-        ) : tab === "calls" ? (
-          <>
-            <div className="section">
-              <div>
-                <div className="kicker">Conversation starters</div>
-                <h1>Next calls</h1>
+        ) : tab === "relay" ? (
+          <Relay
+            sampleAsk={() => {
+              if (!walk.demo) walk.toggleDemo();
+              askStory(stock[0]);
+            }}
+            memories={memories}
+            total={walk.total}
+            today={walk.days[walk.today]?.steps || 0}
+            refresh={refresh}
+            begin={() => begin()}
+            open={open}
+            home={() => navigate("walk")}
+            erase={(m) => {
+              setSelected(m);
+              setView("delete");
+            }}
+          />
+        ) : tab === "ask" ? (
+          available.length ? (
+            <Ask
+              key={focus + usable.map((m) => m.id).join(",")}
+              focus={focus}
+              memories={available}
+              live={live}
+              begin={() => begin()}
+              covered={!!view}
+            />
+          ) : (
+            <section className="relay">
+              <div className="kicker">
+                <MessagesSquare /> Voice search
               </div>
-              <Phone size={33} />
-            </div>
-            <p>
-              Take a question into your next conversation. Save a separate voice
-              note afterward.
-            </p>
-            {openQuestions.map((m) => (
-              <button key={m.id} className="callrow" onClick={() => open(m)}>
-                <Cover m={m} />
-                <span>
-                  <small>
-                    {m.speaker} · {m.title}
-                    {isSample(m) ? " · Sample" : ""}
-                  </small>
-                  <strong>{m.question}</strong>
-                </span>
-                <ArrowUpRight />
-              </button>
-            ))}
-          </>
-        ) : (
-          <>
-            <section className="hero">
-              <div
-                className="picture"
-                role="img"
-                aria-label="A grandmother in a blue sari looking out over the sea"
-              >
-                <span>
-                  <Feather size={15} />
-                  {isSample(main) ? "Sample story" : "Latest memory"}
-                </span>
-              </div>
-              <div className="feature">
-                <div className="kicker">
-                  <i /> {main.speaker}’s story
-                </div>
-                <h1>{main.title}</h1>
-                <p
-                  lang={main.locale === "en-IN" ? "en" : "ta"}
-                  className="tamil"
+              <h1>Ask a story</h1>
+              <p>
+                Walk 500 steps to unlock your first Tamil chapter, or record a
+                Tamil story with timed transcription.
+              </p>
+              <div className="actions">
+                <button className="ink" onClick={() => navigate("walk")}>
+                  <Footprints />
+                  Today’s walk
+                </button>
+                <button
+                  onClick={() => {
+                    walk.toggleDemo();
+                    navigate("walk");
+                  }}
                 >
-                  {main.transcript}
-                </p>
-                <p
-                  className="meaning"
-                  lang={main.locale === "en-IN" ? "ta" : "en"}
-                >
-                  {main.translated}
-                </p>
-                <button className="ink" onClick={() => open(main)}>
-                  {isSample(main) ? "Explore the story" : "Open memory"}
-                  <ArrowRight />
+                  <Play />
+                  Try demo
                 </button>
               </div>
             </section>
-            <div className="section">
-              <h2>Family journal</h2>
-              <button className="text" onClick={() => setView("privacy")}>
-                <LockKeyhole />
-                On this device
-              </button>
+          )
+        ) : (
+          <section className="relay">
+            <div className="kicker">
+              <BookOpen />
+              On this device
             </div>
-            <section className="grid">
+            <h1>Family stories</h1>
+            <p>
+              Record a voice note to put it first on your next walk. Save
+              separate replies after a family call.
+            </p>
+            <div className="grid">
               <button className="add" onClick={() => begin()}>
                 <span>
                   <Plus size={22} />
                 </span>
-                <strong>New memory</strong>
+                <strong>New story</strong>
                 <small>Record or upload a voice note</small>
               </button>
-              {rest.map((m) => (
+              {usable.map((m) => (
                 <button className="card" key={m.id} onClick={() => open(m)}>
                   <div>
                     <Cover m={m} />
@@ -534,15 +527,19 @@ export default function Journal({ live }: { live: boolean }) {
                   </div>
                   <strong>{m.title}</strong>
                   <small>
-                    {m.speaker} · {isSample(m) ? "Sample" : lang(m.locale)}
+                    {m.speaker} · {lang(m.locale)}
+                    {m.relayStart !== undefined ? " · Relay" : ""}
                   </small>
                 </button>
               ))}
-            </section>
-          </>
+            </div>
+            <button className="linkrow" onClick={() => navigate("relay")}>
+              Receive a family walk <ArrowRight />
+            </button>
+          </section>
         )}
         <footer>
-          <span>EchoRoots &nbsp; / &nbsp; Tamil + English</span>
+          <span>Walk with Amma &nbsp; / &nbsp; EchoRoots</span>
           <button onClick={() => setView("privacy")}>
             <ShieldCheck /> Privacy &amp; storage
           </button>
@@ -578,13 +575,15 @@ export default function Journal({ live }: { live: boolean }) {
             <>
               <h2 id="heading">Your voice, your choice</h2>
               <p>
-                Saved stories stay in this browser on this device. Anyone with
-                access to this browser profile can read them. Clearing site data
-                erases them.
+                Steps and saved stories stay in this browser on this device.
+                Motion is processed locally without GPS. A family relay exports
+                one readable file when you choose to share. Deleting the local
+                story cannot recall exported copies. Anyone with access to this
+                browser profile can read them. Clearing site data erases them.
               </p>
               <p>
                 Recordings are previewed locally. When you choose to transcribe,
-                the audio passes through our server to Sarvam. After review, the
+                the audio passes through EchoRoots to Sarvam. After review, the
                 transcript goes to Sarvam for translation and a suggested
                 question. Asking a question shares the question, selected
                 transcripts and speaker labels with Sarvam. Voice search also
@@ -598,9 +597,9 @@ export default function Journal({ live }: { live: boolean }) {
               </p>
               <p>
                 Only use material you have permission to share with Sarvam. We
-                never record calls. Journal samples are fictional. Ask uses a
-                licensed Tamil speech sample. Deleting a story removes its local
-                copy only.
+                never record calls. Amma is a fictional AI narrator. Family
+                recordings play in their original voice. Deleting a story
+                removes its local copy only.
               </p>
             </>
           )}
@@ -625,15 +624,18 @@ export default function Journal({ live }: { live: boolean }) {
                 {selected.locale === "en-IN" ? "Tamil" : "English"} translation
               </div>
               <p>{selected.translated}</p>
+              {eligible(selected) && !walk.demo && (
+                <button className="text" onClick={() => askStory(selected)}>
+                  <MessagesSquare />
+                  Ask about this story
+                </button>
+              )}
               <aside>
                 <div className="kicker">
                   <Phone size={15} />{" "}
                   {replies.length ? "You asked" : "On your next call"}
                 </div>
                 <strong>{selected.question}</strong>
-                {selected.id === "sample0" && (
-                  <p lang="ta">பாட்டி, ஏன் நீல நிறத்தைத் தேர்ந்தெடுத்தீங்க?</p>
-                )}
                 <div className="actions">
                   <button
                     className="text"
@@ -655,11 +657,6 @@ export default function Journal({ live }: { live: boolean }) {
                   <ArrowRight />
                 </button>
               ))}
-              {selected.id === "sample0" && (
-                <button className="linkrow" onClick={() => setView("reply")}>
-                  See Paati’s sample reply <ArrowRight />
-                </button>
-              )}
               {!isSample(selected) && (
                 <button
                   className="text danger"
@@ -671,22 +668,6 @@ export default function Journal({ live }: { live: boolean }) {
               )}
             </>
           )}
-          {view === "reply" && (
-            <>
-              <h2 id="heading">Why blue?</h2>
-              <p className="by">Paati · Fictional follow-up</p>
-              <p lang="ta">
-                அம்மாவுக்கு கடல் ரொம்பப் பிடிக்கும். அந்த நீலம் கடலை ஞாபகப்படுத்திச்சு.
-              </p>
-              <p>
-                My mother loved the sea. That shade of blue reminded her of it.
-              </p>
-              <button className="ink" onClick={() => setView("story")}>
-                <ChevronLeft />
-                Back to the story
-              </button>
-            </>
-          )}
           {view === "delete" && (
             <>
               <h2 id="heading">Delete this memory?</h2>
@@ -695,7 +676,13 @@ export default function Journal({ live }: { live: boolean }) {
                 replies stay in your journal.
               </p>
               <div className="actions">
-                <button onClick={() => setView("story")}>Cancel</button>
+                <button
+                  onClick={() =>
+                    ready(selected, walk.total) ? setView("story") : close()
+                  }
+                >
+                  Cancel
+                </button>
                 <button
                   className="primary"
                   disabled={!!busy}
@@ -736,9 +723,15 @@ export default function Journal({ live }: { live: boolean }) {
                     Language
                     <select
                       value={draft.locale}
-                      onChange={(e) =>
-                        setDraft({ ...draft, locale: e.target.value })
-                      }
+                      onChange={(e) => {
+                        setConsent(false);
+                        setDraft({
+                          ...draft,
+                          locale: e.target.value,
+                          words: [],
+                          transcript: "",
+                        });
+                      }}
                     >
                       {languages.map(([value, label]) => (
                         <option key={value} value={value}>
@@ -809,7 +802,7 @@ export default function Journal({ live }: { live: boolean }) {
                       </>
                     )}
                   </div>
-                  {live && (
+                  {auto && (
                     <label className="consent">
                       <input
                         type="checkbox"
@@ -820,14 +813,15 @@ export default function Journal({ live }: { live: boolean }) {
                       Sarvam for processing.
                     </label>
                   )}
-                  {!live && (
+                  {!auto && (
                     <p className="notice">
-                      Preview mode · The server needs a Sarvam key for live
-                      processing. Record and write your own transcript locally
-                      or explore a sample.
+                      Record in any language and write your transcript,
+                      translation and question locally. Automatic processing
+                      supports Tamil, Tamil + English and English with a live
+                      connection.
                     </p>
                   )}
-                  {live && (
+                  {auto && (
                     <button
                       className="ink full"
                       disabled={
@@ -840,19 +834,11 @@ export default function Journal({ live }: { live: boolean }) {
                   )}
                   {draft.clip && (
                     <button
-                      className={live ? "linkrow" : "ink full"}
+                      className={auto ? "linkrow" : "ink full"}
                       disabled={!draft.speaker.trim()}
                       onClick={() => setView("review")}
                     >
                       Write a transcript on device <ArrowRight />
-                    </button>
-                  )}
-                  {!live && (
-                    <button
-                      className="linkrow"
-                      onClick={() => open(samples[0])}
-                    >
-                      Explore sample instead <ArrowRight />
                     </button>
                   )}
                 </>
@@ -888,7 +874,7 @@ export default function Journal({ live }: { live: boolean }) {
                       }
                     />
                   </label>
-                  {live && consent && (
+                  {auto && consent && (
                     <button
                       className="ink full"
                       disabled={draft.transcript.trim().length < 2}
@@ -909,6 +895,12 @@ export default function Journal({ live }: { live: boolean }) {
               {view === "confirm" && (
                 <>
                   <h2 id="heading">Make it yours</h2>
+                  {auto && consent && (
+                    <p>
+                      Check the suggested title, translation and question before
+                      saving. Names and local expressions can be mistranslated.
+                    </p>
+                  )}
                   <label>
                     Story title
                     <input
@@ -924,6 +916,7 @@ export default function Journal({ live }: { live: boolean }) {
                     Translation
                     <textarea
                       rows={3}
+                      maxLength={3000}
                       value={draft.translated}
                       onChange={(e) =>
                         setDraft({ ...draft, translated: e.target.value })
@@ -934,6 +927,7 @@ export default function Journal({ live }: { live: boolean }) {
                     Next call question
                     <textarea
                       rows={2}
+                      maxLength={1000}
                       value={draft.question}
                       onChange={(e) =>
                         setDraft({ ...draft, question: e.target.value })

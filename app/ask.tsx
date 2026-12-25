@@ -24,20 +24,10 @@ import {
 } from "../lib/question";
 import { playReply, type Reference } from "../lib/conversation";
 import { endCommand } from "../lib/listening.mjs";
-import flight from "../lib/flight.json";
-
-const demo = {
-  ...flight,
-  speaker: "Tamil sample",
-  title: "The first animals to fly",
-};
-const examples = [
-  "Which animals were the first to fly?",
-  "How does flight help insects?",
-];
+import { questions } from "./trail";
 type Source = Pick<
   Memory,
-  "title" | "speaker" | "words" | "clip" | "transcript"
+  "id" | "title" | "speaker" | "words" | "clip" | "transcript"
 >;
 type Passage = Awaited<ReturnType<typeof excerpt>> & {
   resolved?: string;
@@ -46,6 +36,18 @@ type Passage = Awaited<ReturnType<typeof excerpt>> & {
   translation: string;
   first: number;
   last: number;
+};
+// These captions are authored against the three demo scripts. Retrieval
+// still uses the timed Tamil transcript and returns the actual source bytes.
+const captions: Record<string, string> = {
+  "amma0:0:9":
+    "When I was little, I walked to the riverbank with Grandma every day.",
+  "amma0:10:13": "We picked jasmine on the way.",
+  "amma1:0:4": "Grandma made the jasmine into a garland.",
+  "amma1:5:13": "Only on my birthday would she put it in my hair.",
+  "amma2:0:4": "One day it started raining.",
+  "amma2:5:15":
+    "The two of us stood under a big banyan tree and drank hot tea.",
 };
 const seconds = (time: number) => time.toFixed(2) + "s";
 
@@ -281,7 +283,9 @@ function Answer({
       </p>
       <small>
         {translation
-          ? "English translation"
+          ? captions[[source.id, first, last].join(":")]
+            ? "English · sample caption"
+            : "English · automatic translation"
           : "English translation unavailable"}
       </small>
       {translation && <p className="interpretation">{translation}</p>}
@@ -312,19 +316,34 @@ function Answer({
 }
 type Props = {
   memories: Memory[];
+  focus?: string;
   live: boolean;
   begin: () => void;
   covered: boolean;
 };
-export default function Ask({ memories, live, begin, covered }: Props) {
+export default function Ask({ memories, live, begin, covered, focus }: Props) {
   const available = memories.filter(eligible);
-  const [scope, setScope] = useState(available.length ? "all" : "demo");
-  const example = scope === "demo";
-  const sources: Source[] = example
-    ? [demo]
-    : scope === "all"
+  const [scope, setScope] = useState(
+    available.some((m) => m.id === focus) ? focus! : "all",
+  );
+  const sources: Source[] =
+    scope === "all"
       ? available.slice(0, 20)
       : available.filter((m) => m.id === scope);
+  const sample = available.find(
+    (m) => m.id.startsWith("amma") && (scope === "all" || scope === m.id),
+  );
+  const example = !!sample;
+  const examples = sample
+    ? [
+        questions[Number(sample.id.slice(-1))],
+        sample.id === "amma0"
+          ? "What flowers did she pick?"
+          : sample.id === "amma1"
+            ? "When did she wear the flowers?"
+            : "Where did they stand?",
+      ]
+    : [];
   const [question, setQuestion] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
@@ -416,9 +435,7 @@ export default function Ask({ memories, live, begin, covered }: Props) {
       );
     if (!match) return null;
     const source = sources[match.source];
-    const clip = example
-      ? await fetch("/flight.wav", { signal }).then((r) => r.blob())
-      : source?.clip;
+    const clip = source?.clip;
     if (!clip) throw Error("The original recording is unavailable.");
     const slice = await excerpt(clip, source.words, match.first, match.last);
     signal.throwIfAborted();
@@ -428,7 +445,9 @@ export default function Ask({ memories, live, begin, covered }: Props) {
       source: { ...source, clip },
       first: match.first,
       last: match.last,
-      translation: match.translation,
+      translation:
+        captions[[source.id, match.first, match.last].join(":")] ??
+        match.translation,
     };
     return {
       passage,
@@ -602,7 +621,7 @@ export default function Ask({ memories, live, begin, covered }: Props) {
       <div className="kicker">
         <i /> Voice search
       </div>
-      <h1>Ask your journal</h1>
+      <h1>Ask a story</h1>
       <p>
         Speak or type in English. Hear the answer in the speaker’s own Tamil
         words.
@@ -634,12 +653,11 @@ export default function Ask({ memories, live, begin, covered }: Props) {
               {available.map((m) => (
                 <option key={m.id} value={m.id}>
                   {m.speaker} · {m.title} ·{" "}
-                  {new Date(m.created).toLocaleDateString()}
+                  {m.created
+                    ? new Date(m.created).toLocaleDateString()
+                    : "AI sample"}
                 </option>
               ))}
-              <option value="demo">
-                Tamil sample · The first animals to fly
-              </option>
             </select>
           </label>
           {talk ? (
@@ -879,11 +897,10 @@ export default function Ask({ memories, live, begin, covered }: Props) {
               <div className="kicker">
                 <AudioLines /> Try a real voice
               </div>
-              <h2>The first animals to fly</h2>
+              <h2>{sample?.title}</h2>
               <p>
-                {talk
-                  ? "Ask “Which animals were the first to fly?” After the clip, ask “How did that help them?”"
-                  : "Start a conversation and ask “Which animals were the first to fly?” Then follow up with “How did that help them?”"}
+                Amma is a fictional AI narrator. Ask “{examples[0]}” and follow
+                up with “{examples[1]}”
               </p>
               {!talk &&
                 examples.map((q) => (
@@ -923,19 +940,6 @@ export default function Ask({ memories, live, begin, covered }: Props) {
       </div>
       <div className="ask-notes">
         <div>
-          {example && (
-            <small>
-              Sample audio from{" "}
-              <a href="https://huggingface.co/datasets/google/fleurs">
-                Google FLEURS
-              </a>
-              , Tamil dev 10232827384701487425 ·{" "}
-              <a href="https://creativecommons.org/licenses/by/4.0/">
-                CC BY 4.0
-              </a>{" "}
-              · Converted to PCM16.
-            </small>
-          )}
           <small>
             {!available.length
               ? "To search your own stories, record a Tamil memory and transcribe it. "

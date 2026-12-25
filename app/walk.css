@@ -1,0 +1,887 @@
+:root {
+  --paper: #fbf9f2;
+  --ink: #153f38;
+  --red: #b6411b;
+  --muted: #566862;
+  --line: #e2e1d6;
+}
+body {
+  background: var(--paper);
+}
+.top {
+  height: 80px;
+}
+.brand {
+  font-size: 28px;
+}
+.brand svg {
+  height: 37px;
+}
+nav {
+  gap: 26px;
+}
+.top .ink {
+  gap: 4px;
+  padding: 12px 19px;
+}
+.top .ink svg {
+  margin-right: 4px;
+}
+.ink:hover {
+  background: #265e50;
+}
+.land {
+  position: relative;
+  isolation: isolate;
+  margin-top: 30px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fff0d5;
+}
+.land:before,
+.land:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.land:before {
+  background: url(/river.webp) right 62% / auto 126% no-repeat;
+}
+.land:after {
+  background: linear-gradient(
+    90deg,
+    #fff0d5 0%,
+    #ffefd2fa 24%,
+    #fff0d5e8 33%,
+    #fff0d575 44%,
+    transparent 56%
+  );
+}
+.landcopy {
+  padding: clamp(32px, 3.5vw, 52px) 4.3%;
+  width: max-content;
+  max-width: 100%;
+}
+.land .kicker {
+  gap: 9px;
+  color: #92401e;
+  letter-spacing: 1.6px;
+}
+.land .kicker svg {
+  width: 20px;
+}
+.land h1 {
+  font-size: clamp(45px, 4.8vw, 67px);
+  letter-spacing: -0.056em;
+  margin: 12px 0 6px;
+  line-height: 1.12;
+}
+.land p {
+  margin: 0;
+  color: #39524a;
+  font-size: clamp(16px, 1.45vw, 19px);
+}
+.numbers {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 24px 0 10px;
+  line-height: 1.12;
+}
+.numbers svg {
+  width: 27px;
+  height: 27px;
+  align-self: center;
+  color: var(--red);
+  transform: rotate(-19deg);
+}
+.numbers b {
+  font-size: 39px;
+  letter-spacing: -1.9px;
+  font-variant-numeric: tabular-nums;
+}
+.numbers span {
+  color: #58665c;
+  font-weight: 500;
+  font-size: 16px;
+}
+.meter {
+  display: flex;
+  gap: 5px;
+  width: min(344px, 100%);
+}
+.meter span {
+  height: 8px;
+  background: #ded7bfe0;
+  border-radius: 9px;
+  flex: 1;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  background: var(--red);
+  height: 100%;
+  transition: width 0.32s;
+}
+.remaining {
+  font-size: 14px;
+  margin-top: 9px;
+  color: #43594f;
+}
+.walkbuttons {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 25px;
+}
+.walkbuttons button {
+  min-height: 49px;
+}
+.walkbuttons .primary {
+  font-size: 16px;
+  padding: 15px 25px;
+  background: #bd461e;
+  gap: 10px;
+}
+.walkbuttons .primary:hover {
+  background: var(--red);
+}
+.walkbuttons .primary svg {
+  width: 21px;
+  height: 21px;
+}
+.walkbuttons button + button {
+  gap: 8px;
+}
+.walkstatus,
+.relayfoot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  justify-content: space-between;
+  background: #f5ead7;
+  padding: 12px 18px;
+  border-radius: 14px;
+  margin-top: 16px;
+}
+.today {
+  margin-top: 34px;
+}
+.trailhead,
+.chapter,
+.prompt,
+.letter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.trailhead h2,
+.prompt h2,
+.listen h2,
+.relaygrid h2 {
+  font-size: 30px;
+  letter-spacing: -1.1px;
+}
+.trailhead > span,
+.relaygrid h2,
+.relayfoot,
+.pass > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trailhead > span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.trailhead svg {
+  width: 17px;
+}
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 18px;
+}
+.chapter {
+  background: #fffef9;
+  padding: 20px 19px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  gap: 16px;
+  min-width: 0;
+}
+.chapter:disabled {
+  opacity: 1;
+  color: var(--ink);
+}
+.chapter[aria-pressed="true"] {
+  background: #edf4e9;
+  border-color: #568570;
+}
+.chapter > svg {
+  color: #657068;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 70px;
+  background: #f6e5cd;
+  color: #97431d;
+  border-radius: 32px 32px 12px 12px;
+}
+.amma0 .tile {
+  color: #21696a;
+  background: #d7ebe5;
+}
+.amma1 .tile {
+  color: #ae482d;
+  background: #ffe0ce;
+}
+.amma2 .tile {
+  color: #507048;
+  background: #e0ebce;
+}
+.chapter > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.chapter small {
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--muted);
+  display: block;
+  overflow-wrap: anywhere;
+}
+.chapter small:first-child {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+.chapter strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.65px;
+  line-height: 1.16;
+  margin: 5px 0;
+}
+.lower,
+.listen,
+.relaygrid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1.45fr 1fr;
+  margin-top: 28px;
+}
+.garland,
+.pass,
+.listen,
+.relaygrid > div {
+  border-radius: 21px;
+  border: 1px solid var(--line);
+  padding: 26px 28px;
+  background: #fffef9;
+  min-width: 0;
+}
+.garland p,
+.relay p {
+  color: var(--muted);
+  margin: 7px 0 17px;
+}
+.week {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+}
+.week:before {
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 20px;
+  border-bottom: 1px dashed #bdc9bd;
+  z-index: -1;
+}
+.week > div {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.week span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f5f5ec;
+  margin-bottom: 5px;
+  color: #abb5a7;
+}
+.week .now {
+  color: var(--red);
+  font-weight: 700;
+}
+.now span {
+  outline: 1px solid var(--red);
+  color: var(--red);
+  background: #fff2dc;
+}
+.week .bloom {
+  background: var(--ink);
+  color: #fff3cc;
+}
+.pass {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: #18473d;
+  color: #fffdf1;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.pass:after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  bottom: -126px;
+  right: -38px;
+  border-radius: 50%;
+  border: 1px solid #53816e;
+  box-shadow:
+    0 0 0 16px #18473d,
+    0 0 0 17px #497565,
+    0 0 0 33px #18473d,
+    0 0 0 34px #406e5f,
+    0 0 0 50px #18473d,
+    0 0 0 51px #386655;
+  z-index: 0;
+}
+.pass > * {
+  z-index: 1;
+}
+.pass strong {
+  max-width: 270px;
+  font-size: 30px;
+}
+.pass .kicker,
+.pass .kicker svg,
+.pass:hover {
+  color: #ffd197;
+}
+.pass span:last-child {
+  font-size: 14px;
+}
+.prompt {
+  margin: 34px 0;
+  padding: 0 3px;
+}
+.prompt h2 {
+  margin-top: 9px;
+}
+.rules,
+.rules summary {
+  color: var(--muted);
+  font-size: 14px;
+}
+.listen {
+  background: #f1eddf;
+  grid-template-columns: 1fr 1.25fr;
+  margin-top: 16px;
+  align-items: center;
+  gap: 35px;
+  overflow-wrap: anywhere;
+}
+.listen h2 {
+  margin: 8px 0 13px;
+}
+.listen audio {
+  max-width: 100%;
+  margin-bottom: 10px;
+}
+.listen > div {
+  min-width: 0;
+}
+.listen p {
+  margin: 8px 0;
+  color: #384c44;
+}
+.listen p[lang="ta"] {
+  line-height: 1.85;
+}
+.relay {
+  margin: 45px 0;
+  min-height: 50vh;
+}
+.relay h1 {
+  margin-bottom: 12px;
+}
+.relaygrid {
+  grid-template-columns: 1fr 1fr;
+}
+.relaygrid h2 {
+  margin-bottom: 16px;
+}
+.relaygrid progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--red);
+}
+.relaygrid small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.relaygrid .text {
+  margin: 16px 0 0;
+}
+.relayfoot {
+  justify-content: flex-start;
+}
+.letter {
+  margin-top: 20px;
+  display: block;
+  padding: 15px;
+  background: #f1ede3;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.letter progress {
+  margin-top: 10px;
+}
+.relay .grid {
+  margin: 24px 0;
+}
+.relay .actions {
+  justify-content: flex-start;
+  gap: 24px;
+}
+@media (min-width: 1250px) {
+  .land:before {
+    background-size: 93% auto;
+    background-position: right 62%;
+  }
+}
+@media (max-width: 1050px) {
+  .land:before {
+    background-position: 90% 56%;
+    background-size: 95% auto;
+  }
+  .land:after {
+    background: linear-gradient(
+      90deg,
+      #fff0d5 0%,
+      #fff0d5f0 33%,
+      transparent 61%
+    );
+  }
+  .chapter {
+    padding: 14px;
+    gap: 11px;
+  }
+  .tile {
+    width: 48px;
+    height: 58px;
+  }
+  .chapter strong {
+    font-size: 19px;
+  }
+  .lower {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .garland,
+  .pass {
+    padding: 22px;
+  }
+  .garland h2 {
+    font-size: 26px;
+  }
+  nav {
+    gap: 15px;
+  }
+}
+@media (max-width: 900px) {
+  .land:before {
+    background-size: auto 110%;
+    background-position: 48% center;
+    left: 26%;
+  }
+  .land:after {
+    background: linear-gradient(
+      90deg,
+      #fff0d5 26%,
+      #fff0d5d9 42%,
+      transparent 64%
+    );
+  }
+  .chapter > svg {
+    display: none;
+  }
+  .tile {
+    width: 40px;
+    height: 48px;
+  }
+  .tile svg {
+    width: 23px;
+  }
+  .garland .trailhead {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .top nav button {
+    gap: 5px;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  .top .ink {
+    padding: 11px 13px;
+  }
+  .top nav {
+    gap: 10px;
+  }
+  .meter {
+    width: 290px;
+  }
+  .walkbuttons {
+    gap: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .top {
+    height: 111px;
+    align-items: flex-start;
+    padding: 14px 0;
+  }
+  .top nav {
+    bottom: 0;
+    height: 45px;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .top nav button {
+    font-size: 14px;
+    gap: 6px;
+    padding-left: 1px;
+    padding-right: 1px;
+  }
+  .top nav svg {
+    width: 16px;
+  }
+  .top .ink {
+    padding: 10px 15px;
+  }
+  .land {
+    margin-top: 18px;
+    border-radius: 21px;
+  }
+  .landcopy {
+    width: 100%;
+    padding: 24px 23px 21px;
+  }
+  .land:before,
+  .land:after {
+    display: none;
+  }
+  .land {
+    display: flex;
+    flex-direction: column;
+  }
+  .landcopy {
+    background:
+      linear-gradient(180deg, #fff0d5 0%, #fff0d5 53%, transparent 72%),
+      url(/river.webp) 84% 100% / auto 52% no-repeat;
+    padding-bottom: clamp(190px, 46vw, 245px);
+  }
+  .land h1 {
+    font-size: clamp(32px, 9.3vw, 48px);
+    margin-top: 7px;
+  }
+  .land p {
+    font-size: 15px;
+  }
+  .numbers {
+    margin: 15px 0 8px;
+  }
+  .numbers b {
+    font-size: 33px;
+  }
+  .numbers svg {
+    width: 23px;
+    height: 23px;
+  }
+  .numbers span {
+    font-size: 15px;
+  }
+  .meter {
+    width: 100%;
+  }
+  .remaining {
+    margin-top: 5px;
+    font-size: 13px;
+  }
+  .walkbuttons {
+    margin-top: 14px;
+    gap: 19px;
+  }
+  .walkbuttons .primary {
+    font-size: 15px;
+    padding: 12px 18px;
+  }
+  .walkbuttons button {
+    min-height: 45px;
+    font-size: 14px;
+  }
+  .land .kicker {
+    font-size: 10px;
+    letter-spacing: 1.25px;
+  }
+  .land .kicker svg {
+    width: 17px;
+    height: 17px;
+  }
+  .chapters,
+  .lower,
+  .listen,
+  .relaygrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .today {
+    margin-top: 24px;
+  }
+  .chapters {
+    margin-top: 14px;
+  }
+  .chapter {
+    gap: 14px;
+    padding: 14px 17px;
+  }
+  .chapter > svg {
+    display: block;
+  }
+  .tile {
+    width: 52px;
+    height: 57px;
+  }
+  .chapter strong {
+    font-size: 21px;
+  }
+  .trailhead h2,
+  .prompt h2,
+  .relaygrid h2,
+  .listen h2 {
+    font-size: 25px;
+  }
+  .trailhead > span {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .lower {
+    margin-top: 18px;
+  }
+  .garland,
+  .pass,
+  .listen,
+  .relaygrid > div {
+    padding: 20px;
+  }
+  .week span {
+    width: 32px;
+    height: 32px;
+  }
+  .week svg {
+    width: 21px;
+  }
+  .week:before {
+    top: 16px;
+  }
+  .garland p {
+    font-size: 14px;
+  }
+  .prompt {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .relay {
+    margin-top: 30px;
+  }
+  .relay h1,
+  .ask h1 {
+    font-size: 39px;
+  }
+  .walkstatus {
+    font-size: 13px;
+  }
+  .walkstatus button {
+    white-space: nowrap;
+  }
+  .landcopy {
+    background-size:
+      100% 100%,
+      max(100%, 470px) auto;
+  }
+}
+@media (min-width: 501px) and (max-width: 760px) {
+  .landcopy {
+    background-image:
+      linear-gradient(180deg, #fff0d5 0%, #fff0d5 49%, transparent 69%),
+      url(/river.webp);
+    padding-bottom: 275px;
+  }
+}
+@media (max-width: 380px) {
+  .top nav button {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .top nav svg {
+    width: 14px;
+  }
+  .landcopy {
+    padding: 18px 16px 184px;
+  }
+  .land p {
+    font-size: 13px;
+  }
+  .walkbuttons {
+    gap: 13px;
+  }
+  .walkbuttons .primary {
+    padding: 12px 13px;
+    font-size: 14px;
+  }
+  .walkbuttons button + button {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .trailhead h2 {
+    font-size: 22px;
+  }
+  .chapter {
+    padding: 11px 15px;
+  }
+  .week span {
+    width: 29px;
+    height: 29px;
+  }
+  .week > div {
+    font-size: 11px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .top .ink {
+    font-size: 14px;
+  }
+  .garland {
+    padding: 16px;
+  }
+}
+.tryrelay {
+  background: #f5eddd;
+  padding: 24px 30px;
+  border-radius: 20px;
+  max-width: 100%;
+  margin: 24px 0 12px;
+}
+.tryrelay .kicker {
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 700;
+}
+.route-preview {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin: 20px 0 16px;
+}
+.route-preview small {
+  display: block;
+  color: var(--muted);
+}
+.route-preview > div:last-child {
+  text-align: right;
+}
+.trail-line {
+  position: relative;
+  border-bottom: 2px dotted #979b7d;
+  flex: 1;
+}
+.trail-line:before {
+  content: "";
+  position: absolute;
+  border-bottom: 3px solid #417761;
+  left: 0;
+  width: 0;
+  transition: width 0.65s ease;
+}
+.trail-line svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%) rotate(65deg);
+  border-radius: 50%;
+  color: white;
+  background: var(--red);
+  transition: left 0.65s ease;
+}
+.phase1 svg {
+  left: 50%;
+}
+.phase1:before {
+  width: 50%;
+}
+.phase2 svg {
+  left: 100%;
+}
+.phase2:before {
+  width: 100%;
+}
+.tryrelay audio,
+.tryrelay .linkrow {
+  max-width: 490px;
+  display: flex;
+}
+.tryrelay .linkrow {
+  flex-wrap: nowrap;
+}
+@media (max-width: 550px) {
+  .route-preview b {
+    font-size: 13px;
+  }
+  .route-preview {
+    gap: 19px;
+  }
+  .tryrelay {
+    padding: 18px;
+  }
+  .tryrelay .kicker {
+    font-size: 10px;
+  }
+  .tryrelay h2 {
+    font-size: 25px;
+  }
+  .route-preview b {
+    display: block;
+    max-width: 90px;
+  }
+  .tryrelay .trailhead {
+    flex-wrap: wrap;
+  }
+}
