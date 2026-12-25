@@ -68,9 +68,9 @@ test("unsupported, invented or out-of-range quotes never reach translation", asy
     });
   });
   for (answer of [
-    { source: -1, quote: "" },
-    { source: 0, quote: "நீலப் புடவை" },
-    { source: 93, quote: transcript },
+    { sentence: 0, quote: "" },
+    { sentence: 1, quote: "நீலப் புடவை" },
+    { sentence: 93, quote: transcript },
   ]) {
     assert.equal((await ask(request)).match, null);
   }
@@ -85,7 +85,8 @@ test("translates only the identified source passage and ignores provider offsets
     .slice(0, 5)
     .map((w) => w.text)
     .join(" ");
-  let offline = false;
+  let offline = false,
+    supported = true;
   t.mock.method(globalThis, "fetch", async (url, opts) => {
     const data = JSON.parse(opts.body);
     if (url.endsWith("/translate")) {
@@ -96,11 +97,17 @@ test("translates only the identified source passage and ignores provider offsets
         translated_text: "Insects were the first animals to fly.",
       });
     }
+    if (data.response_format.json_schema.name === "support") {
+      assert.equal(JSON.parse(data.messages[1].content).passage, quote);
+      return Response.json({
+        choices: [{ message: { content: JSON.stringify({ supported }) } }],
+      });
+    }
     return Response.json({
       choices: [
         {
           message: {
-            content: JSON.stringify({ source: 1, quote, start: 0, end: 999 }),
+            content: JSON.stringify({ sentence: 2, quote, start: 0, end: 999 }),
           },
         },
       ],
@@ -113,6 +120,9 @@ test("translates only the identified source passage and ignores provider offsets
     last: 4,
     translation: "Insects were the first animals to fly.",
   });
+  supported = false;
+  assert.deepEqual(await ask(body), { match: null });
+  supported = true;
   offline = true;
   assert.deepEqual((await ask(body)).match, { ...match, translation: "" });
 });
