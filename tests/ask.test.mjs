@@ -58,7 +58,7 @@ test("unique whole words required, punctuation optional", () => {
   assert.equal(locate(text, "மல"), null);
   assert.deepEqual(locate(text, "மலர் பூ"), { first: 1, last: 2 });
 });
-test("unsupported, invented or out-of-range quotes never reach translation", async (t) => {
+test("unsupported, invented or multi-sentence quotes never reach translation", async (t) => {
   process.env.SARVAM_API_KEY = "mock";
   let answer;
   t.mock.method(globalThis, "fetch", async (url) => {
@@ -98,9 +98,20 @@ test("translates only the identified source passage and ignores provider offsets
       });
     }
     if (data.response_format.json_schema.name === "support") {
-      assert.equal(JSON.parse(data.messages[1].content).passage, quote);
+      assert.equal(
+        JSON.parse(data.messages[1].content).passage,
+        offline ? quote : "Insects were the first animals to fly.",
+      );
       return Response.json({
-        choices: [{ message: { content: JSON.stringify({ supported }) } }],
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                answer: supported ? (offline ? "பூச்சிகளே" : "Insects") : "",
+              }),
+            },
+          },
+        ],
       });
     }
     return Response.json({
@@ -121,7 +132,7 @@ test("translates only the identified source passage and ignores provider offsets
     translation: "Insects were the first animals to fly.",
   });
   supported = false;
-  assert.deepEqual(await ask(body), { match: null });
+  assert.equal((await ask(body)).match, null);
   supported = true;
   offline = true;
   assert.deepEqual((await ask(body)).match, { ...match, translation: "" });
