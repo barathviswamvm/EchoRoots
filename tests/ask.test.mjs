@@ -136,12 +136,16 @@ test("resolve follow-ups against previous passages before independent retrieval 
   t.mock.method(globalThis, "fetch", async (url, opts) => {
     const body = JSON.parse(opts.body);
     if (url.endsWith("/translate")) {
+      if (body.input === request.sources[0].words.slice(0, 5).join(" "))
+        return Response.json({
+          translated_text: "Insects were the first to fly.",
+        });
       assert.equal(body.input, request.sources[0].words.slice(5).join(" "));
       return Response.json({ translated_text: "They could escape." });
     }
     const data = JSON.parse(body.messages[1].content);
     const resolved = "How does flying help insects?";
-    if (data.followUp) {
+    if (data.previous) {
       assert.equal(data.followUp, question);
       assert.deepEqual(data.previous, [
         {
@@ -154,9 +158,16 @@ test("resolve follow-ups against previous passages before independent retrieval 
     }
     assert.equal(data.question, resolved);
     assert.equal(data.previous, undefined);
+    if (data.passages) {
+      assert.equal(data.passages[0].previousAnswer, true);
+      assert.equal(data.passages[1].text, "They could escape.");
+      assert.equal(data.followUp, question);
+    }
     checks++;
+    // Even when first retrieval repeats the old answer, the contextual
+    // check can pick the next sentence containing the requested detail.
     return Response.json({
-      choices: [{ message: { content: data.sentences ? "2" : "YES" } }],
+      choices: [{ message: { content: data.sentences ? "1" : "2" } }],
     });
   });
   const result = await ask({ ...request, question, history });
