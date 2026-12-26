@@ -1,5 +1,5 @@
 "use client";
-import { useCopy } from "./ui";
+import { useCopy, useLanguage } from "./ui";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -21,7 +21,8 @@ import {
 } from "lucide-react";
 import { Blossom } from "./garden-art";
 import { useFamilyName } from "./family-name";
-import { storyFor } from "../lib/family-stories";
+import { storyCopy } from "../lib/story-copy";
+import { storyFor, queueFor } from "../lib/family-stories";
 import exploreCopy from "../lib/minute-copy.json";
 import { guides } from "../lib/guides";
 import {
@@ -43,7 +44,7 @@ import "./minute.css";
 
 const copy = {
   title: "Walk with Amma in 60 seconds",
-  disclosure: "Simulated steps · Fictional voices · Nothing saved",
+  disclosure: "Simulated steps · Fictional voices · No steps saved",
   close: "Close walkthrough",
   chapters: "Choose a chapter",
   play: "Resume walkthrough",
@@ -392,7 +393,11 @@ function Recording({ moment, story, clip }: VoiceProps) {
           {story.title}
         </b>
       )}
-      <div className="mnWave" data-dense={samples.length > 90} aria-hidden="true">
+      <div
+        className="mnWave"
+        data-dense={samples.length > 90}
+        aria-hidden="true"
+      >
         {samples.map((height, i) => {
           const second = ((i + 0.5) * length) / samples.length;
           return (
@@ -492,20 +497,26 @@ export default function Minute({
   onSunday,
 }: Props) {
   const ui = useCopy();
-  const { brand } = useFamilyName();
+  const { brand, mom } = useFamilyName();
+  const { change } = useLanguage();
   const ref = useRef<HTMLDialogElement>(null);
   const resume = useRef(false);
   const initial = language.split("-")[0];
-  const story = useMemo(() => storyFor(initial), [initial]);
+  const [voice, chooseVoice] = useState(
+    Object.hasOwn(guides, initial) ? initial : "en",
+  );
+  const [episode, setEpisode] = useState(0);
+  const titles = queueFor(voice);
+  const story = titles[episode] ?? storyFor(voice);
   const source = useMemo(
     () => minuteAudio(story?.words ?? transcript, 0, story),
     [story],
   );
-  const [voice, chooseVoice] = useState(
-    Object.hasOwn(guides, initial) ? initial : "en",
-  );
   useEffect(() => {
-    if (Object.hasOwn(guides, initial)) chooseVoice(initial);
+    if (Object.hasOwn(guides, initial)) {
+      chooseVoice(initial);
+      setEpisode(0);
+    }
   }, [initial]);
   const [minutes, chooseMinutes] = useState(5);
   const [current, chooseCurrent] = useState(true);
@@ -524,6 +535,26 @@ export default function Minute({
   const details = chapterDetails[scene];
   const heading = ui(exploring ? details.title : sceneTitle.title);
   const phase = phases[part.index];
+  const trace = [
+    "Bulbul · " + guides[voice].native + " · " + minutes + " " + ui(copy.min),
+    ui(copy.you) +
+      " " +
+      numerals(relay.own) +
+      " / 500 · " +
+      mom +
+      " " +
+      numerals(relay.other) +
+      " / 500",
+    "Saaras · " + clip.duration.toFixed(2) + " s · " + (story?.title || ""),
+    report.prior.active +
+      " → " +
+      report.current.active +
+      " " +
+      ui(copy.days) +
+      " · +" +
+      numerals(report.change ?? 0),
+    "Cowork · 2 × " + ui("Stories") + " → 500 " + ui(copy.steps),
+  ];
   useEffect(() => {
     const el = ref.current!;
     el.showModal();
@@ -562,7 +593,11 @@ export default function Minute({
     <dialog
       ref={ref}
       className="minuteWalk"
-      aria-label={brand === "Walk with Amma" ? ui(copy.title) : brand + " · 1 " + ui(copy.min)}
+      aria-label={
+        brand === "Walk with Amma"
+          ? ui(copy.title)
+          : brand + " · 1 " + ui(copy.min)
+      }
       onCancel={(e) => {
         e.preventDefault();
         if (exploring) toggleExplore();
@@ -643,7 +678,13 @@ export default function Minute({
             <span>{ui(sceneTitle.name)}</span>
           </div>
           <h2>{heading}</h2>
-          {exploring && <p className="mnExplanation">{ui(details.text)}</p>}
+          <p className="mnExplanation">{ui(details.text)}</p>
+          {exploring && (
+            <div className="mnTrace">
+              <strong>{storyCopy(initial).detail}</strong>
+              <span>{trace[scene]}</span>
+            </div>
+          )}
           {scene === 0 && (
             <>
               <div className="mnVoiceLine">
@@ -655,6 +696,8 @@ export default function Minute({
                   aria-label={ui(copy.language)}
                   value={voice}
                   onChange={(e) => {
+                    setEpisode(0);
+                    change(e.target.value);
                     chooseVoice(e.target.value);
                     go(0, playing);
                   }}
@@ -726,6 +769,23 @@ export default function Minute({
           )}
           {scene === 2 && (
             <>
+              {exploring && (
+                <select
+                  className="mnStoryPick"
+                  aria-label={storyCopy(voice).home}
+                  value={episode}
+                  onChange={(e) => {
+                    setEpisode(+e.target.value);
+                    go(questionTime[0], false);
+                  }}
+                >
+                  {titles.map((item, i) => (
+                    <option value={i} key={item.id}>
+                      {item.title}
+                    </option>
+                  ))}
+                </select>
+              )}
               <Words moment={moment} story={story} clip={clip} />
               <div className="mnOptions">
                 {[copy.first, copy.follow].map((label, i) => (
@@ -814,7 +874,7 @@ export default function Minute({
                 </button>
                 <button onClick={() => finish(onSunday)}>
                   <MailOpen size={17} />
-                  {ui(story ? exploreCopy.readSample : copy.open)}
+                  {storyCopy(initial).plan} · Cowork
                 </button>
               </div>
             </>

@@ -1053,3 +1053,7 @@ dialog.minuteWalk::backdrop {
     }
   }
 }
+.minuteWalk .mnDetail .mnExplanation{font-size:15px;line-height:1.47;color:#34584b}
+.mnTrace{display:flex;gap:5px 12px;flex-wrap:wrap;font-size:13px;padding:9px 13px;background:#e4eddf;border-radius:12px}
+.mnStoryPick{padding:8px 15px;border-radius:16px;border:1px solid #9cb6a5;background:transparent;color:inherit;max-width:100%;font:inherit}
+@media(max-width:720px){.minuteWalk .mnDetail .mnExplanation{font-size:14px}.minuteWalk .mnDetail{gap:10px}}

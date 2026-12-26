@@ -5,6 +5,7 @@ import "./proof.css";
 export type ProofItem = { service: string; ms: number; cached?: boolean };
 
 const roles = new Map([
+  ["Sarvam Cowork","Two fictional stories become a walking cue and a question."],
   ["Saaras", "Transcribes speech and locates the words in the recording."],
   ["Mayura", "Translates the words for a listener in another language."],
   ["Sarvam 105B", "Interprets stories and questions using context."],

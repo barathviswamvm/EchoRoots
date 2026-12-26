@@ -2,7 +2,7 @@
 import { useCopy } from "./ui";
 import {FamilyStory} from "./family-name";
 import {isDemoStory} from "../lib/journey.mjs";
-import {storyById,storyFor,familyStories} from "../lib/family-stories";
+import {storyById,queueFor,familyStories} from "../lib/family-stories";
 
 import { useEffect, useState, useRef } from "react";
 import {
@@ -79,9 +79,9 @@ export const questions = [
 const num = (x: number) => x.toLocaleString("en-IN");
 type Walk = ReturnType<typeof useWalk>;
 export function useSamples(language:string,earned:string[]) {
-  const current=storyFor(language);
+  const current=queueFor(language);
   const extra=familyStories.filter(s=>s.code!==language&&earned.includes(s.id));
-  const list:Memory[]=[...(current?[current]:[]),...extra].map(s=>({
+  const list:Memory[]=[...current,...extra].map(s=>({
     id:s.id,locale:s.code+"-IN",title:s.title,created:0,speaker:s.mom,question:s.question,translated:s.translated,
     words:s.words,transcript:s.words.map(w=>w.text).join(" "),
   }));
@@ -399,7 +399,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
             tour={tour}
           />
           {!demo && !w.active && (
-            <><FamilyStory preview={w.toggleDemo}/><div className="verifyMotion">
+            <><FamilyStory preview={()=>{location.hash="stories"}}/><div className="verifyMotion">
               <button onClick={check}>
                 <Footprints size={16} />
                 {ui("Check your phone in 20 steps")} <ChevronRight size={15} />
@@ -737,17 +737,19 @@ function Listen({
 }) {
   const ui = useCopy();
 
+  const bundled=storyById(m.id)?.audio;
+  const recording=bundled?undefined:m.clip;
   useEffect(() => {
     const a = player.current;
     if (!a || m.id.startsWith("amma")) return;
-    const src = storyById(m.id)?.audio || (m.clip ? URL.createObjectURL(m.clip) : "");
+    const src = bundled || (recording ? URL.createObjectURL(recording) : "");
     a.src = src;
     return () => {
       a.pause();
       a.removeAttribute("src");
       if (src.startsWith("blob:")) URL.revokeObjectURL(src);
     };
-  }, [m.id, m.clip, player]);
+  }, [m.id, bundled, recording, player]);
   return (
     <div className="listen">
       <div>
@@ -791,7 +793,7 @@ function Listen({
             <p lang={m.locale === "mixed" ? "ta" : m.locale.split("-")[0]}>
               {m.transcript}
             </p>
-            <p>{m.translated}</p>
+            {m.locale !== "en-IN" && <p lang="en">{m.translated}</p>}
           </>
         )}
       </div>

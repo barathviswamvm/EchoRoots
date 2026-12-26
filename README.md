@@ -6,9 +6,23 @@
 
 **A daily walking habit for families living apart.** Start a guided walk, hear cues in your language and compare this week with last week. Every 500 steps unlocks a voice story. When you and a relative both finish your walk, you can trade recordings in your own voices.
 
+[Try the Hindi story shelf](https://walk-with-amma.vercel.app/?lang=hi#stories) · [15-second Hindi recording](https://walk-with-amma.vercel.app/checkpoint2.mp4) · [Architecture and data flow](docs/walking-architecture.md) · [Try Cowork](https://walk-with-amma.vercel.app/#stories)
+
+## One family, three reasons to go out
+
+Select a language on Today. The name changes too, from **माँ के साथ चलें** to **आईसोबत चालूया** or **அம்மாவுடன் நடப்போம்**. Use the pencil by the family name to choose a nickname saved on this device. Each of 11 languages has three distinct fictional stories, each with two recorded questions and time-aligned answers. A walk unlocks the stories at 500, 1,000 and 1,500 steps. A personal story takes priority. Previewing the library leaves real step counts unchanged.
+
+- [Hindi](https://walk-with-amma.vercel.app/?lang=hi#stories) takes you from a first bicycle to a cricket match and the sound of a kulfi cart.
+- [Tamil](https://walk-with-amma.vercel.app/?lang=ta#stories) starts with a bus ride, then a school race and a shared breakfast.
+- [Marathi](https://walk-with-amma.vercel.app/?lang=mr#stories) starts with the first rain, then a lunchbox and a red bicycle.
+
+**Try the live Cowork agent.** In [Stories from home](https://walk-with-amma.vercel.app/?lang=en#stories), choose two stories, tap **Plan a walk**, and decide whether to **Pin to Today**. The server sends the selected language, published fictional text and cue choices to Sarvam. After 500 new steps, record your response. [How the agent works](docs/walking-architecture.md#one-walking-challenge-traced) · [Implementation](lib/walking-agent.mjs) · [Server route](app/api/cowork/route.ts)
+
 ## A minute with Amma
 
 [Open the walkthrough](https://walk-with-amma.vercel.app/#minute) in a browser. If your browser blocks audio, tap the speaker once. Pause, scrub or jump between the five chapters. The [walkthrough](app/minute.tsx) uses bundled Bulbul cues, simulated activity and fictional voices. It needs no account, microphone, motion permission or live API calls. It leaves your daily total alone.
+
+In the [Hindi walkthrough](https://walk-with-amma.vercel.app/?lang=hi#minute), jump to the voice chapter. The first question asks who taught the narrator to ride a bicycle. The follow-up asks when he let go. Compare the highlighted words with the two time ranges on the waveform. Choose **Explore** to pause and change stories. The separate [Tamil relay preview](https://walk-with-amma.vercel.app/#experience) demonstrates English questions over a Tamil recording.
 
 | Time | Try this |
 | --- | --- |
@@ -16,7 +30,7 @@
 | 12–22 s | Watch each walker reach 500 steps on their own schedule. Both walks unlock the story. |
 | 22–39 s | Hear a question in the chosen language and its follow-up. The follow-up selects another part of the sample. Follow the highlighted source words as the sample audio plays. |
 | 39–49 s | Compare the sample weeks. Steps rose from 5,710 to 8,780 and active days from five to six. |
-| 49–60 s | Choose **Read the letter** to trace the next challenge or **Try a workout** to set up a real walk. |
+| 49–60 s | Choose **Plan a walk** to try the live agent or **Try a workout** to set up a real walk. |
 
 <p align="center">
 <img src="docs/today-ta.jpg" width="23%" alt="Today in Tamil with step goal, moving time and training">
@@ -67,7 +81,7 @@ Pair via **Together**, then choose the same start date and starting level on bot
 
 [Open the illustrated walk](https://walk-with-amma.vercel.app/#footsteps) and tap **Try a preview → Play preview**. On a phone, choose **My walk → Start walking** for motion tracking. Keep the page visible and stop before interacting. The preview uses fictional samples and contributes zero steps.
 
-The first story takes you through a temple street at 100 steps, past a river at 250, and into a jasmine garden at 400. At 500, listen to Amma’s original clip. Pick **Tea in the rain** for a different route. Illustrations interpret the memory and do not reconstruct real places. The source audio stays unchanged.
+The original Tamil preview takes you through a temple street at 100 steps, past a river at 250, and into a jasmine garden at 400. At 500, listen to Amma’s original clip. Pick **Tea in the rain** for a different route. Illustrations interpret the memory and do not reconstruct real places. The source audio stays unchanged.
 
 <p>
 <img src="docs/walk-jasmine.jpg" width="23%" alt="Jasmine at 400 steps on the illustrated walk">
@@ -126,7 +140,7 @@ Screens from two test profiles with simulated motion, a sample week and an actua
 - **Five walks in seven days.** Open **Insights** and tap a bar to inspect a day. Each day you walk 500 steps earns a flower. When paired, both walkers need to reach 500 that day. Keep five flowers in a rolling week. Each device uses its local calendar.
 - **Set your pace.** Edit the default 1,500-step target or take a rest day until midnight. After three active days in the last seven complete days, try the suggested goal based on your median, rounded to 50. Personal goals and the story unlock are independent.
 - **Keep a voice.** Open **Memories → Studio → Make a family reel**. Try the sample, or use **My week** to select one or two unlocked recordings with permission. The device creates a vertical video (about 18 seconds for the sample) with captions and original audio. Download MP4 or WebM depending on the browser. Review it before sharing. The app never posts it automatically.
-- **See what ran.** Expand **How this worked** beside a live result. The server returns service names and measured operation times in a response header. Some calls overlap. Voice Agents shows session setup, Content Studio shows the browser’s wait for the job, and Cowork is a manual handoff. A cached guide is labelled separately.
+- **See what ran.** Expand **How this worked** where available. Some calls overlap. Voice Agents shows session setup and Content Studio shows the browser’s wait for the job. The live Cowork route returns its elapsed time in the `X-Walk-Operations` response header. Sunday Letter uses a manual handoff.
 
 ## Amma’s Sunday Letter
 
@@ -145,7 +159,7 @@ Screens from two test profiles with simulated motion, a sample week and an actua
 3. Review the exact request. **Copy request → Open Cowork**. Paste it into a new chat and send. If Cowork offers the skill, select **Use → Continue**. Return to the same tab and paste the JSON reply into **Cowork reply → Preview letter**. The sample button works with the linked response above even without a Cowork account.
 4. Review the AI’s wording. A personal letter can replace the single saved copy on this browser. A pin replaces the current challenge. An offline download is a separate, unencrypted HTML file.
 
-This is a user-operated Cowork skill integration. The browser never calls an undocumented Cowork endpoint or connects to your workspace. The [exporter](lib/sunday.mjs) includes only date, step and flower totals, language and selected words. Only use excerpts you may share. The clipboard and Cowork chat can retain copies. The app validates the date, schema and size of returned text, renders it as text and supplies the totals itself. No automatic sending, background sync or impersonation of a relative.
+The Sunday Letter uses a Cowork skill that you run in your own workspace. The [exporter](lib/sunday.mjs) includes only date, step and flower totals, language and selected words. Only use excerpts you may share. The clipboard and Cowork chat can retain copies. The app validates the date, schema and size of returned text, renders it as text and supplies the totals itself. The [live walking agent](cowork/README.md#try-the-live-walking-agent) runs separately on fictional stories.
 
 ## Hear the same walk in two languages
 
@@ -173,9 +187,9 @@ The English versions of [The river path](public/amma0-en.wav), [Jasmine in my ha
 
 Open **Memories → Studio** to try these three tools. These are live in the app. The film shows all three in the same family story.
 
-1. **Talk to Mira** from a quiet place. Try “I found jasmine near my office today.” Mira is an AI conversation partner who asks a follow-up. Pausing after “Amma” can trigger an early reply, so try speaking in one sentence. End the chat, then choose **Record in my own voice** to make a separate note. This is a one-minute browser conversation. No phone number is involved. Live audio goes to Sarvam, which may retain audio and transcripts. Keep private details out of the rehearsal.
+1. **Talk to Mira** from a quiet place. Try “I heard an old bicycle bell outside my office today.” Mira is an AI conversation partner who asks a follow-up. Pausing after “Amma” can trigger an early reply, so try speaking in one sentence. End the chat, then choose **Record in my own voice** to make a separate note. This is a one-minute browser conversation. No phone number is involved. Live audio goes to Sarvam, which may retain audio and transcripts. Keep private details out of the rehearsal.
 2. **Read a letter → Try Amma’s sample letter → Read page**. Look for the bicycle bell by the tea stall. Review and correct the words, then read them aloud or make a challenge. With your own page, crop out addresses first. Only **Read page** uploads the resized JPEG to Sarvam. The sample uses a handwriting font. Check real handwriting carefully.
-3. **Make a challenge** from a letter, an unlocked story or the jasmine example. The app sends the reviewed excerpt, guide language and number of active days this week to Sarvam. **Pin to Today** saves the prompt on this device. Walk 500 new steps to open **Record a reflection**. The demo counter cannot unlock it.
+3. **Make a challenge** from a letter, an unlocked story or a local example. The app sends the reviewed excerpt, guide language and number of active days this week to Sarvam. **Pin to Today** saves the prompt on this device. Walk 500 new steps to open **Record a reflection**. The demo counter cannot unlock it.
 
 | Voice rehearsal | Sample page | Walking challenge |
 | --- | --- | --- |
@@ -211,7 +225,7 @@ Open **Memories → Studio** to try these three tools. These are live in the app
 
 ## Take a walk in your language
 
-Choose Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia or English. The same set works for the walking guide, the microphone and timed recordings. There is also a mixed Tamil–English recording option. The [language picker](app/ui.tsx) on Today changes the interface, Amma mode and default walking cues together. It remembers your choice on this device. The workout coach can speak a different language. A private Amma mode invitation can also specify the recipient’s language. Each supported language has a fictional sample in its own script and voice; older built-in recordings retain their original language. Each person can record in a different language.
+Choose Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia or English. The same set works for the walking guide, the microphone and timed recordings. There is also a mixed Tamil–English recording option. The [language picker](app/ui.tsx) on Today changes the interface, family name, three sample stories, Amma mode and default walking cues together. It remembers your choice on this device. The workout coach can speak a different language. A private Amma mode invitation can also specify the recipient’s language. Earned stories and family recordings keep their original audio when you switch languages.
 
 The app loads one [interface dictionary](lib/ui) at a time. Sarvam 105B helped translate the interface during development. Translations have not had a native-speaker review in every language. Some secondary messages, exports and service names can appear in English. The story recording, user text and exact Cowork payloads keep their original wording. The walkthrough uses a fictional sample and questions for the selected language.
 
@@ -249,14 +263,14 @@ Use **Record** to add a voice note up to 25 seconds. Review the transcript, tran
 
 | Service | Role |
 | --- | --- |
-| Cowork | The [Sunday Letter skill](cowork/amma-sunday-letter/SKILL.md) returns a reflection, question and sensory prompt. [The app](app/sunday.tsx) renders a downloadable keepsake and starts a 500-step challenge. Separately, the [read-only MCP connector](cowork/README.md) exposes `compare_walk_weeks` and `prepare_sunday_walk` for supplied inputs. It does not access accounts or write walks and requires separate registration. |
+| Cowork | A [live Managed Agent](lib/walking-agent.mjs) creates a challenge from a pair of fictional stories via [the server](app/api/cowork/route.ts). The separate [Sunday Letter skill](cowork/amma-sunday-letter/SKILL.md) returns a reflection, question and sensory prompt. [The app](app/sunday.tsx) renders a downloadable keepsake and starts a 500-step challenge. Separately, the [read-only MCP connector](cowork/README.md) exposes `compare_walk_weeks` and `prepare_sunday_walk` for supplied inputs. It does not access accounts or write walks and requires separate registration. |
 | Saaras v4 | [Transcribes](app/api/transcribe/route.ts) recordings and spoken questions, with word times for excerpt playback. |
 | Mayura v1 | Translates Indian-language stories and candidate passages into English. English stories are translated into the chosen non-English home language, defaulting to Tamil when the home language is English. |
 | Sarvam 105B | [Picks a bounded walking target](app/api/coach/route.ts). [Suggests titles and questions](app/api/story/route.ts), plots illustrated story walks, resolves follow-ups and selects a candidate sentence from multiple choices. |
 | Bulbul v4 Flash | [Coaches each workout phase](app/api/workout/route.ts). [Speaks preset cues and questions](app/api/guide/route.ts) using a voice selected for the guide language. |
 | Sarvam Prism | [Checks each candidate](lib/sarvam.mjs) with the Decisions API before playback. A single sentence goes straight to verification with its translation. |
 | Dictate | [Cleans a short voice note](app/api/dictate/route.ts) for a private, editable diary while Saaras separately preserves word timing. |
-| Content Studio | [Opt-in player](app/translation.tsx) → [server job endpoint](app/api/dub/route.ts) → [create, upload, start, poll and downmix](lib/studio.mjs). The [bilingual player](app/duet.tsx) also supports immediate playback on all three demo stories. |
+| Content Studio | [Opt-in player](app/translation.tsx) → [server job endpoint](app/api/dub/route.ts) → [create, upload, start, poll and downmix](lib/studio.mjs). The [bilingual player](app/duet.tsx) includes English dubs for the three original Tamil stories. |
 | Voice Agents | [Mira](app/mira.tsx) connects through a [server-side session route](app/api/mira/%5B...path%5D/route.ts). [Session cleanup](lib/session.mjs) releases the mic and connection on exit. |
 | Document AI | [Reads a page](app/api/letter/route.ts) in printed, handwritten or mixed mode and returns up to 1,200 characters for review. |
 | Token Factory | [Generates a prompt](app/api/challenge/route.ts) with Gemma 4. The [server validates the output](lib/inspiration.mjs) and the [browser tracks the walk](app/companion.tsx). |
@@ -265,17 +279,21 @@ The browser cuts the excerpt from [original PCM samples](lib/evidence.mjs). No f
 
 Prism must return a valid yes probability of at least 0.65. This is a conservative product setting, not an accuracy guarantee. Translation, word boundaries and relevance can be imperfect. Use full playback to check a passage. A rejected answer plays no excerpt. If verification fails, the app reports the error. For exact matches of a bundled demo script, the authored captions accompany the source words during search.
 
-The three sample WAVs use a fictional Tamil voice created with Sound. Their word timings come from Saaras. The English sample captions are authored from the script. [Illustration and prompt](docs/walk-art.md). A separate [test fixture](public/flight.wav) comes from [Google FLEURS](https://huggingface.co/datasets/google/fleurs), Tamil India dev recording 10232827384701487425, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), converted to mono 16 kHz PCM16.
+The [33 stories](lib/family-stories.ts) and their [recorded questions](public/family) use fictional Bulbul voices and Saaras word timings. Playback uses bundled files. The [15-second Hindi example](public/checkpoint2.mp4) shows two prepared passages from one recording. The [live search](app/ask.tsx) accepts your own questions and uses the services above.
+
+The three legacy Tamil WAVs use a fictional Tamil voice created with Sound. Their word timings come from Saaras. The English sample captions are authored from the script. [Illustration and prompt](docs/walk-art.md). A separate [test fixture](public/flight.wav) comes from [Google FLEURS](https://huggingface.co/datasets/google/fleurs), Tamil India dev recording 10232827384701487425, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), converted to mono 16 kHz PCM16.
 
 ## Verification
 
-Run `npm test` for 122 automated checks, including [walkthrough timing and answer boundaries](tests/minute.test.mjs), [phone comparison and motion loss](tests/device-check.test.mjs), [language coverage](tests/localizer.test.mjs), [Cowork replay](tests/letter-proof.test.mjs), [workout phases and pace cues](tests/workout.test.mjs), [goal safeguards](tests/coach.test.mjs), [calendar and report calculations](tests/resolution.test.mjs), [pair approval, delivery and expiry](tests/pair.test.mjs), [weekly activity](tests/fitness.test.mjs), [tour playback](tests/tour.test.mjs) and [reel composition](tests/reel.test.mjs). The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
+Run `npm test` for automated checks, including [walkthrough timing and answer boundaries](tests/minute.test.mjs), [phone comparison and motion loss](tests/device-check.test.mjs), [language coverage](tests/localizer.test.mjs), [Cowork replay](tests/letter-proof.test.mjs), [workout phases and pace cues](tests/workout.test.mjs), [goal safeguards](tests/coach.test.mjs), [calendar and report calculations](tests/resolution.test.mjs), [pair approval, delivery and expiry](tests/pair.test.mjs), [weekly activity](tests/fitness.test.mjs), [tour playback](tests/tour.test.mjs) and [reel composition](tests/reel.test.mjs). The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
 
 For a live check, use the fictional [Tamil story](public/amma0.wav) under Record, save it with Tamil as the source and create a Hindi listening track. Reopen the story, play both tracks separately, then remove the translation. Confirm the Tamil recording is still playable. Live jobs consume credits. The app limits new dubbing attempts to three per IP per ten minutes on each warm server instance. This is a best-effort limit.
 
 ## Run locally
 
-Use Node 22 and npm. Copy `.env.example` to `.env.local` for a fresh checkout and set `SARVAM_API_KEY` on the server to enable live processing. Without a key, demo playback, walking, manual notes and file relays still work.
+Use Node 22 and npm. Copy `.env.example` to `.env.local` for a fresh checkout and set `SARVAM_API_KEY` on the server to enable live processing. Without a key, demo playback, walking, manual notes and file relays still work. The samples are precomputed. A normal build spends no speech credits.
+
+To enable **Plan a walk** in your own workspace, follow the [Managed Agent setup](cowork/README.md#workspace-owner-setup). A workspace owner with Managed Agents access runs `node build-tools/setup-cowork.mjs` once with `SARVAM_API_KEY` in the process environment.
 
 ```sh
 npm ci

@@ -244,7 +244,7 @@ function Walk({
                 count +
                 ui(" steps") +
                 (preview || i <= milestone
-                  ? " · " + boards[i].title
+                  ? " · " + ui(boards[i].title)
                   : ui(" · Locked"))
               }
               onClick={() => {
@@ -292,8 +292,8 @@ function Walk({
               visible > 0 &&
               (route ? ui(" · Sarvam 105B") : ui(" · Illustrated"))}
           </small>
-          <h3>{stage.title}</h3>
-          <p>{stage.cue}</p>
+          <h3>{ui(stage.title)}</h3>
+          <p>{ui(stage.cue)}</p>
         </div>
         {complete ? (
           <SourceVoice memory={memory} />

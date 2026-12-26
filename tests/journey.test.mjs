@@ -40,6 +40,10 @@ test("local scene order reflects the actual story, even without translation", ()
     "jasmine",
     "garland",
   ]);
+  assert(!route({transcript:"The train to school"}).includes("rain"));
+  for (const transcript of ["Bicycle ride","A quiet memory","The road to school","Three bricks for wickets"]){
+    assert(!route({transcript}).includes("jasmine"));
+  }
   const sparse = route({ translated: "A memory" });
   assert.equal(new Set(sparse).size, 3);
   assert.deepEqual(route({ translated: "A memory" }), sparse);

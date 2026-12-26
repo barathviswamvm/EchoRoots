@@ -100,7 +100,7 @@ export default function Companion({
     };
     open();
     window.addEventListener("hashchange", open);
-    try {
+    const sync=()=>{try {
       const p = JSON.parse(localStorage.getItem(pinKey) || "null");
       if (
         p &&
@@ -111,8 +111,10 @@ export default function Companion({
         )
       )
         setPin(p);
-    } catch {}
-    return () => window.removeEventListener("hashchange", open);
+    } catch {}};
+    sync();
+    window.addEventListener("walk-pin",sync);
+    return () => {window.removeEventListener("walk-pin",sync);window.removeEventListener("hashchange", open)};
   }, []);
   useEffect(() => {
     if (choice) dialog.current?.showModal();
@@ -188,7 +190,7 @@ export default function Companion({
           <div className="bar">
             <span className="kicker">
               <Footprints />
-              {progress} / 500 real steps
+              {progress} / 500 {ui("steps")}
             </span>
             <button
               aria-label={ui("Remove challenge")}

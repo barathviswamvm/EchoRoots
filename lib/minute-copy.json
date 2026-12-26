@@ -11,7 +11,7 @@
   "resetStep": "Try again at 499",
   "waiting": "One walker to go",
   "voiceTitle": "Find the answer in the recording.",
-  "voiceNote": "The follow-up uses the first question for context. Each answer plays a short section of the same recording.",
+  "voiceNote": "Two prepared questions play different parts of the same sample. Watch the time range move.",
   "voiceSource": "Source recording",
   "reportTitle": "One more day on foot.",
   "reportNote": "Every day with steps counts. This week, a walk on Sunday brought the total from five active days to six.",

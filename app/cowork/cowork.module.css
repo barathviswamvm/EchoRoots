@@ -385,3 +385,8 @@
     display: none;
   }
 }
+.walkCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px;margin:18px 0}
+.walkCards>div{display:flex;flex-direction:column;gap:9px;padding:20px;background:#edf3e8;color:#173f34;border-radius:18px}
+.walkCards b{font-size:18px;line-height:1.45}
+.walkCards a{margin-top:auto}
+.page .skillTitle{margin-top:40px}

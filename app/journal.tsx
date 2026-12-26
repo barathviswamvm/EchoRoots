@@ -62,7 +62,8 @@ const languages = [...automatic, ["other", "Other · manual"]];
 const lang = nameOf;
 import {isDemoStory as isSample} from "../lib/journey.mjs";
 import {guides} from "../lib/guides";
-import {storyFor} from "../lib/family-stories";
+import WalkStories from "./walk-stories";
+import {queueFor} from "../lib/family-stories";
 import {FamilyNames, useFamilyName} from "./family-name";
 const empty: Memory = {
   id: "",
@@ -201,8 +202,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
   const {brand, edit:editName}=useFamilyName();
   const [workoutPlan,planWorkout]=useState<{minutes:number;voice:string}|null>(null);
   const mine = memories.filter((m) => m.relayStart === undefined);
-  const local=storyFor(guideCode);
-  const demoIds=local?[local.id,"amma2","amma0"]:samples.map(m=>m.id);
+  const demoIds=queueFor(guideCode).map(s=>s.id);
   const ids=[...mine.map(m=>m.id),...demoIds];
   const walk=useWalk(ids,demoIds);
   const stock=useSamples(guideCode, Object.values(walk.days).flatMap(d=>d.unlocked));
@@ -212,7 +212,8 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
     (m) =>
       eligible(m) &&
       (isSample(m)
-        ? walk.day.unlocked.includes(m.id) ||
+        ? (walk.demo && focus === "amma0" && m.id === focus) ||
+          walk.day.unlocked.includes(m.id) ||
           (!walk.demo &&
             Object.values(walk.days).some((d) => d.unlocked.includes(m.id)))
         : !walk.demo),
@@ -286,8 +287,8 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
     }
   };
 
-  const [special, openSpecial] = useState<"minute" | "check" | null>(null);
-  function launchSample(mode: "minute" | "check") {
+  const [special, openSpecial] = useState<"minute" | "stories" | "check" | null>(null);
+  function launchSample(mode: "minute" | "stories" | "check") {
     walk.pause();
     document
       .querySelectorAll<HTMLMediaElement>("main audio,main video")
@@ -320,8 +321,8 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
   }
   useEffect(() => {
     const launch = () => {
-      if (location.hash === "#check" || location.hash === "#minute") {
-        const mode = location.hash === "#minute" ? "minute" : "check";
+      if (location.hash === "#stories" || location.hash === "#check" || location.hash === "#minute") {
+        const mode = location.hash==="#stories" ? "stories" : location.hash === "#minute" ? "minute" : "check";
         history.replaceState(null, "", location.pathname + location.search);
         launchSample(mode);
       } else if (location.hash === "#experience") {
@@ -788,7 +789,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             tour={() => setView("tour")}
             sampleAsk={() => {
               if (!walk.demo) walk.toggleDemo();
-              askStory(stock[0]);
+              askStory(stock.find(m=>m.id==="amma0")!);
             }}
             memories={memories}
             total={walk.total}
@@ -806,7 +807,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
           available.length ? (
             <Ask
               family={family}
-              key={focus + usable.map((m) => m.id).join(",")}
+              key={guideCode + focus + available.some(m=>m.id===focus) + usable.map((m) => m.id).join(",")}
               focus={focus}
               memories={available}
               live={live}
@@ -897,6 +898,13 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
           </button>
         </footer>
       </main>
+      {special === "stories" && <WalkStories
+          close={()=>openSpecial(null)}
+          total={walk.total}
+          record={(prompt)=>{openSpecial(null); begin(undefined,guideCode,prompt)}}
+          onPin={()=>{openSpecial(null);navigate("walk");}}
+          preview={()=>{openSpecial(null);navigate("walk");if(!walk.demo)walk.toggleDemo()}}
+      />}
       {special === "minute" && (
         <Minute
           language={guideCode}
@@ -907,8 +915,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             planWorkout({minutes,voice});
           }}
           onSunday={() => {
-            openSpecial(null);
-            location.hash = "sunday";
+            openSpecial("stories");
           }}
         />
       )}

@@ -10,14 +10,15 @@ import {
   NotebookPen,
   Sparkles,
 } from "lucide-react";
+import cards from "../../public/cowork-walks.json";
 import { example } from "./example";
 import Payload from "./payload";
 import s from "./cowork.module.css";
 
 export const metadata = {
-  title: "Sunday Letter · Walk with Amma × Sarvam Cowork",
+  title: "Walk with Amma × Sarvam Cowork",
   description:
-    "Replay a saved Sarvam Cowork skill run. See how two memories become a letter and a reflection prompt for the next 500 steps.",
+    "Create a walking challenge with a live Sarvam Managed Agent or replay a Sunday Letter skill run.",
 };
 
 const source =
@@ -44,31 +45,70 @@ export default function Cowork() {
 
       <section className={s.hero} aria-labelledby="letter-title">
         <div className={s.tag}>
-          <MailOpen aria-hidden size={17} /> Sarvam Cowork · Saved example
+          <MailOpen aria-hidden size={17} /> Sarvam Cowork · Managed Agent +
+          saved skill
         </div>
         <h1 id="letter-title">
-          Sunday’s letter.
+          Two memories.
           <br />
-          Monday’s walk.
+          One new walk.
         </h1>
         <p>
-          We gave a Cowork skill two memories from a fictional week. It wrote a
-          letter and a question to bring on the next walk.
+          Pick two fictional stories. Our deployed Cowork agent turns them into
+          a listening or looking challenge for your next 500 steps. Below, see
+          the separate Sunday Letter skill.
         </p>
         <div className={s.actions}>
-          <a className={s.primary} href="/#sunday">
-            Try in the app <ArrowUpRight size={17} aria-hidden />
+          <a className={s.primary} href="/#stories">
+            Try the live agent <ArrowUpRight size={17} aria-hidden />
           </a>
-          <a className={s.download} href="/cowork/example.json" download>
-            <Download size={16} aria-hidden /> Example JSON
+          <a className={s.download} href="/cowork-walks.json" download>
+            <Download size={16} aria-hidden /> Agent results
           </a>
         </div>
       </section>
 
+      <section className={s.panel}>
+        <div className={s.tag}>
+          <Footprints size={16} /> Saved Managed Agent runs · Sarvam 105B
+        </div>
+        <h2>What would you notice on the way home?</h2>
+        <p>
+          These three test walks used fictional stories. Only two story IDs
+          leave the phone. The server looks up the text, calls the agent and
+          checks the result. The walking cue must come from one of the stories.
+          The question opens after 500 new steps.
+        </p>
+        <div className={s.walkCards}>
+          {(
+            [
+              ["Hindi", "hi", "Street cricket + the kulfi cart"],
+              ["Tamil", "ta", "School race + breakfast"],
+              ["English", "en", "The blue gate + our first lap"],
+            ] as const
+          ).map(([lang, code, pair]) => (
+            <div key={code}>
+              <small>{pair}</small>
+              <b lang={code}>{cards[lang].title}</b>
+              <p lang={code}>{cards[lang].notice}</p>
+              <a href={`/?lang=${code}#stories`}>Try {lang} ↗</a>
+            </div>
+          ))}
+        </div>
+        <p>
+          <a href={source + "lib/walking-agent.mjs"}>
+            Agent settings and run loop
+          </a>{" "}
+          · <a href={source + "app/api/cowork/route.ts"}>Request checks</a> ·{" "}
+          <a href={source + "docs/walking-architecture.md"}>Architecture</a>
+        </p>
+      </section>
+      <h2 className={s.skillTitle}>Amma’s Sunday Letter</h2>
       <p className={s.disclosure}>
-        This run used a manual handoff. We pasted the request into Cowork and
-        brought the reply back into the app. Replaying it here sends nothing to
-        Cowork. For a connected agent, <a href="#mcp">see the MCP tools</a>.
+        This separate skill used a manual handoff. We pasted the request into
+        Cowork and brought the reply back into the app. Replaying it here sends
+        nothing to Cowork. For a connected agent,{" "}
+        <a href="#mcp">see the MCP tools</a>.
       </p>
 
       <div className={s.columns}>

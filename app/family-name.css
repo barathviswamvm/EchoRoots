@@ -24,3 +24,6 @@ footer a.fnProof{color:inherit;display:inline-flex;align-items:center;gap:5px;te
 .appHead .top .brand .familyBrand{font-size:clamp(14px,4.2vw,19px);max-width:37vw}
 }
 @media(max-width:380px){.appHead .top .brand:has(.familyBrand) svg{display:none}}
+.fnNames{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.fnNames button{border:1px solid #9bb9ab;padding:9px 16px;border-radius:22px;min-height:44px}
+.fnNames [aria-pressed=true]{color:white;background:#174f40}
