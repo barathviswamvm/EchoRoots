@@ -328,3 +328,7 @@ dialog.ws .wsResult strong {
     min-width: 64px;
   }
 }
+.wsResult .serviceProof summary {white-space:normal;line-height:1.45}
+.ws .wsResult .serviceProof b {display:block}
+.wsResult {scroll-margin-top:78px}
+.wsHead span {min-width:0;overflow-wrap:anywhere}

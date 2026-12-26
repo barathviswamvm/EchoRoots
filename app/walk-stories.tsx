@@ -343,7 +343,7 @@ function StoryBook({ total, record, onPin, preview }: Options) {
               {labels.plan} · 500 {ui("steps")}
             </button>
           ) : (
-            <div ref={anchor} className="wsResult" role="status">
+            <div ref={anchor} className="wsResult" aria-live="polite">
               <strong>{card.title}</strong>
               <p>{card.notice}</p>
               <small>

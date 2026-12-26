@@ -2,7 +2,7 @@
 
 **EchoRoots · Sarvam Year-End Hackathon 2026 · Hit the Gym**
 
-[Take the 60-second tour](https://walk-with-amma.vercel.app/#minute) · [Try a guided workout](https://walk-with-amma.vercel.app/#workout) · [Open Today](https://walk-with-amma.vercel.app) · [Watch the 2:18 film](https://walk-with-amma.vercel.app/demo.mp4?v=walk5) · [Day 1 blueprint](docs/blueprint.png)
+[Watch the new one-minute film](https://walk-with-amma.vercel.app/judge) · [Take the interactive tour](https://walk-with-amma.vercel.app/#minute) · [Try a guided workout](https://walk-with-amma.vercel.app/#workout) · [Open Today](https://walk-with-amma.vercel.app) · [Watch the 2:18 film](https://walk-with-amma.vercel.app/demo.mp4?v=walk5) · [Day 1 blueprint](docs/blueprint.png)
 
 **A daily walking habit for families living apart.** Start a guided walk, hear cues in your language and compare this week with last week. Every 500 steps unlocks a voice story. When you and a relative both finish your walk, you can trade recordings in your own voices.
 
@@ -17,6 +17,10 @@ Select a language on Today. The name changes too, from **माँ के सा
 - [Marathi](https://walk-with-amma.vercel.app/?lang=mr#stories) starts with the first rain, then a lunchbox and a red bicycle.
 
 **Try the live Cowork agent.** In [Stories from home](https://walk-with-amma.vercel.app/?lang=en#stories), choose two stories, tap **Plan a walk**, and decide whether to **Pin to Today**. The server sends the selected language, published fictional text and cue choices to Sarvam. After 500 new steps, record your response. [How the agent works](docs/walking-architecture.md#one-walking-challenge-traced) · [Implementation](lib/walking-agent.mjs) · [Server route](app/api/cowork/route.ts)
+
+<p align="center"><img src="docs/hindi-playback.jpg" alt="Listen to the second part of a Hindi story" width="48%"> <img src="docs/cowork-measured.jpg" alt="The measured response for a live Cowork walk" width="42%"></p>
+
+The [recorded agent result](docs/cowork-agent-run.json) shows one 2.79-second run on the walking deployment. The two selected English stories generated a suggestion to look for a flash of yellow. Latency and wording vary. The [60-second film](public/judge.mp4) includes this result, with [English captions](public/judge.vtt).
 
 ## A minute with Amma
 

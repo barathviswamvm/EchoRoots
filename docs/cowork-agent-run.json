@@ -1,0 +1,26 @@
+{
+  "input": {
+    "stories": [
+      "home-en-2",
+      "home-en-3"
+    ]
+  },
+  "op": [
+    {
+      "service": "Sarvam Cowork",
+      "ms": 2788
+    }
+  ],
+  "result": {
+    "card": {
+      "title": "Yellow bag by the blue gate",
+      "notice": "Find a flash of yellow.",
+      "question": "Did you ever wait by a blue gate with an umbrella and recognize someone's yellow bag in a crowd?"
+    },
+    "stories": [
+      "home-en-2",
+      "home-en-3"
+    ],
+    "language": "en"
+  }
+}

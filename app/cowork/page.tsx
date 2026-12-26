@@ -65,6 +65,7 @@ export default function Cowork() {
           <a className={s.download} href="/cowork-walks.json" download>
             <Download size={16} aria-hidden /> Agent results
           </a>
+          <a href="/judge">Watch one minute ↗</a>
         </div>
       </section>
 
