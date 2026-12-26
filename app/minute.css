@@ -823,3 +823,24 @@ dialog.minuteWalk::backdrop {
     transition: none;
   }
 }
+.mnCue[aria-busy="true"] b::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: 8px;
+  height: 0.74em;
+  width: 0.74em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mnCue[aria-busy="true"] b::after {
+    animation: mnBuffer 0.9s linear infinite;
+  }
+  @keyframes mnBuffer {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

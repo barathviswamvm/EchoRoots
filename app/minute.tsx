@@ -108,8 +108,26 @@ function useMinute(voice: string) {
   const ctx = useRef<AudioContext | null>(null);
   const [decoded, setDecoded] = useState<Record<string, AudioBuffer>>({});
   const playing = run.playing && time < duration;
+  const warm = decoded["/minute/" + voice + ".wav"];
+  const [expired, setExpired] = useState(false);
+  // Cold loads can take longer than the cue itself. Hold the *whole*
+  // timeline until the first buffer is ready, then play all 60 seconds.
+  // Muting or seeking always lets the viewer skip the wait.
+  const waiting =
+    playing &&
+    run.from === 0 &&
+    time === 0 &&
+    sound === "on" &&
+    !warm &&
+    !expired;
+  useEffect(() => {
+    if (!waiting) return;
+    const deadline = window.setTimeout(() => setExpired(true), 4500);
+    return () => window.clearTimeout(deadline);
+  }, [waiting, voice]);
   function go(seconds: number, play = true) {
     const at = clamp(seconds, 0, duration);
+    setExpired(false);
     position.current = at;
     setTime(at);
     setRun({ playing: play && at < duration, from: at });
@@ -125,7 +143,7 @@ function useMinute(voice: string) {
       .then(() => setSound("on"))
       .catch(() => setSound("blocked"));
     // If autoplay was blocked, replay the cue from the start on this gesture.
-    if (sound === "blocked" && time < 4) go(0, playing);
+    if (sound === "blocked" && time < scenes[1].at) go(0, playing);
   }
   useEffect(() => {
     function hide() {
@@ -135,7 +153,7 @@ function useMinute(voice: string) {
     return () => document.removeEventListener("visibilitychange", hide);
   }, []);
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || waiting) return;
     const start = performance.now() - run.from * 1000;
     let tick = 0;
     const frame = () => {
@@ -148,7 +166,7 @@ function useMinute(voice: string) {
     };
     tick = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(tick);
-  }, [playing, run]);
+  }, [playing, run, waiting]);
 
   useEffect(() => {
     let audio: AudioContext;
@@ -213,13 +231,14 @@ function useMinute(voice: string) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [voice]);
 
-  const warm = decoded["/minute/" + voice + ".wav"];
   const original = decoded["/amma0.wav"];
   const q1 = decoded["/tour-q1.wav"];
   const q2 = decoded["/tour-q2.wav"];
   useEffect(() => {
     const audio = ctx.current;
     if (!audio || !playing || sound !== "on" || !warm) return;
+    // A late arrival after the deadline must not speak half a sentence.
+    if (run.from === 0 && (expired || position.current > 0.18)) return;
     const cue = remainingClips(
       minuteAudio(transcript, warm.duration),
       position.current,
@@ -233,10 +252,10 @@ function useMinute(voice: string) {
       src.stop();
       src.disconnect();
     };
-  }, [run, playing, sound, warm]);
+  }, [run, playing, sound, warm, expired]);
   useEffect(() => {
     const audio = ctx.current;
-    if (!audio || !playing || sound !== "on") return;
+    if (!audio || !playing || waiting || sound !== "on") return;
     const files: Record<string, AudioBuffer> = { original, q1, q2 };
     const sources: AudioBufferSourceNode[] = [];
     const now = audio.currentTime;
@@ -254,9 +273,9 @@ function useMinute(voice: string) {
         src.disconnect();
       }
     };
-  }, [run, playing, sound, original, q1, q2]);
+  }, [run, playing, waiting, sound, original, q1, q2]);
 
-  return { time, playing, go, sound, toggleSound };
+  return { time, playing, go, sound, toggleSound, waiting };
 }
 
 function Dial({ moment }: { moment: Moment }) {
@@ -439,7 +458,7 @@ export default function Minute({
   }, [initial]);
   const [minutes, chooseMinutes] = useState(5);
   const [current, chooseCurrent] = useState(true);
-  const { time, playing, go, sound, toggleSound } = useMinute(voice);
+  const { time, playing, go, sound, toggleSound, waiting } = useMinute(voice);
   const moment = minuteAt(time, minutes);
   const { scene, part, complete } = moment;
   const sceneTitle = scenes[scene];
@@ -534,7 +553,7 @@ export default function Minute({
                   ))}
                 </select>
               </div>
-              <div className="mnCue">
+              <div className="mnCue" aria-busy={waiting}>
                 <b>{ui([copy.warm, copy.brisk, copy.cool][part.index])}</b>
                 <p lang={voice} translate="no">
                   {workoutCue(voice, phase.key)}
