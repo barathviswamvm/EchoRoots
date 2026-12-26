@@ -457,7 +457,7 @@ export default function Tour({ close, walk, pair, film }: Props) {
             {muted ? <VolumeX /> : <Volume2 />}
           </button>
           <button onClick={() => finish(film)} className="tourFilm">
-            90s film <ArrowRight size={15} />
+            1:58 film <ArrowRight size={15} />
           </button>
         </div>
         <div className="tourInfo">

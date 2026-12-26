@@ -612,7 +612,7 @@ export default function Journal({
         <div className="wrap top">
           <button className="brand" onClick={() => navigate("walk")}>
             <Mark />
-            EchoRoots
+            Walk with Amma
           </button>
           <nav aria-label="Main">
             {navItems.map(([id, label, Icon]) => (
@@ -855,7 +855,7 @@ export default function Journal({
         <footer>
           <button onClick={() => setView("tour")}>
             <Play size={16} />
-            Watch the 90s tour
+            Watch the demo · 1:58
           </button>
           <button onClick={() => setView("privacy")}>
             <ShieldCheck /> Privacy &amp; storage
@@ -917,18 +917,18 @@ export default function Journal({
           </div>
           {view === "tour" && (
             <>
-              <h2 id="heading">A walk from Madurai to Chennai</h2>
+              <h2 id="heading">Two cities, one walking habit</h2>
               <video
                 controls
                 playsInline
                 autoPlay
                 preload="metadata"
-                aria-label="Family relay walkthrough"
-                src="/demo.mp4?v=journey3"
+                aria-label="Guided workouts and family relay"
+                src="/demo.mp4?v=fitness4"
               >
                 <track
                   kind="captions"
-                  src="/demo.vtt?v=journey3"
+                  src="/demo.vtt?v=fitness4"
                   label="English"
                   srcLang="en"
                   default
@@ -937,6 +937,10 @@ export default function Journal({
               <div className="filmChapters">
                 {[
                   "Two cities",
+                  "Daily goal",
+                  "Tamil workout",
+                  "Weekly report",
+                  "Family plan",
                   "A Hindi guide",
                   "Ask in English",
                   "Follow up",
@@ -947,7 +951,9 @@ export default function Journal({
                   "Sunday Letter",
                   "Week & reel",
                 ].map((text, i) => {
-                  const start = [0, 8, 20, 29, 36, 39, 50, 61, 72, 81][i];
+                  const start = [
+                    0, 8, 15, 30, 33, 36, 48, 57, 64, 67, 78, 89, 100, 109,
+                  ][i];
                   return (
                     <button
                       key={i}
@@ -989,6 +995,14 @@ export default function Journal({
                 one readable file when you choose to share. Deleting the local
                 story cannot recall exported copies. Anyone with access to this
                 browser profile can read them. Clearing site data erases them.
+              </p>
+              <p>
+                Guided workout voice cues send a language and cue ID. The
+                optional AI coach sends your goal, active-day count, rounded
+                median when available, effort and time choice to Sarvam only
+                when requested. The 30-day calendar stores your plan and shared
+                achievement dates locally. Exported reports include your own
+                activity.
               </p>
               <p>
                 Pairing shares your nickname, daily goal and step totals

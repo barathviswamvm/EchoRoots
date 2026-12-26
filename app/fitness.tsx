@@ -37,8 +37,7 @@ type Props = {
   language?: string;
   active?: boolean;
   partner?: { id?: string; steps: number[]; name: string; goal: number };
-  onGoal: (goal: number) => void;
-  onRest?: (resting: boolean) => void;
+  settings: ReturnType<typeof useTraining>;
 };
 
 const num = (n: number) => n.toLocaleString("en-IN");
@@ -72,23 +71,10 @@ function Jasmine({ filled }: { filled: boolean }) {
   );
 }
 
-export default function Fitness({
-  days,
-  today,
-  partner,
-  language = "en",
-  active: recording = false,
-  onGoal,
-  onRest,
-}: Props) {
+export function useTraining(today: string, onGoal: (value: number) => void) {
   const [plan, update] = useState<ReturnType<typeof readPlan> | null>(null);
-  const [selected, select] = useState("");
   const [cm, setCm] = useState(70);
-  const [draft, setDraft] = useState("");
   const [saveError, warn] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const input = useRef<HTMLInputElement>(null);
-
   useEffect(() => {
     const load = () => {
       try {
@@ -114,10 +100,6 @@ export default function Fitness({
   useEffect(() => {
     if (goal !== undefined) onGoal(goal);
   }, [goal, onGoal]);
-  useEffect(() => {
-    if (goal !== undefined) onRest?.(resting);
-  }, [goal, resting, onRest]);
-
   function save(next: ReturnType<typeof readPlan>) {
     update(next);
     try {
@@ -128,9 +110,36 @@ export default function Fitness({
     }
   }
 
+  function saveGoal(value: number) {
+    if (validGoal(value) && plan) save({ ...plan, goal: value });
+  }
+  const [editing, edit] = useState(false);
+  return {
+    editing,
+    edit,
+    plan,
+    cm,
+    setCm,
+    saveError,
+    warn,
+    resting,
+    save,
+    saveGoal,
+  };
+}
+export default function Fitness({
+  days,
+  today,
+  partner,
+  language = "en",
+  active: recording = false,
+  settings,
+}: Props) {
+  const [selected, select] = useState("");
+  const { plan, cm, setCm, saveError, warn, resting, save } = settings;
+  const goal = plan?.goal;
   if (!today || !plan || goal === undefined) return null;
 
-  const suggested = suggestGoal(days, today);
   const { walk, total, previous, flowerCount, run } = fitnessWeek(
     days,
     today,
@@ -165,7 +174,7 @@ export default function Fitness({
     : active.steps >= goal
       ? "Goal reached"
       : num(goal - active.steps) + " to goal";
-  const candidate = Number(draft);
+
   const { seconds, cadence, metres } = movement(days[detail.key], cm);
   const trial = challengeTarget(days, today, goal, resting);
   const distance =
@@ -268,15 +277,7 @@ export default function Fitness({
             </span>
             <h2>{num(total)} steps</h2>
           </div>
-          <button
-            className="paceEdit"
-            onClick={() => {
-              setDraft(String(goal));
-              dialog.current?.showModal();
-              input.current?.focus({ preventScroll: true });
-              input.current?.select();
-            }}
-          >
+          <button className="paceEdit" onClick={() => settings.edit(true)}>
             <Pencil size={15} /> Edit goal
           </button>
         </div>
@@ -430,91 +431,120 @@ export default function Fitness({
               : "Start with 500 steps or your daily goal, whichever is lower. After three active days in a week, this adapts to your walks."}
         </small>
       </div>
-      <dialog ref={dialog} aria-labelledby="paceTitle">
-        <form
-          className="sheet"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!validGoal(candidate)) return;
-            save({ ...plan, goal: candidate });
-            dialog.current?.close();
-          }}
-        >
-          <div className="bar">
-            <span className="kicker">
-              <Target /> Daily goal
-            </span>
-            <button
-              type="button"
-              className="round"
-              onClick={() => dialog.current?.close()}
-              aria-label="Close goal settings"
-            >
-              <X />
-            </button>
-          </div>
-          <h2 id="paceTitle">Choose your pace</h2>
-          <p>
-            Pick a comfortable number. Every 500 steps still unlocks a story,
-            whatever goal you choose.
-          </p>
-          <label>
-            Steps per day
-            <input
-              ref={input}
-              type="number"
-              inputMode="numeric"
-              min={minimum}
-              max={maximum}
-              step="1"
-              required
-              aria-describedby="paceRange"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-            />
-          </label>
-          <small id="paceRange">
-            Choose {num(minimum)} to {num(maximum)} steps.
-          </small>
-          <div className="paceOptions">
-            {[250, 500, 1500].map((n) => (
-              <button
-                type="button"
-                key={n}
-                aria-pressed={n === candidate}
-                onClick={() => setDraft(String(n))}
-              >
-                {num(n)}
-              </button>
-            ))}
-          </div>
-          {suggested !== null ? (
-            <button
-              className="paceSuggestion"
-              type="button"
-              onClick={() => setDraft(String(suggested))}
-            >
-              Use my usual pace · {num(suggested)}
-              <small>
-                Median daily steps on walk days over the last seven full days,
-                rounded to the nearest 50.
-              </small>
-            </button>
-          ) : (
-            <small>
-              After three walk days in a week, you’ll see a suggestion based on
-              your own pace.
-            </small>
-          )}
-          <button
-            className="ink"
-            type="submit"
-            disabled={!validGoal(candidate)}
-          >
-            Save goal <Check />
-          </button>
-        </form>
-      </dialog>
     </section>
+  );
+}
+
+export function GoalSheet({
+  days,
+  today,
+  goal,
+  saveGoal,
+  onClose,
+}: {
+  days: Props["days"];
+  today: string;
+  goal: number;
+  saveGoal: (n: number) => void;
+  onClose: () => void;
+}) {
+  const [draft, setDraft] = useState(String(goal));
+  const dialog = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+
+  const suggested = suggestGoal(days, today);
+  const candidate = Number(draft);
+  useEffect(() => {
+    dialog.current?.showModal();
+    input.current?.focus({ preventScroll: true });
+    input.current?.select();
+  }, []);
+  return (
+    <dialog
+      className="goalSheet"
+      ref={dialog}
+      onClose={onClose}
+      aria-labelledby="paceTitle"
+    >
+      <form
+        className="sheet"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!validGoal(candidate)) return;
+          saveGoal(candidate);
+          dialog.current?.close();
+        }}
+      >
+        <div className="bar">
+          <span className="kicker">
+            <Target /> Daily goal
+          </span>
+          <button
+            type="button"
+            className="round"
+            onClick={() => dialog.current?.close()}
+            aria-label="Close goal settings"
+          >
+            <X />
+          </button>
+        </div>
+        <h2 id="paceTitle">Choose your pace</h2>
+        <p>
+          Pick a comfortable number. Every 500 steps still unlocks a story,
+          whatever goal you choose.
+        </p>
+        <label>
+          Steps per day
+          <input
+            ref={input}
+            type="number"
+            inputMode="numeric"
+            min={minimum}
+            max={maximum}
+            step="1"
+            required
+            aria-describedby="paceRange"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+          />
+        </label>
+        <small id="paceRange">
+          Choose {num(minimum)} to {num(maximum)} steps.
+        </small>
+        <div className="paceOptions">
+          {[250, 500, 1500].map((n) => (
+            <button
+              type="button"
+              key={n}
+              aria-pressed={n === candidate}
+              onClick={() => setDraft(String(n))}
+            >
+              {num(n)}
+            </button>
+          ))}
+        </div>
+        {suggested !== null ? (
+          <button
+            className="paceSuggestion"
+            type="button"
+            onClick={() => setDraft(String(suggested))}
+          >
+            Use my usual pace · {num(suggested)}
+            <small>
+              Median daily steps on walk days over the last seven full days,
+              rounded to the nearest 50.
+            </small>
+          </button>
+        ) : (
+          <small>
+            After three walk days in a week, you’ll see a suggestion based on
+            your own pace.
+          </small>
+        )}
+        <button className="ink" type="submit" disabled={!validGoal(candidate)}>
+          Save goal <Check />
+        </button>
+      </form>
+    </dialog>
   );
 }

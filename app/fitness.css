@@ -42,7 +42,8 @@
   letter-spacing: -0.04em;
   margin: 6px 0;
 }
-.pace small {
+.pace small,
+.goalSheet small {
   display: block;
   font-size: 13px;
   line-height: 1.5;
@@ -249,7 +250,7 @@
 .paceChallenge small {
   color: #e0eadd;
 }
-.pace dialog label {
+.goalSheet label {
   margin-bottom: 6px;
 }
 .paceOptions {
@@ -271,7 +272,7 @@
 .paceSuggestion small {
   margin-top: 4px;
 }
-.pace dialog .ink {
+.goalSheet .ink {
   margin-top: 20px;
   width: 100%;
 }
@@ -331,7 +332,7 @@
   .paceChart h2 {
     font-size: 23px;
   }
-  .pace .sheet {
+  .goalSheet .sheet {
     padding: 18px;
   }
 }

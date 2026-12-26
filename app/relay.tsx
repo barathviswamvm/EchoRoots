@@ -114,7 +114,7 @@ export default function Relay({
         <div className="kicker">
           <HeartHandshake /> Family relay
         </div>
-        <button onClick={tour}>▷ Watch 90s tour</button>
+        <button onClick={tour}>▷ Watch demo · 1:58</button>
       </div>
       <h1>One walk, two cities</h1>
       <p>

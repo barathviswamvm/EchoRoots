@@ -6,9 +6,9 @@ import "@fontsource/noto-sans-tamil/tamil-400.css";
 import "./style.css";
 import "./walk.css";
 export const metadata = {
-  title: "Walk with Amma · EchoRoots",
+  title: "Walk with Amma · Guided family walks",
   description:
-    "Walk 500 steps to hear a family story. Pass the next walk to someone you love.",
+    "Build a walking habit with guided workouts in 11 languages. Walk 500 steps to unlock a family voice story.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

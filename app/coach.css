@@ -1,0 +1,273 @@
+dialog.cwCoach {
+  width: min(94vw, 454px);
+  padding: 0 clamp(14px, 4vw, 24px) 20px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  font-size: 14px;
+}
+.cwCoach .cwTop,
+.cwCoach .cwHistory,
+.cwCoach .cwToday {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cwCoach .cwTop {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding: 8px 0 4px;
+}
+.cwCoach .cwTop .kicker {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  gap: 7px;
+}
+.cwCoach .cwTop .kicker svg {
+  width: 17px;
+  height: 17px;
+}
+.cwCoach button {
+  min-height: 44px;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  border-radius: 14px;
+  gap: 6px;
+  line-height: 1.24;
+}
+.cwCoach .cwTop button {
+  background: #eceae1;
+  width: 44px;
+  border-radius: 50%;
+}
+.cwCoach h2 {
+  font-size: clamp(26px, 7vw, 32px);
+  margin: 0 0 5px;
+  letter-spacing: -0.04em;
+}
+.cwHistory > div > span,
+.cwWhy,
+.cwCoach small {
+  color: #486156;
+  font-size: 13px;
+}
+.cwBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 40px;
+}
+.cwBars i {
+  width: clamp(5px, 2vw, 9px);
+  border-radius: 4px;
+}
+.cwCoach fieldset {
+  margin: 14px 0 0;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+.cwCoach legend {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 5px;
+}
+.cwCoach fieldset > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.cwCoach fieldset button {
+  background: #f2eee3;
+  border: 1px solid #e7e2d5;
+}
+.cwCoach fieldset button:hover {
+  border-color: #6c8f7a;
+}
+.cwCoach fieldset button[aria-pressed="true"] {
+  background: #d8ecde;
+  color: #124536;
+  border-color: #337058;
+}
+.cwCoach .cwTarget {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 15px;
+  padding: 15px 18px;
+  background: #123f37;
+  color: #fff9e8;
+  border-radius: 20px;
+}
+.cwCoach .cwTarget::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -35px;
+  top: -48px;
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  background: #e89943;
+  box-shadow:
+    0 0 0 10px #ea9e4159,
+    0 0 0 20px #ea9e4133,
+    0 0 0 30px #ea9e411a;
+}
+.cwCoach .cwLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #ffe0ad;
+  font-weight: 700;
+  max-width: 76%;
+}
+.cwAmount {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin: 4px 0 8px;
+}
+.cwAmount strong {
+  font: 500 36px/1.1 var(--serif);
+  letter-spacing: -1.2px;
+}
+.cwCoach progress {
+  display: block;
+  appearance: none;
+  border: none;
+  height: 6px;
+  border-radius: 8px;
+  width: 100%;
+  overflow: hidden;
+  background: #497066;
+}
+.cwCoach progress::-webkit-progress-bar {
+  background: #497066;
+}
+.cwCoach progress::-webkit-progress-value {
+  background: #ffbe69;
+  border-radius: 8px;
+}
+.cwCoach progress::-moz-progress-bar {
+  background: #ffbe69;
+}
+.cwToday {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 6px;
+  color: #e9f4dd;
+}
+.cwCoach .cwTarget p {
+  margin: 10px 0 0;
+  line-height: 1.4;
+}
+.cwCoach .cwWhy {
+  margin-top: 9px;
+}
+.cwConsent {
+  margin-top: 8px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.cwConsent button {
+  color: #983416;
+  min-height: 44px;
+  width: 100%;
+  background: #ffe8c8;
+}
+.cwConsent button:hover {
+  color: #67210c;
+  background: #ffdaaa;
+}
+.cwCoach small {
+  display: block;
+  text-align: center;
+  margin-top: 5px;
+}
+.cwCoach small[role="status"] {
+  color: #9f381d;
+}
+.cwActions {
+  margin-top: 12px;
+}
+.cwCoach .cwApply,
+.cwCoach .cwGo,
+.cwSaved {
+  width: 100%;
+  font-weight: 700;
+  min-height: 46px;
+  padding: 9px;
+}
+.cwCoach .cwApply {
+  background: #143f38;
+  color: #fffbee;
+}
+.cwCoach .cwApply:hover {
+  background: #2b6156;
+}
+.cwCoach .cwGo {
+  margin-top: 8px;
+  border: 1px solid #c9d4c6;
+}
+.cwCoach .cwGo:hover {
+  background: #edf1e5;
+}
+.cwSaved {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+.cwSaved + .cwGo {
+  background: #143f38;
+  color: #fffbee;
+}
+.cwCoach .cwSaved + .cwGo:hover {
+  background: #2b6156;
+}
+.cwRest {
+  text-align: center;
+  padding: 30px 6px 14px;
+}
+.cwRest svg {
+  color: #48755c;
+  margin-bottom: 10px;
+}
+@media (max-width: 370px) {
+  .cwCoach .cwTarget::before {
+    top: -59px;
+    right: -58px;
+  }
+  .cwCoach .cwTarget {
+    padding: 14px;
+  }
+  .cwCoach fieldset button {
+    font-size: 13px;
+  }
+  .cwCoach .cwHistory {
+    gap: 6px;
+  }
+}
+
+.cwCoach .cwExplain {
+  margin: 6px 0;
+  color: #3c5449;
+  font-size: 13px;
+}
+.cwCoach .cwExplain summary {
+  font-weight: 700;
+  cursor: pointer;
+  padding: 10px 0;
+  color: #8b351a;
+}
+.cwCoach .cwExplain p {
+  margin: 0 0 8px;
+  line-height: 1.45;
+}

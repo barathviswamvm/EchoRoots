@@ -1,0 +1,364 @@
+dialog.resSheet {
+  width: min(495px, 96%);
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+  --resPad: clamp(14px, 4vw, 24px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.resSheet .resBar,
+.resSheet .resBar span,
+.resSheet .resDay,
+.resSheet .resLegend,
+.resSheet .resLegend span,
+.resSheet .resKey,
+.resSheet .resKey span,
+.resSheet .resTotals,
+.resSheet .resTotals span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.resSheet .resBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px var(--resPad);
+  background: var(--paper);
+}
+.resSheet .resBar span {
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  font-size: clamp(10px, 3vw, 12px);
+}
+.resSheet .round {
+  width: 40px;
+  height: 40px;
+}
+.resSheet .resBody {
+  padding: 0 var(--resPad) var(--resPad);
+}
+.resSheet .resHero {
+  position: relative;
+  background:
+    radial-gradient(ellipse at top right, #316452, transparent 75%), #113c34;
+  color: #fffdf3;
+  padding: clamp(16px, 4vw, 23px);
+  border-radius: 20px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.resSheet .resHero::before {
+  content: "";
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 1;
+  right: -25%;
+  top: -75px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    transparent 0px 12px,
+    #d6ed9616 13px 14px
+  );
+  z-index: -1;
+}
+.resSheet .resHero > span {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #daf2a6;
+  font-weight: 700;
+}
+.resSheet h2 {
+  font-size: clamp(25px, 7.4vw, 36px);
+  margin: 6px 0;
+  letter-spacing: -0.04em;
+}
+.resSheet h3 {
+  font-size: 16px;
+  margin: 16px 0 8px;
+}
+.resSheet p {
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 14px 0;
+  color: var(--muted);
+}
+.resSheet .resHero p {
+  margin: 6px 0 0;
+  color: #faf8ec;
+}
+.resSheet .resStairs {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  text-align: center;
+  margin-top: 16px;
+}
+.resSheet .resStairs div {
+  flex: 1;
+  font-size: 12px;
+  color: #fffdf3;
+}
+.resSheet .resStairs b {
+  font-size: clamp(12px, 3.2vw, 15px);
+}
+.resSheet .resStairs i {
+  display: block;
+  margin: 5px auto;
+  background: #cce691;
+  border-radius: 6px 6px 2px 2px;
+  transition: height 0.2s;
+}
+.resSheet .resStairs div:last-child i {
+  background: #ffae6e;
+}
+.resSheet .resTabs {
+  display: flex;
+  gap: 3px;
+  background: #eae9de;
+  padding: 4px;
+  border-radius: 14px;
+}
+.resSheet .resTabs button {
+  flex: 1;
+  justify-content: center;
+  min-height: 42px;
+  border-radius: 11px;
+  font-size: 14px;
+}
+.resSheet .resTabs button[aria-pressed="true"] {
+  background: #fffdf7;
+  box-shadow: 0 2px 6px #16372e14;
+  color: #9d3917;
+}
+.resSheet .ink {
+  width: 100%;
+  min-height: 49px;
+  border-radius: 14px;
+}
+.resSheet .resNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f7ecd8;
+  color: #613a24;
+  padding: 13px;
+  border-radius: 14px;
+  font-size: 14px;
+  margin: 14px 0;
+}
+.resSheet .resNote svg {
+  margin-top: 2px;
+  color: #a8421b;
+}
+.resSheet small {
+  display: block;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.resSheet [role="alert"] {
+  color: var(--red);
+}
+.resSheet progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 9px;
+  border-radius: 8px;
+  border: 0;
+  overflow: hidden;
+  background: #ffffff2b;
+  margin: 12px 0 16px;
+  accent-color: #d6ed96;
+}
+.resSheet progress::-webkit-progress-bar {
+  background: transparent;
+}
+.resSheet progress::-webkit-progress-value {
+  background: #d6ed96;
+  border-radius: 8px;
+}
+.resSheet progress::-moz-progress-bar {
+  background: #d6ed96;
+  border-radius: 8px;
+}
+.resSheet .resTotals {
+  margin-top: 15px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.resSheet .resTotals span:last-child svg {
+  color: #ffc496;
+}
+.resSheet .resGo {
+  margin-top: 12px;
+  background: var(--red);
+}
+.resSheet .resGo:hover {
+  background: #953515;
+}
+.resSheet .resGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(5px, 1.8vw, 10px);
+  margin: 18px 0 15px;
+}
+.resSheet .resGrid button {
+  min-width: 0;
+  min-height: 34px;
+  height: clamp(34px, 9.5vw, 45px);
+  border-radius: 11px;
+  background: #ecebdf;
+  justify-content: center;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+.resSheet .resGrid button:hover,
+.resSheet .resGrid [aria-pressed="true"] {
+  outline: 2px solid #b6411b;
+  outline-offset: 1px;
+}
+.resSheet .resGrid [aria-current="date"] {
+  border: 1px solid #af4926;
+}
+.resSheet .resGrid .resOff {
+  background: #e1ecda;
+  color: #315a42;
+}
+.resSheet .resGrid .resPast {
+  color: #62655f;
+  background: #fffdf6;
+  border-color: #d2d7cb;
+}
+.resSheet .resGrid .resDone {
+  background: #205344;
+  color: white;
+}
+.resSheet .resGrid .resDuo {
+  background: #ffe0bf;
+  color: #a13e17;
+}
+.resSheet .resDay {
+  background: #edece1;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.resSheet .resLegend {
+  font-size: 13px;
+  margin: 12px 0;
+  justify-content: space-evenly;
+}
+.resSheet .resLegend svg {
+  width: 15px;
+  height: 15px;
+}
+.resSheet .resEnd button,
+.resSheet .resReset {
+  color: var(--red);
+  min-height: 43px;
+  margin-right: 18px;
+  font-size: 14px;
+}
+.resSheet .resReport {
+  margin-top: 12px;
+}
+.resSheet .resChart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 15px 0 10px;
+}
+.resSheet .resChart button {
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 8px 0;
+  color: #fffdf4;
+  border-radius: 9px;
+}
+.resSheet .resChart button:is(:hover, [aria-pressed="true"]) {
+  background: #ffffff20;
+}
+.resSheet .resChart button span {
+  width: 85%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 78px;
+}
+.resSheet .resChart i {
+  width: 34%;
+  max-width: 16px;
+  background: #87b7aa;
+  border-radius: 7px 7px 2px 2px;
+}
+.resSheet .resChart i:last-child {
+  background: #ffac66;
+}
+.resSheet .resKey {
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 5px 15px;
+}
+.resSheet .resKey span:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #87b7aa;
+}
+.resSheet .resKey span:last-child:before {
+  background: #ffac66;
+}
+.resSheet table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 11px;
+  font-size: 14px;
+  text-align: right;
+}
+.resSheet td,
+.resSheet th {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 2px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.resSheet td:last-child,
+.resSheet thead th {
+  color: var(--ink);
+  font-weight: 700;
+}
+.resSheet tr th:first-child {
+  text-align: left;
+}
+.resSheet thead th {
+  font-size: 12px;
+}
+@media (max-width: 360px) {
+  .resSheet table {
+    font-size: 12px;
+  }
+  .resSheet .resBar span {
+    letter-spacing: 0.05em;
+  }
+  .resSheet .resKey {
+    font-size: 11px;
+  }
+  .resSheet .resHero {
+    padding: 13px;
+  }
+  .resSheet .resChart button {
+    font-size: 11px;
+  }
+}

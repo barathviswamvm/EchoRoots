@@ -1,0 +1,718 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Activity,
+  CircleCheck,
+  Footprints,
+  Headphones,
+  Pause,
+  Play,
+  RotateCcw,
+  Square,
+  Timer,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
+import type useWalk from "./use-walk";
+import { guides } from "../lib/guides";
+import { playReply } from "../lib/conversation";
+import Proof, { operations, type ProofItem } from "./proof";
+import {
+  clock,
+  cues,
+  durations,
+  phases,
+  paceCheck,
+  sessionCadence,
+  sessionStats,
+  workoutAt,
+  workoutCue,
+} from "../lib/workout.mjs";
+import "./workout.css";
+
+type Props = {
+  walk: ReturnType<typeof useWalk>;
+  language: string;
+  onClose: () => void;
+  duration?: number;
+};
+type Screen = "setup" | "running" | "paused" | "summary";
+
+function useVoice() {
+  const context = useRef<AudioContext | null>(null),
+    pending = useRef<AbortController | null>(null);
+  const [proof, log] = useState<ProofItem[]>([]);
+  const [source, show] = useState("");
+  const cache = useRef(new Map<string, Blob>());
+  const stop = useCallback(() => {
+    pending.current?.abort();
+    pending.current = null;
+    show("");
+  }, []);
+  function unlock() {
+    try {
+      const ctx = (context.current ??= new AudioContext());
+      void ctx.resume().catch(() => {});
+    } catch {
+      /* Local speech or captions remain available. */
+    }
+  }
+  useEffect(
+    () => () => {
+      stop();
+      void context.current?.close();
+      context.current = null;
+    },
+    [stop],
+  );
+  const speak = useCallback(
+    async (language: string, cue: string) => {
+      stop();
+      if (document.hidden) return;
+      const controller = new AbortController();
+      const { signal } = controller;
+      pending.current = controller;
+      const ctx = context.current;
+      const key = language + ":" + cue;
+      const deadline = setTimeout(() => controller.abort(), 5800);
+      try {
+        if (!ctx) throw Error();
+        let clip = cache.current.get(key);
+        if (!clip) {
+          show("Loading voice…");
+          const res = await fetch("/api/workout", {
+            method: "POST",
+            signal,
+            headers: {
+              "Content-Type": "application/json",
+              "x-echo-request": "story",
+            },
+            body: JSON.stringify({ language, cue }),
+          });
+          if (!res.ok) throw Error();
+          clip = await res.blob();
+          signal.throwIfAborted();
+          cache.current.set(key, clip);
+          log(operations(res));
+        }
+        clearTimeout(deadline);
+        show("Bulbul");
+        await playReply(ctx, clip, signal);
+      } catch {
+        if (pending.current !== controller || document.hidden) return;
+        show("Captions only");
+        try {
+          const synth = window.speechSynthesis;
+          const local = synth
+            ?.getVoices()
+            .find(
+              (v) => v.localService && v.lang.split(/[-_]/)[0] === language,
+            );
+          if (!local) return;
+          const utterance = new SpeechSynthesisUtterance(
+            workoutCue(language, cue),
+          );
+          const fallback = new AbortController();
+          pending.current = fallback;
+          fallback.signal.addEventListener("abort", () => synth.cancel(), {
+            once: true,
+          });
+          utterance.voice = local;
+          utterance.lang = local.lang;
+          utterance.onerror = () => {
+            if (!fallback.signal.aborted) show("Captions only");
+          };
+          synth.speak(utterance);
+          show("Device voice");
+        } catch {
+          show("Captions only");
+        }
+      } finally {
+        clearTimeout(deadline);
+      }
+    },
+    [stop],
+  );
+  return { unlock, speak, stop, proof, source };
+}
+
+function Dial({
+  part,
+  label,
+}: {
+  part: ReturnType<typeof workoutAt>;
+  label: string;
+}) {
+  const current = part.elapsed / part.total;
+  const progress = Math.floor(current * 100);
+  return (
+    <div
+      className="woDial"
+      role="progressbar"
+      aria-label="Workout progress"
+      aria-valuenow={progress}
+      aria-valuetext={
+        progress +
+        " percent, " +
+        clock(part.left) +
+        " left in " +
+        phases[part.index].name
+      }
+    >
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="woSun">
+            <stop stopColor="#ffeaa2" />
+            <stop offset="1" stopColor="#ff9564" />
+          </linearGradient>
+        </defs>
+        <circle
+          cx="120"
+          cy="120"
+          r="108"
+          stroke="#ffffff25"
+          strokeWidth="11"
+          fill="none"
+        />
+        <circle
+          cx="120"
+          cy="120"
+          r="108"
+          stroke="url(#woSun)"
+          strokeWidth="11"
+          fill="none"
+          strokeLinecap="round"
+          transform="rotate(-90 120 120)"
+          pathLength={100}
+          strokeDasharray={current * 100 + " 101"}
+        />
+        {[0, 0.2, 0.8].map((f) => (
+          <circle
+            key={f}
+            cx="120"
+            cy="12"
+            r="4"
+            fill={current >= f ? "#173f36" : "#f9dda1"}
+            transform={"rotate(" + 360 * f + " 120 120)"}
+          />
+        ))}
+        <circle
+          cx="120"
+          cy="12"
+          r="6"
+          fill="#fff9e8"
+          stroke="#f7b164"
+          strokeWidth="2"
+          transform={"rotate(" + 360 * current + " 120 120)"}
+        />
+        {Array.from({ length: 60 }, (_, i) => (
+          <path
+            key={i}
+            d={i % 5 ? "M120 23v2" : "M120 23v6"}
+            stroke="#fdf3cc72"
+            transform={"rotate(" + 6 * i + " 120 120)"}
+          />
+        ))}
+      </svg>
+      <span>{label}</span>
+      <b>{clock(part.left)}</b>
+      <small>left in this phase</small>
+    </div>
+  );
+}
+
+export default function Workout({
+  walk,
+  language,
+  onClose,
+  duration = 10,
+}: Props) {
+  const modal = useRef<HTMLDialogElement>(null);
+  const [minutes, pick] = useState(
+    durations.includes(duration) ? duration : 10,
+  );
+  const [lang, setLang] = useState(
+    Object.hasOwn(cues, language) ? language : "en",
+  );
+  const [voice, enable] = useState(true);
+  const [screen, setScreen] = useState<Screen>("setup");
+  const [preview, simulate] = useState(false);
+  const [seconds, tick] = useState(0);
+  const measured = useRef(sessionStats(null, null));
+  const start = useRef<{
+    days: typeof walk.days;
+    date: string;
+    prior: typeof measured.current;
+  }>({
+    prior: sessionStats(null, null),
+    days: {},
+    date: "",
+  });
+  const warm = useRef(sessionStats(null, null)),
+    [check, choose] = useState("");
+  const { unlock, stop, speak, source, proof } = useVoice();
+  const part = workoutAt(minutes, seconds);
+  const phase = phases[part.index];
+  const running = screen === "running",
+    paused = screen === "paused",
+    setup = screen === "setup",
+    summary = screen === "summary";
+  const previous = start.current.date;
+  const today = sessionStats(
+    walk.days[walk.today],
+    start.current.days[walk.today],
+  );
+  if (previous && previous !== walk.today) {
+    const yesterday = sessionStats(
+      walk.days[previous],
+      start.current.days[previous],
+    );
+    today.steps += yesterday.steps;
+    today.movingMs += yesterday.movingMs;
+    today.intervals += yesterday.intervals;
+  }
+  // Exclude changes from other tabs while paused. Resume from the current
+  // daily counters only after we have our next confirmed walking rhythm.
+  const moving = today.steps > 0;
+  const combined = {
+    steps: start.current.prior.steps + today.steps,
+    movingMs: start.current.prior.movingMs + today.movingMs,
+    intervals: start.current.prior.intervals + today.intervals,
+  };
+  const live = running && !preview && walk.active;
+  useEffect(() => {
+    if (live) measured.current = combined;
+  }, [live, combined]);
+
+  const simTime = [
+    Math.min(seconds, part.total * 0.2),
+    Math.max(0, Math.min(seconds - part.total * 0.2, part.total * 0.6)),
+    Math.max(0, seconds - part.total * 0.8),
+  ];
+  const stats = preview
+    ? {
+        steps: Math.floor(
+          (simTime[0] * 80 + simTime[1] * 96 + simTime[2] * 72) / 60,
+        ),
+        intervals: 0,
+        movingMs: 0,
+      }
+    : live
+      ? combined
+      : measured.current;
+  const cadence = preview ? [80, 96, 72][part.index] : sessionCadence(stats);
+  const still = !preview && (walk.autoPaused || !moving);
+  const active = running && (preview || (walk.active && !still));
+  const tracking = useRef(false);
+  const pauseWalk = walk.pause;
+  const pause = useCallback(() => {
+    if (tracking.current) pauseWalk();
+    tracking.current = false;
+    stop();
+    setScreen((s) => (s === "running" ? "paused" : s));
+  }, [pauseWalk, stop]);
+  useEffect(() => {
+    const dialog = modal.current!;
+    dialog.showModal();
+    document
+      .querySelectorAll<HTMLMediaElement>("main audio")
+      .forEach((a) => a.pause());
+    const hide = () => {
+      if (document.hidden) pause();
+    };
+    document.addEventListener("visibilitychange", hide);
+    return () => {
+      document.removeEventListener("visibilitychange", hide);
+      if (tracking.current) pauseWalk();
+      dialog.close();
+    };
+  }, [pause, pauseWalk]);
+
+  useEffect(() => {
+    if (active) {
+      const speed = preview ? minutes * 2 : 1;
+      let last = performance.now();
+      const timer = setInterval(() => {
+        const now = performance.now();
+        const delta = ((now - last) / 1000) * speed;
+        last = now;
+        tick((t) => Math.min(minutes * 60, t + delta));
+      }, 200);
+      return () => clearInterval(timer);
+    }
+  }, [active, minutes, preview]);
+
+  useEffect(() => {
+    if (!running) return;
+    if (!preview && !walk.loading && !walk.active) {
+      pause();
+      return;
+    }
+    if (part.done) {
+      if (tracking.current) pauseWalk();
+      tracking.current = false;
+      setScreen("summary");
+    }
+  }, [
+    part.done,
+    walk.active,
+    walk.loading,
+    pause,
+    pauseWalk,
+    preview,
+    running,
+  ]);
+
+  useEffect(() => {
+    if (!running) return;
+    if (part.index === 0) warm.current = stats;
+    if (part.index === 1 && !check && part.elapsed >= part.total / 2)
+      choose(preview ? "lift" : paceCheck(warm.current, stats));
+  }, [check, running, part.index, part.elapsed, part.total, preview, stats]);
+
+  const cue =
+    summary || part.done
+      ? part.done
+        ? "done"
+        : ""
+      : phase.key === "brisk" && check
+        ? check
+        : phase.key;
+  const audible =
+    voice &&
+    ((running && (preview || walk.active) && (preview || !walk.autoPaused)) ||
+      summary)
+      ? cue
+      : "";
+  useEffect(() => {
+    if (audible) void speak(lang, audible);
+    else stop();
+    return stop;
+  }, [audible, lang, speak, stop]);
+  function begin(demo: boolean) {
+    stop();
+    if (voice) unlock();
+    if (!paused) {
+      tick(0);
+      choose("");
+      measured.current = sessionStats(null, null);
+      warm.current = sessionStats(null, null);
+    }
+    start.current = {
+      days: walk.days,
+      date: walk.today,
+      prior: measured.current,
+    };
+    simulate(demo);
+    tracking.current = !demo;
+    if (demo) {
+      if (walk.active || walk.loading) pauseWalk();
+    } else if (!walk.active) void walk.start();
+    setScreen("running");
+  }
+  function finish() {
+    pause();
+    setScreen("summary");
+  }
+  function close() {
+    if (running) {
+      pause();
+      return;
+    }
+    if (paused) {
+      finish();
+      return;
+    }
+    stop();
+    onClose();
+  }
+  const voiceToggle = (
+    <button
+      className="woSound"
+      aria-pressed={voice}
+      aria-label="Voice coaching"
+      onClick={() => {
+        if (!voice) unlock();
+        enable(!voice);
+      }}
+    >
+      {voice ? <Volume2 size={18} /> : <VolumeX size={18} />}{" "}
+      {voice ? "Voice on" : "Muted"}
+    </button>
+  );
+  useEffect(() => {
+    if (setup || summary || running) {
+      modal.current?.scrollTo({ top: 0 });
+      modal.current
+        ?.querySelector<HTMLElement>("#wo-title")
+        ?.focus({ preventScroll: true });
+    }
+  }, [setup, summary, running]);
+  const title = setup
+    ? "Your guided walk"
+    : summary
+      ? preview
+        ? part.done
+          ? "Preview complete"
+          : "Preview ended"
+        : part.done
+          ? "Walk complete"
+          : "Workout ended"
+      : phase.name;
+  const hint =
+    !preview && walk.notice && paused
+      ? walk.notice
+      : paused
+        ? "Your timer has stopped. Resume when ready."
+        : !preview && walk.loading
+          ? "Waiting for motion access…"
+          : !preview && walk.autoPaused
+            ? "Timer paused. Start walking to continue."
+            : workoutCue(lang, cue);
+  const alert = paused || (!preview && (walk.autoPaused || walk.loading));
+  return (
+    <dialog
+      className="wo"
+      ref={modal}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      aria-labelledby="wo-title"
+    >
+      <div className="woBar">
+        <span>
+          <Headphones size={17} />
+          {!setup && preview
+            ? "Preview · " + minutes * 2 + "×"
+            : "Guided workout"}
+        </span>
+        {setup || summary ? (
+          <button
+            className="woClose"
+            aria-label="Close workout"
+            onClick={close}
+          >
+            <X size={20} />
+          </button>
+        ) : (
+          voiceToggle
+        )}
+      </div>
+      {setup ? (
+        <div className="woSetup">
+          <div className="woIntro">
+            <h2 id="wo-title" tabIndex={-1}>
+              {title}
+            </h2>
+            <p>Find your rhythm.</p>
+          </div>
+          <div className="woTimes" role="group" aria-label="Workout length">
+            {durations.map((n) => (
+              <button
+                key={n}
+                aria-pressed={n === minutes}
+                onClick={() => pick(n)}
+              >
+                {n} min
+              </button>
+            ))}
+          </div>
+          <div className="woPlan">
+            {phases.map((p) => (
+              <div key={p.key}>
+                <span>{p.name}</span>
+                <b>{minutes * p.fraction} min</b>
+              </div>
+            ))}
+          </div>
+          <div className="woOptions">
+            <label>
+              <span>Coach language</span>
+              <select value={lang} onChange={(e) => setLang(e.target.value)}>
+                {Object.keys(cues).map((key) => (
+                  <option key={key} value={key} lang={key}>
+                    {guides[key].native}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {voiceToggle}
+          </div>
+          <p className="woNote">
+            {voice
+              ? "Sarvam Bulbul speaks fixed cues. Only the language and cue ID are sent."
+              : "Follow the captions in your chosen language."}{" "}
+            Keep the screen on. Stop if you feel uncomfortable.
+          </p>
+          {walk.demo ? (
+            <button className="woGo" onClick={walk.toggleDemo}>
+              Exit demo to walk
+            </button>
+          ) : (
+            <button
+              className="woGo"
+              disabled={!walk.today || walk.loading}
+              onClick={() => begin(false)}
+            >
+              <Play size={17} fill="currentColor" />
+              Start workout
+            </button>
+          )}
+          <button className="woAlt" onClick={() => begin(true)}>
+            <Timer size={18} />
+            Preview in 30s
+          </button>
+          <small>
+            {walk.active ? "Preview pauses step tracking. " : ""}Simulated steps
+            never count.
+          </small>
+        </div>
+      ) : (
+        <>
+          <div className={"woLive" + (summary ? " woFinished" : "")}>
+            <h2 id="wo-title" tabIndex={-1}>
+              {title}
+            </h2>
+            {summary ? (
+              <CircleCheck size={66} strokeWidth={1.4} />
+            ) : (
+              <Dial
+                part={part}
+                label={
+                  paused
+                    ? "Paused"
+                    : !preview && walk.autoPaused
+                      ? "Resting"
+                      : "Phase " + (part.index + 1) + " of 3"
+                }
+              />
+            )}
+            <div className="woTrack">
+              {phases.map((p, i) => (
+                <div
+                  key={p.key}
+                  aria-current={i === part.index ? "step" : undefined}
+                  data-active={i <= part.index}
+                >
+                  <i />
+                  {p.name}
+                </div>
+              ))}
+            </div>
+            <div className="woStats">
+              <div>
+                <b>{stats.steps.toLocaleString("en-IN")}</b>
+                <span>
+                  <Footprints size={14} />
+                  Steps
+                </span>
+              </div>
+              <div>
+                <b>{clock(Math.floor(seconds))}</b>
+                <span>
+                  <Timer size={14} />
+                  Elapsed
+                </span>
+              </div>
+              <div>
+                <b>
+                  {preview && summary
+                    ? seconds
+                      ? Math.round((stats.steps * 60) / seconds)
+                      : "—"
+                    : (cadence ?? "—")}
+                </b>
+                <span>
+                  <Activity size={14} />
+                  Steps/min
+                </span>
+              </div>
+            </div>
+          </div>
+          {hint && (
+            <div className="woCue" role="status">
+              <p lang={alert ? "en" : lang}>{hint}</p>
+              {!alert && (
+                <small>
+                  {guides[lang].name} ·{" "}
+                  {voice ? source || "Voice on" : "Captions"}
+                </small>
+              )}
+            </div>
+          )}
+          {summary ? (
+            <div className="woActions">
+              <p>
+                {preview
+                  ? "Simulated workout. Your daily steps are unchanged."
+                  : walk.storageError
+                    ? "Step totals could not be saved on this device."
+                    : "Your workout steps count towards today’s goal."}
+              </p>
+              <button className="woGo" onClick={close}>
+                Done
+              </button>
+              <button
+                className="woAlt"
+                onClick={() => {
+                  stop();
+                  setScreen("setup");
+                }}
+              >
+                <RotateCcw size={16} />
+                Choose a workout
+              </button>
+              {voice && !!proof.length && <Proof items={proof} />}
+            </div>
+          ) : (
+            <div className="woActions">
+              <div className="woRow">
+                <button
+                  className="woGo"
+                  onClick={paused ? () => begin(preview) : pause}
+                >
+                  {paused ? (
+                    <>
+                      <Play size={17} fill="currentColor" />
+                      Resume
+                    </>
+                  ) : (
+                    <>
+                      <Pause size={17} fill="currentColor" />
+                      Pause
+                    </>
+                  )}
+                </button>
+                <button className="woEnd" onClick={finish}>
+                  <Square size={14} fill="currentColor" />
+                  Finish
+                </button>
+              </div>
+              {paused && !preview && walk.notice ? (
+                <button
+                  className="woAlt"
+                  onClick={() => {
+                    stop();
+                    setScreen("setup");
+                  }}
+                >
+                  Back to workouts
+                </button>
+              ) : (
+                <small>
+                  {preview
+                    ? "Simulated steps · Nothing saved"
+                    : still
+                      ? "Waiting for a walking rhythm"
+                      : "Keep this screen visible as you walk"}
+                </small>
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </dialog>
+  );
+}

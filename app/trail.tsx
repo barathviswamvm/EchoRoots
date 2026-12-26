@@ -3,8 +3,6 @@ import { useEffect, useState, useRef } from "react";
 import {
   Footprints,
   Play,
-  Pause,
-  Sun,
   Check,
   LockKeyhole,
   ArrowRight,
@@ -19,21 +17,25 @@ import {
   MessagesSquare,
 } from "lucide-react";
 import type { Memory } from "../lib/archive";
-import { interval, goal, streak, recentWeek, route } from "../lib/walk.mjs";
+import { interval, goal, recentWeek, route } from "../lib/walk.mjs";
 import type useWalk from "./use-walk";
 import chapters from "../lib/amma.json";
 import { eligible } from "../lib/evidence.mjs";
 import { guides } from "../lib/guides";
-import { Languages } from "lucide-react";
+
 import { useSpoken } from "./spoken";
 import Lines from "./lines";
 import Duet from "./duet";
-import { PairCard, type Family } from "./family";
+import { type Family } from "./family";
 import ImportSteps from "./step-import";
 import Footsteps from "./footsteps";
 import Garden from "./garden";
-import { Map, Route, Sprout, Radio, BookOpen } from "lucide-react";
-import Fitness from "./fitness";
+import { Route, Radio, BookOpen } from "lucide-react";
+import Fitness, { useTraining, GoalSheet } from "./fitness";
+import { Dashboard, PlanRow, type Panel } from "./dashboard";
+import Workout from "./workout";
+import Coach from "./coach";
+import { Resolution, WeeklyReport, useResolution } from "./resolution";
 import Reel from "./reel";
 import Companion from "./companion";
 import { ready } from "./relay";
@@ -128,6 +130,52 @@ export default function Trail({
   begin: (lang: string, prompt: string) => void;
 }) {
   const [journey, explore] = useState(false);
+  const [panel, showPanel] = useState<Panel | null>(null);
+  const [duration, setDuration] = useState(10);
+  const settings = useTraining(w.today, onGoal);
+  const { resting, cm, saveGoal } = settings;
+  const resolution = useResolution(w.days, w.today, family.partner, resting);
+  function showWorkout(minutes = 10) {
+    if (w.demo) w.toggleDemo();
+    setDuration(minutes);
+    showPanel("workout");
+  }
+  function closePanel() {
+    showPanel(null);
+  }
+  function openPanel(key: Panel) {
+    document
+      .querySelectorAll<HTMLMediaElement>("main audio")
+      .forEach((a) => a.pause());
+    if (key === "workout") showWorkout();
+    else showPanel(key);
+  }
+  const planProps = {
+    days: w.days,
+    today: w.today,
+    goal: dailyGoal,
+    resting,
+    partner: family.partner,
+    onWorkout: () => showWorkout(),
+    onClose: closePanel,
+  };
+  useEffect(() => {
+    function visit() {
+      const panel = location.hash.slice(1);
+      if (
+        panel === "coach" ||
+        panel === "resolution" ||
+        panel === "report" ||
+        panel === "workout"
+      ) {
+        history.replaceState(null, "", location.pathname + location.search);
+        showPanel(panel);
+      }
+    }
+    visit();
+    window.addEventListener("hashchange", visit);
+    return () => window.removeEventListener("hashchange", visit);
+  }, []);
   useEffect(() => {
     const go = () => {
       if (location.hash === "#footsteps") {
@@ -146,13 +194,16 @@ export default function Trail({
       if (locale && Object.hasOwn(guides, locale)) setLanguage(locale);
     } catch {}
   }, []);
-  const { controls, enabled, speak, stop } = useSpoken(language, covered);
+  const { controls, enabled, speak, stop } = useSpoken(
+    language,
+    covered || !!panel || journey,
+  );
   const guide = guides[language],
     prompts = guide.prompts;
   const [pick, select] = useState<number | null>(null);
   const { day, today, days, demo } = w;
   const { steps, unlocked } = day;
-  const [resting, onRest] = useState(false);
+
   const target = demo ? goal : dailyGoal;
   const paused = resting && !demo;
   const before = useRef(steps);
@@ -174,9 +225,7 @@ export default function Trail({
   const start = Math.max(0, Math.floor(latest / 3) * 3);
   const current = pick !== null && pick < unlocked.length ? pick : latest;
   const chosen = library.find((m) => m.id === unlocked[current]);
-  const week = today ? recentWeek(today) : [],
-    run = today ? streak(days, today) : 0;
-  const date = today ? new Date(today + "T12:00:00") : null;
+  const week = today ? recentWeek(today) : [];
   const incoming =
     library.find((m) => !ready(m, w.total)) ||
     library.find((m) => m.relayStart !== undefined);
@@ -245,8 +294,6 @@ export default function Trail({
     document.addEventListener("visibilitychange", onHide);
     return () => document.removeEventListener("visibilitychange", onHide);
   }, []);
-  const done = steps >= target;
-  const gap = interval - (steps % interval);
   const activeDays = Object.values(days).filter(
     (d) => d.steps >= interval,
   ).length;
@@ -262,6 +309,36 @@ export default function Trail({
   );
   return (
     <>
+      {today && settings.editing && (
+        <GoalSheet
+          days={days}
+          today={today}
+          goal={dailyGoal}
+          saveGoal={saveGoal}
+          onClose={() => settings.edit(false)}
+        />
+      )}
+      {today && panel === "workout" && (
+        <Workout
+          walk={w}
+          language={language}
+          duration={duration}
+          onClose={closePanel}
+        />
+      )}
+      {today && panel === "coach" && (
+        <Coach
+          days={days}
+          today={today}
+          goal={dailyGoal}
+          resting={resting}
+          onGoal={saveGoal}
+          onWorkout={showWorkout}
+          onClose={closePanel}
+        />
+      )}
+      {today && panel === "resolution" && <Resolution {...planProps} />}
+      {today && panel === "report" && <WeeklyReport {...planProps} />}
       <div hidden={screen !== "insights"}>
         <div className="sectionLedger">
           <div className="kicker">
@@ -270,12 +347,20 @@ export default function Trail({
           <h1>Your walking rhythm</h1>
           <p>Build a pace that feels like yours.</p>
         </div>
+        {screen === "insights" && (
+          <PlanRow
+            days={days}
+            today={today}
+            open={openPanel}
+            plan={resolution}
+            rest={resting}
+          />
+        )}
         <Fitness
           days={days}
           today={today}
           partner={family.partner}
-          onGoal={onGoal}
-          onRest={onRest}
+          settings={settings}
           language={language}
           active={w.active}
         />
@@ -286,133 +371,59 @@ export default function Trail({
       )}
       {screen === "walk" && (
         <>
-          <section className="land">
-            <label className="guidePicker">
-              <Languages size={17} />
-              <span lang={language}>{guide.native}</span>
-              <span aria-hidden>⌄</span>
-              <select
-                aria-label="Walking guide and story captions"
-                value={language}
-                onChange={(e) => {
-                  setLanguage(e.target.value);
-                  chooseGuide(e.target.value);
-                  try {
-                    localStorage.setItem("amma:guide", e.target.value);
-                  } catch {}
-                }}
-              >
-                {Object.entries(guides).map(([code, g]) => (
-                  <option key={code} value={code}>
-                    {g.native}
-                    {code !== "en" ? " · " + g.name : ""}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="landcopy">
-              <div className="kicker">
-                <Sun />
-                {demo
-                  ? "Demo · simulated steps"
-                  : date?.toLocaleDateString("en-GB", {
-                      weekday: "long",
-                      day: "numeric",
-                      month: "long",
-                    }) || "Today’s walk"}
-              </div>
-              <h1>Walk with Amma</h1>
-              <p lang={language}>{guide.intro}</p>
-              <div className="numbers">
-                <Footprints />
-                <b>{num(steps)}</b>{" "}
-                <span lang={language}>
-                  / {num(target)} {guide.steps}
-                </span>
-              </div>
-              <div
-                className="meter"
-                aria-label="Daily step goal"
-                role="progressbar"
-                aria-valuenow={Math.min(steps, target)}
-                aria-valuemin={0}
-                aria-valuemax={target}
-              >
-                {[0, 1, 2].map((i) => (
-                  <span key={i}>
-                    <i
-                      style={{
-                        width:
-                          Math.min(
-                            100,
-                            Math.max(0, ((steps / target) * 3 - i) * 100),
-                          ) + "%",
-                      }}
-                    />
-                  </span>
-                ))}
-              </div>
-              <div className="remaining" lang={language}>
-                {paused
-                  ? "Rest day · Walk only if you feel like it"
-                  : done
-                    ? guide.goal
-                    : gap +
-                      " " +
-                      (language === "en" && !unlocked.length
-                        ? "steps to your first story"
-                        : guide.more)}
-              </div>
-              <div className="walkbuttons" lang={language}>
-                {demo ? (
-                  <>
-                    <button className="primary" onClick={w.simulate}>
-                      <Footprints />
-                      {done ? "Replay demo" : "+500 " + guide.steps}
-                    </button>
-                    <button onClick={w.toggleDemo} lang={language}>
-                      {guide.exit}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      disabled={w.loading || !today}
-                      className="primary"
-                      onClick={w.active ? w.pause : w.start}
-                    >
-                      {w.active ? (
-                        <Pause fill="currentColor" />
-                      ) : (
-                        <Footprints />
-                      )}
-                      {w.loading
-                        ? "Connecting…"
-                        : w.active
-                          ? guide.pause
-                          : steps
-                            ? guide.resume
-                            : guide.start}
-                    </button>
-                    {!w.active && (
-                      <button onClick={w.toggleDemo}>
-                        <Play size={16} fill="currentColor" />
-                        {guide.demo}
-                      </button>
-                    )}
-                  </>
-                )}
-              </div>
+          <Dashboard
+            w={w}
+            language={language}
+            change={(code) => {
+              setLanguage(code);
+              chooseGuide(code);
+              try {
+                localStorage.setItem("amma:guide", code);
+              } catch {}
+            }}
+            goal={target}
+            resting={paused}
+            cm={cm}
+            open={openPanel}
+            edit={() => settings.edit(true)}
+            tour={tour}
+          />
+          {settings.saveError && (
+            <p role="alert">Preferences couldn’t be saved on this device.</p>
+          )}
+          {(demo || w.notice || w.active || w.storageError) && (
+            <div className="walkstatus" role="status">
+              {w.storageError
+                ? "Device storage unavailable. Progress may be lost. "
+                : null}
+              {demo
+                ? "Demo walk · Steps and sample unlocks disappear when you exit."
+                : w.active
+                  ? w.autoPaused
+                    ? "Resting · Moving time resumes when your steps return. Keep this page visible."
+                    : "Counting motion on this phone. Keep this page visible and the screen on. Tracking pauses in the background."
+                  : w.notice}
             </div>
-            {!demo && !w.active && (
-              <button className="launchTour" onClick={tour}>
-                <span>
-                  <Play size={13} fill="currentColor" />
-                </span>
-                Experience the walk <b>30s</b>
-              </button>
-            )}
-          </section>
+          )}
+          {w.active && (
+            <label className="consent">
+              <input
+                type="checkbox"
+                checked={autoplay}
+                onChange={(e) => setAutoplay(e.target.checked)}
+              />
+              Play new stories aloud on this page when the browser allows it
+            </label>
+          )}
+          {!demo && (
+            <PlanRow
+              days={days}
+              today={today}
+              open={openPanel}
+              plan={resolution}
+              rest={resting}
+            />
+          )}
           {!demo && (
             <div className="homePair">
               <button
@@ -472,30 +483,6 @@ export default function Trail({
             />
           )}
           {live && controls(prompts.indexOf(prompt))}
-          {(demo || w.notice || w.active || w.storageError) && (
-            <div className="walkstatus" role="status">
-              {w.storageError
-                ? "Device storage unavailable. Progress may be lost. "
-                : null}
-              {demo
-                ? "Demo walk · Steps and sample unlocks disappear when you exit."
-                : w.active
-                  ? w.autoPaused
-                    ? "Resting · Moving time resumes when your steps return. Keep this page visible."
-                    : "Counting motion on this phone. Keep this page visible and the screen on. Tracking pauses in the background."
-                  : w.notice}
-            </div>
-          )}
-          {w.active && (
-            <label className="consent">
-              <input
-                type="checkbox"
-                checked={autoplay}
-                onChange={(e) => setAutoplay(e.target.checked)}
-              />
-              Play new stories aloud on this page when the browser allows it
-            </label>
-          )}
           {incoming && !demo && (
             <button className="linkrow" onClick={relay}>
               <HeartHandshake />

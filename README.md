@@ -2,9 +2,45 @@
 
 **EchoRoots · Sarvam Year-End Hackathon 2026 · Hit the Gym**
 
-[Experience the walk in 30 seconds](https://walk-with-amma.vercel.app/#experience) · [Open the app](https://walk-with-amma.vercel.app) · [Watch the 90-second demo of all 11 products](https://walk-with-amma.vercel.app/demo.mp4?v=journey3) · [Open the Day 1 blueprint](docs/blueprint.png)
+[Try a guided workout](https://walk-with-amma.vercel.app/#workout) · [Open Today](https://walk-with-amma.vercel.app) · [Watch the 1:58 film](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4) · [Day 1 blueprint](docs/blueprint.png)
 
-Two relatives can walk together even if they live in different cities and keep different hours. One walks 500 steps and sends a voice story. The other walks 500 to hear it and can send a reply on the next walk.
+**A daily walking habit for families living apart.** Start a guided walk, hear cues in your language and compare this week with last week. Every 500 steps unlocks a voice story. When you and a relative both finish your walk, you can trade recordings in your own voices.
+
+## Try a workout in 30 seconds
+
+1. Choose **Guided workout**, select a language and tap **Preview in 30s**. Hear the warm-up, brisk walk, midpoint check and cool-down. Preview steps stay out of your goals, reports, family totals and story unlocks.
+2. Open [My AI coach](https://walk-with-amma.vercel.app/#coach). Choose an effort and time. Compare the local suggestion with **Personalize with Sarvam**. Review the reason, then decide whether to apply the goal or go straight to a workout.
+3. Open the [weekly report](https://walk-with-amma.vercel.app/#report) and select **Sample week**. Tap the bars to compare weekdays. Export a labelled PNG without changing your own history.
+4. For a real walk, open the app on a phone. Pick **Start workout** for a timed session or **Start walking** for a free walk. Allow motion and keep the screen visible. Follow the voice cues and stop before using the controls.
+
+<p>
+<img src="docs/newHome.jpg" width="23%" alt="Today with the daily dial, distance, moving time and cadence">
+<img src="docs/advice.jpg" width="23%" alt="A coach suggestion from five sample walk days">
+<img src="docs/guided.jpg" width="23%" alt="Timed brisk walking with Tamil cues in the accelerated preview">
+<img src="docs/trends.jpg" width="23%" alt="Step comparison across two sample weeks">
+</p>
+
+The screenshots use simulated activity. The coach example replays a measured Sarvam response for that history. The film includes actual Tamil workout prompts from Bulbul. The family voices in this demo are fictional.
+
+## How the training works
+
+- **Today** shows a goal dial, estimated distance, moving time and average measured cadence. Tap the pencil to edit the daily goal. Adjust step length or take a rest day in Insights. One local history powers the dashboard, reports, calendar and story rewards.
+- **Guided workouts** run for 5, 10 or 15 minutes. A fifth of the session warms up, three fifths are brisk and the last fifth cools down. The timer waits for a walking rhythm. After about five seconds of stillness, timing pauses until motion resumes. Hiding the page pauses the workout and requires a manual resume. The end screen separates workout steps from earlier steps.
+- **Voice coaching** supports the same eleven languages as the walking guide. The [midpoint check](lib/workout.mjs) compares measured cadence with the warm-up on the device. The [voice endpoint](app/api/workout/route.ts) accepts only a language and a predefined cue ID from the app. Bulbul speaks the matching phrase. If unavailable, the app tries an installed local voice and keeps captions visible. Mute for captions alone.
+- **Goal setting** uses the previous seven complete local days. With fewer than three active days, the suggestion stays at 500 steps or below. The [coach](app/api/coach/route.ts) receives the current goal, active-day count, rounded median if available, effort and time only when you request it. Sarvam 105B chooses between [bounded targets and fixed habit tips](lib/coach.mjs). Only **Build up** can increase your goal, by at most 5%. A chosen goal persists until you change it. A rest day suspends recommendations. Use the suggestions as a habit aid. They do not provide medical guidance.
+- **Weekly report** compares the last seven days including today against the preceding seven. The report counts untracked days as zero and leaves unsupported timing fields blank. Changes in step length affect distance estimates for both weeks. The PNG is made locally and excludes your partner’s data.
+
+### [30-day family resolution](https://walk-with-amma.vercel.app/#resolution)
+
+Choose 250, 500 or 1,000 steps to start. Each week adds 10% of the starting target. The 500-step path goes from 500 to 550, 600, 650 and finally 700 on the last two days. The plan has 22 walk days and 8 recovery days. Inspect a date to see its target, or take another rest day in Insights. Clearing the calendar preserves daily activity.
+
+Pair via **Together**, then choose the same start date and starting level on both phones. Each phone manages its own calendar. When both walkers reach that day's target, the calendar earns a heart. Sync at least weekly to capture shared days. The calendar keeps successful dates linked to the current pair without archiving the other walker's step totals. The plan, personal goal and 500-step story reward have separate thresholds.
+
+<p>
+<img src="docs/month.jpg" width="26%" alt="Five levels from 500 to 700 steps">
+<img src="docs/day1.jpg" width="26%" alt="Day one completed with rest days marked on the calendar">
+<img src="docs/setup.jpg" width="26%" alt="Workout duration, phases and spoken language selection">
+</p>
 
 ## Walk in her footsteps
 
@@ -44,7 +80,7 @@ The first story takes you through a temple street at 100 steps, past a river at 
 
 ## Two ways to try it
 
-**One phone, 30 seconds.** Tap **Experience the walk** on Today. Watch both walkers unlock a memory, hear the Tamil source and try the follow-up. This guided preview plays recorded results with fictional voices and simulated steps. No mic, motion permission or API credit is needed.
+**One phone, 30 seconds.** Tap **30s tour** or **Experience the walk** on Today. Watch both walkers unlock a memory, hear the Tamil source and try the follow-up. This guided preview plays recorded results with fictional voices and simulated steps. No mic, motion permission or API credit is needed.
 
 **Two phones, one real walk.** Use two separate browser profiles with storage enabled. Open [Today](https://walk-with-amma.vercel.app) on the first phone.
 
@@ -124,17 +160,20 @@ Open **Memories → Studio** to try these three tools. These are live in the app
 
 | Time | What to look for |
 | --- | --- |
-| [0:05](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=5) | See the shared banyan tree and a family marathon with two walkers. |
-| [0:08](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=8) | Bulbul reads the walking guide in Hindi. The two walkers each take 500 simulated steps to unlock the note. |
-| [0:20](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=20) | Saaras transcribes a spoken English question. Prism checks the answer. Listen for 0.48–5.14 seconds of the Tamil source. |
-| [0:29](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=29) | Without another tap, Sarvam 105B uses the previous question to understand “And what did she pick on the way?” The app plays 6.47–8.71 seconds of [the same recording](public/amma0.wav). |
-| [0:36](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=36) | Content Studio plays the jasmine line in English. Voice Agents lets the daughter rehearse with Mira. |
-| [0:50](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=50) | Dictate creates an editable diary entry. She reviews Mayura’s Tamil translation before saving. |
-| [1:01](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=61) | Document AI reads a page. Token Factory turns the selected words into a sensory walking game. |
-| [1:12](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=72) | Cowork turns the selected memories into a letter. Pin the challenge to bring a question on the next walk. |
-| [1:21](https://walk-with-amma.vercel.app/demo.mp4?v=journey3#t=81) | Visit the garden and watch an excerpt from the downloadable family reel. |
+| [0:05](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=5) | See the shared banyan tree and a family marathon with two walkers. |
+| [0:08](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=8) | Today’s steps, a Sarvam coach recommendation and a ten-minute plan. |
+| [0:15](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=15) | A Tamil-speaking workout, from warm-up to cool-down. |
+| [0:30](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=30) | Weekly comparison and a family challenge with recovery days. |
+| [0:36](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=36) | Bulbul reads the walking guide in Hindi. The two walkers each take 500 simulated steps to unlock the note. |
+| [0:48](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=48) | Saaras transcribes a spoken English question. Prism checks the answer. Listen for 0.48–5.14 seconds of the Tamil source. |
+| [0:57](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=57) | Without another tap, Sarvam 105B uses the previous question to understand “And what did she pick on the way?” The app plays 6.47–8.71 seconds of [the same recording](public/amma0.wav). |
+| [1:04](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=64) | Content Studio plays the jasmine line in English. Voice Agents lets the daughter rehearse with Mira. |
+| [1:18](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=78) | Dictate creates an editable diary entry. She reviews Mayura’s Tamil translation before saving. |
+| [1:29](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=89) | Document AI reads a page. Token Factory turns the selected words into a sensory walking game. |
+| [1:40](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=100) | Cowork turns the selected memories into a letter. Pin the challenge to bring a question on the next walk. |
+| [1:49](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4#t=109) | Visit the garden and watch an excerpt from the downloadable family reel. |
 
-[English captions](public/demo.vtt). The film uses edited screen captures of the live app, the built-in solo relay and prerecorded English microphone input. We shortened the waits. Sound generated the fictional family voices and instrumental score. Bulbul speaks the Hindi guide. Both answers come from the original demo file. In the reply, the automatic translation and suggested question treated jasmine as a name. We corrected those fields in the app before saving.
+[English captions](public/demo.vtt). The film uses edited screen captures of the live app, the built-in solo relay and prerecorded English microphone input. We shortened the waits. Sound generated the fictional family voices and instrumental score. Bulbul speaks the Tamil workout cues and Hindi guide. The opening workout sequence uses an accelerated preview and recorded responses from the staged build. Both answers come from the original demo file. In the reply, the automatic translation and suggested question treated jasmine as a name. We corrected those fields in the app before saving.
 
 ## Try it in a minute
 
@@ -154,7 +193,7 @@ Choose Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Pun
 | --- | --- | --- |
 | ![Walking instructions in Hindi](docs/guide-hi.jpg) | ![Dictate draft alongside the timed transcript](docs/diary-hi.jpg) | ![Prism-checked answer in the original Hindi audio](docs/answer-hi.jpg) |
 
-These screenshots use the synthetic Hindi guide as test input. The [video](https://walk-with-amma.vercel.app/demo.mp4?v=journey3) follows a mother and daughter in Madurai and Chennai.
+These screenshots use the synthetic Hindi guide as test input. The [video](https://walk-with-amma.vercel.app/demo.mp4?v=fitness4) follows a mother and daughter in Madurai and Chennai.
 
 ## Walk with a file instead of pairing
 
@@ -183,8 +222,8 @@ Use **Record** to add a voice note up to 25 seconds. Review the transcript, tran
 | Cowork | The [Sunday Letter skill](cowork/amma-sunday-letter/SKILL.md) returns a reflection, question and sensory prompt. [The app](app/sunday.tsx) renders a downloadable keepsake and starts a 500-step challenge. |
 | Saaras v4 | [Transcribes](app/api/transcribe/route.ts) recordings and spoken questions, with word times for excerpt playback. |
 | Mayura v1 | Translates Indian-language stories and candidate passages into English. English stories receive a Tamil translation. |
-| Sarvam 105B | [Suggests titles and questions](app/api/story/route.ts), plots illustrated story walks, resolves follow-ups and selects a candidate sentence from multiple choices. |
-| Bulbul v4 Flash | [Speaks preset cues and questions](app/api/guide/route.ts) using a voice selected for the guide language. |
+| Sarvam 105B | [Picks a bounded walking target](app/api/coach/route.ts). [Suggests titles and questions](app/api/story/route.ts), plots illustrated story walks, resolves follow-ups and selects a candidate sentence from multiple choices. |
+| Bulbul v4 Flash | [Coaches each workout phase](app/api/workout/route.ts). [Speaks preset cues and questions](app/api/guide/route.ts) using a voice selected for the guide language. |
 | Sarvam Prism | [Checks each candidate](lib/sarvam.mjs) with the Decisions API before playback. A single sentence goes straight to verification with its translation. |
 | Dictate | [Cleans a short voice note](app/api/dictate/route.ts) for a private, editable diary while Saaras separately preserves word timing. |
 | Content Studio | [Opt-in player](app/translation.tsx) → [server job endpoint](app/api/dub/route.ts) → [create, upload, start, poll and downmix](lib/studio.mjs). The [bilingual player](app/duet.tsx) also supports immediate playback on all three demo stories. |
@@ -200,7 +239,7 @@ The three sample WAVs use a fictional Tamil voice created with Sound. Their word
 
 ## Verification
 
-Run `npm test` for 91 automated checks. They include [pair approval, delivery and expiry](tests/pair.test.mjs), [weekly activity](tests/fitness.test.mjs), [tour playback](tests/tour.test.mjs) and [reel composition](tests/reel.test.mjs). The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
+Run `npm test` for 110 automated checks, including [workout phases and pace cues](tests/workout.test.mjs), [goal safeguards](tests/coach.test.mjs), [calendar and report calculations](tests/resolution.test.mjs), [pair approval, delivery and expiry](tests/pair.test.mjs), [weekly activity](tests/fitness.test.mjs), [tour playback](tests/tour.test.mjs) and [reel composition](tests/reel.test.mjs). The [Content Studio suite](tests/studio.test.mjs) covers permission, invalid audio, job errors, partial exports, ticket expiry, private playback and the 25-second size limit. Tests use fixtures and simulated services to avoid spending credits.
 
 For a live check, use the fictional [Tamil story](public/amma0.wav) under Record, save it with Tamil as the source and create a Hindi listening track. Reopen the story, play both tracks separately, then remove the translation. Confirm the Tamil recording is still playable. Live jobs consume credits. The app limits new dubbing attempts to three per IP per ten minutes on each warm server instance. This is a best-effort limit.
 
