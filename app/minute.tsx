@@ -1,11 +1,13 @@
 "use client";
 import { useCopy } from "./ui";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   AudioLines,
+  BookOpen,
   ChartNoAxesColumn,
+  ChevronLeft,
   Footprints,
   Heart,
   LockKeyhole,
@@ -18,9 +20,14 @@ import {
   X,
 } from "lucide-react";
 import { Blossom } from "./garden-art";
+import { useFamilyName } from "./family-name";
+import { storyFor } from "../lib/family-stories";
+import exploreCopy from "../lib/minute-copy.json";
 import { guides } from "../lib/guides";
 import {
+  answerBounds,
   duration,
+  lastStep,
   minuteAt,
   minuteAudio,
   questionTime,
@@ -28,7 +35,7 @@ import {
 } from "../lib/minute.mjs";
 import { exampleReport } from "../lib/resolution.mjs";
 import { clock, durations, phases, workoutCue } from "../lib/workout.mjs";
-import { clamp, questions, remainingClips } from "../lib/tour.mjs";
+import { clamp, remainingClips } from "../lib/tour.mjs";
 import originals from "../lib/amma.json";
 import letter from "../lib/sample-letter.json";
 import peaks from "../lib/peaks.json";
@@ -36,7 +43,6 @@ import "./minute.css";
 
 const copy = {
   title: "Walk with Amma in 60 seconds",
-  brand: "Walk with Amma",
   disclosure: "Simulated steps · Fictional voices · Nothing saved",
   close: "Close walkthrough",
   chapters: "Choose a chapter",
@@ -55,11 +61,9 @@ const copy = {
   brisk: "Brisk walk",
   cool: "Cool-down",
   you: "You",
-  amma: "Amma",
   family:
     "Walk 500 steps each, even hours apart. Your family recording opens when both walks are done.",
   unlocked: "Story unlocked",
-  locked: "Waiting for Amma",
   listen: "Hear the story",
   voice: "Original Tamil",
   q1: "Where did she walk as a child?",
@@ -76,8 +80,6 @@ const copy = {
   letter: "Amma’s Sunday Letter",
   invitation:
     "Two memories go into Sarvam Cowork. The letter brings a question for the next 500 steps.",
-  notice:
-    "What do you remember about the jasmine Grandma picked on the way to the riverbank?",
   open: "Read the letter",
   walk: "Try a workout",
 };
@@ -86,29 +88,50 @@ type Action = () => void;
 type Props = {
   close: Action;
   language: string;
-  onWorkout: Action;
+  onWorkout: (minutes: number, voice: string) => void;
   onSunday: Action;
 };
 type AudioState = "on" | "off" | "blocked" | "missing";
 type Moment = ReturnType<typeof minuteAt>;
+type Story = ReturnType<typeof storyFor>;
+type Source = ReturnType<typeof minuteAudio>;
+type Clip = Source[number];
+const chapterDetails = [
+  { title: exploreCopy.walkTitle, text: exploreCopy.walkNote },
+  { title: exploreCopy.pairTitle, text: exploreCopy.pairNote },
+  { title: exploreCopy.voiceTitle, text: exploreCopy.voiceNote },
+  { title: exploreCopy.reportTitle, text: exploreCopy.reportNote },
+  { title: exploreCopy.letterTitle, text: exploreCopy.letterNote },
+];
 const icons = [Footprints, Heart, AudioLines, ChartNoAxesColumn, MailOpen];
 const report = exampleReport("2026-12-27")!;
 const mostSteps = Math.max(report.current.best.steps, report.prior.best.steps);
 const transcript = originals[0].words;
-const source = minuteAudio(transcript, 0);
 const numerals = (n: number) => n.toLocaleString("en-IN");
 
 // One clock drives the counters, chart, word highlights and Web Audio schedule.
 // A seek or pause cancels even future sound sources, including the second answer.
-function useMinute(voice: string) {
+function useMinute(voice: string, story: Story, source: Source) {
   const [time, setTime] = useState(0);
-  const [run, setRun] = useState({ playing: true, from: 0 });
+  const [run, setRun] = useState({ playing: true, from: 0, until: duration });
   const [sound, setSound] = useState<AudioState>("on");
   const position = useRef(0);
   const ctx = useRef<AudioContext | null>(null);
-  const [decoded, setDecoded] = useState<Record<string, AudioBuffer>>({});
-  const playing = run.playing && time < duration;
-  const warm = decoded["/minute/" + voice + ".wav"];
+  const [decoded, setDecoded] = useState<Record<string, AudioBuffer | null>>(
+    {},
+  );
+  const playing = run.playing && time < run.until;
+  const paths = useMemo(
+    () => ({
+      warm: "/minute/" + voice + ".wav",
+      original: story?.audio ?? "/amma0.wav",
+      q1: story?.ask1 ?? "/tour-q1.wav",
+      q2: story?.ask2 ?? "/tour-q2.wav",
+    }),
+    [voice, story],
+  );
+  const warm = decoded[paths.warm];
+  const partial = Object.values(paths).some((url) => decoded[url] === null);
   const [expired, setExpired] = useState(false);
   // Cold loads can take longer than the cue itself. Hold the *whole*
   // timeline until the first buffer is ready, then play all 60 seconds.
@@ -118,19 +141,19 @@ function useMinute(voice: string) {
     run.from === 0 &&
     time === 0 &&
     sound === "on" &&
-    !warm &&
+    warm === undefined &&
     !expired;
   useEffect(() => {
     if (!waiting) return;
     const deadline = window.setTimeout(() => setExpired(true), 4500);
     return () => window.clearTimeout(deadline);
   }, [waiting, voice]);
-  function go(seconds: number, play = true) {
+  function go(seconds: number, play = true, until = duration) {
     const at = clamp(seconds, 0, duration);
     setExpired(false);
     position.current = at;
     setTime(at);
-    setRun({ playing: play && at < duration, from: at });
+    setRun({ playing: play && at < until, from: at, until });
   }
   function toggleSound() {
     if (sound === "on") {
@@ -157,12 +180,12 @@ function useMinute(voice: string) {
     const start = performance.now() - run.from * 1000;
     let tick = 0;
     const frame = () => {
-      const elapsed = Math.min(duration, (performance.now() - start) / 1000);
-      if (elapsed - position.current >= 0.075 || elapsed === duration) {
+      const elapsed = Math.min(run.until, (performance.now() - start) / 1000);
+      if (elapsed - position.current >= 0.075 || elapsed === run.until) {
         position.current = elapsed;
         setTime(elapsed);
       }
-      if (elapsed < duration) tick = requestAnimationFrame(frame);
+      if (elapsed < run.until) tick = requestAnimationFrame(frame);
     };
     tick = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(tick);
@@ -200,14 +223,8 @@ function useMinute(voice: string) {
     const audio = ctx.current;
     if (!audio) return;
     const controller = new AbortController();
-    const files = {
-      warm: "/minute/" + voice + ".wav",
-      original: "/amma0.wav",
-      q1: "/tour-q1.wav",
-      q2: "/tour-q2.wav",
-    };
     // Load each clip independently. An unavailable clip leaves the subtitles.
-    for (const [id, url] of Object.entries(files)) {
+    for (const [id, url] of Object.entries(paths)) {
       if (decoded[url]) continue;
       void fetch(url, {
         signal: controller.signal,
@@ -223,17 +240,18 @@ function useMinute(voice: string) {
             setDecoded((old) => ({ ...old, [url]: buffer }));
         })
         .catch(() => {
-          if (!controller.signal.aborted) setSound("missing");
+          if (!controller.signal.aborted)
+            setDecoded((old) => ({ ...old, [url]: null }));
         });
     }
     return () => controller.abort();
     // Reuse already-decoded audio when switching a workout language.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [voice]);
+  }, [paths]);
 
-  const original = decoded["/amma0.wav"];
-  const q1 = decoded["/tour-q1.wav"];
-  const q2 = decoded["/tour-q2.wav"];
+  const original = decoded[paths.original];
+  const q1 = decoded[paths.q1];
+  const q2 = decoded[paths.q2];
   useEffect(() => {
     const audio = ctx.current;
     if (!audio || !playing || sound !== "on" || !warm) return;
@@ -256,10 +274,13 @@ function useMinute(voice: string) {
   useEffect(() => {
     const audio = ctx.current;
     if (!audio || !playing || waiting || sound !== "on") return;
-    const files: Record<string, AudioBuffer> = { original, q1, q2 };
+    const files: Record<string, AudioBuffer | null> = { original, q1, q2 };
     const sources: AudioBufferSourceNode[] = [];
     const now = audio.currentTime;
-    for (const cue of remainingClips(source, position.current)) {
+    for (const cue of remainingClips(
+      source.filter((clip) => clip.at < run.until),
+      position.current,
+    )) {
       if (!files[cue.file]) continue;
       const src = audio.createBufferSource();
       src.buffer = files[cue.file];
@@ -273,9 +294,9 @@ function useMinute(voice: string) {
         src.disconnect();
       }
     };
-  }, [run, playing, waiting, sound, original, q1, q2]);
+  }, [run, playing, waiting, sound, original, q1, q2, source]);
 
-  return { time, playing, go, sound, toggleSound, waiting };
+  return { time, playing, go, sound, toggleSound, waiting, partial };
 }
 
 function Dial({ moment }: { moment: Moment }) {
@@ -317,11 +338,26 @@ function Dial({ moment }: { moment: Moment }) {
   );
 }
 
+function Intervals({ minutes }: { minutes: number }) {
+  const ui = useCopy();
+  return (
+    <div className="mnIntervals">
+      {phases.map(({ key, name, fraction }) => (
+        <div key={key}>
+          <span>{ui(name)}</span>
+          <b>{clock(minutes * 60 * fraction)}</b>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Relay({ moment }: { moment: Moment }) {
   const ui = useCopy();
+  const { mom } = useFamilyName();
 
   return (
-    <div className="mnRelay">
+    <div className="mnRelay" data-unlocked={moment.unlocked}>
       <div>
         <span>{ui(copy.you)}</span>
         <b>{numerals(moment.own)}</b>
@@ -334,29 +370,36 @@ function Relay({ moment }: { moment: Moment }) {
         </span>
       </div>
       <div>
-        <span>{ui(copy.amma)}</span>
+        <bdi translate="no">{mom}</bdi>
         <b>{numerals(moment.other)}</b>
       </div>
     </div>
   );
 }
 
-function Recording({ moment }: { moment: Moment }) {
-  const ui = useCopy();
+type VoiceProps = { moment: Moment; story: Story; clip: Clip };
 
-  const clip = source[2 + moment.question * 2];
+function Recording({ moment, story, clip }: VoiceProps) {
+  const ui = useCopy();
+  const samples = story?.peaks ?? peaks.amma0;
+  const length = story?.seconds ?? 9.9;
   const end = clip.offset + clip.duration;
   const point = clip.offset + clamp(moment.seconds - clip.at, 0, clip.duration);
   return (
     <div className="mnRecording">
-      <div className="mnWave" aria-hidden="true">
-        {peaks.amma0.map((height, i, samples) => {
-          const second = ((i + 0.5) * 9.9) / samples.length;
+      {story && (
+        <b className="mnStoryTitle" lang={story.code} translate="no">
+          {story.title}
+        </b>
+      )}
+      <div className="mnWave" data-dense={samples.length > 90} aria-hidden="true">
+        {samples.map((height, i) => {
+          const second = ((i + 0.5) * length) / samples.length;
           return (
             <i
               key={i}
               style={{
-                height: height + "px",
+                height: (story ? 3 + clamp(height) * 37 : height) + "px",
                 background:
                   second < clip.offset || second >= end
                     ? "#d4ebdd64"
@@ -369,7 +412,7 @@ function Recording({ moment }: { moment: Moment }) {
         })}
       </div>
       <div className="mnSource">
-        <b>{ui(copy.voice)}</b>
+        <b>{ui(story ? exploreCopy.voiceSource : copy.voice)}</b>
         <span translate="no">
           {clip.offset.toFixed(2)} – {end.toFixed(2)} s
         </span>
@@ -378,37 +421,39 @@ function Recording({ moment }: { moment: Moment }) {
   );
 }
 
-function Words({ moment, voice }: { moment: Moment; voice: string }) {
+function Words({ moment, story, clip }: VoiceProps) {
   const ui = useCopy();
-
-  const clip = source[2 + moment.question * 2];
+  const words = story?.words ?? transcript;
   const point = moment.seconds - clip.at + clip.offset;
-  const bounds = questions[moment.question];
-  const active = transcript.slice(bounds.first, bounds.last + 1);
+  const bounds = answerBounds(words.length, moment.question, story);
+  const active = words.slice(bounds.first, bounds.last + 1);
   return (
     <>
-      <p className="mnQuestion">
-        {moment.question ? ui(copy.q2) : ui(copy.q1)}
+      <p className="mnQuestion" lang={story?.code ?? "en"} translate="no">
+        {moment.question ? (story?.q2 ?? copy.q2) : (story?.q1 ?? copy.q1)}
       </p>
-      <p className="mnTamil" lang="ta" translate="no">
+      <p className="mnAnswer" lang={story?.code ?? "ta"} translate="no">
         {active.map((word, i) => (
-          <span
-            key={word.start}
-            data-spoken={point >= word.start && point < word.end}
-          >
+          <span key={i} data-spoken={point >= word.start && point < word.end}>
             {word.text}
             {i === active.length - 1 ? "" : " "}
           </span>
         ))}
       </p>
-      {voice !== "ta" && (
+      {!story && (
         <p className="mnGloss">{moment.question ? ui(copy.a2) : ui(copy.a1)}</p>
       )}
     </>
   );
 }
 
-function Chart({ current }: { current: boolean }) {
+function Chart({
+  current,
+  exploring,
+}: {
+  current: boolean;
+  exploring: boolean;
+}) {
   const ui = useCopy();
 
   const week = current ? report.current : report.prior;
@@ -425,8 +470,8 @@ function Chart({ current }: { current: boolean }) {
         </span>
       </div>
       <div className="mnColumns" aria-hidden="true">
-        {week.entries.map((day) => (
-          <div key={day.date}>
+        {week.entries.map((day, index) => (
+          <div key={day.date} data-current={exploring && index === 6}>
             <i
               style={{
                 height: (day.steps ? (day.steps / mostSteps) * 100 : 3) + "%",
@@ -447,9 +492,15 @@ export default function Minute({
   onSunday,
 }: Props) {
   const ui = useCopy();
-
+  const { brand } = useFamilyName();
   const ref = useRef<HTMLDialogElement>(null);
+  const resume = useRef(false);
   const initial = language.split("-")[0];
+  const story = useMemo(() => storyFor(initial), [initial]);
+  const source = useMemo(
+    () => minuteAudio(story?.words ?? transcript, 0, story),
+    [story],
+  );
   const [voice, chooseVoice] = useState(
     Object.hasOwn(guides, initial) ? initial : "en",
   );
@@ -458,10 +509,20 @@ export default function Minute({
   }, [initial]);
   const [minutes, chooseMinutes] = useState(5);
   const [current, chooseCurrent] = useState(true);
-  const { time, playing, go, sound, toggleSound, waiting } = useMinute(voice);
+  const [exploring, setExploring] = useState(false);
+  const [taken, setTaken] = useState(false);
+  const { time, playing, go, sound, toggleSound, waiting, partial } = useMinute(
+    voice,
+    story,
+    source,
+  );
   const moment = minuteAt(time, minutes);
   const { scene, part, complete } = moment;
+  const clip = source[2 + moment.question * 2];
+  const relay = exploring ? lastStep(moment, taken) : moment;
   const sceneTitle = scenes[scene];
+  const details = chapterDetails[scene];
+  const heading = ui(exploring ? details.title : sceneTitle.title);
   const phase = phases[part.index];
   useEffect(() => {
     const el = ref.current!;
@@ -473,22 +534,56 @@ export default function Minute({
     ref.current?.close();
     action();
   }
+  function toggleExplore() {
+    if (exploring) {
+      go(time, resume.current);
+    } else {
+      resume.current = playing;
+      go(time, false);
+      setTaken(false);
+    }
+    setExploring(!exploring);
+  }
+  function seekChapter(index: number) {
+    go(scenes[index].at, !exploring && (complete || playing));
+    setTaken(false);
+  }
+  function playAnswer(index: number) {
+    const answer = source[2 + index * 2];
+    // In Explore, preview just this exchange. No automatic chapter change.
+    go(
+      questionTime[index] - 0.1,
+      true,
+      exploring ? answer.at + answer.duration : duration,
+    );
+  }
 
   return (
     <dialog
       ref={ref}
       className="minuteWalk"
-      aria-label={ui(copy.title)}
+      aria-label={brand === "Walk with Amma" ? ui(copy.title) : brand + " · 1 " + ui(copy.min)}
       onCancel={(e) => {
         e.preventDefault();
-        finish(close);
+        if (exploring) toggleExplore();
+        else finish(close);
       }}
     >
       <div className="mnTop">
         <span className="mnBrand">
           <Blossom />
-          {ui(copy.brand)}
+          <bdi translate="no">{brand}</bdi>
         </span>
+        <button
+          className="mnExplore"
+          aria-expanded={exploring}
+          aria-controls="minute-chapter"
+          title={ui(exploring ? exploreCopy.back : exploreCopy.open)}
+          onClick={toggleExplore}
+        >
+          {exploring ? <ChevronLeft /> : <BookOpen />}
+          {ui(exploring ? exploreCopy.back : exploreCopy.details)}
+        </button>
         <button
           className="mnSound"
           aria-label={
@@ -510,17 +605,34 @@ export default function Minute({
         </button>
       </div>
 
-      <div className="mnBody" key={scene}>
+      <span className="mnLive" role="status">
+        {heading}
+      </span>
+      <div
+        className="mnBody"
+        key={scene}
+        id="minute-chapter"
+        data-exploring={exploring}
+      >
         <div className={"mnArt mnArt" + scene}>
-          {scene === 0 && <Dial moment={moment} />}
-          {scene === 1 && <Relay moment={moment} />}
-          {scene === 2 && <Recording moment={moment} />}
-          {scene === 3 && <Chart current={current} />}
+          {scene === 0 &&
+            (exploring ? (
+              <Intervals minutes={minutes} />
+            ) : (
+              <Dial moment={moment} />
+            ))}
+          {scene === 1 && <Relay moment={relay} />}
+          {scene === 2 && (
+            <Recording moment={moment} story={story} clip={clip} />
+          )}
+          {scene === 3 && <Chart current={current} exploring={exploring} />}
           {scene === 4 && (
             <div className="mnPaper">
               <Blossom />
-              <b>{ui(copy.letter)}</b>
-              <p>{ui(letter.question)}</p>
+              <b>{ui(story ? exploreCopy.prompt : copy.letter)}</b>
+              <p lang={story?.code ?? "en"} translate="no">
+                {story?.question ?? letter.question}
+              </p>
             </div>
           )}
         </div>
@@ -530,7 +642,8 @@ export default function Minute({
             <i />
             <span>{ui(sceneTitle.name)}</span>
           </div>
-          <h2 aria-live="polite">{ui(sceneTitle.title)}</h2>
+          <h2>{heading}</h2>
+          {exploring && <p className="mnExplanation">{ui(details.text)}</p>}
           {scene === 0 && (
             <>
               <div className="mnVoiceLine">
@@ -553,12 +666,14 @@ export default function Minute({
                   ))}
                 </select>
               </div>
-              <div className="mnCue" aria-busy={waiting}>
-                <b>{ui([copy.warm, copy.brisk, copy.cool][part.index])}</b>
-                <p lang={voice} translate="no">
-                  {workoutCue(voice, phase.key)}
-                </p>
-              </div>
+              {!exploring && (
+                <div className="mnCue" aria-busy={waiting}>
+                  <b>{ui([copy.warm, copy.brisk, copy.cool][part.index])}</b>
+                  <p lang={voice} translate="no">
+                    {workoutCue(voice, phase.key)}
+                  </p>
+                </div>
+              )}
               <div
                 role="group"
                 aria-label={ui(copy.length)}
@@ -578,9 +693,9 @@ export default function Minute({
           )}
           {scene === 1 && (
             <>
-              <p>{ui(copy.family)}</p>
+              {!exploring && <p>{ui(copy.family)}</p>}
               <div className="mnLock" role="status">
-                {moment.unlocked ? (
+                {relay.unlocked ? (
                   <>
                     <Heart size={18} fill="currentColor" />
                     {ui(copy.unlocked)}
@@ -588,29 +703,36 @@ export default function Minute({
                 ) : (
                   <>
                     <LockKeyhole size={17} />
-                    {ui(copy.locked)}
+                    {ui(exploreCopy.waiting)}
                   </>
                 )}
               </div>
-              <button
-                className="mnPrimary"
-                disabled={!moment.unlocked}
-                onClick={() => go(scenes[2].at)}
-              >
-                {ui(copy.listen)}
-                <ArrowRight size={17} />
-              </button>
+              {exploring ? (
+                <button className="mnPrimary" onClick={() => setTaken(!taken)}>
+                  {taken ? <RotateCcw size={16} /> : <Footprints size={16} />}
+                  {ui(taken ? exploreCopy.resetStep : exploreCopy.addStep)}
+                </button>
+              ) : (
+                <button
+                  className="mnPrimary"
+                  disabled={!moment.unlocked}
+                  onClick={() => go(scenes[2].at)}
+                >
+                  {ui(copy.listen)}
+                  <ArrowRight size={17} />
+                </button>
+              )}
             </>
           )}
           {scene === 2 && (
             <>
-              <Words moment={moment} voice={initial} />
+              <Words moment={moment} story={story} clip={clip} />
               <div className="mnOptions">
                 {[copy.first, copy.follow].map((label, i) => (
                   <button
                     key={label}
                     aria-pressed={moment.question === i}
-                    onClick={() => go(questionTime[i] - 0.1)}
+                    onClick={() => playAnswer(i)}
                   >
                     <Play size={13} fill="currentColor" />
                     {ui(label)}
@@ -621,19 +743,32 @@ export default function Minute({
           )}
           {scene === 3 && (
             <>
-              <div className="mnGain">
-                +{numerals(report.change ?? 0)} <span>{ui(copy.change)}</span>
-              </div>
-              <div className="mnComparison">
-                {[report.prior, report.current].map((period, i) => (
-                  <div key={i}>
-                    <span>{i ? ui(copy.current) : ui(copy.prior)}</span>
-                    <b>
-                      {period.active} <span>{ui(copy.days)}</span>
-                    </b>
+              {exploring ? (
+                <div className="mnSunday">
+                  <span>{ui(exploreCopy.sunday)}</span>
+                  <b>
+                    {report.prior.entries[6].steps} →{" "}
+                    {report.current.entries[6].steps} {ui(copy.steps)}
+                  </b>
+                </div>
+              ) : (
+                <>
+                  <div className="mnGain">
+                    +{numerals(report.change ?? 0)}{" "}
+                    <span>{ui(copy.change)}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="mnComparison">
+                    {[report.prior, report.current].map((period, i) => (
+                      <div key={i}>
+                        <span>{i ? ui(copy.current) : ui(copy.prior)}</span>
+                        <b>
+                          {period.active} <span>{ui(copy.days)}</span>
+                        </b>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
               <div className="mnOptions">
                 <button
                   aria-pressed={!current}
@@ -652,15 +787,34 @@ export default function Minute({
           )}
           {scene === 4 && (
             <>
-              <p>{ui(copy.invitation)}</p>
+              {story || exploring ? (
+                <div className="mnPrompt">
+                  <b>{ui(exploreCopy.tomorrow)}</b>
+                  <p lang={story?.code ?? "en"} translate="no">
+                    {story?.notice ?? letter.notice}
+                  </p>
+                </div>
+              ) : (
+                <p>{ui(copy.invitation)}</p>
+              )}
+              <div className="mnPlan">
+                <Footprints size={16} />
+                {ui(exploreCopy.plan)} · {minutes} {ui(copy.min)} ·{" "}
+                <span lang={voice} translate="no">
+                  {guides[voice].native}
+                </span>
+              </div>
               <div className="mnActions">
-                <button className="mnPrimary" onClick={() => finish(onWorkout)}>
+                <button
+                  className="mnPrimary"
+                  onClick={() => finish(() => onWorkout(minutes, voice))}
+                >
                   {ui(copy.walk)}
                   <ArrowRight size={16} />
                 </button>
                 <button onClick={() => finish(onSunday)}>
                   <MailOpen size={17} />
-                  {ui(copy.open)}
+                  {ui(story ? exploreCopy.readSample : copy.open)}
                 </button>
               </div>
             </>
@@ -677,7 +831,7 @@ export default function Minute({
                 key={at}
                 aria-label={ui(name)}
                 aria-current={scene === i ? "step" : undefined}
-                onClick={() => go(at, complete || playing)}
+                onClick={() => seekChapter(i)}
               >
                 <Icon size={17} />
                 <span>{ui(name)}</span>
@@ -695,7 +849,10 @@ export default function Minute({
                   ? ui(copy.pause)
                   : ui(copy.play)
             }
-            onClick={() => go(complete ? 0 : time, !playing)}
+            onClick={() => {
+              if (!playing) setExploring(false);
+              go(complete ? 0 : time, !playing);
+            }}
           >
             {complete ? (
               <RotateCcw />
@@ -726,12 +883,27 @@ export default function Minute({
               aria-valuetext={
                 clock(Math.floor(time)) + " · " + ui(sceneTitle.name)
               }
-              onChange={(e) => go(+e.target.value, playing)}
+              onChange={(e) => go(+e.target.value, !exploring && playing)}
             />
           </div>
           <span translate="no">{clock(Math.floor(time))} / 01:00</span>
+          {exploring && scene < scenes.length - 1 && (
+            <button
+              className="mnNext"
+              aria-label={ui(exploreCopy.next)}
+              onClick={() => seekChapter(scene + 1)}
+            >
+              <span>{ui(exploreCopy.next)}</span>
+              <ArrowRight size={17} />
+            </button>
+          )}
         </div>
-        <div className="mnDisclosure">{ui(copy.disclosure)}</div>
+        <div className="mnDisclosure">
+          {ui(copy.disclosure)}
+          {partial && sound === "on" && (
+            <span role="status"> · {ui(exploreCopy.unavailable)}</span>
+          )}
+        </div>
       </div>
     </dialog>
   );

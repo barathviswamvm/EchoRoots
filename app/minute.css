@@ -78,9 +78,39 @@ dialog.minuteWalk::backdrop {
   letter-spacing: -0.04em;
   gap: 10px;
   margin-right: auto;
+  min-width: 0;
 }
 .mnBrand svg {
   width: 28px;
+  flex: none;
+}
+.mnLive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mnTop .mnExplore,
+.mnControls .mnNext {
+  padding: 5px 15px;
+  gap: 7px;
+  border: 1px solid #ffdb9659;
+  font-size: 14px;
+  color: #ffdb96;
+  max-width: 37%;
+  flex: none;
+}
+.mnTop .mnExplore[aria-expanded="true"],
+.mnControls .mnNext:hover:not(:disabled) {
+  background: #ffe2a6;
+  color: var(--mn-pine);
+}
+.mnTop .mnExplore svg,
+.mnNext svg {
+  flex: none;
+  width: 17px;
 }
 .mnTop .mnSound {
   color: #ffcf91;
@@ -131,7 +161,8 @@ dialog.minuteWalk::backdrop {
 }
 .mnArt2 {
   background-image:
-    linear-gradient(0deg, #062923e6, transparent 57%), url("/paati.webp");
+    linear-gradient(0deg, #062923ee, #082e2999 28%, transparent 67%),
+    url("/paati.webp");
   background-position: 53% top;
 }
 .mnArt3,
@@ -157,6 +188,7 @@ dialog.minuteWalk::backdrop {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  justify-content: safe center;
   align-items: flex-start;
   gap: 17px;
   animation: mnArrive 0.32s ease-out both;
@@ -265,6 +297,52 @@ dialog.minuteWalk::backdrop {
   color: var(--mn-burnt);
   font-size: 14px;
 }
+.mnIntervals {
+  width: 100%;
+  padding: 12px 19px;
+  border-radius: 17px;
+  background: #103f36f2;
+  box-shadow: 0 6px 19px #09241a20;
+}
+.mnIntervals > div,
+.mnSunday {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-block: 10px;
+  font-size: 15px;
+}
+.mnIntervals > div + div {
+  border-top: 1px solid #fff9ea42;
+}
+.mnIntervals b {
+  color: #ffda94;
+  letter-spacing: 0.04em;
+}
+.mnSunday {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f3ead8;
+}
+.mnSunday b {
+  color: var(--mn-burnt);
+}
+.mnBody[data-exploring="true"] .mnDetail {
+  gap: 13px;
+  padding-block: 22px;
+}
+.mnBody[data-exploring="true"] h2 {
+  font-size: clamp(27px, 2.6vw, 35px);
+}
+.mnBody[data-exploring="true"] .mnExplanation {
+  color: #395b50;
+  font-size: 16px;
+}
+.mnBody[data-exploring="true"] .mnArt2 + .mnDetail {
+  gap: 10px;
+}
 .mnCue p {
   margin-top: 2px;
   font-size: 19px;
@@ -340,6 +418,20 @@ dialog.minuteWalk::backdrop {
 .mnPath svg {
   width: 20px;
 }
+.mnRelay[data-unlocked="true"] .mnPath span {
+  color: #8a3015;
+  background: #ffdb93;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mnRelay[data-unlocked="true"] .mnPath svg {
+    animation: mnHeart 420ms ease-out both;
+  }
+  @keyframes mnHeart {
+    0% { transform: scale(0.75); }
+    52% { transform: scale(1.24); }
+    100% { transform: scale(1); }
+  }
+}
 .mnLock {
   color: var(--mn-burnt);
   gap: 8px;
@@ -370,6 +462,12 @@ dialog.minuteWalk::backdrop {
   flex: 1;
   border-radius: 2px;
 }
+.mnWave[data-dense="true"] {
+  gap: 1px;
+}
+.mnStoryTitle {
+  font-size: 19px;
+}
 .mnSource {
   justify-content: space-between;
   gap: 8px;
@@ -384,11 +482,13 @@ dialog.minuteWalk::backdrop {
   font-weight: 700;
   color: #944220;
 }
-.mnDetail .mnTamil {
-  font-family: "Noto Sans Tamil", sans-serif;
+.mnDetail .mnAnswer {
   line-height: 1.65;
 }
-.mnTamil [data-spoken="true"] {
+.mnDetail .mnAnswer:lang(ta) {
+  font-family: "Noto Sans Tamil", sans-serif;
+}
+.mnAnswer [data-spoken="true"] {
   background: #ffda94;
   box-shadow: 0 0 0 3px #ffda94;
   border-radius: 2px;
@@ -439,6 +539,13 @@ dialog.minuteWalk::backdrop {
   width: 73%;
   background: #ffe4a7;
   border-radius: 5px 5px 2px 2px;
+}
+.mnColumns [data-current="true"] i {
+  background: #ffac65;
+  box-shadow: 0 0 0 2px #ffdb96;
+}
+.mnColumns [data-current="true"] span {
+  color: #ffdb96;
 }
 .mnColumns span {
   position: absolute;
@@ -509,6 +616,24 @@ dialog.minuteWalk::backdrop {
 .mnActions button + button {
   color: var(--mn-pine);
   padding-inline: 9px;
+}
+.mnPrompt b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: var(--mn-burnt);
+}
+.mnPlan {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #31564b;
+}
+.mnPlan svg {
+  flex: none;
+  color: var(--mn-burnt);
 }
 .mnBottom {
   padding-block: 6px 13px;
@@ -586,6 +711,9 @@ dialog.minuteWalk::backdrop {
   text-align: center;
   padding-top: 5px;
 }
+.mnDisclosure span {
+  color: #ffcf91;
+}
 .minuteWalk:where(
     :lang(ta),
     :lang(bn),
@@ -618,6 +746,21 @@ dialog.minuteWalk::backdrop {
   .mnBrand svg {
     width: 23px;
   }
+  .mnTop .mnExplore,
+  .mnControls .mnNext {
+    font-size: 13px;
+    padding-inline: 10px;
+    gap: 4px;
+  }
+  .mnTop .mnSound {
+    padding-inline: 3px;
+  }
+  .mnTop .mnSound span {
+    display: none;
+  }
+  .mnControls .mnNext span {
+    display: none;
+  }
   .mnBody {
     height: clamp(438px, 65dvh, 560px);
     grid-template-columns: 100%;
@@ -643,6 +786,9 @@ dialog.minuteWalk::backdrop {
   }
   .mnArt2 {
     background-position: 50% 22%;
+    background-image:
+      linear-gradient(0deg, #062923ef, #062923b3 55%, #06292322),
+      url("/paati.webp");
   }
   .mnArt3 {
     background-position: 75% 55%;
@@ -686,6 +832,36 @@ dialog.minuteWalk::backdrop {
     min-height: 69px;
     padding-left: 12px;
   }
+  .mnIntervals {
+    padding: 6px 14px;
+  }
+  .mnIntervals > div {
+    font-size: 14px;
+    padding-block: 6px;
+  }
+  .mnBody[data-exploring="true"] .mnDetail {
+    gap: 10px;
+    padding-block: 15px;
+  }
+  .mnBody[data-exploring="true"] h2 {
+    font-size: clamp(21px, 5vw, 25px);
+  }
+  .mnBody[data-exploring="true"] .mnExplanation {
+    font-size: 14px;
+  }
+  .mnBody[data-exploring="true"] .mnArt2 {
+    min-height: 133px;
+  }
+  .mnStoryTitle {
+    font-size: 16px;
+  }
+  .mnPlan,
+  .mnSource {
+    font-size: 13px;
+  }
+  .mnActions {
+    gap: 4px 9px;
+  }
   .mnCue p {
     line-height: 1.4;
     margin-top: 0;
@@ -693,7 +869,7 @@ dialog.minuteWalk::backdrop {
   .mnArt2 + .mnDetail {
     gap: 10px;
   }
-  .mnDetail .mnTamil,
+  .mnDetail .mnAnswer,
   .mnDetail .mnGloss {
     font-size: 14px;
   }
@@ -719,8 +895,18 @@ dialog.minuteWalk::backdrop {
   .mnChapters {
     padding-block: 0;
   }
+  .mnChapters button {
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px 2px;
+  }
   .mnChapters button span {
-    display: none;
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 11px;
   }
   .mnChapters button svg {
     width: 19px;
@@ -782,7 +968,7 @@ dialog.minuteWalk::backdrop {
   .mnColumns {
     height: 43px;
   }
-  .mnArt2 + .mnDetail .mnTamil,
+  .mnArt2 + .mnDetail .mnAnswer,
   .mnArt2 + .mnDetail .mnGloss {
     font-size: 13px;
   }
@@ -796,6 +982,24 @@ dialog.minuteWalk::backdrop {
     font-size: 17px;
   }
 }
+@media (max-width: 435px) {
+  .mnTop .mnExplore svg {
+    display: none;
+  }
+  .mnTop .mnExplore {
+    max-width: 30%;
+  }
+  .mnTop .mnBrand {
+    font-size: clamp(15px, 4.6vw, 18px);
+    letter-spacing: 0;
+  }
+  .mnTop .mnBrand svg {
+    display: none;
+  }
+  .mnBody[data-exploring="true"] .mnArt2 + .mnDetail {
+    gap: 7px;
+  }
+}
 @media (max-height: 490px) and (min-width: 500px) {
   dialog.minuteWalk {
     width: 96vw;
@@ -807,8 +1011,13 @@ dialog.minuteWalk::backdrop {
   .mnArt {
     padding-inline: 12px;
   }
-  .mnChapters {
-    display: none;
+  .mnChapters button {
+    flex-direction: row;
+    gap: 4px;
+    padding: 4px;
+  }
+  .mnChapters button span {
+    font-size: 11px;
   }
   .mnArt .mnColumns span {
     font-size: 10px;

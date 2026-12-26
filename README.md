@@ -14,7 +14,7 @@
 | --- | --- |
 | 0–12 s | Choose 5, 10 or 15 minutes. Switch the coach to hear the opening cue in another language. |
 | 12–22 s | Watch each walker reach 500 steps on their own schedule. Both walks unlock the story. |
-| 22–39 s | Hear an English question and its follow-up. The answer changes from the riverbank to jasmine. Follow the highlighted Tamil words as the [source recording](public/amma0.wav) plays from 0.48–5.14 s, then 6.47–8.71 s. |
+| 22–39 s | Hear a question in the chosen language and its follow-up. The follow-up selects another part of the sample. Follow the highlighted source words as the sample audio plays. |
 | 39–49 s | Compare the sample weeks. Steps rose from 5,710 to 8,780 and active days from five to six. |
 | 49–60 s | Choose **Read the letter** to trace the next challenge or **Try a workout** to set up a real walk. |
 
@@ -211,9 +211,9 @@ Open **Memories → Studio** to try these three tools. These are live in the app
 
 ## Take a walk in your language
 
-Choose Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia or English. The same set works for the walking guide, the microphone and timed recordings. There is also a mixed Tamil–English recording option. The [language picker](app/ui.tsx) on Today changes the interface, Amma mode and default walking cues together. It remembers your choice on this device. The workout coach can speak a different language. A private Amma mode invitation can also specify the recipient’s language. The three built-in stories have a fictional Tamil narrator. Each person can record in a different language.
+Choose Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia or English. The same set works for the walking guide, the microphone and timed recordings. There is also a mixed Tamil–English recording option. The [language picker](app/ui.tsx) on Today changes the interface, Amma mode and default walking cues together. It remembers your choice on this device. The workout coach can speak a different language. A private Amma mode invitation can also specify the recipient’s language. Each supported language has a fictional sample in its own script and voice; older built-in recordings retain their original language. Each person can record in a different language.
 
-The app loads one [interface dictionary](lib/ui) at a time. Sarvam 105B helped translate the interface during development. Translations have not had a native-speaker review in every language. Some secondary messages, exports and service names can appear in English. The story recording, user text and exact Cowork payloads keep their original wording. The language selector does not change the English questions in the walkthrough.
+The app loads one [interface dictionary](lib/ui) at a time. Sarvam 105B helped translate the interface during development. Translations have not had a native-speaker review in every language. Some secondary messages, exports and service names can appear in English. The story recording, user text and exact Cowork payloads keep their original wording. The walkthrough uses a fictional sample and questions for the selected language.
 
 1. **Listen to the guide.** On Today, select हिन्दी in the landscape. Tap **Voice cues** to hear the introduction, then try the demo for a spoken milestone. **Hear today’s question** reads one of seven conversation starters. The app uses [local text](lib/guides.ts) and sends only predefined cue text to Bulbul. Family recordings always play in the speaker’s own voice.
 2. **Make a diary entry.** Choose **Record**, enter a speaker name, select the recording language and confirm permission. Tap **Dictate a walk**. A pause ends capture and submits the clip automatically, up to 20 seconds. Alternatively upload a recording and choose **Make a diary note**. Check the separate diary text and transcript. Edit the diary freely. Editing the timed transcript removes word alignment. Translate and save on this device.
@@ -249,9 +249,9 @@ Use **Record** to add a voice note up to 25 seconds. Review the transcript, tran
 
 | Service | Role |
 | --- | --- |
-| Cowork | The [Sunday Letter skill](cowork/amma-sunday-letter/SKILL.md) returns a reflection, question and sensory prompt. [The app](app/sunday.tsx) renders a downloadable keepsake and starts a 500-step challenge. |
+| Cowork | The [Sunday Letter skill](cowork/amma-sunday-letter/SKILL.md) returns a reflection, question and sensory prompt. [The app](app/sunday.tsx) renders a downloadable keepsake and starts a 500-step challenge. Separately, the [read-only MCP connector](cowork/README.md) exposes `compare_walk_weeks` and `prepare_sunday_walk` for supplied inputs. It does not access accounts or write walks and requires separate registration. |
 | Saaras v4 | [Transcribes](app/api/transcribe/route.ts) recordings and spoken questions, with word times for excerpt playback. |
-| Mayura v1 | Translates Indian-language stories and candidate passages into English. English stories receive a Tamil translation. |
+| Mayura v1 | Translates Indian-language stories and candidate passages into English. English stories are translated into the chosen non-English home language, defaulting to Tamil when the home language is English. |
 | Sarvam 105B | [Picks a bounded walking target](app/api/coach/route.ts). [Suggests titles and questions](app/api/story/route.ts), plots illustrated story walks, resolves follow-ups and selects a candidate sentence from multiple choices. |
 | Bulbul v4 Flash | [Coaches each workout phase](app/api/workout/route.ts). [Speaks preset cues and questions](app/api/guide/route.ts) using a voice selected for the guide language. |
 | Sarvam Prism | [Checks each candidate](lib/sarvam.mjs) with the Decisions API before playback. A single sentence goes straight to verification with its translation. |

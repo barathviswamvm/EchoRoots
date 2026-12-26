@@ -1,4 +1,5 @@
 "use client";
+import {storyById,storyFor} from "../lib/family-stories";
 import { useCopy } from "./ui";
 
 import { useEffect, useRef, useState } from "react";
@@ -52,7 +53,7 @@ function SourceVoice({ memory }: { memory: Memory }) {
   useEffect(() => {
     const p = ref.current!;
     const url = isDemoStory(memory)
-      ? "/" + memory.id + ".wav"
+      ? storyById(memory.id)?.audio || "/" + memory.id + ".wav"
       : URL.createObjectURL(memory.clip!);
     p.src = url;
     return () => {
@@ -160,7 +161,7 @@ function Walk({
         memory.speaker +
         " · " +
         (isDemoStory(memory)
-          ? "Fictional Tamil narrator"
+          ? ui("Fictional voice")
           : "Original voice note"),
     },
   ];

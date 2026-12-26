@@ -1,4 +1,5 @@
 "use client";
+import { isDemoStory } from "../lib/journey.mjs";
 import { useCopy } from "./ui";
 
 import { useEffect, useRef, useState } from "react";
@@ -160,7 +161,7 @@ function ReelStudio({
     [error, warn] = useState("");
   const [canShare, available] = useState(false);
   const personal = stories.filter(
-    (s) => !s.id.startsWith("amma") && s.clip?.size && s.transcript?.trim(),
+    (s) => !isDemoStory(s) && s.clip?.size && s.transcript?.trim(),
   );
   const notes = selected
     .map((id) => personal.find((m) => m.id === id))

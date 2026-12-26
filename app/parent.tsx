@@ -1,4 +1,5 @@
 "use client";
+import { isDemoStory } from "../lib/journey.mjs";
 import { useEffect, useState, useRef } from "react";
 import {
   Mic,
@@ -485,7 +486,7 @@ export default function Parent({
                     <option key={m.id} value={m.id}>
                       {m.id.startsWith("amma")
                         ? t.sample + " " + (1 + Number(m.id.slice(-1)))
-                        : m.title}
+                        : isDemoStory(m)? t.sample+" · "+m.title:m.title}
                     </option>
                   ))}
                 </select>
@@ -493,7 +494,7 @@ export default function Parent({
               <Recording key={note.id} clip={note.clip} />
               <p>{note.transcript}</p>
               {f.partner &&
-                !note.id.startsWith("amma") &&
+                !isDemoStory(note) &&
                 note.relayStart === undefined &&
                 (steps < 500 ? (
                   <p>

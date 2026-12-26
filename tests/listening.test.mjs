@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { detectPause, endCommand } from "../lib/listening.mjs";
+import {
+  detectPause,
+  endCommand,
+  listeningHint,
+  stopPhrase,
+} from "../lib/listening.mjs";
+import { languages } from "../lib/locales.mjs";
 
 test("silence and a single click do not submit an empty question", () => {
   const detect = detectPause();
@@ -38,4 +44,22 @@ test("spoken stop commands end the session without intercepting normal questions
     "Who said goodbye?",
   ])
     assert.ok(!endCommand(q));
+});
+
+test("the displayed command ends a session in every microphone language", () => {
+  for (const [locale] of languages.filter(([code]) => code !== "mixed")) {
+    const word = stopPhrase(locale);
+    if (locale !== "en-IN") assert.doesNotMatch(word, /[a-z]/i);
+    const hint = listeningHint(locale.slice(0, 2), locale);
+    assert.ok(hint.includes(word));
+    assert.match(hint, /7.*3/);
+    assert.ok(endCommand(word.normalize("NFD") + "।", locale));
+    assert.ok(endCommand("Please stop.", locale));
+    assert.ok(!endCommand("Who said " + word + "?", locale));
+  }
+  assert.match(listeningHint("hi", "ta-IN"), /हर जवाब.*நிறுத்து/);
+  assert.equal(endCommand("बातचीत बंद करो।", "hi-IN"), true);
+  assert.equal(endCommand("रुको", "ta-IN"), false);
+  assert.equal(endCommand("रुको किसने कहा?", "hi-IN"), false);
+  assert.equal(endCommand("बस कहाँ रुकी?", "hi-IN"), false);
 });

@@ -1,4 +1,5 @@
 "use client";
+import {storyById,storyFor} from "../lib/family-stories";
 import { useCopy } from "./ui";
 
 import Proof, { operations, type ProofItem } from "./proof";
@@ -30,8 +31,7 @@ const choices = [
   ["Read a letter", MailOpen, "Bring a page on your walk"],
   ["Make a challenge", Footprints, "Try a story in 500 steps"],
 ] as const;
-const sample =
-  "We picked jasmine on the way to the river. At the tea stall we heard a bicycle bell.";
+
 const pinKey = "amma:challenge:v1";
 async function pageImage(blob: Blob) {
   if (
@@ -309,6 +309,8 @@ function Ideas({
     [url, preview] = useState(""),
     [locale, choose] = useState(language + "-IN"),
     [mode, kind] = useState("mixed");
+  const episode=storyFor(language);
+  const sample=episode?.words.map(w=>w.text).join(" ")||"On our way to school, we folded paper boats and raced them along the edge of the lane after the first rain.";
   const [excerpt, edit] = useState(letter ? "" : sample),
     [partial, cut] = useState(false),
     [game, result] = useState<Game | null>(null);
@@ -523,7 +525,7 @@ function Ideas({
                       )
                     }
                   >
-                    <option value="">Sample · Jasmine by the river</option>
+                    <option value="">{ui("Fictional voice")} · {episode?.title || "Paper boats"}</option>
                     {stories.map((m) => (
                       <option value={m.id} key={m.id}>
                         {m.title}

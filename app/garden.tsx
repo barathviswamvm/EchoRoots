@@ -1,4 +1,5 @@
 "use client";
+import {storyById,storyFor} from "../lib/family-stories";
 import { displayLocale, useCopy } from "./ui";
 
 import { useEffect, useRef, useState } from "react";
@@ -38,12 +39,12 @@ function GardenNote({ m, ask }: { m: Memory; ask: Props["ask"] }) {
   const ui = useCopy();
 
   const audio = useRef<HTMLAudioElement>(null);
-  const sample = /^amma[012]$/.test(m.id);
+  const sample = /^amma[012]$/.test(m.id)||!!storyById(m.id);
   useEffect(() => {
     const a = audio.current;
     if (!a) return;
     const src = sample
-      ? "/" + m.id + ".wav"
+      ? storyById(m.id)?.audio || "/" + m.id + ".wav"
       : m.clip && URL.createObjectURL(m.clip);
     if (!src) return;
     a.src = src;

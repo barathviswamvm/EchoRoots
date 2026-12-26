@@ -5,6 +5,8 @@ export type Memory = {
   title: string;
   transcript: string;
   translated: string;
+  // Older notes stored English glosses, or Tamil when the source was English.
+  translationLocale?: string;
   question: string;
   locale: string;
   clip?: Blob;

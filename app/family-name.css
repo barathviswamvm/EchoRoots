@@ -1,0 +1,26 @@
+.appHead .top .brand .familyBrand{display:block;overflow-wrap:anywhere;line-height:1.3;max-width:12em;text-align:left}
+html:not([lang="en"]) .appHead .top .brand:has(.familyBrand){letter-spacing:normal;flex-shrink:1}
+.fnStory,.fnStory>div,.fnStory button,.fnIcon{display:flex;align-items:center;gap:12px}
+.fnStory{border:1px solid #d8e1d5;border-radius:19px;margin:16px 0 6px;background:linear-gradient(110deg,#f9f7ef,#ecf4e8);padding:14px 20px;flex-wrap:wrap;color:#173f34}
+.fnStory>div{margin-right:auto}
+.fnIcon{background:#d6e8d6;justify-content:center;border-radius:50%;width:44px;height:44px;flex:none}
+.fnStory small,.fnStory strong,.fnDialog strong{display:block;line-height:1.55}
+.fnStory small{font-size:12px;color:#4d675d}
+.fnStory strong{font-size:18px}
+.fnStory button{padding:8px 13px;border-radius:24px;min-height:42px;gap:7px;font-size:14px;overflow-wrap:anywhere}
+.fnEdit{color:#225142;border:1px solid #afc9ba}
+.fnStory .fnTry{color:#fff;background:#174f40}
+.fnDialog{width:min(440px,94vw);padding:0}
+.fnDialog form{padding:24px}
+.fnDialog h2{margin:20px 0}
+.fnDialog strong{font-size:22px;color:#8d4227;overflow-wrap:anywhere;margin-top:16px}
+.fnDialog p{font-size:14px;line-height:1.6;margin:10px 0 22px}
+.fnDialog .bar{flex-wrap:wrap;gap:10px}
+footer a.fnProof{color:inherit;display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:inherit}
+@media(max-width:650px){
+.fnStory{padding:14px;gap:10px}
+.fnStory>div{width:100%}
+.fnTry{flex:1;justify-content:center}
+.appHead .top .brand .familyBrand{font-size:clamp(14px,4.2vw,19px);max-width:37vw}
+}
+@media(max-width:380px){.appHead .top .brand:has(.familyBrand) svg{display:none}}

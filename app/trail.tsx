@@ -1,5 +1,8 @@
 "use client";
 import { useCopy } from "./ui";
+import {FamilyStory} from "./family-name";
+import {isDemoStory} from "../lib/journey.mjs";
+import {storyById,storyFor,familyStories} from "../lib/family-stories";
 
 import { useEffect, useState, useRef } from "react";
 import {
@@ -75,28 +78,31 @@ export const questions = [
 ];
 const num = (x: number) => x.toLocaleString("en-IN");
 type Walk = ReturnType<typeof useWalk>;
-export function useSamples() {
-  const [clips, set] = useState(samples);
-  useEffect(() => {
-    let closed = false;
-    void Promise.all(
-      samples.map(async (m) => {
-        const res = await fetch("/" + m.id + ".wav");
-        if (!res.ok) throw Error();
-        return { ...m, clip: await res.blob() };
-      }),
-    )
-      .then((arr) => {
-        if (!closed) set(arr);
-      })
-      .catch(() => {});
-    return () => {
-      closed = true;
-    };
-  }, []);
-  return clips;
+export function useSamples(language:string,earned:string[]) {
+  const current=storyFor(language);
+  const extra=familyStories.filter(s=>s.code!==language&&earned.includes(s.id));
+  const list:Memory[]=[...(current?[current]:[]),...extra].map(s=>({
+    id:s.id,locale:s.code+"-IN",title:s.title,created:0,speaker:s.mom,question:s.question,translated:s.translated,
+    words:s.words,transcript:s.words.map(w=>w.text).join(" "),
+  }));
+  const all=[...list,...samples];
+  const [clips,set]=useState<Record<string,Blob>>({});
+  const ids=all.map(m=>m.id).join(",");
+  useEffect(()=>{
+    const ctrl=new AbortController();
+    for(const id of ids.split(",")){
+      if(clips[id])continue;
+      void fetch(storyById(id)?.audio||"/"+id+".wav",{signal:ctrl.signal}).then(async res=>{
+        if(!res.ok)return;
+        const clip=await res.blob();
+        if(!ctrl.signal.aborted)set(old=>({...old,[id]:clip}));
+      }).catch(()=>{});
+    }
+    return ()=>ctrl.abort();
+  },[ids]);
+  return all.map(m=>({...m,clip:clips[m.id]}));
 }
-export default function Trail({
+export default function Trail({workoutPlan,onWorkoutHandled,
   screen,
   navigate,
   language,
@@ -116,6 +122,7 @@ export default function Trail({
   relay,
   begin,
 }: {
+  workoutPlan:{minutes:number;voice:string}|null;onWorkoutHandled:()=>void;
   screen: string;
   navigate: (dest: string) => void;
   language: string;
@@ -148,7 +155,15 @@ export default function Trail({
     setDuration(minutes);
     showPanel("workout");
   }
+  const [workoutVoice,setWorkoutVoice]=useState("");
+  useEffect(()=>{
+    if(!workoutPlan)return;
+    setWorkoutVoice(workoutPlan.voice);
+    showWorkout(workoutPlan.minutes);
+    onWorkoutHandled();
+  },[workoutPlan]);
   function closePanel() {
+    setWorkoutVoice("");
     showPanel(null);
   }
   function openPanel(key: Panel) {
@@ -221,7 +236,7 @@ export default function Trail({
       void speak("goal");
     before.current = steps;
   }, [steps, demo, paused, target, w.active, speak, enabled]);
-  const path = route(demo ? [] : ids, unlocked);
+  const path = route(demo ? ids.filter(id=>isDemoStory({id})) : ids, unlocked);
   const latest = Math.max(0, unlocked.length - 1);
   const start = Math.max(0, Math.floor(latest / 3) * 3);
   const current = pick !== null && pick < unlocked.length ? pick : latest;
@@ -306,7 +321,7 @@ export default function Trail({
     ];
   useEffect(() => select(null), [unlocked.length, today, demo]);
   const allowed = library.filter(
-    (m) => ready(m, w.total) && (!demo || m.id.startsWith("amma")),
+    (m) => ready(m, w.total) && (!demo || isDemoStory(m)),
   );
   return (
     <>
@@ -322,7 +337,7 @@ export default function Trail({
       {today && panel === "workout" && (
         <Workout
           walk={w}
-          language={language}
+          language={workoutVoice||language}
           duration={duration}
           onClose={closePanel}
         />
@@ -384,12 +399,12 @@ export default function Trail({
             tour={tour}
           />
           {!demo && !w.active && (
-            <div className="verifyMotion">
+            <><FamilyStory preview={w.toggleDemo}/><div className="verifyMotion">
               <button onClick={check}>
                 <Footprints size={16} />
                 {ui("Check your phone in 20 steps")} <ChevronRight size={15} />
               </button>
-            </div>
+            </div></>
           )}
           {settings.saveError && (
             <p role="alert">
@@ -570,7 +585,7 @@ export default function Trail({
                       <strong>{m?.title || ui("Story removed")}</strong>
                       <small>
                         {m?.speaker}
-                        {id.startsWith("amma") ? ui(" · AI sample") : ""}
+                        {isDemoStory({id}) ? ui(" · AI sample") : ""}
                       </small>
                     </span>
                     {locked ? (
@@ -646,7 +661,7 @@ export default function Trail({
             stories={library.filter(
               (m) =>
                 ready(m, w.total) &&
-                (!m.id.startsWith("amma") || unlocked.includes(m.id)),
+                (!isDemoStory(m) || unlocked.includes(m.id)),
             )}
             quiet={() => {
               stop();
@@ -662,7 +677,7 @@ export default function Trail({
                 today={today}
                 language={language}
                 stories={library.filter(
-                  (m) => !m.id.startsWith("amma") && ready(m, w.total),
+                  (m) => !isDemoStory(m) && ready(m, w.total),
                 )}
                 partner={family.partner}
                 quiet={() => {
@@ -725,14 +740,14 @@ function Listen({
   useEffect(() => {
     const a = player.current;
     if (!a || m.id.startsWith("amma")) return;
-    const src = m.clip ? URL.createObjectURL(m.clip) : "";
+    const src = storyById(m.id)?.audio || (m.clip ? URL.createObjectURL(m.clip) : "");
     a.src = src;
     return () => {
       a.pause();
       a.removeAttribute("src");
       if (src.startsWith("blob:")) URL.revokeObjectURL(src);
     };
-  }, [m.id, player]);
+  }, [m.id, m.clip, player]);
   return (
     <div className="listen">
       <div>
@@ -771,7 +786,7 @@ function Listen({
         ) : (
           <>
             <b>
-              {m.speaker} {ui("· Original recording")}
+              {m.speaker} {isDemoStory(m) ? ui(" · AI sample") : ui("· Original recording")}
             </b>
             <p lang={m.locale === "mixed" ? "ta" : m.locale.split("-")[0]}>
               {m.transcript}

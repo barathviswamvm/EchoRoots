@@ -60,7 +60,10 @@ import {
 import { captureQuestion, QuietMic } from "../lib/question";
 const languages = [...automatic, ["other", "Other · manual"]];
 const lang = nameOf;
-const isSample = (m: Memory) => m.id.startsWith("amma");
+import {isDemoStory as isSample} from "../lib/journey.mjs";
+import {guides} from "../lib/guides";
+import {storyFor} from "../lib/family-stories";
+import {FamilyNames, useFamilyName} from "./family-name";
 const empty: Memory = {
   id: "",
   speaker: "",
@@ -170,7 +173,7 @@ async function request(route: string, body: Blob | string) {
 export default function Journal(props: { live: boolean; voice: boolean }) {
   return (
     <LanguageProvider>
-      <JournalBody {...props} />
+      <FamilyNames><JournalBody {...props} /></FamilyNames>
     </LanguageProvider>
   );
 }
@@ -194,10 +197,15 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
     modal = useRef<HTMLDialogElement>(null),
     file = useRef<HTMLInputElement>(null);
   const [focus, setFocus] = useState("");
-  const stock = useSamples();
+  const { language: guideCode, change: chooseGuide } = useLanguage();
+  const {brand, edit:editName}=useFamilyName();
+  const [workoutPlan,planWorkout]=useState<{minutes:number;voice:string}|null>(null);
   const mine = memories.filter((m) => m.relayStart === undefined);
-  const ids = [...mine.map((m) => m.id), ...stock.map((m) => m.id)];
-  const walk = useWalk(ids);
+  const local=storyFor(guideCode);
+  const demoIds=local?[local.id,"amma2","amma0"]:samples.map(m=>m.id);
+  const ids=[...mine.map(m=>m.id),...demoIds];
+  const walk=useWalk(ids,demoIds);
+  const stock=useSamples(guideCode, Object.values(walk.days).flatMap(d=>d.unlocked));
   const usable = memories.filter((m) => ready(m, walk.total));
   const all = [...usable, ...stock];
   const available = all.filter(
@@ -277,7 +285,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
       setStorageError(true);
     }
   };
-  const { language: guideCode, change: chooseGuide } = useLanguage();
+
   const [special, openSpecial] = useState<"minute" | "check" | null>(null);
   function launchSample(mode: "minute" | "check") {
     walk.pause();
@@ -359,10 +367,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
   function begin(parent?: Memory, guide?: string, topic = "") {
     setPromptText(topic);
     setDiaryNotice("");
-    if (!guide)
-      try {
-        guide = localStorage.getItem("amma:guide") || "en";
-      } catch {}
+    guide ||= guideCode;
     setDraft({
       ...empty,
       replyTo: parent?.id,
@@ -560,7 +565,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
     void run("Translating and finding a question", async () => {
       const r = await request(
         "story",
-        JSON.stringify({ locale: draft.locale, transcript: draft.transcript }),
+        JSON.stringify({ locale: draft.locale, transcript: draft.transcript, uiLanguage: guideCode }),
       );
       setDraft({ ...draft, ...r, proof: [...(draft.proof || []), ...r.proof] });
       setView("confirm");
@@ -630,7 +635,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         <div className="wrap top">
           <button className="brand" onClick={() => navigate("walk")}>
             <Mark />
-            Walk with Amma
+            <span className="familyBrand" translate="no">{brand}</span>
           </button>
           <nav aria-label={ui("Main")}>
             {navItems.map(([id, label, Icon]) => (
@@ -757,6 +762,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
           </>
         ) : ["walk", "garden", "insights", "studio"].includes(tab) ? (
           <Trail
+            workoutPlan={workoutPlan} onWorkoutHandled={()=>planWorkout(null)}
             screen={tab}
             navigate={navigate}
             chooseGuide={chooseGuide}
@@ -877,6 +883,8 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         )}
         <footer>
           <LanguageControl />
+          <button onClick={editName}><HeartHandshake size={16}/>{ui("What do you call her?")}</button>
+          <a className="fnProof" href="/cowork" target="_blank" rel="noreferrer">{ui("View Cowork run")} <ArrowUpRight size={15}/></a>
           <button onClick={showTour}>
             <Play size={16} /> {ui("Experience the walk")}
           </button>
@@ -893,9 +901,10 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         <Minute
           language={guideCode}
           close={() => openSpecial(null)}
-          onWorkout={() => {
+          onWorkout={(minutes,voice) => {
             openSpecial(null);
-            location.hash = "workout";
+            navigate("walk");
+            planWorkout({minutes,voice});
           }}
           onSunday={() => {
             openSpecial(null);
@@ -1142,8 +1151,8 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
               )}
               <div className="by">
                 <Languages size={15} />{" "}
-                {selected.locale === "en-IN" ? ui("Tamil") : ui("English")}{" "}
-                translation
+                {selected.translationLocale ? guides[htmlLanguage(selected.translationLocale)]?.native : selected.locale === "en-IN" ? ui("Tamil") : ui("English")}{" "}
+                {ui("Translation")}
               </div>
               <p>{selected.translated}</p>
               <Proof items={selected.proof || []} />

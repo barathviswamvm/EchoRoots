@@ -15,7 +15,7 @@ const storage = "amma:steps:v1";
 type Motion = typeof DeviceMotionEvent & {
   requestPermission?: () => Promise<string>;
 };
-export default function useWalk(ids: string[]) {
+export default function useWalk(ids: string[],demoIds:string[]=[]) {
   const [days, setDays] = useState<Days>({}),
     [today, setToday] = useState(""),
     [demo, setDemo] = useState<Day | null>(null);
@@ -185,7 +185,8 @@ export default function useWalk(ids: string[]) {
     setNotice("");
     setDemo((d) => (d ? null : advance(fresh(), interval, [])));
   }
-  const day = demo || days[today] || fresh();
+  // Demo steps follow the current language. Earned IDs always stay on their original day.
+  const day = demo ? advance(fresh(),demo.steps,demoIds) : days[today] || fresh();
   return {
     days,
     today,

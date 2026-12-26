@@ -1,5 +1,5 @@
 "use client";
-import { useCopy } from "./ui";
+import { displayLocale, useCopy, useLanguage } from "./ui";
 
 import Proof, { operations, type ProofItem } from "./proof";
 import { useEffect, useRef, useState } from "react";
@@ -26,8 +26,10 @@ import {
   type MicStatus,
 } from "../lib/question";
 import { playReply, type Reference } from "../lib/conversation";
-import { endCommand } from "../lib/listening.mjs";
+import { endCommand, listeningHint, stopPhrase } from "../lib/listening.mjs";
 import { languages, htmlLanguage, nameOf } from "../lib/locales.mjs";
+import { guides } from "../lib/guides";
+import { storyById } from "../lib/family-stories";
 import { questions } from "./trail";
 type Source = Pick<
   Memory,
@@ -65,8 +67,7 @@ function Answer({
   covered: boolean;
   conversation?: "playing" | "waiting";
 }) {
-  const ui = useCopy();
-
+  const { language, copy: ui } = useLanguage();
   const {
     audio,
     start,
@@ -182,10 +183,13 @@ function Answer({
   return (
     <>
       <div className="kicker">
-        <AudioLines /> {ui("Original")} {nameOf(source.locale)} ·{" "}
-        {seconds(start)} – {seconds(end)}
+        <AudioLines /> {ui("Original")}{" "}
+        {language === "en" || source.locale === "mixed"
+          ? nameOf(source.locale)
+          : guides[htmlLanguage(source.locale)]?.native}{" "}
+        · {seconds(start)} – {seconds(end)}
       </div>
-      {passage.resolved && (
+      {language === "en" && passage.resolved && (
         <p className="resolved">
           {ui("In context ·")} {passage.resolved}
         </p>
@@ -286,16 +290,25 @@ function Answer({
       <p className="quote" lang={htmlLanguage(source.locale)}>
         {text(first, last + 1)}
       </p>
-      {source.locale !== "en-IN" && (
+      {language === "en" && source.locale !== "en-IN" && (
         <small>
           {translation
-            ? captions[[source.id, first, last].join(":")]
+            ? captions[[source.id, first, last].join(":")] === translation
               ? ui("English · sample caption")
               : ui("English · automatic translation")
             : ui("English translation unavailable")}
         </small>
       )}
-      {translation && <p className="interpretation">{translation}</p>}
+      {language !== "en" && translation && (
+        <small>
+          {guides[language].native} {ui("· AI translation")}
+        </small>
+      )}
+      {translation && (
+        <p className="interpretation" lang={language}>
+          {translation}
+        </p>
+      )}
       {!conversation && (
         <details
           onToggle={(e) => {
@@ -356,11 +369,13 @@ function AskFamily({
       }}
     >
       <summary>
-        {ui("Ask")} {f.partner.name} directly
+        {ui("Ask")} {f.partner.name} {ui("directly")}
       </summary>
       <p>
-        {ui("Only the text below will sync with")} {f.partner.name}. It replaces
-        your last question. They can reply with their own recording.
+        {ui("Only the text below will sync with")} {f.partner.name}
+        {ui(
+          ". It replaces your last question. They can reply with their own recording.",
+        )}
       </p>
       <textarea
         aria-label={ui("Question for family")}
@@ -406,18 +421,25 @@ type Props = {
   begin: () => void;
   covered: boolean;
 };
-export default function Ask({
+export default function Ask(props: Props) {
+  const { language } = useLanguage();
+  // Changing the app language stops active capture and clears the previous
+  // transcript selection before the microphone switches recognition locale.
+  return <AskPanel key={language} {...props} language={language} />;
+}
+function AskPanel({
   family,
   memories,
   live,
   begin,
   covered,
   focus,
-}: Props) {
+  language,
+}: Props & { language: string }) {
   const ui = useCopy();
 
   const available = memories.filter(eligible);
-  const [questionLocale, setQuestionLocale] = useState("en-IN");
+  const [questionLocale, setQuestionLocale] = useState(language + "-IN");
   const [scope, setScope] = useState(
     available.some((m) => m.id === focus) ? focus! : "all",
   );
@@ -425,20 +447,24 @@ export default function Ask({
     scope === "all"
       ? available.slice(0, 20)
       : available.filter((m) => m.id === scope);
-  const sample = available.find(
-    (m) => m.id.startsWith("amma") && (scope === "all" || scope === m.id),
-  );
-  const example = !!sample;
-  const examples = sample
-    ? [
-        questions[Number(sample.id.slice(-1))],
-        sample.id === "amma0"
-          ? "What flowers did she pick?"
-          : sample.id === "amma1"
-            ? "When did she wear the flowers?"
-            : "Where did they stand?",
-      ]
-    : [];
+  const sample =
+    sources.find((m) => m.id === "home-" + language) ??
+    sources.find((m) => storyById(m.id) || /^amma[0-2]$/.test(m.id));
+  const local = sample ? storyById(sample.id) : null;
+  const examples = local
+    ? [local.q1, local.q2]
+    : sample
+      ? [
+          ui(questions[Number(sample.id.slice(-1))]),
+          ui(
+            sample.id === "amma0"
+              ? "What flowers did she pick?"
+              : sample.id === "amma1"
+                ? "When did she wear the flowers?"
+                : "Where did they stand?",
+          ),
+        ]
+      : [];
   const [question, setQuestion] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
@@ -515,6 +541,7 @@ export default function Ask({
       },
       body: JSON.stringify({
         question: query,
+        uiLanguage: language,
         history,
         sources: sources.map((s) => ({
           speaker: s.speaker,
@@ -543,9 +570,9 @@ export default function Ask({
       source: { ...source, clip },
       first: match.first,
       last: match.last,
-      translation:
-        captions[[source.id, match.first, match.last].join(":")] ??
-        match.translation,
+      // The server authenticates sample captions against the complete script.
+      // A coincidental local ID must never override a verified translation.
+      translation: match.translation,
     };
     return {
       passage,
@@ -618,7 +645,7 @@ export default function Ask({
           (r) => (speech = operations(r)),
         );
         signal.throwIfAborted();
-        if (endCommand(query)) {
+        if (endCommand(query, questionLocale)) {
           endTalk();
           return;
         }
@@ -653,9 +680,13 @@ export default function Ask({
       );
     }
   }
-  async function search(spoken = false) {
+  async function search(
+    spoken = false,
+    typed = question,
+    history: Reference[] = [],
+  ) {
     clear();
-    if (!spoken && (!/\p{L}/u.test(question) || question.trim().length < 2)) {
+    if (!spoken && (!/\p{L}/u.test(typed) || typed.trim().length < 2)) {
       setError("Enter a short question.");
       return;
     }
@@ -667,7 +698,7 @@ export default function Ask({
     setBusy(true);
     try {
       let speech: ProofItem[] = [];
-      let query = question.trim();
+      let query = typed.trim();
       if (spoken) {
         if (
           !navigator.mediaDevices?.getUserMedia ||
@@ -706,7 +737,7 @@ export default function Ask({
         setQuestion(query);
         setVoice("finding");
       }
-      const found = await findPassage(query, signal, [], speech);
+      const found = await findPassage(query, signal, history, speech);
       if (!signal.aborted) {
         retained = !!found;
         setAnswer(found ? { ...found.passage, autoplay: context } : null);
@@ -757,16 +788,16 @@ export default function Ask({
               {!!available.length && (
                 <option value="all">
                   {available.length > 20
-                    ? "Latest 20 recordings"
-                    : "All timed recordings (" + available.length + ")"}
+                    ? ui("Latest 20 recordings")
+                    : ui("All timed recordings (") + available.length + ")"}
                 </option>
               )}
               {available.map((m) => (
                 <option key={m.id} value={m.id}>
                   {m.speaker} · {m.title} ·{" "}
                   {m.created
-                    ? new Date(m.created).toLocaleDateString()
-                    : "AI sample"}
+                    ? new Date(m.created).toLocaleDateString(displayLocale())
+                    : ui("AI sample")}
                 </option>
               ))}
             </select>
@@ -784,8 +815,14 @@ export default function Ask({
               {languages
                 .filter(([v]) => v !== "mixed")
                 .map(([v, label]) => (
-                  <option key={v} value={v}>
-                    {label}
+                  <option
+                    key={v}
+                    value={v}
+                    lang={language === "en" ? "en" : htmlLanguage(v)}
+                  >
+                    {language === "en"
+                      ? label
+                      : (guides[htmlLanguage(v)]?.native ?? label)}
                   </option>
                 ))}
             </select>
@@ -840,6 +877,15 @@ export default function Ask({
                 {mic
                   ? ui("Speak now, or tap End conversation.")
                   : ui("Wait for Listening before speaking again.")}
+                {mic && (
+                  <>
+                    {" "}
+                    · {ui("Stop")}{" "}
+                    <strong lang={htmlLanguage(questionLocale)}>
+                      “{stopPhrase(questionLocale)}”
+                    </strong>
+                  </>
+                )}
               </small>
               {answer === null && mic && (
                 <small role="status">
@@ -868,9 +914,7 @@ export default function Ask({
                   {ui("Start conversation")}
                 </button>
                 <small id="talk-help">
-                  {ui(
-                    "After each answer, the mic listens again. Tap End conversation or say “stop” in English. Ends after 7 quiet seconds or 3 minutes.",
-                  )}
+                  {listeningHint(language, questionLocale)}
                 </small>
               </div>
               {notice && (
@@ -956,7 +1000,7 @@ export default function Ask({
                     setQuestion(e.target.value);
                   }}
                   placeholder={
-                    example
+                    sample
                       ? examples[0]
                       : ui("What did Paati buy with her first salary?")
                   }
@@ -999,13 +1043,43 @@ export default function Ask({
               <h2>{ui("Finding the spoken words…")}</h2>
             </>
           ) : answer ? (
-            <Answer
-              passage={answer}
-              covered={covered}
-              conversation={
-                talk ? (voice === "playing" ? "playing" : "waiting") : undefined
-              }
-            />
+            <>
+              <Answer
+                passage={answer}
+                covered={covered}
+                conversation={
+                  talk
+                    ? voice === "playing"
+                      ? "playing"
+                      : "waiting"
+                    : undefined
+                }
+              />
+              {!talk &&
+                sample?.id === answer.source.id &&
+                question.trim() === examples[0] && (
+                  <button
+                    type="button"
+                    className="try"
+                    disabled={!live || busy}
+                    onClick={() => {
+                      const source = sources.findIndex(
+                        (s) => s.id === answer.source.id,
+                      );
+                      setQuestion(examples[1]);
+                      void search(false, examples[1], [
+                        { source, first: answer.first, question },
+                      ]);
+                    }}
+                  >
+                    <span>
+                      {ui("Ask a follow-up")} ·{" "}
+                      <span lang={local?.code ?? language}>{examples[1]}</span>
+                    </span>
+                    <ArrowRight size={18} />
+                  </button>
+                )}
+            </>
           ) : answer === null ? (
             <>
               <div className="kicker">{ui("No match")}</div>
@@ -1040,23 +1114,31 @@ export default function Ask({
                 }}
               />
             </>
-          ) : example ? (
+          ) : sample ? (
             <>
               <div className="kicker">
-                <AudioLines /> {ui("Try a real voice")}
+                <AudioLines /> {ui("AI sample")} ·{" "}
+                {guides[htmlLanguage(sample.locale)]?.native}
               </div>
-              <h2>{sample?.title}</h2>
-              <p>
-                {ui("Amma is a fictional AI narrator. Ask “")}
-                {examples[0]}
-                {ui("” and follow up with “")}
-                {examples[1]}”
-              </p>
+              <h2>{local?.title ?? ui(sample.title)}</h2>
+              {local ? (
+                <p>
+                  {ui("Original · Fictional voice")} · {local.mom}
+                </p>
+              ) : (
+                <p>
+                  {ui("Amma is a fictional AI narrator. Ask “")}
+                  {examples[0]}
+                  {ui("” and follow up with “")}
+                  {examples[1]}”
+                </p>
+              )}
               {!talk &&
                 examples.map((q) => (
                   <button
                     className="try"
                     key={q}
+                    lang={local?.code ?? language}
                     onClick={() => {
                       clear();
                       setQuestion(q);

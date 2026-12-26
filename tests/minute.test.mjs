@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
+  answerBounds,
   duration,
+  lastStep,
   minuteAt,
   minuteAudio,
   scenes,
@@ -32,6 +34,50 @@ test("one minute contains five seekable chapters and both walkers must finish", 
   assert.equal(minuteAt(60).complete, true);
   assert.equal(minuteAt(-1).own, 0);
   assert.equal(minuteAt(NaN).scene, 0);
+});
+test("the last-step experiment never changes the timed family walk", () => {
+  const family = minuteAt(13, 15);
+  const original = structuredClone(family);
+  const locked = lastStep(family, false);
+  assert.equal(locked.own, 1500);
+  assert.equal(locked.other, 499);
+  assert.equal(locked.unlocked, false);
+  const unlocked = lastStep(family, true);
+  assert.equal(unlocked.other, 500);
+  assert.equal(unlocked.unlocked, true);
+  assert.deepEqual(family, original);
+  assert.equal(lastStep(minuteAt(2), true).unlocked, false);
+});
+test("every local exchange uses its own prompt durations, word split and source offsets", () => {
+  const stories = JSON.parse(read("lib/family-stories.json"));
+  assert.equal(Object.keys(stories).length, 10);
+  for (const story of Object.values(stories)) {
+    const { words, firstEnd, ask1Seconds, ask2Seconds, code } = story;
+    const cues = minuteAudio(words, 2.8, story);
+    for (const [n, seconds] of [ask1Seconds, ask2Seconds].entries()) {
+      const ask = cues[1 + n * 2];
+      const reply = cues[2 + n * 2];
+      const bounds = answerBounds(words.length, n, story);
+      const expected = n
+        ? { first: firstEnd + 1, last: words.length - 1 }
+        : { first: 0, last: firstEnd };
+      assert.deepEqual(bounds, expected, code);
+      assert.equal(ask.at, questionTime[n], code);
+      assert.equal(ask.duration, seconds, code);
+      assert.ok(Math.abs(reply.at - ask.at - seconds - 0.2) < 1e-6, code);
+      assert.equal(reply.offset, words[expected.first].start, code);
+      const end = words[expected.last].end;
+      assert.ok(reply.duration > 0 && end <= story.seconds, code);
+      assert.ok(Math.abs(reply.offset + reply.duration - end) < 1e-6, code);
+      assert.ok(
+        reply.at + reply.duration < (questionTime[n + 1] ?? scenes[3].at),
+        code,
+      );
+      const resumed = remainingClips(cues, reply.at + reply.duration / 2)[0];
+      assert.equal(resumed.file, "original", code);
+      assert.ok(Math.abs(resumed.offset + resumed.duration - end) < 1e-6, code);
+    }
+  }
 });
 test("the two original Tamil answers and resumed clips stay inside their transcript bounds", () => {
   const cues = minuteAudio(words, 5);
