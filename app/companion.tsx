@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import Proof, { operations, type ProofItem } from "./proof";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -86,6 +88,8 @@ export default function Companion({
   today: string;
   weekly: Memory[];
 }) {
+  const ui = useCopy();
+
   const [choice, set] = useState<Choice | null>(null),
     [pin, setPin] = useState<Pin | null>(null),
     [warning, warn] = useState("");
@@ -149,13 +153,13 @@ export default function Companion({
           >
             <MailOpen />
             <span>
-              Amma’s Sunday Letter
-              <small>Keep your week · Plan your next walk</small>
+              {ui("Amma’s Sunday Letter")}
+              <small>{ui("Keep your week · Plan your next walk")}</small>
             </span>
             <ChevronRight />
           </button>
           {live && (
-            <div className="companions" aria-label="Walk ideas">
+            <div className="companions" aria-label={ui("Walk ideas")}>
               {choices.map(([name, Icon, subtitle]) =>
                 name === "Talk to Mira" && !voice ? null : (
                   <button
@@ -167,8 +171,8 @@ export default function Companion({
                   >
                     <Icon />
                     <span>
-                      {name}
-                      <small>{subtitle}</small>
+                      {ui(name)}
+                      <small>{ui(subtitle)}</small>
                     </span>
                     <ChevronRight size={16} />
                   </button>
@@ -178,7 +182,7 @@ export default function Companion({
           )}
         </>
       )}
-      {warning && <small role="status">{warning}</small>}
+      {warning && <small role="status">{ui(warning)}</small>}
       {pin && (
         <section className="dailyGame">
           <div className="bar">
@@ -186,7 +190,10 @@ export default function Companion({
               <Footprints />
               {progress} / 500 real steps
             </span>
-            <button aria-label="Remove challenge" onClick={() => save(null)}>
+            <button
+              aria-label={ui("Remove challenge")}
+              onClick={() => save(null)}
+            >
               <Trash2 size={18} />
             </button>
           </div>
@@ -199,12 +206,13 @@ export default function Companion({
               onClick={() => capture(pin.question, pin.lang)}
             >
               <Mic />
-              Record a reflection
+              {ui("Record a reflection")}
             </button>
           ) : (
             <small>
-              Use Start walking above. Only new steps count. Stop somewhere safe
-              before recording.
+              {ui(
+                "Use Start walking above. Only new steps count. Stop somewhere safe before recording.",
+              )}
             </small>
           )}
         </section>
@@ -212,7 +220,7 @@ export default function Companion({
       {choice && (
         <dialog
           ref={dialog}
-          aria-label={choice || "Walk ideas"}
+          aria-label={choice || ui("Walk ideas")}
           onCancel={close}
         >
           {choice && (
@@ -220,16 +228,16 @@ export default function Companion({
               <div className="bar">
                 <span className="kicker">
                   {choice === "Amma’s Sunday Letter"
-                    ? "Sarvam Cowork"
+                    ? ui("Sarvam Cowork")
                     : choice === "Talk to Mira"
-                      ? "Sarvam Voice Agents"
+                      ? ui("Sarvam Voice Agents")
                       : choice === "Read a letter"
-                        ? "Sarvam Document AI"
-                        : "Sarvam Token Factory"}
+                        ? ui("Sarvam Document AI")
+                        : ui("Sarvam Token Factory")}
                 </span>
                 <button
                   className="round"
-                  aria-label="Close walk idea"
+                  aria-label={ui("Close walk idea")}
                   onClick={close}
                 >
                   <X />
@@ -295,6 +303,8 @@ function Ideas({
   accept: (game: Game) => void;
   pinned: boolean;
 }) {
+  const ui = useCopy();
+
   const [image, picture] = useState<Blob | null>(null),
     [url, preview] = useState(""),
     [locale, choose] = useState(language + "-IN"),
@@ -379,14 +389,14 @@ function Ideas({
         {game
           ? game.title
           : letter
-            ? "From a family letter"
-            : "Your next 500 steps"}
+            ? ui("From a family letter")
+            : ui("Your next 500 steps")}
       </h2>
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{ui(error)}</p>}
       {busy && (
         <p role="status" className="by">
           <LoaderCircle className="turning" />
-          {busy}
+          {ui(busy)}
         </p>
       )}
       <Proof items={proof} />
@@ -395,19 +405,20 @@ function Ideas({
           <>
             <p lang={language}>{game.notice}</p>
             <aside>
-              <small>After 500 steps</small>
+              <small>{ui("After 500 steps")}</small>
               <p lang={language}>{game.question}</p>
             </aside>
             <p className="smallprint">
-              AI suggestion. Use a familiar, safe path and go at your own pace.
-              Only the challenge and progress stay on this device.
+              {ui(
+                "AI suggestion. Use a familiar, safe path and go at your own pace. Only the challenge and progress stay on this device.",
+              )}
             </p>
             <button className="ink full" onClick={() => accept(game)}>
-              {pinned ? "Replace my challenge" : "Pin to Today"}
+              {pinned ? ui("Replace my challenge") : ui("Pin to Today")}
               <ArrowRight />
             </button>
             <button className="linkrow" onClick={() => result(null)}>
-              Change the memory
+              {ui("Change the memory")}
             </button>
           </>
         ) : (
@@ -415,11 +426,12 @@ function Ideas({
             {letter ? (
               <>
                 <p>
-                  Choose one page you have permission to use. Crop out addresses
-                  and private details first.
+                  {ui(
+                    "Choose one page you have permission to use. Crop out addresses and private details first.",
+                  )}
                 </p>
                 <label>
-                  Photo of a letter
+                  {ui("Photo of a letter")}
                   <input
                     type="file"
                     accept="image/png,image/jpeg,image/webp"
@@ -431,18 +443,18 @@ function Ideas({
                   />
                 </label>
                 <button className="text" onClick={() => prepare()}>
-                  Try Amma’s sample letter <ArrowRight size={16} />
+                  {ui("Try Amma’s sample letter")} <ArrowRight size={16} />
                 </button>
                 {url && (
                   <>
                     <img
                       src={url}
                       className="letterPage"
-                      alt="Selected letter preview"
+                      alt={ui("Selected letter preview")}
                     />
                     <div className="pageOptions">
                       <label>
-                        Page language
+                        {ui("Page language")}
                         <select
                           value={locale}
                           onChange={(e) => choose(e.target.value)}
@@ -457,7 +469,7 @@ function Ideas({
                         </select>
                       </label>
                       <label>
-                        Writing
+                        {ui("Writing")}
                         <select
                           value={mode}
                           onChange={(e) => kind(e.target.value)}
@@ -469,8 +481,9 @@ function Ideas({
                       </label>
                     </div>
                     <p className="smallprint">
-                      Read page sends this image to Sarvam Document AI. Review
-                      the words before recording.
+                      {ui(
+                        "Read page sends this image to Sarvam Document AI. Review the words before recording.",
+                      )}
                     </p>
                     <button
                       className="ink full"
@@ -486,7 +499,7 @@ function Ideas({
                         })
                       }
                     >
-                      Read page
+                      {ui("Read page")}
                     </button>
                   </>
                 )}
@@ -494,11 +507,12 @@ function Ideas({
             ) : (
               <>
                 <p>
-                  Choose a memory. Get something to notice along the way and a
-                  question to answer at the finish.
+                  {ui(
+                    "Choose a memory. Get something to notice along the way and a question to answer at the finish.",
+                  )}
                 </p>
                 <label>
-                  Story
+                  {ui("Story")}
                   <select
                     onChange={(e) =>
                       edit(
@@ -521,13 +535,13 @@ function Ideas({
             )}
             {partial && (
               <p role="status">
-                Partial page. Review the first 1,200 characters or less.
+                {ui("Partial page. Review the first 1,200 characters or less.")}
               </p>
             )}
             <label>
               {letter
-                ? "Check the words or type a few lines"
-                : "Choose the words to share"}
+                ? ui("Check the words or type a few lines")
+                : ui("Choose the words to share")}
               <textarea
                 rows={letter ? 6 : 4}
                 maxLength={1200}
@@ -542,13 +556,15 @@ function Ideas({
                 onClick={() => capture(excerpt.trim(), locale.slice(0, 2))}
               >
                 <Mic />
-                Read in my own voice
+                {ui("Read in my own voice")}
               </button>
             )}
             <p className="smallprint">
-              Make challenge sends the text above, guide language and number of
-              active days in the last week ({days}) to Gemma 4 on Sarvam Token
-              Factory.
+              {ui(
+                "Make challenge sends the text above, guide language and number of active days in the last week (",
+              )}
+              {days}
+              {ui(") to Gemma 4 on Sarvam Token Factory.")}
             </p>
             <button
               className="ink full"
@@ -568,7 +584,7 @@ function Ideas({
                 )
               }
             >
-              Make challenge
+              {ui("Make challenge")}
               <ArrowRight size={17} />
             </button>
           </>

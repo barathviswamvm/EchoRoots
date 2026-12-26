@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -41,6 +43,8 @@ type Props = {
 type Scene = { motif: string; title: string; cue: string };
 
 function SourceVoice({ memory }: { memory: Memory }) {
+  const ui = useCopy();
+
   const ref = useRef<HTMLAudioElement>(null);
   const [error, warn] = useState(false);
   const [playing, play] = useState(false);
@@ -83,7 +87,7 @@ function SourceVoice({ memory }: { memory: Memory }) {
         }}
       >
         {playing ? <Pause size={18} /> : <Play size={18} />}{" "}
-        {playing ? "Pause recording" : "Play original recording"}
+        {playing ? ui("Pause recording") : ui("Play original recording")}
         <span className="fjWave" aria-hidden="true">
           {Array.from({ length: 21 }, (_, i) => (
             <i
@@ -99,11 +103,11 @@ function SourceVoice({ memory }: { memory: Memory }) {
       </button>
       {error && (
         <p role="alert">
-          Couldn’t load the recording. Reopen this walk to retry.
+          {ui("Couldn’t load the recording. Reopen this walk to retry.")}
         </p>
       )}
       <details>
-        <summary>Read along</summary>
+        <summary>{ui("Read along")}</summary>
         <p lang={memory.locale}>{memory.transcript}</p>
         {memory.translated && <p>{memory.translated}</p>}
       </details>
@@ -122,6 +126,8 @@ function Walk({
   preview: boolean;
   goPreview: (on: boolean) => void;
 }) {
+  const ui = useCopy();
+
   const { steps, active, loading, onWalk, onPause, notice } = props;
   const [manual, seek] = useState(0);
   const [running, start] = useState(false);
@@ -220,11 +226,11 @@ function Walk({
         />
         <span className={preview ? "fjPreviewBadge" : undefined}>
           <Footprints size={16} />
-          {progress.steps} / 500 {preview ? "· Preview" : "steps"}
+          {progress.steps} / 500 {preview ? ui("· Preview") : ui("steps")}
         </span>
       </div>
       <div className="fjInner">
-        <div className="fjStops" aria-label="Memory milestones">
+        <div className="fjStops" aria-label={ui("Memory milestones")}>
           <span className="fjTrack">
             <i style={{ width: (milestone + fraction) * 25 + "%" }} />
           </span>
@@ -235,10 +241,10 @@ function Walk({
               disabled={!preview && i > milestone}
               aria-label={
                 count +
-                " steps" +
+                ui(" steps") +
                 (preview || i <= milestone
                   ? " · " + boards[i].title
-                  : " · Locked")
+                  : ui(" · Locked"))
               }
               onClick={() => {
                 start(false);
@@ -276,14 +282,14 @@ function Walk({
           <small>
             {complete
               ? preview
-                ? "Sample voice unlocked"
-                : "Voice unlocked"
+                ? ui("Sample voice unlocked")
+                : ui("Voice unlocked")
               : visible === 0
-                ? "Setting out"
-                : "Scene " + visible + " of 3"}
+                ? ui("Setting out")
+                : ui("Scene ") + visible + ui(" of 3")}
             {!complete &&
               visible > 0 &&
-              (route ? " · Sarvam 105B" : " · Illustrated")}
+              (route ? ui(" · Sarvam 105B") : ui(" · Illustrated"))}
           </small>
           <h3>{stage.title}</h3>
           <p>{stage.cue}</p>
@@ -295,10 +301,10 @@ function Walk({
             <button className="fjMain" onClick={() => start(!running)}>
               {running ? <Pause size={18} /> : <Play size={18} />}
               {running
-                ? "Pause preview"
+                ? ui("Pause preview")
                 : manual
-                  ? "Resume preview"
-                  : "Play preview"}
+                  ? ui("Resume preview")
+                  : ui("Play preview")}
             </button>
             <button
               className="fjAlt"
@@ -307,12 +313,12 @@ function Walk({
                 seek(markers[milestone + 1]);
               }}
             >
-              Next scene <ArrowRight size={15} />
+              {ui("Next scene")} <ArrowRight size={15} />
             </button>
           </div>
         ) : chapter !== null && chapter !== milestone ? (
           <button className="fjMain" onClick={() => browse(null)}>
-            Return to my walk <ArrowRight size={17} />
+            {ui("Return to my walk")} <ArrowRight size={17} />
           </button>
         ) : (
           <button
@@ -322,16 +328,18 @@ function Walk({
           >
             {active ? <Pause size={18} /> : <Footprints size={18} />}{" "}
             {loading
-              ? "Connecting…"
+              ? ui("Connecting…")
               : active
-                ? "Pause walk"
+                ? ui("Pause walk")
                 : progress.steps
-                  ? "Resume walk"
-                  : "Start walking"}{" "}
-            <em>{progress.remaining} to next stop</em>
+                  ? ui("Resume walk")
+                  : ui("Start walking")}{" "}
+            <em>
+              {progress.remaining} {ui("to next stop")}
+            </em>
           </button>
         )}
-        {!preview && notice && <p role="status">{notice}</p>}
+        {!preview && notice && <p role="status">{ui(notice)}</p>}
         <div className="fjLinks">
           {preview && complete && (
             <button
@@ -340,20 +348,20 @@ function Walk({
                 start(false);
               }}
             >
-              <RotateCcw size={15} /> Replay
+              <RotateCcw size={15} /> {ui("Replay")}
             </button>
           )}
           {complete && active && !preview && onPause ? (
             <button onClick={onPause}>
-              <Pause size={15} /> Pause walk
+              <Pause size={15} /> {ui("Pause walk")}
             </button>
           ) : (
             <span>
               {preview
-                ? "Sample steps only"
+                ? ui("Sample steps only")
                 : active
-                  ? "Keep the screen on"
-                  : "Today’s steps count"}
+                  ? ui("Keep the screen on")
+                  : ui("Today’s steps count")}
             </span>
           )}
           {!props.demo && (
@@ -363,7 +371,7 @@ function Walk({
                 goPreview(!preview);
               }}
             >
-              {preview ? "My walk" : "Try a preview"}
+              {preview ? ui("My walk") : ui("Try a preview")}
               <ArrowRight size={15} />
             </button>
           )}
@@ -371,13 +379,16 @@ function Walk({
         <details className="fjAI">
           <summary>
             <Sparkles size={15} />{" "}
-            {route ? "Your Sarvam storyboard" : "Personalize with Sarvam"}
+            {route
+              ? ui("Your Sarvam storyboard")
+              : ui("Personalize with Sarvam")}
           </summary>
           {route ? (
             <>
               <p>
-                Three illustrated stops inspired by the story. The recording is
-                unchanged.
+                {ui(
+                  "Three illustrated stops inspired by the story. The recording is unchanged.",
+                )}
               </p>
               <Proof items={proof} />
               <button
@@ -386,15 +397,15 @@ function Walk({
                   allow(false);
                 }}
               >
-                Use local scenes
+                {ui("Use local scenes")}
               </button>
             </>
           ) : (
             <>
               <p>
-                The local route uses story keywords. Sarvam 105B can choose
-                scenes and write prompts just for this walk. Scenes are
-                imagined.
+                {ui(
+                  "The local route uses story keywords. Sarvam 105B can choose scenes and write prompts just for this walk. Scenes are imagined.",
+                )}
               </p>
               <label>
                 <input
@@ -403,16 +414,18 @@ function Walk({
                   disabled={busy}
                   onChange={(e) => allow(e.target.checked)}
                 />
-                Share only this story’s text with Sarvam. I have permission.
+                {ui(
+                  "Share only this story’s text with Sarvam. I have permission.",
+                )}
               </label>
               <button
                 className="fjAlt"
                 onClick={imagine}
                 disabled={busy || !consent}
               >
-                {busy ? "Drawing…" : "Make my storyboard"}
+                {busy ? ui("Drawing…") : ui("Make my storyboard")}
               </button>
-              {error && <p role="alert">{error}</p>}
+              {error && <p role="alert">{ui(error)}</p>}
             </>
           )}
         </details>
@@ -422,6 +435,8 @@ function Walk({
 }
 
 export default function Footsteps(props: Props) {
+  const ui = useCopy();
+
   const ref = useRef<HTMLDialogElement>(null);
   const [preview, simulate] = useState(props.demo);
   const [id, choose] = useState("");
@@ -441,8 +456,8 @@ export default function Footsteps(props: Props) {
       onCancel={props.onClose}
     >
       <div className="fjHead">
-        <h2 id="fjTitle">Walk in her footsteps</h2>
-        <button aria-label="Close footsteps" onClick={props.onClose}>
+        <h2 id="fjTitle">{ui("Walk in her footsteps")}</h2>
+        <button aria-label={ui("Close footsteps")} onClick={props.onClose}>
           <X size={20} />
         </button>
       </div>
@@ -450,7 +465,7 @@ export default function Footsteps(props: Props) {
         <>
           <select
             value={memory.id}
-            aria-label="Memory for this walk"
+            aria-label={ui("Memory for this walk")}
             onChange={(e) => choose(e.target.value)}
           >
             {choices.map((m) => (
@@ -473,7 +488,7 @@ export default function Footsteps(props: Props) {
           />
         </>
       ) : (
-        <p>Save a voice note first, then come back to walk.</p>
+        <p>{ui("Save a voice note first, then come back to walk.")}</p>
       )}
     </dialog>
   );

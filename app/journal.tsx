@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import Proof, { operations, type ProofItem } from "./proof";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -42,6 +44,9 @@ import Together from "./together";
 import Parent from "./parent";
 import "./shell.css";
 import Tour from "./tour";
+import Minute from "./minute";
+import DeviceCheck from "./device-check";
+import { LanguageProvider, useLanguage, LanguageControl } from "./ui";
 import { FamilySheet, PairCard, useFamily } from "./family";
 import Relay, { ready } from "./relay";
 import { Footprints, HeartHandshake, MessagesSquare } from "lucide-react";
@@ -98,6 +103,8 @@ function Cover({ m }: { m: Memory }) {
   );
 }
 function Player({ m }: { m: Memory }) {
+  const ui = useCopy();
+
   const [url, setUrl] = useState(""),
     [time, setTime] = useState(-1);
   const ref = useRef<HTMLAudioElement>(null);
@@ -123,7 +130,7 @@ function Player({ m }: { m: Memory }) {
       </p>
       {url && !!m.words.length && (
         <details>
-          <summary>Jump to a word</summary>
+          <summary>{ui("Jump to a word")}</summary>
           {m.words.map((w, i) => (
             <button
               className={
@@ -160,13 +167,16 @@ async function request(route: string, body: Blob | string) {
   if (!r.ok) throw Error(data.error || "Please try again.");
   return { ...data, proof: operations(r) };
 }
-export default function Journal({
-  live,
-  voice,
-}: {
-  live: boolean;
-  voice: boolean;
-}) {
+export default function Journal(props: { live: boolean; voice: boolean }) {
+  return (
+    <LanguageProvider>
+      <JournalBody {...props} />
+    </LanguageProvider>
+  );
+}
+function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
+  const ui = useCopy();
+
   const [memories, setMemories] = useState<Memory[]>([]),
     [tab, setTab] = useState("walk"),
     [view, setView] = useState<View | null>(null);
@@ -267,12 +277,15 @@ export default function Journal({
       setStorageError(true);
     }
   };
-  const [guideCode, chooseGuide] = useState("en");
-  useEffect(() => {
-    try {
-      chooseGuide(localStorage.getItem("amma:guide") || "en");
-    } catch {}
-  }, []);
+  const { language: guideCode, change: chooseGuide } = useLanguage();
+  const [special, openSpecial] = useState<"minute" | "check" | null>(null);
+  function launchSample(mode: "minute" | "check") {
+    walk.pause();
+    document
+      .querySelectorAll<HTMLMediaElement>("main audio,main video")
+      .forEach((a) => a.pause());
+    openSpecial(mode);
+  }
   useEffect(() => {
     const receive = (e: Event) => {
       chooseGuide((e as CustomEvent).detail);
@@ -299,7 +312,11 @@ export default function Journal({
   }
   useEffect(() => {
     const launch = () => {
-      if (location.hash === "#experience") {
+      if (location.hash === "#check" || location.hash === "#minute") {
+        const mode = location.hash === "#minute" ? "minute" : "check";
+        history.replaceState(null, "", location.pathname + location.search);
+        launchSample(mode);
+      } else if (location.hash === "#experience") {
         history.replaceState(null, "", location.pathname);
         showTour();
       }
@@ -585,6 +602,7 @@ export default function Journal({
         refresh={refresh}
         live={live}
         initial={guideCode}
+        onLanguage={chooseGuide}
         exit={() => navigate("walk")}
       />
     );
@@ -614,7 +632,7 @@ export default function Journal({
             <Mark />
             Walk with Amma
           </button>
-          <nav aria-label="Main">
+          <nav aria-label={ui("Main")}>
             {navItems.map(([id, label, Icon]) => (
               <button
                 key={id}
@@ -622,7 +640,7 @@ export default function Journal({
                 onClick={() => navigate(id)}
               >
                 <Icon />
-                {label}
+                {ui(label)}
               </button>
             ))}
           </nav>
@@ -634,11 +652,11 @@ export default function Journal({
                 navigate("amma");
               }}
             >
-              <Headphones size={17} /> Amma mode
+              <Headphones size={17} /> {ui("Amma mode")}
             </button>
             <button className="ink" onClick={() => begin()}>
               <Mic />
-              Record
+              <span>{ui("Record")}</span>
             </button>
           </div>
         </div>
@@ -649,8 +667,8 @@ export default function Journal({
           (walk.active || walk.demo) && (
             <div className="walkstatus">
               {walk.demo
-                ? "Demo · simulated steps"
-                : "Walking · " + walk.day.steps + " steps"}{" "}
+                ? ui("Demo · simulated steps")
+                : ui("Walking · ") + walk.day.steps + ui(" steps")}{" "}
               <button
                 onClick={() => {
                   if (walk.demo) walk.toggleDemo();
@@ -658,18 +676,19 @@ export default function Journal({
                   navigate("walk");
                 }}
               >
-                {walk.demo ? "Exit demo" : "Pause walk"}
+                {walk.demo ? ui("Exit demo") : ui("Pause walk")}
               </button>
             </div>
           )}
         {storageError && (
           <p role="alert">
-            Device storage is unavailable. Open in a regular browser window to
-            save memories.
+            {ui(
+              "Device storage is unavailable. Open in a regular browser window to save memories.",
+            )}
           </p>
         )}
         {area === "journal" && (
-          <div className="memoryNav" aria-label="Memory tools">
+          <div className="memoryNav" aria-label={ui("Memory tools")}>
             {memoryItems.map(([id, label, Icon]) => (
               <button
                 key={id}
@@ -677,7 +696,7 @@ export default function Journal({
                 onClick={() => navigate(id)}
               >
                 <Icon size={17} />
-                {label}
+                {ui(label)}
               </button>
             ))}
           </div>
@@ -695,10 +714,10 @@ export default function Journal({
                 begin(undefined, guideCode, family.incomingQuestion)
               }
             >
-              Record reply
+              {ui("Record reply")}
             </button>
             <button
-              aria-label="Dismiss question"
+              aria-label={ui("Dismiss question")}
               onClick={family.dismissQuestion}
             >
               <X />
@@ -711,11 +730,11 @@ export default function Journal({
               <div className="askRibbon">
                 <MessagesSquare />
                 <div>
-                  <small>Your latest question · Shared on sync</small>
+                  <small>{ui("Your latest question · Shared on sync")}</small>
                   <strong>{family.session.outgoing.text}</strong>
                 </div>
                 <button onClick={() => family.changeQuestion()}>
-                  Clear question
+                  {ui("Clear question")}
                 </button>
               </div>
             )}
@@ -732,7 +751,7 @@ export default function Journal({
             />
             <button className="linkrow" onClick={() => navigate("relay")}>
               <HeartHandshake />
-              Relay · Send or receive a file
+              {ui("Relay · Send or receive a file")}
               <ArrowRight />
             </button>
           </>
@@ -741,14 +760,16 @@ export default function Journal({
             screen={tab}
             navigate={navigate}
             chooseGuide={chooseGuide}
+            language={guideCode}
+            check={() => launchSample("check")}
             family={family}
             dailyGoal={dailyGoal}
             onGoal={setDailyGoal}
-            tour={showTour}
+            tour={() => launchSample("minute")}
             voice={voice}
             walk={walk}
             live={live}
-            covered={!!view || tour || family.visible}
+            covered={!!view || tour || !!special || family.visible}
             library={[...memories, ...stock]}
             ids={ids}
             ask={askStory}
@@ -784,22 +805,23 @@ export default function Journal({
               memories={available}
               live={live}
               begin={() => begin()}
-              covered={!!view || tour || family.visible}
+              covered={!!view || tour || !!special || family.visible}
             />
           ) : (
             <section className="relay">
               <div className="kicker">
-                <MessagesSquare /> Voice search
+                <MessagesSquare /> {ui("Voice search")}
               </div>
-              <h1>Ask a story</h1>
+              <h1>{ui("Ask a story")}</h1>
               <p>
-                Walk 500 steps to unlock your first sample, or record a story in
-                any of the 11 supported languages.
+                {ui(
+                  "Walk 500 steps to unlock your first sample, or record a story in any of the 11 supported languages.",
+                )}
               </p>
               <div className="actions">
                 <button className="ink" onClick={() => navigate("walk")}>
                   <Footprints />
-                  Today’s walk
+                  {ui("Today’s walk")}
                 </button>
                 <button
                   onClick={() => {
@@ -808,7 +830,7 @@ export default function Journal({
                   }}
                 >
                   <Play />
-                  Try demo
+                  {ui("Try demo")}
                 </button>
               </div>
             </section>
@@ -817,20 +839,21 @@ export default function Journal({
           <section className="relay">
             <div className="kicker">
               <BookOpen />
-              On this device
+              {ui("On this device")}
             </div>
-            <h1>Family stories</h1>
+            <h1>{ui("Family stories")}</h1>
             <p>
-              Record a voice note to put it first on your next walk. Save
-              separate replies after a family call.
+              {ui(
+                "Record a voice note to put it first on your next walk. Save separate replies after a family call.",
+              )}
             </p>
             <div className="grid">
               <button className="add" onClick={() => begin()}>
                 <span>
                   <Plus size={22} />
                 </span>
-                <strong>New story</strong>
-                <small>Record or upload a voice note</small>
+                <strong>{ui("New story")}</strong>
+                <small>{ui("Record or upload a voice note")}</small>
               </button>
               {usable.map((m) => (
                 <button className="card" key={m.id} onClick={() => open(m)}>
@@ -841,27 +864,54 @@ export default function Journal({
                   <strong>{m.title}</strong>
                   <small>
                     {m.speaker} · {lang(m.locale)}
-                    {m.relayStart !== undefined ? " · Relay" : ""}
+                    {m.relayStart !== undefined ? ui(" · Relay") : ""}
                     {m.dub ? " · " + lang(m.dub.lang) + " dub" : ""}
                   </small>
                 </button>
               ))}
             </div>
             <button className="linkrow" onClick={() => navigate("relay")}>
-              Receive a family walk <ArrowRight />
+              {ui("Receive a family walk")} <ArrowRight />
             </button>
           </section>
         )}
         <footer>
+          <LanguageControl />
+          <button onClick={showTour}>
+            <Play size={16} /> {ui("Experience the walk")}
+          </button>
           <button onClick={() => setView("tour")}>
             <Play size={16} />
-            Watch the demo · 1:58
+            {ui("Watch the demo · 2:18")}
           </button>
           <button onClick={() => setView("privacy")}>
-            <ShieldCheck /> Privacy &amp; storage
+            <ShieldCheck /> {ui("Privacy & storage")}
           </button>
         </footer>
       </main>
+      {special === "minute" && (
+        <Minute
+          language={guideCode}
+          close={() => openSpecial(null)}
+          onWorkout={() => {
+            openSpecial(null);
+            location.hash = "workout";
+          }}
+          onSunday={() => {
+            openSpecial(null);
+            location.hash = "sunday";
+          }}
+        />
+      )}
+      {special === "check" && (
+        <DeviceCheck
+          close={() => openSpecial(null)}
+          onPair={() => {
+            openSpecial(null);
+            navigate("together");
+          }}
+        />
+      )}
       {tour && (
         <Tour
           close={() => setTour(false)}
@@ -909,7 +959,7 @@ export default function Journal({
             <button
               className="round"
               disabled={!!busy}
-              aria-label="Close"
+              aria-label={ui("Close")}
               onClick={close}
             >
               <X />
@@ -917,19 +967,19 @@ export default function Journal({
           </div>
           {view === "tour" && (
             <>
-              <h2 id="heading">Two cities, one walking habit</h2>
+              <h2 id="heading">{ui("Two cities, one walking habit")}</h2>
               <video
                 controls
                 playsInline
                 autoPlay
                 preload="metadata"
-                aria-label="Guided workouts and family relay"
-                src="/demo.mp4?v=fitness4"
+                aria-label={ui("Guided workouts and family relay")}
+                src="/demo.mp4?v=walk5"
               >
                 <track
                   kind="captions"
-                  src="/demo.vtt?v=fitness4"
-                  label="English"
+                  src="/demo.vtt?v=walk5"
+                  label={ui("English")}
                   srcLang="en"
                   default
                 />
@@ -950,9 +1000,14 @@ export default function Journal({
                   "Paper to walk",
                   "Sunday Letter",
                   "Week & reel",
+                  "App language",
+                  "20-step check",
+                  "View Cowork run",
+                  "60s tour",
                 ].map((text, i) => {
                   const start = [
-                    0, 8, 15, 30, 33, 36, 48, 57, 64, 67, 78, 89, 100, 109,
+                    0, 8, 15, 30, 33, 36, 48, 57, 64, 67, 78, 89, 100, 109, 118,
+                    124, 129, 133,
                   ][i];
                   return (
                     <button
@@ -966,14 +1021,15 @@ export default function Journal({
                       }}
                     >
                       {Math.floor(start / 60)}:
-                      {String(start % 60).padStart(2, "0")} · {text}
+                      {String(start % 60).padStart(2, "0")} · {ui(text)}
                     </button>
                   );
                 })}
               </div>
               <p>
-                Fictional voices and simulated steps. Try the relay to compare
-                the Tamil original with its new English dub.
+                {ui(
+                  "Fictional voices and simulated steps. Try the relay to compare the Tamil original with its new English dub.",
+                )}
               </p>
               <button
                 className="ink"
@@ -982,53 +1038,37 @@ export default function Journal({
                   navigate("relay");
                 }}
               >
-                Open family relay <ArrowRight />
+                {ui("Open family relay")} <ArrowRight />
               </button>
             </>
           )}
           {view === "privacy" && (
             <>
-              <h2 id="heading">Your voice, your choice</h2>
+              <h2 id="heading">{ui("Your voice, your choice")}</h2>
               <p>
-                This browser stores your steps and saved stories on this device.
-                Motion is processed locally without GPS. A family relay exports
-                one readable file when you choose to share. Deleting the local
-                story cannot recall exported copies. Anyone with access to this
-                browser profile can read them. Clearing site data erases them.
+                {ui(
+                  "This browser stores your steps and saved stories on this device. Motion is processed locally without GPS. A family relay exports one readable file when you choose to share. Deleting the local story cannot recall exported copies. Anyone with access to this browser profile can read them. Clearing site data erases them.",
+                )}
               </p>
               <p>
-                Guided workout voice cues send a language and cue ID. The
-                optional AI coach sends your goal, active-day count, rounded
-                median when available, effort and time choice to Sarvam only
-                when requested. The 30-day calendar stores your plan and shared
-                achievement dates locally. Exported reports include your own
-                activity.
+                {ui(
+                  "Guided workout voice cues send a language and cue ID. The optional AI coach sends your goal, active-day count, rounded median when available, effort and time choice to Sarvam only when requested. The 30-day calendar stores your plan and shared achievement dates locally. Exported reports include your own activity.",
+                )}
               </p>
               <p>
-                Pairing shares your nickname, daily goal and step totals
-                starting on the day you join. Voice notes require another
-                opt-in. The app encrypts these items on your device. Your
-                private invite contains the key. Only share it directly with
-                someone you trust and compare your pairing codes. Either device
-                can end the connection. Pairing expires after 30 days. Delivered
-                notes and shared files remain on the receiving phone.
+                {ui(
+                  "Pairing shares your nickname, daily goal and step totals starting on the day you join. Voice notes require another opt-in. The app encrypts these items on your device. Your private invite contains the key. Only share it directly with someone you trust and compare your pairing codes. Either device can end the connection. Pairing expires after 30 days. Delivered notes and shared files remain on the receiving phone.",
+                )}
               </p>
               <p>
-                Voice cheers replace the sender’s last cheer and expire within a
-                day. A shared question replaces the previous one. It can be
-                cleared in Together. Marathon members see nicknames and
-                contributions from joining. A marathon ends after 30 days or
-                when the host closes it. Step file imports are local and count
-                toward shared totals. Optional storyboarding sends the selected
-                text to Sarvam. Films and postcards are made on this device.
+                {ui(
+                  "Voice cheers replace the sender’s last cheer and expire within a day. A shared question replaces the previous one. It can be cleared in Together. Marathon members see nicknames and contributions from joining. A marathon ends after 30 days or when the host closes it. Step file imports are local and count toward shared totals. Optional storyboarding sends the selected text to Sarvam. Films and postcards are made on this device.",
+                )}
               </p>
               <p>
-                For a Sunday Letter, you choose which excerpts to include with
-                your weekly totals, ending date and language. Sending the copied
-                request in Sarvam Cowork shares that text with Sarvam. The app
-                never attaches your audio or diary. Saved letters, pinned
-                challenges, downloaded files and Cowork chats are separate
-                copies. Remove them separately.
+                {ui(
+                  "For a Sunday Letter, you choose which excerpts to include with your weekly totals, ending date and language. Sending the copied request in Sarvam Cowork shares that text with Sarvam. The app never attaches your audio or diary. Saved letters, pinned challenges, downloaded files and Cowork chats are separate copies. Remove them separately.",
+                )}
               </p>
               <p>
                 Recordings are previewed locally. When you choose to transcribe,
@@ -1048,13 +1088,9 @@ export default function Journal({
                 store these on its server.
               </p>
               <p>
-                Only use material you have permission to share with Sarvam. Mira
-                chats are excluded from your journal. Sarvam may retain live
-                chat audio and transcripts. Amma is a fictional AI narrator.
-                Optional dubbing sends only the chosen recording and language
-                settings to Sarvam Content Studio. It uses a preset voice.
-                Dubbed audio stays out of relays and search. Deleting a story
-                removes its local copy only.
+                {ui(
+                  "Only use material you have permission to share with Sarvam. Mira chats are excluded from your journal. Sarvam may retain live chat audio and transcripts. Amma is a fictional AI narrator. Optional dubbing sends only the chosen recording and language settings to Sarvam Content Studio. It uses a preset voice. Dubbed audio stays out of relays and search. Deleting a story removes its local copy only.",
+                )}
               </p>
             </>
           )}
@@ -1063,7 +1099,7 @@ export default function Journal({
               <div className="by">
                 {selected.speaker} · {lang(selected.locale)}{" "}
                 {isSample(selected)
-                  ? " · Fictional sample"
+                  ? ui(" · Fictional sample")
                   : " · " + new Date(selected.created).toLocaleDateString()}
               </div>
               <h2 id="heading">{selected.title}</h2>
@@ -1086,7 +1122,7 @@ export default function Journal({
                     }}
                   >
                     <HeartHandshake size={18} />
-                    Share in our family walk
+                    {ui("Share in our family walk")}
                   </button>
                 )}
               {live && !isSample(selected) && (
@@ -1098,7 +1134,7 @@ export default function Journal({
               )}
               {selected.diary && (
                 <div className="diaryBox">
-                  <small>Walk diary · Only on this device</small>
+                  <small>{ui("Walk diary · Only on this device")}</small>
                   <span lang={htmlLanguage(selected.locale)}>
                     {selected.diary}
                   </span>
@@ -1106,20 +1142,21 @@ export default function Journal({
               )}
               <div className="by">
                 <Languages size={15} />{" "}
-                {selected.locale === "en-IN" ? "Tamil" : "English"} translation
+                {selected.locale === "en-IN" ? ui("Tamil") : ui("English")}{" "}
+                translation
               </div>
               <p>{selected.translated}</p>
               <Proof items={selected.proof || []} />
               {eligible(selected) && !walk.demo && (
                 <button className="text" onClick={() => askStory(selected)}>
                   <MessagesSquare />
-                  Ask about this story
+                  {ui("Ask about this story")}
                 </button>
               )}
               <aside>
                 <div className="kicker">
                   <Phone size={15} />{" "}
-                  {replies.length ? "You asked" : "On your next call"}
+                  {replies.length ? ui("You asked") : ui("On your next call")}
                 </div>
                 <strong>{selected.question}</strong>
                 <div className="actions">
@@ -1128,11 +1165,11 @@ export default function Journal({
                     onClick={() => copy(selected.question)}
                   >
                     {copied ? <Check /> : <Copy />}
-                    {copied ? "Copied" : "Copy question"}
+                    {copied ? ui("Copied") : ui("Copy question")}
                   </button>
                   <button className="text" onClick={() => begin(selected)}>
                     <Mic />
-                    Add reply
+                    {ui("Add reply")}
                   </button>
                 </div>
               </aside>
@@ -1149,17 +1186,18 @@ export default function Journal({
                   onClick={() => setView("delete")}
                 >
                   <Trash2 />
-                  Delete memory
+                  {ui("Delete memory")}
                 </button>
               )}
             </>
           )}
           {view === "delete" && (
             <>
-              <h2 id="heading">Delete this memory?</h2>
+              <h2 id="heading">{ui("Delete this memory?")}</h2>
               <p>
-                This removes the audio and story from this browser. Separate
-                replies stay in your journal.
+                {ui(
+                  "This removes the audio and story from this browser. Separate replies stay in your journal.",
+                )}
               </p>
               <div className="actions">
                 <button
@@ -1167,7 +1205,7 @@ export default function Journal({
                     ready(selected, walk.total) ? setView("story") : close()
                   }
                 >
-                  Cancel
+                  {ui("Cancel")}
                 </button>
                 <button
                   className="primary"
@@ -1182,7 +1220,7 @@ export default function Journal({
                     })
                   }
                 >
-                  Delete permanently
+                  {ui("Delete permanently")}
                 </button>
               </div>
             </>
@@ -1192,15 +1230,15 @@ export default function Journal({
               {view === "new" && (
                 <>
                   <h2 id="heading">
-                    {parent ? "Record a reply" : "New memory"}
+                    {parent ? ui("Record a reply") : ui("New memory")}
                   </h2>
                   {parent && <p>{parent.question}</p>}
                   {promptText && <p>{promptText}</p>}
                   <label>
-                    Who’s speaking?
+                    {ui("Who’s speaking?")}
                     <input
                       value={draft.speaker}
-                      placeholder="e.g. Paati"
+                      placeholder={ui("e.g. Paati")}
                       maxLength={36}
                       onChange={(e) =>
                         setDraft({ ...draft, speaker: e.target.value })
@@ -1208,7 +1246,7 @@ export default function Journal({
                     />
                   </label>
                   <label>
-                    Language
+                    {ui("Language")}
                     <select
                       value={draft.locale}
                       onChange={(e) => {
@@ -1245,7 +1283,7 @@ export default function Journal({
                             })
                           }
                         >
-                          Discard and start over
+                          {ui("Discard and start over")}
                         </button>
                       </>
                     ) : (
@@ -1259,12 +1297,13 @@ export default function Journal({
                           {recording ? (
                             <>
                               <Square />
-                              Stop · {seconds}s
+                              {ui("Stop ·")} {seconds}
+                              {ui("s")}
                             </>
                           ) : (
                             <>
                               <Mic />
-                              Start recording
+                              {ui("Start recording")}
                             </>
                           )}
                         </button>
@@ -1274,7 +1313,7 @@ export default function Journal({
                             onClick={() => file.current?.click()}
                           >
                             <Upload />
-                            Upload audio
+                            {ui("Upload audio")}
                           </button>
                         )}
                         <input
@@ -1288,7 +1327,7 @@ export default function Journal({
                             e.target.value = "";
                           }}
                         />
-                        <small>Up to 25 seconds · 8 MB</small>
+                        <small>{ui("Up to 25 seconds · 8 MB")}</small>
                       </>
                     )}
                   </div>
@@ -1299,16 +1338,16 @@ export default function Journal({
                         checked={consent}
                         onChange={(e) => setConsent(e.target.checked)}
                       />
-                      I have permission to send this audio and transcript to
-                      Sarvam for processing.
+                      {ui(
+                        "I have permission to send this audio and transcript to Sarvam for processing.",
+                      )}
                     </label>
                   )}
                   {!auto && (
                     <p className="notice">
-                      Record in any language and write your transcript,
-                      translation and question locally. Automatic processing
-                      supports ten Indian languages and English with a live
-                      connection.
+                      {ui(
+                        "Record in any language and write your transcript, translation and question locally. Automatic processing supports ten Indian languages and English with a live connection.",
+                      )}
                     </p>
                   )}
                   {auto && (
@@ -1319,26 +1358,31 @@ export default function Journal({
                       }
                       onClick={transcribe}
                     >
-                      Transcribe with Saaras <ArrowRight />
+                      {ui("Transcribe with Saaras")} <ArrowRight />
                     </button>
                   )}
                   {auto && !recording && (
                     <div className="diaryBox">
-                      <small>Walk diary · Sarvam Dictate</small>
+                      <small>{ui("Walk diary · Sarvam Dictate")}</small>
                       <button
                         className="text"
                         disabled={!consent || !draft.speaker.trim()}
                         onClick={diary}
                       >
                         <Mic />
-                        {draft.clip ? "Make a diary note" : "Dictate a walk"}
+                        {draft.clip
+                          ? ui("Make a diary note")
+                          : ui("Dictate a walk")}
                       </button>
                       <p>
                         {draft.clip
-                          ? "Turn this clip into an editable note."
-                          : "Speak for up to 20 seconds. Pause to send automatically."}{" "}
-                        Dictate cleans up the note. Saaras keeps the original
-                        words for playback.
+                          ? ui("Turn this clip into an editable note.")
+                          : ui(
+                              "Speak for up to 20 seconds. Pause to send automatically.",
+                            )}{" "}
+                        {ui(
+                          "Dictate cleans up the note. Saaras keeps the original words for playback.",
+                        )}
                       </p>
                     </div>
                   )}
@@ -1348,17 +1392,18 @@ export default function Journal({
                       disabled={!draft.speaker.trim()}
                       onClick={() => setView("review")}
                     >
-                      Write a transcript on device <ArrowRight />
+                      {ui("Write a transcript on device")} <ArrowRight />
                     </button>
                   )}
                 </>
               )}
               {view === "review" && (
                 <>
-                  <h2 id="heading">Check the words</h2>
+                  <h2 id="heading">{ui("Check the words")}</h2>
                   <p>
-                    Correct names or phrases before translation. Edited
-                    transcripts keep full playback without word jumps.
+                    {ui(
+                      "Correct names or phrases before translation. Edited transcripts keep full playback without word jumps.",
+                    )}
                   </p>
                   <audio
                     controls
@@ -1369,11 +1414,11 @@ export default function Journal({
                       return () => URL.revokeObjectURL(url);
                     }}
                   />
-                  {diaryNotice && <p role="status">{diaryNotice}</p>}
+                  {diaryNotice && <p role="status">{ui(diaryNotice)}</p>}
                   {draft.diary !== undefined && (
                     <div className="diaryBox">
                       <label>
-                        Private diary note · Dictate
+                        {ui("Private diary note · Dictate")}
                         <textarea
                           lang={htmlLanguage(draft.locale)}
                           maxLength={1500}
@@ -1385,13 +1430,14 @@ export default function Journal({
                         />
                       </label>
                       <small>
-                        Editable without changing audio search. Excluded from
-                        family relay files.
+                        {ui(
+                          "Editable without changing audio search. Excluded from family relay files.",
+                        )}
                       </small>
                     </div>
                   )}
                   <label>
-                    Transcript
+                    {ui("Transcript")}
                     <textarea
                       maxLength={1500}
                       rows={5}
@@ -1411,7 +1457,7 @@ export default function Journal({
                       disabled={draft.transcript.trim().length < 2}
                       onClick={enrich}
                     >
-                      Translate &amp; suggest a question <ArrowRight />
+                      {ui("Translate & suggest a question")} <ArrowRight />
                     </button>
                   )}
                   <button
@@ -1419,21 +1465,22 @@ export default function Journal({
                     disabled={draft.transcript.trim().length < 2}
                     onClick={() => setView("confirm")}
                   >
-                    Write my own translation and question <ArrowRight />
+                    {ui("Write my own translation and question")} <ArrowRight />
                   </button>
                 </>
               )}
               {view === "confirm" && (
                 <>
-                  <h2 id="heading">Make it yours</h2>
+                  <h2 id="heading">{ui("Make it yours")}</h2>
                   {auto && consent && (
                     <p>
-                      Check the suggested title, translation and question before
-                      saving. Names and local expressions can be mistranslated.
+                      {ui(
+                        "Check the suggested title, translation and question before saving. Names and local expressions can be mistranslated.",
+                      )}
                     </p>
                   )}
                   <label>
-                    Story title
+                    {ui("Story title")}
                     <input
                       maxLength={85}
                       value={draft.title}
@@ -1444,7 +1491,7 @@ export default function Journal({
                   </label>
                   <p>{draft.transcript}</p>
                   <label>
-                    Translation
+                    {ui("Translation")}
                     <textarea
                       rows={3}
                       maxLength={3000}
@@ -1455,7 +1502,7 @@ export default function Journal({
                     />
                   </label>
                   <label>
-                    Next call question
+                    {ui("Next call question")}
                     <textarea
                       rows={2}
                       maxLength={1000}
@@ -1474,7 +1521,7 @@ export default function Journal({
                     }
                     onClick={store}
                   >
-                    Save on this device <Check />
+                    {ui("Save on this device")} <Check />
                   </button>
                 </>
               )}
@@ -1484,23 +1531,23 @@ export default function Journal({
                   onClick={() => setView(view === "review" ? "new" : "review")}
                 >
                   <ChevronLeft />
-                  Back
+                  {ui("Back")}
                 </button>
               )}
             </fieldset>
           )}
           {listening && (
             <button className="text" onClick={() => dictation.current?.abort()}>
-              Cancel dictation
+              {ui("Cancel dictation")}
             </button>
           )}
           {busy && (
             <div role="status">
               <LoaderCircle />
-              {busy}…
+              {ui(busy)}…
             </div>
           )}
-          {error && <p role="alert">{error}</p>}
+          {error && <p role="alert">{ui(error)}</p>}
         </div>
       </dialog>
     </>

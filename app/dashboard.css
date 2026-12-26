@@ -595,9 +595,7 @@
     font-size: 13px;
     display: block;
   }
-  .dayBoard .dayLandscape .launchTour b::after {
-    content: " tour";
-  }
+
 }
 @media (max-width: 760px) {
   .dayBoard .dayLandscape .launchTour {

@@ -22,6 +22,7 @@ import "./parent.css";
 type Lang = keyof typeof parentCopy;
 type Props = {
   initial: string;
+  onLanguage: (code: string) => void;
   w: ReturnType<typeof useWalk>;
   family: Family;
   stories: Memory[];
@@ -43,6 +44,7 @@ function Recording({ clip }: { clip?: Blob }) {
 }
 export default function Parent({
   initial,
+  onLanguage,
   w,
   family: f,
   stories,
@@ -51,10 +53,8 @@ export default function Parent({
   live,
   exit,
 }: Props) {
-  const [lang, set] = useState<Lang>(
-      initial === "hi" || initial === "en" ? initial : "ta",
-    ),
-    [page, open] = useState<"home" | "mic" | "listen">("home");
+  const lang = Object.hasOwn(parentCopy, initial) ? (initial as Lang) : "ta";
+  const [page, open] = useState<"home" | "mic" | "listen">("home");
   const t = parentCopy[lang],
     g = guides[lang],
     [name, rename] = useState(""),
@@ -249,9 +249,9 @@ export default function Parent({
           aria-label={t.title}
           disabled={locked || !!audio}
           value={lang}
-          onChange={(e) => set(e.target.value as Lang)}
+          onChange={(e) => onLanguage(e.target.value)}
         >
-          {(["ta", "hi", "en"] as const).map((l) => (
+          {Object.keys(parentCopy).map((l) => (
             <option key={l} value={l}>
               {guides[l].native}
             </option>

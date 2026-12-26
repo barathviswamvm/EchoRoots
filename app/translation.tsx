@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import Proof, { operations, type ProofItem } from "./proof";
 import { useEffect, useRef, useState } from "react";
 import { Languages, LoaderCircle, AudioLines, Trash2 } from "lucide-react";
@@ -39,6 +41,8 @@ export function Translation({
   story: Memory;
   refresh: () => Promise<void>;
 }) {
+  const ui = useCopy();
+
   const { id, locale, clip } = story;
   const [dub, setDub] = useState(story.dub);
   const [lang, setLang] = useState(
@@ -169,25 +173,29 @@ export function Translation({
     <details className="dubPanel" open={!!job || !!dub || undefined}>
       <summary>
         <Languages size={19} />
-        Hear in another language
+        {ui("Hear in another language")}
       </summary>
       <div className="studioForm">
         {dub && url && (
           <>
-            <b>{nameOf(dub.lang)} · AI translation</b>
+            <b>
+              {nameOf(dub.lang)} {ui("· AI translation")}
+            </b>
             {dub.ms !== undefined && (
               <Proof items={[{ service: "Content Studio", ms: dub.ms }]} />
             )}
-            <audio aria-label="Translated story" controls src={url} />
+            <audio aria-label={ui("Translated story")} controls src={url} />
             <small>
-              Only on this device. Answers and shared walks use the original.
+              {ui(
+                "Only on this device. Answers and shared walks use the original.",
+              )}
             </small>
             <div className="actions">
               <button className="text" onClick={() => open(!more)}>
-                {more ? "Keep translation" : "Change language"}
+                {more ? ui("Keep translation") : ui("Change language")}
               </button>
               <button
-                aria-label="Remove translation"
+                aria-label={ui("Remove translation")}
                 disabled={!!status || !!job}
                 onClick={async () => {
                   try {
@@ -205,16 +213,16 @@ export function Translation({
             </div>
           </>
         )}
-        {error && <div role="alert">{error}</div>}
+        {error && <div role="alert">{ui(error)}</div>}
         {status || job ? (
           <div role="status">
-            <LoaderCircle size={16} className="turning" /> {status}{" "}
+            <LoaderCircle size={16} className="turning" /> {ui(status)}{" "}
             {progress > 0 ? progress + "%" : ""}
             <progress max={100} value={progress || undefined} />
             <small>
-              Usually a few minutes. Reopen this story in this tab to check
-              again. Closing it won’t cancel the job. Avoid reloading until it
-              finishes.
+              {ui(
+                "Usually a few minutes. Reopen this story in this tab to check again. Closing it won’t cancel the job. Avoid reloading until it finishes.",
+              )}
             </small>
           </div>
         ) : pending.has(id) ? (
@@ -225,15 +233,15 @@ export function Translation({
               setJob(pending.get(id));
             }}
           >
-            Check translation
+            {ui("Check translation")}
           </button>
         ) : (
           (!dub || more) && (
             <>
               <label>
-                Translate from {nameOf(locale)} to
+                {ui("Translate from")} {nameOf(locale)} {ui("to")}
                 <select
-                  aria-label="Translation language"
+                  aria-label={ui("Translation language")}
                   value={lang}
                   onChange={(e) => {
                     setLang(e.target.value);
@@ -250,9 +258,9 @@ export function Translation({
                 </select>
               </label>
               <small>
-                Sarvam Content Studio uses a preset narrator. No cloning. The
-                audio may be retained by Sarvam. Check translations against the
-                original.
+                {ui(
+                  "Sarvam Content Studio uses a preset narrator. No cloning. The audio may be retained by Sarvam. Check translations against the original.",
+                )}
               </small>
               <label className="consent">
                 <input
@@ -260,12 +268,13 @@ export function Translation({
                   checked={agreed}
                   onChange={(e) => agree(e.target.checked)}
                 />
-                I have the speaker’s permission to send this recording to Sarvam
-                for dubbing.
+                {ui(
+                  "I have the speaker’s permission to send this recording to Sarvam for dubbing.",
+                )}
               </label>
               <button className="ink full" disabled={!agreed} onClick={start}>
                 <AudioLines size={17} />
-                {dub ? "Replace translation" : "Create translation"}
+                {dub ? ui("Replace translation") : ui("Create translation")}
               </button>
             </>
           )

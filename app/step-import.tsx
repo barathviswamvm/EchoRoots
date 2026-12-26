@@ -1,27 +1,31 @@
+import { useCopy } from "./ui";
 import { useState } from "react";
 import { parseSteps } from "../lib/step-file.mjs";
 import type useWalk from "./use-walk";
 export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
+  const ui = useCopy();
+
   const [raw, load] = useState(""),
     [msg, info] = useState("");
   return (
     <details className="stepImport">
-      <summary>Bring in steps from Android</summary>
+      <summary>{ui("Bring in steps from Android")}</summary>
       <p>
-        Already walked with a tracker? The optional{" "}
+        {ui("Already walked with a tracker? The optional")}{" "}
         <a href="https://github.com/barathviswamvm/EchoRoots/tree/walk-with-amma/android">
-          Android 14 companion
+          {ui("Android 14 companion")}
         </a>{" "}
-        exports today’s Health Connect total. Choose that JSON file here. Review
-        it before importing. The file stays on this phone. Your new total will
-        sync to any connected family walks and marathon.
+        {ui(
+          "exports today’s Health Connect total. Choose that JSON file here. Review it before importing. The file stays on this phone. Your new total will sync to any connected family walks and marathon.",
+        )}
       </p>
       <p>
-        The higher of the two counts wins. Cadence and moving time only reflect
-        steps timed here. Import stops the current walk.
+        {ui(
+          "The higher of the two counts wins. Cadence and moving time only reflect steps timed here. Import stops the current walk.",
+        )}
       </p>
       <label>
-        Step file{" "}
+        {ui("Step file")}{" "}
         <input
           type="file"
           accept=".json,application/json"
@@ -51,7 +55,7 @@ export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
           }}
         />
       </label>
-      <p role="status">{w.demo ? "Exit demo to import steps." : msg}</p>
+      <p role="status">{w.demo ? ui("Exit demo to import steps.") : ui(msg)}</p>
       {raw && !w.demo && (
         <div className="actions">
           <button
@@ -66,7 +70,7 @@ export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
               load("");
             }}
           >
-            Use higher total
+            {ui("Use higher total")}
           </button>
           <button
             onClick={() => {
@@ -74,7 +78,7 @@ export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
               info("");
             }}
           >
-            Cancel
+            {ui("Cancel")}
           </button>
         </div>
       )}

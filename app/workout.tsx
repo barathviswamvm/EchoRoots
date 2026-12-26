@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity,
@@ -144,19 +146,21 @@ function Dial({
   part: ReturnType<typeof workoutAt>;
   label: string;
 }) {
+  const ui = useCopy();
+
   const current = part.elapsed / part.total;
   const progress = Math.floor(current * 100);
   return (
     <div
       className="woDial"
       role="progressbar"
-      aria-label="Workout progress"
+      aria-label={ui("Workout progress")}
       aria-valuenow={progress}
       aria-valuetext={
         progress +
-        " percent, " +
+        ui(" percent, ") +
         clock(part.left) +
-        " left in " +
+        ui(" left in ") +
         phases[part.index].name
       }
     >
@@ -215,9 +219,9 @@ function Dial({
           />
         ))}
       </svg>
-      <span>{label}</span>
+      <span>{ui(label)}</span>
       <b>{clock(part.left)}</b>
-      <small>left in this phase</small>
+      <small>{ui("left in this phase")}</small>
     </div>
   );
 }
@@ -228,6 +232,8 @@ export default function Workout({
   onClose,
   duration = 10,
 }: Props) {
+  const ui = useCopy();
+
   const modal = useRef<HTMLDialogElement>(null);
   const [minutes, pick] = useState(
     durations.includes(duration) ? duration : 10,
@@ -235,6 +241,9 @@ export default function Workout({
   const [lang, setLang] = useState(
     Object.hasOwn(cues, language) ? language : "en",
   );
+  useEffect(() => {
+    if (Object.hasOwn(cues, language)) setLang(language);
+  }, [language]);
   const [voice, enable] = useState(true);
   const [screen, setScreen] = useState<Screen>("setup");
   const [preview, simulate] = useState(false);
@@ -431,14 +440,14 @@ export default function Workout({
     <button
       className="woSound"
       aria-pressed={voice}
-      aria-label="Voice coaching"
+      aria-label={ui("Voice coaching")}
       onClick={() => {
         if (!voice) unlock();
         enable(!voice);
       }}
     >
       {voice ? <Volume2 size={18} /> : <VolumeX size={18} />}{" "}
-      {voice ? "Voice on" : "Muted"}
+      {voice ? ui("Voice on") : ui("Muted")}
     </button>
   );
   useEffect(() => {
@@ -485,13 +494,13 @@ export default function Workout({
         <span>
           <Headphones size={17} />
           {!setup && preview
-            ? "Preview · " + minutes * 2 + "×"
-            : "Guided workout"}
+            ? ui("Preview · ") + minutes * 2 + "×"
+            : ui("Guided workout")}
         </span>
         {setup || summary ? (
           <button
             className="woClose"
-            aria-label="Close workout"
+            aria-label={ui("Close workout")}
             onClick={close}
           >
             <X size={20} />
@@ -504,32 +513,38 @@ export default function Workout({
         <div className="woSetup">
           <div className="woIntro">
             <h2 id="wo-title" tabIndex={-1}>
-              {title}
+              {ui(title)}
             </h2>
-            <p>Find your rhythm.</p>
+            <p>{ui("Find your rhythm.")}</p>
           </div>
-          <div className="woTimes" role="group" aria-label="Workout length">
+          <div
+            className="woTimes"
+            role="group"
+            aria-label={ui("Workout length")}
+          >
             {durations.map((n) => (
               <button
                 key={n}
                 aria-pressed={n === minutes}
                 onClick={() => pick(n)}
               >
-                {n} min
+                {n} {ui("min")}
               </button>
             ))}
           </div>
           <div className="woPlan">
             {phases.map((p) => (
               <div key={p.key}>
-                <span>{p.name}</span>
-                <b>{minutes * p.fraction} min</b>
+                <span>{ui(p.name)}</span>
+                <b>
+                  {minutes * p.fraction} {ui("min")}
+                </b>
               </div>
             ))}
           </div>
           <div className="woOptions">
             <label>
-              <span>Coach language</span>
+              <span>{ui("Coach language")}</span>
               <select value={lang} onChange={(e) => setLang(e.target.value)}>
                 {Object.keys(cues).map((key) => (
                   <option key={key} value={key} lang={key}>
@@ -542,13 +557,15 @@ export default function Workout({
           </div>
           <p className="woNote">
             {voice
-              ? "Sarvam Bulbul speaks fixed cues. Only the language and cue ID are sent."
-              : "Follow the captions in your chosen language."}{" "}
-            Keep the screen on. Stop if you feel uncomfortable.
+              ? ui(
+                  "Sarvam Bulbul speaks fixed cues. Only the language and cue ID are sent.",
+                )
+              : ui("Follow the captions in your chosen language.")}{" "}
+            {ui("Keep the screen on. Stop if you feel uncomfortable.")}
           </p>
           {walk.demo ? (
             <button className="woGo" onClick={walk.toggleDemo}>
-              Exit demo to walk
+              {ui("Exit demo to walk")}
             </button>
           ) : (
             <button
@@ -557,23 +574,23 @@ export default function Workout({
               onClick={() => begin(false)}
             >
               <Play size={17} fill="currentColor" />
-              Start workout
+              {ui("Start workout")}
             </button>
           )}
           <button className="woAlt" onClick={() => begin(true)}>
             <Timer size={18} />
-            Preview in 30s
+            {ui("Preview in 30s")}
           </button>
           <small>
-            {walk.active ? "Preview pauses step tracking. " : ""}Simulated steps
-            never count.
+            {walk.active ? ui("Preview pauses step tracking. ") : ""}
+            {ui("Simulated steps never count.")}
           </small>
         </div>
       ) : (
         <>
           <div className={"woLive" + (summary ? " woFinished" : "")}>
             <h2 id="wo-title" tabIndex={-1}>
-              {title}
+              {ui(title)}
             </h2>
             {summary ? (
               <CircleCheck size={66} strokeWidth={1.4} />
@@ -582,10 +599,10 @@ export default function Workout({
                 part={part}
                 label={
                   paused
-                    ? "Paused"
+                    ? ui("Paused")
                     : !preview && walk.autoPaused
-                      ? "Resting"
-                      : "Phase " + (part.index + 1) + " of 3"
+                      ? ui("Resting")
+                      : ui("Phase ") + (part.index + 1) + ui(" of 3")
                 }
               />
             )}
@@ -597,7 +614,7 @@ export default function Workout({
                   data-active={i <= part.index}
                 >
                   <i />
-                  {p.name}
+                  {ui(p.name)}
                 </div>
               ))}
             </div>
@@ -606,14 +623,14 @@ export default function Workout({
                 <b>{stats.steps.toLocaleString("en-IN")}</b>
                 <span>
                   <Footprints size={14} />
-                  Steps
+                  {ui("Steps")}
                 </span>
               </div>
               <div>
                 <b>{clock(Math.floor(seconds))}</b>
                 <span>
                   <Timer size={14} />
-                  Elapsed
+                  {ui("Elapsed")}
                 </span>
               </div>
               <div>
@@ -626,18 +643,18 @@ export default function Workout({
                 </b>
                 <span>
                   <Activity size={14} />
-                  Steps/min
+                  {ui("Steps/min")}
                 </span>
               </div>
             </div>
           </div>
           {hint && (
             <div className="woCue" role="status">
-              <p lang={alert ? "en" : lang}>{hint}</p>
+              <p lang={alert ? "en" : lang}>{ui(hint)}</p>
               {!alert && (
                 <small>
                   {guides[lang].name} ·{" "}
-                  {voice ? source || "Voice on" : "Captions"}
+                  {voice ? ui(source) || ui("Voice on") : ui("Captions")}
                 </small>
               )}
             </div>
@@ -646,13 +663,13 @@ export default function Workout({
             <div className="woActions">
               <p>
                 {preview
-                  ? "Simulated workout. Your daily steps are unchanged."
+                  ? ui("Simulated workout. Your daily steps are unchanged.")
                   : walk.storageError
-                    ? "Step totals could not be saved on this device."
-                    : "Your workout steps count towards today’s goal."}
+                    ? ui("Step totals could not be saved on this device.")
+                    : ui("Your workout steps count towards today’s goal.")}
               </p>
               <button className="woGo" onClick={close}>
-                Done
+                {ui("Done")}
               </button>
               <button
                 className="woAlt"
@@ -662,7 +679,7 @@ export default function Workout({
                 }}
               >
                 <RotateCcw size={16} />
-                Choose a workout
+                {ui("Choose a workout")}
               </button>
               {voice && !!proof.length && <Proof items={proof} />}
             </div>
@@ -676,18 +693,18 @@ export default function Workout({
                   {paused ? (
                     <>
                       <Play size={17} fill="currentColor" />
-                      Resume
+                      {ui("Resume")}
                     </>
                   ) : (
                     <>
                       <Pause size={17} fill="currentColor" />
-                      Pause
+                      {ui("Pause")}
                     </>
                   )}
                 </button>
                 <button className="woEnd" onClick={finish}>
                   <Square size={14} fill="currentColor" />
-                  Finish
+                  {ui("Finish")}
                 </button>
               </div>
               {paused && !preview && walk.notice ? (
@@ -698,15 +715,15 @@ export default function Workout({
                     setScreen("setup");
                   }}
                 >
-                  Back to workouts
+                  {ui("Back to workouts")}
                 </button>
               ) : (
                 <small>
                   {preview
-                    ? "Simulated steps · Nothing saved"
+                    ? ui("Simulated steps · Nothing saved")
                     : still
-                      ? "Waiting for a walking rhythm"
-                      : "Keep this screen visible as you walk"}
+                      ? ui("Waiting for a walking rhythm")
+                      : ui("Keep this screen visible as you walk")}
                 </small>
               )}
             </div>

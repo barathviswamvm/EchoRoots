@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import {
   Activity,
   AudioLines,
@@ -44,18 +46,22 @@ function StepDial({
   language: string;
   rest: boolean;
 }) {
+  const ui = useCopy();
+
   const ratio = Math.min(1, steps / goal);
   const dash = 100 * ratio;
   return (
     <div
       className="stepDial"
       role="progressbar"
-      aria-label="Daily step goal"
+      aria-label={ui("Daily step goal")}
       aria-valuemin={0}
       aria-valuenow={Math.min(steps, goal)}
       aria-valuemax={goal}
       aria-valuetext={
-        rest ? "Rest day" : num(steps) + " of " + num(goal) + " steps"
+        rest
+          ? ui("Rest day")
+          : num(steps) + ui(" of ") + num(goal) + ui(" steps")
       }
     >
       <svg viewBox="0 0 192 192" aria-hidden="true">
@@ -92,7 +98,7 @@ function StepDial({
         <span lang={language}>{guides[language].steps}</span>
       </div>
       <span className="dialPct">
-        {rest ? "Rest" : Math.floor(ratio * 100) + "%"}
+        {rest ? ui("Rest") : Math.floor(ratio * 100) + "%"}
       </span>
     </div>
   );
@@ -119,6 +125,8 @@ export function Dashboard({
   edit: () => void;
   tour: () => void;
 }) {
+  const ui = useCopy();
+
   const { today, day, demo, active } = w;
   const { steps, unlocked } = day;
   const guide = guides[language];
@@ -126,29 +134,32 @@ export function Dashboard({
   const gap = interval - (steps % interval);
   const done = steps >= goal;
   const date = today
-    ? new Date(today + "T12:00:00").toLocaleDateString("en-GB", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-      })
+    ? new Date(today + "T12:00:00").toLocaleDateString(
+        language === "en" ? "en-GB" : language + "-IN-u-nu-latn",
+        {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+        },
+      )
     : "Today";
   return (
-    <section className="dayBoard" aria-label="Today’s fitness">
+    <section className="dayBoard" aria-label={ui("Today’s fitness")}>
       <div className="dayHead">
         <h1>
           {demo
-            ? "Demo walk"
+            ? ui("Demo walk")
             : resting
-              ? "Rest day"
+              ? ui("Rest day")
               : active
                 ? w.autoPaused
-                  ? "Taking a break"
-                  : "Walking now"
-                : "Today’s walk"}
+                  ? ui("Taking a break")
+                  : ui("Walking now")
+                : ui("Today’s walk")}
         </h1>
         <span>
           <Sun size={16} />
-          {demo ? "Simulated" : date}
+          {demo ? ui("Simulated") : date}
         </span>
       </div>
       <div className="dayBody">
@@ -164,13 +175,13 @@ export function Dashboard({
               className="goalEdit"
               disabled={demo}
               onClick={edit}
-              aria-label={demo ? "Demo goal" : "Change daily goal"}
+              aria-label={demo ? ui("Demo goal") : ui("Change daily goal")}
             >
-              Goal · {num(goal)} {!demo && <Pencil size={13} />}
+              {ui("Goal ·")} {num(goal)} {!demo && <Pencil size={13} />}
             </button>
             <div>
               <Route />
-              <span>Est. distance</span>
+              <span>{ui("Est. distance")}</span>
               <b>
                 {metres < 1000
                   ? num(metres) + " m"
@@ -179,7 +190,7 @@ export function Dashboard({
             </div>
             <div>
               <Clock3 />
-              <span>Moving time</span>
+              <span>{ui("Moving time")}</span>
               <b>
                 {seconds === null
                   ? "—"
@@ -190,7 +201,7 @@ export function Dashboard({
             </div>
             <div>
               <Activity />
-              <span>Steps / min</span>
+              <span>{ui("Steps / min")}</span>
               <b>{cadence ?? "—"}</b>
             </div>
           </div>
@@ -198,7 +209,7 @@ export function Dashboard({
         <div className="storyMark" lang={language}>
           {resting ? <Leaf /> : <AudioLines />}
           {resting
-            ? "Take it easy. Your goal returns tomorrow."
+            ? ui("Take it easy. Your goal returns tomorrow.")
             : done
               ? guide.goal
               : steps === 0
@@ -208,7 +219,7 @@ export function Dashboard({
                   : gap +
                     " " +
                     (language === "en" && !unlocked.length
-                      ? "steps to your first story"
+                      ? ui("steps to your first story")
                       : guide.more)}
         </div>
         <div className="walkbuttons">
@@ -216,7 +227,7 @@ export function Dashboard({
             <>
               <button className="primary" lang={language} onClick={w.simulate}>
                 <Footprints />
-                {done ? "Replay demo" : "+500 " + guide.steps}
+                {done ? ui("Replay demo") : "+500 " + guide.steps}
               </button>
               <button onClick={w.toggleDemo} lang={language}>
                 {guide.exit}
@@ -231,7 +242,7 @@ export function Dashboard({
                   disabled={!today}
                 >
                   <Timer />
-                  Guided workout
+                  {ui("Guided workout")}
                 </button>
               )}
               <button
@@ -242,7 +253,7 @@ export function Dashboard({
               >
                 {active ? <Pause fill="currentColor" /> : <Footprints />}
                 {w.loading
-                  ? "Connecting…"
+                  ? ui("Connecting…")
                   : active
                     ? guide.pause
                     : steps
@@ -268,7 +279,7 @@ export function Dashboard({
           <span lang={language}>{guide.native}</span>
           <span aria-hidden>⌄</span>
           <select
-            aria-label="Walking guide and story captions"
+            aria-label={ui("App language and walking guide")}
             value={language}
             onChange={(e) => change(e.target.value)}
           >
@@ -283,13 +294,13 @@ export function Dashboard({
         {!demo && !active && (
           <button
             className="launchTour"
-            aria-label="Experience the walk 30s"
+            aria-label={ui("Walk with Amma in 60 seconds")}
             onClick={tour}
           >
             <span>
               <Play size={13} fill="currentColor" />
             </span>
-            <em>Experience the walk</em> <b>30s</b>
+            <em>{ui("How it works")}</em> <b>{ui("60s tour")}</b>
           </button>
         )}
       </div>
@@ -310,21 +321,25 @@ export function PlanRow({
   plan: Plan;
   rest: boolean;
 }) {
+  const ui = useCopy();
+
   const week = today
     ? recentWeek(today).map((key) => days[key]?.steps || 0)
     : [0, 0, 0, 0, 0, 0, 0];
   const total = week.reduce((sum, n) => sum + n, 0);
   const peak = Math.max(1, ...week);
   return (
-    <section className="dayPlans" aria-label="Your training">
+    <section className="dayPlans" aria-label={ui("Your training")}>
       <button className="dayCoach" onClick={() => open("coach")}>
         <i>
           <Sparkles />
         </i>
         <span>
-          <strong>My AI coach</strong>
+          <strong>{ui("My AI coach")}</strong>
           <small>
-            {rest ? "Plan after your rest day" : "Find a goal for today"}
+            {rest
+              ? ui("Plan after your rest day")
+              : ui("Find a goal for today")}
           </small>
         </span>
         <ChevronRight />
@@ -334,16 +349,18 @@ export function PlanRow({
           <MountainSnow />
         </i>
         <span>
-          <strong>30-day challenge</strong>
+          <strong>{ui("30-day challenge")}</strong>
           <small>
             {!plan
-              ? "Build a family walking habit"
+              ? ui("Build a family walking habit")
               : plan.finished
-                ? num(plan.complete) + " walk days · See results"
-                : "Day " +
+                ? num(plan.complete) + ui(" walk days · See results")
+                : ui("Day ") +
                   plan.day +
                   " · " +
-                  (plan.target ? num(plan.target) + " steps" : "Rest day")}
+                  (plan.target
+                    ? num(plan.target) + ui(" steps")
+                    : ui("Rest day"))}
           </small>
         </span>
         <ChevronRight />
@@ -353,11 +370,11 @@ export function PlanRow({
           <TrendingUp />
         </i>
         <span>
-          <strong>Weekly report</strong>
+          <strong>{ui("Weekly report")}</strong>
           <small>
             {total
-              ? num(total) + " steps in 7 days"
-              : "Compare your last two weeks"}
+              ? num(total) + ui(" steps in 7 days")
+              : ui("Compare your last two weeks")}
           </small>
         </span>
         {total > 0 ? (

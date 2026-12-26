@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import { useEffect, useRef, useState } from "react";
 import { Volume2, Square } from "lucide-react";
 import { guides } from "../lib/guides";
@@ -27,6 +29,8 @@ export default function SummaryVoice({
   steps: number;
   metres: number;
 }) {
+  const ui = useCopy();
+
   const [voices, change] = useState<SpeechSynthesisVoice[]>([]);
   const [speaking, set] = useState(false),
     [error, warn] = useState(false);
@@ -103,18 +107,18 @@ export default function SummaryVoice({
         <button className="paceEdit" onClick={speaking ? stop : speak}>
           {speaking ? (
             <>
-              <Square size={16} /> Stop summary
+              <Square size={16} /> {ui("Stop summary")}
             </>
           ) : (
             <>
-              <Volume2 size={17} /> Hear summary · {guides[lang].native}
+              <Volume2 size={17} /> {ui("Hear summary ·")} {guides[lang].native}
             </>
           )}
         </button>
       ) : (
         <small role="status">
-          Spoken summary needs an installed{" "}
-          {guides[language]?.name || "English"} or English voice.
+          {ui("Spoken summary needs an installed")}{" "}
+          {guides[language]?.name || ui("English")} {ui("or English voice.")}
         </small>
       )}
     </div>

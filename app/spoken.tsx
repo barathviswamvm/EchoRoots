@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import Proof, { operations, type ProofItem } from "./proof";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX, LoaderCircle, ListMusic } from "lucide-react";
@@ -6,6 +8,8 @@ import { playReply } from "../lib/conversation";
 import { guides } from "../lib/guides";
 
 export function useSpoken(language: string, covered: boolean) {
+  const ui = useCopy();
+
   const [enabled, setEnabled] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(false);
@@ -95,18 +99,19 @@ export function useSpoken(language: string, covered: boolean) {
         ) : (
           <VolumeX />
         )}
-        Voice cues{enabled ? " on" : ""} · {guides[language].native}
+        {ui("Voice cues")}
+        {enabled ? ui(" on") : ""} · {guides[language].native}
       </button>
       <button onClick={() => (busy ? stop() : void speak("day" + day))}>
         <ListMusic />
-        {busy ? "Stop audio" : "Hear today’s question"}
+        {busy ? ui("Stop audio") : ui("Hear today’s question")}
       </button>
       <small role="status">
         {error
-          ? "Audio unavailable. Try again or follow the text."
+          ? ui("Audio unavailable. Try again or follow the text.")
           : enabled
-            ? "Bulbul · Spoken milestones every 500 steps"
-            : "Bulbul · AI walking guide"}
+            ? ui("Bulbul · Spoken milestones every 500 steps")
+            : ui("Bulbul · AI walking guide")}
       </small>
       <Proof items={proof} />
     </div>

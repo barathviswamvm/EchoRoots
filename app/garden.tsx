@@ -1,4 +1,5 @@
 "use client";
+import { displayLocale, useCopy } from "./ui";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -27,13 +28,15 @@ type Props = {
   ask: (m: Memory) => void;
 };
 const label = (key: string, year = false) =>
-  new Date(key + "T12:00:00").toLocaleDateString("en-GB", {
+  new Date(key + "T12:00:00").toLocaleDateString(displayLocale(), {
     day: "numeric",
     month: "short",
     ...(year ? { year: "numeric" } : {}),
   });
 const num = (n: number) => n.toLocaleString("en-IN");
 function GardenNote({ m, ask }: { m: Memory; ask: Props["ask"] }) {
+  const ui = useCopy();
+
   const audio = useRef<HTMLAudioElement>(null);
   const sample = /^amma[012]$/.test(m.id);
   useEffect(() => {
@@ -56,10 +59,10 @@ function GardenNote({ m, ask }: { m: Memory; ask: Props["ask"] }) {
         <Headphones />
         {m.speaker} ·{" "}
         {sample
-          ? "Fictional voice"
+          ? ui("Fictional voice")
           : m.relayStart !== undefined
-            ? "Family relay"
-            : "Original voice"}
+            ? ui("Family relay")
+            : ui("Original voice")}
       </div>
       <h3>{m.title}</h3>
       {sample || m.clip ? (
@@ -77,17 +80,17 @@ function GardenNote({ m, ask }: { m: Memory; ask: Props["ask"] }) {
           }
         />
       ) : (
-        <p>Recording unavailable on this device.</p>
+        <p>{ui("Recording unavailable on this device.")}</p>
       )}
       <details>
-        <summary>Read the memory</summary>
+        <summary>{ui("Read the memory")}</summary>
         <p lang={m.locale}>{m.transcript}</p>
         <p>{m.translated}</p>
       </details>
       {eligible(m) && (
         <button className="text" onClick={() => ask(m)}>
           <MessageCircle size={18} />
-          Ask about this story
+          {ui("Ask about this story")}
           <ChevronRight size={16} />
         </button>
       )}
@@ -96,6 +99,8 @@ function GardenNote({ m, ask }: { m: Memory; ask: Props["ask"] }) {
 }
 
 export default function Garden({ w, stories, partner, ask }: Props) {
+  const ui = useCopy();
+
   const { today, days } = w;
   const joint = useSharedDays(days, today, partner?.steps);
   const [preview, show] = useState<number | null>(null);
@@ -122,20 +127,23 @@ export default function Garden({ w, stories, partner, ask }: Props) {
       <div className="gardenHead">
         <div>
           <span className="kicker">
-            <Flower2 /> Garden
+            <Flower2 /> {ui("Garden")}
           </span>
-          <h1 id="gardenTitle">Our little courtyard</h1>
+          <h1 id="gardenTitle">{ui("Our little courtyard")}</h1>
           <p>
-            Walk 500 steps in a day to grow a flower. Nothing wilts on a day
-            off.
+            {ui(
+              "Walk 500 steps in a day to grow a flower. Nothing wilts on a day off.",
+            )}
           </p>
         </div>
         <div className="gardenTally">
           <span>
-            <b>{num(count)}</b>walk days
+            <b>{num(count)}</b>
+            {ui("walk days")}
           </span>
           <span>
-            <b>{num(joint.length)}</b>together
+            <b>{num(joint.length)}</b>
+            {ui("together")}
           </span>
         </div>
       </div>
@@ -145,17 +153,17 @@ export default function Garden({ w, stories, partner, ask }: Props) {
             className="gardenFrame"
             role="img"
             aria-label={
-              (preview !== null ? "Preview · " : "") +
+              (preview !== null ? ui("Preview · ") : "") +
               stages[current].name +
-              " in a south Indian courtyard beside a river at sunrise"
+              ui(" in a south Indian courtyard beside a river at sunrise")
             }
           >
             <GardenArt stage={current} key={current} />
             <div className="gardenTag">
               {preview === null ? <Sprout size={16} /> : <Eye size={16} />}
               {preview === null
-                ? "Your garden"
-                : "Preview · " + num(stages[current].at) + " days"}
+                ? ui("Your garden")
+                : ui("Preview · ") + num(stages[current].at) + ui(" days")}
             </div>
           </div>
           <div className="gardenAfter">
@@ -166,36 +174,38 @@ export default function Garden({ w, stories, partner, ask }: Props) {
                   className="gardenPill"
                   onClick={() => show(stages.length - 1)}
                 >
-                  <Eye size={16} /> Preview growth
+                  <Eye size={16} /> {ui("Preview growth")}
                 </button>
               ) : (
                 <button className="gardenPill" onClick={() => show(null)}>
-                  <X size={16} /> End preview
+                  <X size={16} /> {ui("End preview")}
                 </button>
               )}
             </div>
             <p>
               {preview !== null
-                ? "Explore each stage. Your walks stay unchanged."
+                ? ui("Explore each stage. Your walks stay unchanged.")
                 : next
                   ? num(next.at - count) +
-                    " more walk " +
-                    (next.at - count === 1 ? "day" : "days") +
-                    " until the " +
+                    ui(" more walk ") +
+                    (next.at - count === 1 ? ui("day") : ui("days")) +
+                    ui(" until the ") +
                     next.name.toLowerCase() +
                     "."
-                  : "A hundred mornings and more. Your heritage tree is here to stay."}
+                  : ui(
+                      "A hundred mornings and more. Your heritage tree is here to stay.",
+                    )}
             </p>
             <div
               className="gardenStages"
               role="group"
-              aria-label="Preview growth by number of walk days"
+              aria-label={ui("Preview growth by number of walk days")}
             >
               {stages.map(({ at, name }, i) => (
                 <button
                   key={at}
                   data-earned={stage >= i}
-                  aria-label={"Preview " + name + " at " + at + " days"}
+                  aria-label={ui("Preview ") + name + " at " + at + ui(" days")}
                   aria-pressed={current === i}
                   onClick={() => show(i === stage ? null : i)}
                 >
@@ -209,20 +219,20 @@ export default function Garden({ w, stories, partner, ask }: Props) {
         <div className="gardenAlbum">
           <div className="gardenRow">
             <span className="kicker">
-              <Flower2 /> Flowers & voices
+              <Flower2 /> {ui("Flowers & voices")}
             </span>
             {all.length > size && (
               <div className="gardenPages">
                 <button
                   disabled={!offset}
-                  aria-label="Newer walks"
+                  aria-label={ui("Newer walks")}
                   onClick={() => go(offset / size - 1)}
                 >
                   <ChevronLeft />
                 </button>
                 <button
                   disabled={offset + size >= all.length}
-                  aria-label="Older walks"
+                  aria-label={ui("Older walks")}
                   onClick={() => go(offset / size + 1)}
                 >
                   <ChevronRight />
@@ -237,32 +247,44 @@ export default function Garden({ w, stories, partner, ask }: Props) {
                 <Blossom />
                 <Blossom open={false} />
               </div>
-              <h2>Your first flower</h2>
+              <h2>{ui("Your first flower")}</h2>
               <p>
-                Every flower remembers a walk. Come back to hear the original
-                stories from that day.
+                {ui(
+                  "Every flower remembers a walk. Come back to hear the original stories from that day.",
+                )}
               </p>
-              <progress value={walked} max={500} aria-label="First flower" />
-              <b>{num(Math.max(0, 500 - walked))} steps to go</b>
+              <progress
+                value={walked}
+                max={500}
+                aria-label={ui("First flower")}
+              />
+              <b>
+                {num(Math.max(0, 500 - walked))} {ui("steps to go")}
+              </b>
               <a href="#walk">
-                Start on Today <ChevronRight size={17} />
+                {ui("Start on Today")} <ChevronRight size={17} />
               </a>
             </div>
           ) : (
             <>
-              <h2>Pick a walk</h2>
+              <h2>{ui("Pick a walk")}</h2>
               <p>
-                Choose a flower to hear its story. A gold ring marks a shared
-                day.
+                {ui(
+                  "Choose a flower to hear its story. A gold ring marks a shared day.",
+                )}
               </p>
-              <div className="gardenDates" role="group" aria-label="Saved days">
+              <div
+                className="gardenDates"
+                role="group"
+                aria-label={ui("Saved days")}
+              >
                 {visible.map((d) => (
                   <button
                     key={d.key}
                     aria-label={
                       label(d.key, true) +
-                      (joint.includes(d.key) ? ", shared" : "") +
-                      (d.earned ? ", flower" : ", relay")
+                      (joint.includes(d.key) ? ui(", shared") : "") +
+                      (d.earned ? ui(", flower") : ui(", relay"))
                     }
                     aria-pressed={d.key === selected.key}
                     onClick={() => choose(d.key)}
@@ -276,18 +298,21 @@ export default function Garden({ w, stories, partner, ask }: Props) {
               </div>
               <div className="gardenEntry" key={selected.key}>
                 <b>
-                  {label(selected.key, true)} · {num(selected.steps)} steps
+                  {label(selected.key, true)} · {num(selected.steps)}{" "}
+                  {ui("steps")}
                 </b>
                 {shared && (
                   <small>
-                    <UsersRound size={15} /> Walked together
+                    <UsersRound size={15} /> {ui("Walked together")}
                   </small>
                 )}
                 {notes.length ? (
                   notes.map((m) => <GardenNote key={m.id} m={m} ask={ask} />)
                 ) : (
                   <p>
-                    This recording has been removed. Your flower is still here.
+                    {ui(
+                      "This recording has been removed. Your flower is still here.",
+                    )}
                   </p>
                 )}
               </div>
@@ -296,9 +321,9 @@ export default function Garden({ w, stories, partner, ask }: Props) {
         </div>
       </div>
       <p className="gardenFoot">
-        Only walks recorded on this browser grow the garden. Shared days appear
-        when both phones sync 500 steps for the same date. Clearing site data
-        removes your garden.
+        {ui(
+          "Only walks recorded on this browser grow the garden. Shared days appear when both phones sync 500 steps for the same date. Clearing site data removes your garden.",
+        )}
       </p>
     </section>
   );

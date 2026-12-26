@@ -1,4 +1,6 @@
 "use client";
+import { displayLocale, useCopy } from "./ui";
+
 import { useState, useEffect, useRef, type RefObject } from "react";
 import { type z } from "zod";
 import {
@@ -99,6 +101,8 @@ function Landscape({
   active: boolean;
   refArt: RefObject<SVGSVGElement | null>;
 }) {
+  const ui = useCopy();
+
   const [a, b] = meeting(steps, other);
   const met = a === 1 && b === 1;
   return (
@@ -109,7 +113,9 @@ function Landscape({
       width="640"
       height="300"
       role="img"
-      aria-label="Two walkers approach a banyan tree on a riverside trail."
+      aria-label={ui(
+        "Two walkers approach a banyan tree on a riverside trail.",
+      )}
       className="ttArt"
     >
       <defs>
@@ -321,6 +327,8 @@ function Cheers({
   session: NonNullable<Family["session"]>;
   name: string;
 }) {
+  const ui = useCopy();
+
   const [draft, setDraft] = useState(""),
     [received, setReceived] = useState(""),
     [recording, record] = useState(false),
@@ -439,43 +447,44 @@ function Cheers({
   }
   return (
     <div className="ttCheers">
-      <h3>A little encouragement</h3>
+      <h3>{ui("A little encouragement")}</h3>
       <p>
-        Record up to five seconds for {name}. Your encrypted cheer replaces the
-        last one and expires in 24 hours.
+        {ui("Record up to five seconds for")} {name}. Your encrypted cheer
+        replaces the last one and expires in 24 hours.
       </p>
       {stamp > 0 &&
         !recording &&
         (!received ? (
           <button className="ttQuiet" onClick={load} disabled={loading}>
             <Heart />
-            Open {name}’s cheer
+            {ui("Open")} {name}
+            {ui("’s cheer")}
           </button>
         ) : (
           <audio
             controls
-            aria-label="Partner’s cheer"
+            aria-label={ui("Partner’s cheer")}
             src={"data:audio/wav;base64," + received}
           />
         ))}
       {draft ? (
         <>
           <audio
-            aria-label="Preview your cheer"
+            aria-label={ui("Preview your cheer")}
             controls
             src={"data:audio/wav;base64," + draft}
           />
           <div className="ttRow">
             <button className="ttMain" onClick={send} disabled={loading}>
               <Send />
-              Send cheer
+              {ui("Send cheer")}
             </button>
             <button
               className="ttQuiet"
               onClick={() => setDraft("")}
               disabled={loading}
             >
-              Discard
+              {ui("Discard")}
             </button>
           </div>
         </>
@@ -488,22 +497,24 @@ function Cheers({
           {recording ? (
             <>
               <Square />
-              Stop recording
+              {ui("Stop recording")}
             </>
           ) : (
             <>
               <Mic />
-              Record a cheer
+              {ui("Record a cheer")}
             </>
           )}
         </button>
       )}
-      {notice && <p role="status">{notice}</p>}
+      {notice && <p role="status">{ui(notice || "")}</p>}
     </div>
   );
 }
 
 function Race({ total }: { total: number }) {
+  const ui = useCopy();
+
   const [session, set] = useState<Runner | null>(null),
     [invite, inv] = useState<ReturnType<typeof circleLink>>(null);
   const [people, update] = useState<Person[]>([]),
@@ -685,13 +696,15 @@ function Race({ total }: { total: number }) {
   return (
     <section className="ttRace" id="marathon">
       <div className="ttLabel">
-        <Users /> Family marathon
+        <Users /> {ui("Family marathon")}
       </div>
-      <h2>Along the Coromandel</h2>
+      <h2>{ui("Along the Coromandel")}</h2>
       <p>
         {session
-          ? "One virtual marathon, shared by your family."
-          : "Invite up to seven more walkers. Travel from Marina Beach to Kovalam over 30 days. Every step moves the whole family."}
+          ? ui("One virtual marathon, shared by your family.")
+          : ui(
+              "Invite up to seven more walkers. Travel from Marina Beach to Kovalam over 30 days. Every step moves the whole family.",
+            )}
       </p>
       <div className="ttCoast">
         <div>
@@ -754,16 +767,22 @@ function Race({ total }: { total: number }) {
           ))}
         </div>
       </div>
-      <small>Virtual course · 0.7 m per step · No location tracking</small>
+      <small>
+        {ui("Virtual course · 0.7 m per step · No location tracking")}
+      </small>
       {session ? (
         <>
           {invite && (
             <p role="alert">
-              You’re already in a marathon. Leave it before joining another.
+              {ui(
+                "You’re already in a marathon. Leave it before joining another.",
+              )}
             </p>
           )}
           <div className="ttCrew">
-            <b>{fmt(steps)} shared steps</b>
+            <b>
+              {fmt(steps)} {ui("shared steps")}
+            </b>
             {people.map((p, i) => (
               <div key={i}>
                 <span>{p.name}</span>
@@ -771,12 +790,13 @@ function Race({ total }: { total: number }) {
               </div>
             ))}
           </div>
-          {progress === 1 && <h3>We reached Kovalam together!</h3>}
+          {progress === 1 && <h3>{ui("We reached Kovalam together!")}</h3>}
           <p>
-            Ends {new Date(session.expires).toLocaleDateString("en-GB")} ·
-            Updates here every 20s
+            {ui("Ends")}{" "}
+            {new Date(session.expires).toLocaleDateString(displayLocale())}{" "}
+            {ui("· Updates here every 20s")}
             {last
-              ? " · Last sync " + new Date(last).toLocaleTimeString("en-GB")
+              ? ui(" · Last sync ") + new Date(last).toLocaleTimeString("en-GB")
               : ""}
           </p>
           {session.owner &&
@@ -788,14 +808,14 @@ function Race({ total }: { total: number }) {
                 onClick={() => run("invite")}
               >
                 <Users />
-                Invite a walker
+                {ui("Invite a walker")}
               </button>
             ) : (
               <>
                 <label>
-                  One-use private invite · 15 minutes
+                  {ui("One-use private invite · 15 minutes")}
                   <input
-                    aria-label="Marathon invite link"
+                    aria-label={ui("Marathon invite link")}
                     readOnly
                     value={link}
                     onFocus={(e) => e.target.select()}
@@ -814,14 +834,14 @@ function Race({ total }: { total: number }) {
                     }}
                   >
                     <Copy />
-                    Copy link
+                    {ui("Copy link")}
                   </button>
                   <button
                     className="ttQuiet"
                     disabled={busy}
                     onClick={() => run("invite")}
                   >
-                    Replace link
+                    {ui("Replace link")}
                   </button>
                 </div>
               </>
@@ -830,19 +850,23 @@ function Race({ total }: { total: number }) {
             <>
               <p>
                 {session.owner
-                  ? "End this marathon for everyone and delete its progress?"
-                  : "Leave and remove your steps from the family total?"}
+                  ? ui(
+                      "End this marathon for everyone and delete its progress?",
+                    )
+                  : ui("Leave and remove your steps from the family total?")}
               </p>
               <div className="ttRow">
                 <button className="ttQuiet" onClick={() => ask(false)}>
-                  Cancel
+                  {ui("Cancel")}
                 </button>
                 <button
                   className="ttQuiet"
                   onClick={() => run("leave")}
                   disabled={busy}
                 >
-                  {session.owner ? "End for everyone" : "Leave marathon"}
+                  {session.owner
+                    ? ui("End for everyone")
+                    : ui("Leave marathon")}
                 </button>
               </div>
             </>
@@ -854,10 +878,10 @@ function Race({ total }: { total: number }) {
                 onClick={() => run("sync")}
               >
                 <RefreshCw />
-                Refresh steps
+                {ui("Refresh steps")}
               </button>
               <button className="ttQuiet" onClick={() => ask(true)}>
-                {session.owner ? "End marathon" : "Leave"}
+                {session.owner ? ui("End marathon") : ui("Leave")}
               </button>
             </div>
           )}
@@ -865,15 +889,15 @@ function Race({ total }: { total: number }) {
       ) : !open ? (
         <button className="ttMain" onClick={() => show(true)}>
           <Goal />
-          Start a family marathon
+          {ui("Start a family marathon")}
         </button>
       ) : (
         <>
           <label>
-            Nickname
+            {ui("Nickname")}
             <input
               maxLength={24}
-              placeholder="e.g. Paati"
+              placeholder={ui("e.g. Paati")}
               value={name}
               onChange={(e) => label(e.target.value)}
             />
@@ -884,8 +908,9 @@ function Race({ total }: { total: number }) {
               checked={ok}
               onChange={(e) => allow(e.target.checked)}
             />
-            Share my nickname and steps since joining with all marathon members.
-            The host can invite others. Only share links with people you trust.
+            {ui(
+              "Share my nickname and steps since joining with all marathon members. The host can invite others. Only share links with people you trust.",
+            )}
           </label>
           <div className="ttRow">
             <button
@@ -894,7 +919,9 @@ function Race({ total }: { total: number }) {
               onClick={() => run(invite ? "join" : "host")}
             >
               <LockKeyhole />
-              {invite ? "Join family marathon" : "Create private marathon"}
+              {invite
+                ? ui("Join family marathon")
+                : ui("Create private marathon")}
             </button>
             <button
               className="ttQuiet"
@@ -905,12 +932,12 @@ function Race({ total }: { total: number }) {
                 allow(false);
               }}
             >
-              Cancel
+              {ui("Cancel")}
             </button>
           </div>
         </>
       )}
-      {notice && <p role="status">{notice}</p>}
+      {notice && <p role="status">{ui(notice || "")}</p>}
     </section>
   );
 }
@@ -922,6 +949,8 @@ export default function Together({
   onWalk,
   notice,
 }: Props) {
+  const ui = useCopy();
+
   const [live, go] = useState(false),
     [error, warn] = useState("");
   const art = useRef<SVGSVGElement>(null);
@@ -947,24 +976,31 @@ export default function Together({
     <div className="ttTogether">
       <section className="ttDuo">
         <div className="ttLabel">
-          <CloudSun /> Live together
+          <CloudSun /> {ui("Live together")}
         </div>
-        <h2>{met ? "We made it together!" : "Meet under the banyan"}</h2>
+        <h2>
+          {met ? ui("We made it together!") : ui("Meet under the banyan")}
+        </h2>
         <p>
           {partner
-            ? "Walk 500 steps each today. Your walkers meet in the shade."
-            : "Pair two phones, take 500 steps each and meet at the tree. Walk at the same time or whenever you’re free."}
+            ? ui("Walk 500 steps each today. Your walkers meet in the shade.")
+            : ui(
+                "Pair two phones, take 500 steps each and meet at the tree. Walk at the same time or whenever you’re free.",
+              )}
         </p>
         <Landscape steps={f.daily} other={other} active={active} refArt={art} />
         <div className="ttPair">
           <div>
-            You<strong>{fmt(f.daily)} steps</strong>
+            {ui("You")}
+            <strong>
+              {fmt(f.daily)} {ui("steps")}
+            </strong>
           </div>
           <Heart fill={met ? "#b6411b" : "none"} />
           <div>
-            {partner?.name || "Your partner"}
+            {partner?.name || ui("Your partner")}
             <strong>
-              {partner ? fmt(other) + " steps" : "Waiting to pair"}
+              {partner ? fmt(other) + ui(" steps") : ui("Waiting to pair")}
             </strong>
           </div>
         </div>
@@ -975,12 +1011,12 @@ export default function Together({
                 {active ? (
                   <>
                     <Pause />
-                    Pause walk
+                    {ui("Pause walk")}
                   </>
                 ) : (
                   <>
                     <Footprints />
-                    Walk together
+                    {ui("Walk together")}
                   </>
                 )}
               </button>
@@ -991,15 +1027,19 @@ export default function Together({
                 onClick={() => go(!live)}
               >
                 <RefreshCw />
-                {live || active ? "Live sync on" : "Join live sync"}
+                {live || active ? ui("Live sync on") : ui("Join live sync")}
               </button>
             </div>
             <p>
               {active || live
-                ? "Updates every 5s. Both walkers should keep this screen open."
-                : "Join live sync on both phones to watch each other move."}
+                ? ui(
+                    "Updates every 5s. Both walkers should keep this screen open.",
+                  )
+                : ui("Join live sync on both phones to watch each other move.")}
             </p>
-            {(notice || f.error) && <p role="status">{notice || f.error}</p>}
+            {(notice || f.error) && (
+              <p role="status">{ui(notice || "") || ui(f.error || "")}</p>
+            )}
             {met && (
               <>
                 <button
@@ -1015,9 +1055,9 @@ export default function Together({
                   }}
                 >
                   <Download />
-                  Download our postcard
+                  {ui("Download our postcard")}
                 </button>
-                {error && <p role="status">{error}</p>}
+                {error && <p role="status">{ui(error)}</p>}
               </>
             )}
           </>

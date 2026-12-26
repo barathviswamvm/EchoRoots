@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import Lines from "./lines";
 import Duet from "./duet";
 import { useState, useRef } from "react";
@@ -43,6 +45,8 @@ export default function Relay({
   home: () => void;
   erase: (m: Memory) => void;
 }) {
+  const ui = useCopy();
+
   const [note, setNote] = useState(""),
     [id, setId] = useState(""),
     [confirm, setConfirm] = useState(false),
@@ -112,36 +116,40 @@ export default function Relay({
     <section className="relay">
       <div className="tourRow">
         <div className="kicker">
-          <HeartHandshake /> Family relay
+          <HeartHandshake /> {ui("Family relay")}
         </div>
-        <button onClick={tour}>▷ Watch demo · 1:58</button>
+        <button onClick={tour}>▷ Watch demo · 2:18</button>
       </div>
-      <h1>One walk, two cities</h1>
+      <h1>{ui("One walk, two cities")}</h1>
       <p>
-        Walk 500 steps each to share a story across 1,000 steps. You can walk at
-        different times.
+        {ui(
+          "Walk 500 steps each to share a story across 1,000 steps. You can walk at different times.",
+        )}
       </p>
       {pairCard}
       <RelayPreview ask={sampleAsk} />
       <div className="relaygrid">
         <div>
           <h2>
-            <Footprints /> Send a walk
+            <Footprints /> {ui("Send a walk")}
           </h2>
           <p>
-            Finish your first 500 steps today, then pass a voice note to someone
-            you love.
+            {ui(
+              "Finish your first 500 steps today, then pass a voice note to someone you love.",
+            )}
           </p>
           <progress value={Math.min(today, interval)} max={interval} />
-          <small>{Math.min(today, interval)} of 500 steps today</small>
+          <small>
+            {Math.min(today, interval)} {ui("of 500 steps today")}
+          </small>
           {today < interval && (
             <button className="linkrow" onClick={home}>
-              Go to today’s walk <ArrowRight />
+              {ui("Go to today’s walk")} <ArrowRight />
             </button>
           )}
           {!!chosen && (
             <label>
-              Your recording
+              {ui("Your recording")}
               <select
                 value={chosen.id}
                 onChange={(e) => {
@@ -159,7 +167,7 @@ export default function Relay({
           )}
           <button className="text" onClick={begin}>
             <Mic size={17} />
-            Record a new story
+            {ui("Record a new story")}
           </button>
           {chosen && (
             <>
@@ -169,16 +177,16 @@ export default function Relay({
                   checked={confirm}
                   onChange={(e) => setConfirm(e.target.checked)}
                 />
-                I have permission to share this recording, speaker name,
-                transcript, translation and question. The file is readable by
-                anyone who has it.
+                {ui(
+                  "I have permission to share this recording, speaker name, transcript, translation and question. The file is readable by anyone who has it.",
+                )}
               </label>
               <button
                 className="ink"
                 disabled={!confirm || today < interval || busy}
                 onClick={() => void send()}
               >
-                <Share2 /> Share walk
+                <Share2 /> {ui("Share walk")}
               </button>
               <button
                 className="text"
@@ -187,18 +195,19 @@ export default function Relay({
                 onClick={() => void send(true)}
               >
                 <Download size={17} />
-                Download file
+                {ui("Download file")}
               </button>
             </>
           )}
         </div>
         <div>
           <h2>
-            <MailOpen /> Receive a walk
+            <MailOpen /> {ui("Receive a walk")}
           </h2>
           <p>
-            Choose the file your partner sent. Walk another 500 steps to hear
-            their voice and record your reply.
+            {ui(
+              "Choose the file your partner sent. Walk another 500 steps to hear their voice and record your reply.",
+            )}
           </p>
           {!pending && (
             <button
@@ -206,7 +215,7 @@ export default function Relay({
               disabled={busy}
               onClick={() => input.current?.click()}
             >
-              <Upload /> Receive a walk
+              <Upload /> {ui("Receive a walk")}
             </button>
           )}
           <input
@@ -227,17 +236,17 @@ export default function Relay({
               </b>
               {ready(m, total) ? (
                 <button className="linkrow" onClick={() => open(m)}>
-                  <Check /> 1,000 together · Listen <ArrowRight />
+                  <Check /> {ui("1,000 together · Listen")} <ArrowRight />
                 </button>
               ) : (
                 <>
                   <progress value={total - m.relayStart!} max={interval} />
                   <button className="linkrow" onClick={home}>
-                    {interval - total + m.relayStart!} steps to open{" "}
+                    {interval - total + m.relayStart!} {ui("steps to open")}{" "}
                     <ArrowRight />
                   </button>
                   <button className="text danger" onClick={() => erase(m)}>
-                    Remove from this device
+                    {ui("Remove from this device")}
                   </button>
                 </>
               )}
@@ -245,9 +254,9 @@ export default function Relay({
           ))}
           <p>
             <small>
-              Open only files from people you trust. The step lock is a shared
-              promise. Files are local, unencrypted and can be read outside the
-              app.
+              {ui(
+                "Open only files from people you trust. The step lock is a shared promise. Files are local, unencrypted and can be read outside the app.",
+              )}
             </small>
           </p>
         </div>
@@ -258,8 +267,10 @@ export default function Relay({
         </p>
       )}
       <p className="relayfoot">
-        <Download size={17} /> File relays work without linking phones. Demo
-        steps never count toward a relay.
+        <Download size={17} />{" "}
+        {ui(
+          "File relays work without linking phones. Demo steps never count toward a relay.",
+        )}
       </p>
     </section>
   );
@@ -267,6 +278,8 @@ export default function Relay({
 
 // Deliberately separate from either person's stored totals.
 function RelayPreview({ ask }: { ask: () => void }) {
+  const ui = useCopy();
+
   const player = useRef<HTMLAudioElement>(null);
   const [stage, setStage] = useState(0);
   return (
@@ -274,57 +287,67 @@ function RelayPreview({ ask }: { ask: () => void }) {
       <div className="trailhead">
         <span className="kicker">
           <HeartHandshake />
-          Solo demo · simulated
+          {ui("Solo demo · simulated")}
         </span>
         {stage > 0 && (
           <button className="text" onClick={() => setStage(0)}>
-            Reset
+            {ui("Reset")}
           </button>
         )}
       </div>
       <div className="route-preview">
         <div>
-          <b>Amma · Madurai</b>
-          <small>{stage >= 1 ? "500" : "0"} steps</small>
+          <b>{ui("Amma · Madurai")}</b>
+          <small>
+            {stage >= 1 ? "500" : "0"} {ui("steps")}
+          </small>
         </div>
         <div className={"trail-line phase" + stage}>
           <Footprints size={21} />
         </div>
         <div>
-          <b>You · Chennai</b>
-          <small>{stage >= 2 ? "500" : "0"} steps</small>
+          <b>{ui("You · Chennai")}</b>
+          <small>
+            {stage >= 2 ? "500" : "0"} {ui("steps")}
+          </small>
         </div>
       </div>
       {stage < 2 ? (
         <>
           <p>
             {stage === 0
-              ? "Try both halves on one device. Hear the story in Tamil and English, then ask a question."
-              : "Amma sent a voice note from her morning walk. Take your half to hear it."}
+              ? ui(
+                  "Try both halves on one device. Hear the story in Tamil and English, then ask a question.",
+                )
+              : ui(
+                  "Amma sent a voice note from her morning walk. Take your half to hear it.",
+                )}
           </p>
           <button className="primary" onClick={() => setStage(stage + 1)}>
-            {stage === 0 ? "Walk Amma’s 500 steps" : "Walk my 500 steps"}
+            {stage === 0
+              ? ui("Walk Amma’s 500 steps")
+              : ui("Walk my 500 steps")}
             <ArrowRight />
           </button>
         </>
       ) : (
         <>
-          <h2>1,000 steps together</h2>
-          <p>The river path · Amma · Fictional AI narrator</p>
+          <h2>{ui("1,000 steps together")}</h2>
+          <p>{ui("The river path · Amma · Fictional AI narrator")}</p>
           <div className="relayPlayer">
             <div>
               <Duet
                 id="amma0"
-                title="Demo relay story"
+                title={ui("Demo relay story")}
                 player={player}
                 autoPlay
               />
-              <small>Questions always play the Tamil source.</small>
+              <small>{ui("Questions always play the Tamil source.")}</small>
             </div>
             <Lines player={player} id="amma0" />
           </div>
           <button className="linkrow" onClick={ask}>
-            Ask about the river path <ArrowRight />
+            {ui("Ask about the river path")} <ArrowRight />
           </button>
         </>
       )}

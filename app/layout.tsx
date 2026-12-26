@@ -3,8 +3,26 @@ import "@fontsource/dm-sans/latin-500.css";
 import "@fontsource/dm-sans/latin-700.css";
 import "@fontsource/fraunces/latin-500.css";
 import "@fontsource/noto-sans-tamil/tamil-400.css";
+import "@fontsource/noto-sans-devanagari/devanagari-400.css";
+import "@fontsource/noto-sans-devanagari/devanagari-700.css";
+import "@fontsource/noto-sans-gurmukhi/gurmukhi-400.css";
+import "@fontsource/noto-sans-gurmukhi/gurmukhi-700.css";
+import "@fontsource/noto-sans-bengali/bengali-400.css";
+import "@fontsource/noto-sans-bengali/bengali-700.css";
+import "@fontsource/noto-sans-kannada/kannada-400.css";
+import "@fontsource/noto-sans-kannada/kannada-700.css";
+import "@fontsource/noto-sans-telugu/telugu-400.css";
+import "@fontsource/noto-sans-telugu/telugu-700.css";
+import "@fontsource/noto-sans-oriya/oriya-400.css";
+import "@fontsource/noto-sans-oriya/oriya-700.css";
+import "@fontsource/noto-sans-malayalam/malayalam-400.css";
+import "@fontsource/noto-sans-malayalam/malayalam-700.css";
+import "@fontsource/noto-sans-gujarati/gujarati-400.css";
+import "@fontsource/noto-sans-gujarati/gujarati-700.css";
+import "@fontsource/noto-sans-tamil/tamil-700.css";
 import "./style.css";
 import "./walk.css";
+import "./ui.css";
 export const metadata = {
   title: "Walk with Amma · Guided family walks",
   description:

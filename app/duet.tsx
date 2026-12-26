@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import { useState, useEffect } from "react";
 import { Play, Pause, Repeat2 } from "lucide-react";
 import { flushSync } from "react-dom";
@@ -15,6 +17,8 @@ export default function Duet({
   title: string;
   autoPlay?: boolean;
 }) {
+  const ui = useCopy();
+
   const [english, toggle] = useState(false),
     [playing, setPlaying] = useState(false),
     [time, at] = useState(0),
@@ -58,12 +62,16 @@ export default function Duet({
   }, [player]);
   return (
     <div className="duet">
-      <div className="tracks" role="group" aria-label="Choose story audio">
+      <div
+        className="tracks"
+        role="group"
+        aria-label={ui("Choose story audio")}
+      >
         <button aria-pressed={!english} onClick={() => change(false)}>
-          Tamil · Original
+          {ui("Tamil · Original")}
         </button>
         <button aria-pressed={english} onClick={() => change(true)}>
-          English · AI dub
+          {ui("English · AI dub")}
         </button>
       </div>
       <audio
@@ -98,8 +106,8 @@ export default function Duet({
         <button
           className="listenPlay"
           aria-label={
-            (playing ? "Pause " : "Play ") +
-            (english ? "English translation" : "Tamil original")
+            (playing ? ui("Pause ") : ui("Play ")) +
+            (english ? ui("English translation") : ui("Tamil original"))
           }
           onClick={() => {
             const a = player.current;
@@ -132,13 +140,13 @@ export default function Duet({
           </svg>
           <input
             type="range"
-            aria-label="Story position"
+            aria-label={ui("Story position")}
             min={0}
             max={duration}
             step={0.1}
             value={time}
             aria-valuetext={
-              time.toFixed(1) + " seconds of " + duration.toFixed(1)
+              time.toFixed(1) + ui(" seconds of ") + duration.toFixed(1)
             }
             onChange={(e) => {
               if (player.current) player.current.currentTime = +e.target.value;
@@ -157,17 +165,17 @@ export default function Duet({
           aria-pressed={both}
         >
           <Repeat2 size={17} />
-          {both ? "Cancel queue" : "Play both"}
+          {both ? ui("Cancel queue") : ui("Play both")}
         </button>
         <small aria-live="polite">
           {both
-            ? "Up next · English"
+            ? ui("Up next · English")
             : english
-              ? "AI narrator · Content Studio"
-              : "Original · Fictional voice"}
+              ? ui("AI narrator · Content Studio")
+              : ui("Original · Fictional voice")}
         </small>
       </div>
-      {error && <small role="alert">{error}</small>}
+      {error && <small role="alert">{ui(error)}</small>}
     </div>
   );
 }

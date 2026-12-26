@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "./ui";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -191,13 +192,17 @@ function Jasmine({ size = 34 }: { size?: number }) {
   );
 }
 function Route({ t }: { t: number }) {
+  const ui = useCopy();
+
   const [one, two] = walkAt(t);
   return (
     <div className="tourCities" aria-hidden="true">
       <div>
-        <b>Amma</b>
-        <span>Madurai</span>
-        <em>{one} steps</em>
+        <b>{ui("Amma")}</b>
+        <span>{ui("Madurai")}</span>
+        <em>
+          {one} {ui("steps")}
+        </em>
       </div>
       <div className="tourThread">
         <i style={{ width: one / 10 + "%" }} />
@@ -207,9 +212,11 @@ function Route({ t }: { t: number }) {
         </span>
       </div>
       <div>
-        <b>You</b>
-        <span>Chennai</span>
-        <em>{two} steps</em>
+        <b>{ui("You")}</b>
+        <span>{ui("Chennai")}</span>
+        <em>
+          {two} {ui("steps")}
+        </em>
       </div>
     </div>
   );
@@ -223,6 +230,8 @@ function Exchange({
   index: number;
   bars: number[];
 }) {
+  const ui = useCopy();
+
   const q = questions[index - 1];
   const clip = cues[(index - 1) * 2 + 1];
   const elapsed = clamp(t - clip.at, 0, clip.duration);
@@ -231,7 +240,7 @@ function Exchange({
   return (
     <div className="tourExchange">
       <span className="tourEyebrow">
-        {index === 1 ? "Ask in English" : "Ask a follow-up"}
+        {index === 1 ? ui("Ask in English") : ui("Ask a follow-up")}
       </span>
       <h2>“{q.text}”</h2>
       <div className="tourWave" aria-hidden="true">
@@ -254,10 +263,10 @@ function Exchange({
         })}
       </div>
       <div className="tourOrigin">
-        <b>Original Tamil</b>
+        <b>{ui("Original Tamil")}</b>
         <span>
           {clip.offset.toFixed(2)} – {(clip.offset + clip.duration).toFixed(2)}{" "}
-          s
+          {ui("s")}
         </span>
       </div>
       {answering ? (
@@ -278,14 +287,18 @@ function Exchange({
       ) : (
         <p className="tourAnticipate">
           {index === 1
-            ? "Hear the answer in Amma’s own recording."
-            : "“On the way” still means her walk to the river. The mic can listen again after each answer."}
+            ? ui("Hear the answer in Amma’s own recording.")
+            : ui(
+                "“On the way” still means her walk to the river. The mic can listen again after each answer.",
+              )}
         </p>
       )}
     </div>
   );
 }
 export default function Tour({ close, walk, pair, film }: Props) {
+  const ui = useCopy();
+
   const dialog = useRef<HTMLDialogElement>(null);
   const { time, playing, go, sound, bars, listen, pause } = useTransport();
   const index = sceneAt(time);
@@ -305,7 +318,7 @@ export default function Tour({ close, walk, pair, film }: Props) {
     <dialog
       className="walkTour"
       ref={dialog}
-      aria-label="Walk with Amma in 30 seconds"
+      aria-label={ui("Walk with Amma in 30 seconds")}
       onCancel={(e) => {
         e.preventDefault();
         finish(close);
@@ -316,7 +329,7 @@ export default function Tour({ close, walk, pair, film }: Props) {
           <Jasmine size={24} />
           Walk with Amma
         </div>
-        <button aria-label="Close tour" onClick={() => finish(close)}>
+        <button aria-label={ui("Close tour")} onClick={() => finish(close)}>
           <X size={20} />
         </button>
       </div>
@@ -329,27 +342,29 @@ export default function Tour({ close, walk, pair, film }: Props) {
             {index === 0 ? (
               <>
                 <span className="tourEyebrow">
-                  <Footprints size={17} />A family relay
+                  <Footprints size={17} />
+                  {ui("A family relay")}
                 </span>
                 <h2>
-                  Two cities.
+                  {ui("Two cities.")}
                   <br />
-                  One morning walk.
+                  {ui("One morning walk.")}
                 </h2>
                 <p>
-                  Amma walks 500 steps and leaves you a voice note. Walk 500 of
-                  your own to hear it.
+                  {ui(
+                    "Amma walks 500 steps and leaves you a voice note. Walk 500 of your own to hear it.",
+                  )}
                 </p>
                 <div className="tourSeal">
                   {time < 5.3 ? (
                     <>
                       <LockKeyhole size={16} />
-                      The river path · Locked
+                      {ui("The river path · Locked")}
                     </>
                   ) : (
                     <>
                       <LockKeyholeOpen size={16} />
-                      1,000 steps · Story unlocked
+                      {ui("1,000 steps · Story unlocked")}
                     </>
                   )}
                 </div>
@@ -360,36 +375,38 @@ export default function Tour({ close, walk, pair, film }: Props) {
               <>
                 <span className="tourEyebrow">
                   <MailOpen size={17} />
-                  Sarvam Cowork · Sample
+                  {ui("Sarvam Cowork · Sample")}
                 </span>
-                <h2>Amma’s Sunday Letter</h2>
+                <h2>{ui("Amma’s Sunday Letter")}</h2>
                 <div className="tourPaper">
                   <b>
-                    {week.steps.toLocaleString("en-IN")} steps · {week.flowers}{" "}
-                    flowers together
+                    {week.steps.toLocaleString("en-IN")} {ui("steps ·")}{" "}
+                    {week.flowers} {ui("flowers together")}
                   </b>
                   <p>“{letter.letter.split("\n\n")[1].split(". ")[1]}”</p>
                 </div>
                 <p className="tourNote">
-                  A keepsake made from the memories you choose.
+                  {ui("A keepsake made from the memories you choose.")}
                 </p>
               </>
             ) : (
               <>
                 <span className="tourEyebrow">
                   <Check size={16} />
-                  Sunday’s challenge
+                  {ui("Sunday’s challenge")}
                 </span>
-                <h2>A reason to walk tomorrow.</h2>
+                <h2>{ui("A reason to walk tomorrow.")}</h2>
                 <p>{letter.notice}</p>
                 <p className="tourNote">
-                  After 500 steps, record what you noticed.
+                  {ui("After 500 steps, record what you noticed.")}
                 </p>
                 <div className="tourChoices">
                   <button onClick={() => finish(pair)}>
-                    Pair with family <ArrowRight size={16} />
+                    {ui("Pair with family")} <ArrowRight size={16} />
                   </button>
-                  <button onClick={() => finish(walk)}>Walk solo</button>
+                  <button onClick={() => finish(walk)}>
+                    {ui("Walk solo")}
+                  </button>
                 </div>
               </>
             )}
@@ -404,9 +421,9 @@ export default function Tour({ close, walk, pair, film }: Props) {
             max={lengthSeconds}
             step={0.1}
             value={time}
-            aria-label="Tour position"
+            aria-label={ui("Tour position")}
             aria-valuetext={
-              Math.floor(time) + " seconds, " + chapters[index].title
+              Math.floor(time) + ui(" seconds, ") + chapters[index].title
             }
             onChange={(e) => go(+e.target.value, playing)}
           />
@@ -425,7 +442,7 @@ export default function Tour({ close, walk, pair, film }: Props) {
         </div>
         <div className="tourControls">
           <button
-            aria-label="Previous chapter"
+            aria-label={ui("Previous chapter")}
             disabled={index === 0 && time < 0.1}
             onClick={() => go(chapters[Math.max(0, index - 1)].at)}
           >
@@ -434,14 +451,18 @@ export default function Tour({ close, walk, pair, film }: Props) {
           <button
             className="tourToggle"
             aria-label={
-              end ? "Replay tour" : playing ? "Pause tour" : "Resume tour"
+              end
+                ? ui("Replay tour")
+                : playing
+                  ? ui("Pause tour")
+                  : ui("Resume tour")
             }
             onClick={() => (playing ? pause() : go(end ? 0 : time))}
           >
             {end ? <RotateCcw /> : playing ? <Pause /> : <Play />}
           </button>
           <button
-            aria-label="Next chapter"
+            aria-label={ui("Next chapter")}
             disabled={index === 4}
             onClick={() => go(chapters[index + 1].at)}
           >
@@ -450,22 +471,22 @@ export default function Tour({ close, walk, pair, film }: Props) {
           <span>0:{String(Math.floor(time)).padStart(2, "0")} / 0:30</span>
           <button
             className="tourVolume"
-            aria-label={muted ? "Enable tour sound" : "Mute tour"}
+            aria-label={muted ? ui("Enable tour sound") : ui("Mute tour")}
             disabled={sound === "missing"}
             onClick={listen}
           >
             {muted ? <VolumeX /> : <Volume2 />}
           </button>
           <button onClick={() => finish(film)} className="tourFilm">
-            1:58 film <ArrowRight size={15} />
+            2:18 film <ArrowRight size={15} />
           </button>
         </div>
         <div className="tourInfo">
           {sound === "missing"
-            ? "Audio unavailable · Captions only"
+            ? ui("Audio unavailable · Captions only")
             : sound === "blocked"
-              ? "Tap the speaker for sound"
-              : "Simulated steps · Fictional voices · Recorded results"}
+              ? ui("Tap the speaker for sound")
+              : ui("Simulated steps · Fictional voices · Recorded results")}
         </div>
       </div>
     </dialog>

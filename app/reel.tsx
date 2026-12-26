@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -139,6 +141,8 @@ function ReelStudio({
   language,
   onClose,
 }: Props & { onClose: () => void }) {
+  const ui = useCopy();
+
   const dialog = useRef<HTMLDialogElement>(null),
     canvas = useRef<HTMLCanvasElement>(null),
     job = useRef<AbortController | null>(null);
@@ -371,9 +375,9 @@ function ReelStudio({
       <div className="reelTop">
         <span>
           <Film size={16} />
-          FAMILY MEMORY REEL
+          {ui("FAMILY MEMORY REEL")}
         </span>
-        <button aria-label="Close reel" onClick={onClose}>
+        <button aria-label={ui("Close reel")} onClick={onClose}>
           <X size={20} />
         </button>
       </div>
@@ -391,42 +395,45 @@ function ReelStudio({
             ref={canvas}
             width={720}
             height={1280}
-            aria-label="Creating the reel"
+            aria-label={ui("Creating the reel")}
           />
           {result ? (
             <video
-              aria-label="Finished family reel with embedded captions"
+              aria-label={ui("Finished family reel with embedded captions")}
               controls
               playsInline
               src={result.url}
             />
           ) : busy ? null : (
             <div className="reelCover">
-              <span>{sample ? "Sample week" : "Our week"}</span>
-              <strong>{week.total.toLocaleString("en-IN")} steps</strong>
+              <span>{sample ? ui("Sample week") : ui("Our week")}</span>
+              <strong>
+                {week.total.toLocaleString("en-IN")} {ui("steps")}
+              </strong>
             </div>
           )}
         </div>
         <div className="reelBody">
           <h2 id="reel-title">
             {result
-              ? "Ready to watch"
+              ? ui("Ready to watch")
               : busy
-                ? "Drawing your week…"
-                : "A week in your voice"}
+                ? ui("Drawing your week…")
+                : ui("A week in your voice")}
           </h2>
           {result ? (
             <>
               <p>
-                Play it here before you share. The video includes{" "}
+                {ui("Play it here before you share. The video includes")}{" "}
                 {sample
-                  ? "a fictional AI voice and sample steps"
-                  : "the original audio, captions and selected details"}
+                  ? ui("a fictional AI voice and sample steps")
+                  : ui("the original audio, captions and selected details")}
                 . Anyone with a copy can keep it.
               </p>
               <a className="ink" href={result.url} download={result.file.name}>
                 <Download size={18} />
-                Download {result.file.type === "video/mp4" ? "MP4" : "WebM"}
+                {ui("Download")}{" "}
+                {result.file.type === "video/mp4" ? "MP4" : "WebM"}
               </a>
               {canShare && (
                 <button
@@ -441,7 +448,7 @@ function ReelStudio({
                   }}
                 >
                   <Share2 size={17} />
-                  Share video
+                  {ui("Share video")}
                 </button>
               )}
               <button
@@ -451,22 +458,27 @@ function ReelStudio({
                   reset();
                 }}
               >
-                Make another reel
+                {ui("Make another reel")}
               </button>
             </>
           ) : busy ? (
             <>
               <p>
-                Keep this tab open. Audio is included in the finished video.
+                {ui(
+                  "Keep this tab open. Audio is included in the finished video.",
+                )}
               </p>
               <progress
-                aria-label="Video progress"
+                aria-label={ui("Video progress")}
                 max={100}
                 value={progress}
               />
-              <p role="status">{progress}% · Made on this device</p>
+              <p role="status">
+                {progress}
+                {ui("% · Made on this device")}
+              </p>
               <button className="reelBack" onClick={stop}>
-                Cancel video
+                {ui("Cancel video")}
               </button>
             </>
           ) : (
@@ -481,18 +493,19 @@ function ReelStudio({
                       reset();
                     }}
                   >
-                    {v ? "Sample" : "My week"}
+                    {v ? ui("Sample") : ui("My week")}
                   </button>
                 ))}
               </div>
               {sample ? (
                 <>
                   <p>
-                    Amma remembers picking jasmine by the river. Try a fictional
-                    week with a Tamil AI narrator.
+                    {ui(
+                      "Amma remembers picking jasmine by the river. Try a fictional week with a Tamil AI narrator.",
+                    )}
                   </p>
                   <label>
-                    Captions
+                    {ui("Captions")}
                     <select
                       value={lang}
                       onChange={(e) => choose(e.target.value)}
@@ -509,8 +522,9 @@ function ReelStudio({
                 <>
                   {!personal.length ? (
                     <p>
-                      Save a captioned voice note in Record, or unlock a family
-                      note, then come back to make your reel.
+                      {ui(
+                        "Save a captioned voice note in Record, or unlock a family note, then come back to make your reel.",
+                      )}
                     </p>
                   ) : (
                     <>
@@ -518,8 +532,8 @@ function ReelStudio({
                         i === 0 || selected[0] ? (
                           <label key={i}>
                             {i
-                              ? "Second voice note · optional"
-                              : "Original voice note"}
+                              ? ui("Second voice note · optional")
+                              : ui("Original voice note")}
                             <select
                               value={id}
                               onChange={(e) => {
@@ -548,7 +562,7 @@ function ReelStudio({
                       )}
                       {notes.length > 0 && (
                         <label>
-                          Captions
+                          {ui("Captions")}
                           <select
                             value={
                               translated && translatedOk
@@ -582,7 +596,7 @@ function ReelStudio({
                               reset();
                             }}
                           />
-                          Include our combined totals and shared days
+                          {ui("Include our combined totals and shared days")}
                         </label>
                       )}
                       {saved && (
@@ -595,7 +609,7 @@ function ReelStudio({
                               reset();
                             }}
                           />
-                          Use the question from my saved Sunday Letter
+                          {ui("Use the question from my saved Sunday Letter")}
                         </label>
                       )}
                     </>
@@ -604,7 +618,7 @@ function ReelStudio({
               )}
               {(sample || notes.length > 0) && (
                 <div className="reelQuestion">
-                  <small>Closing question</small>
+                  <small>{ui("Closing question")}</small>
                   {question}
                 </div>
               )}
@@ -615,26 +629,30 @@ function ReelStudio({
                     checked={approved}
                     onChange={(e) => allow(e.target.checked)}
                   />
-                  I have permission to include these voices, captions, question
-                  and step totals.
+                  {ui(
+                    "I have permission to include these voices, captions, question and step totals.",
+                  )}
                 </label>
               )}
               {type ? (
                 <button className="ink" disabled={!ready} onClick={make}>
                   <Clapperboard size={18} />
-                  Create video{" "}
+                  {ui("Create video")}{" "}
                   {ready && duration <= 61 ? "· " + duration + "s" : ""}
                 </button>
               ) : (
                 <p role="status">
-                  Video recording is unavailable here. Try a recent Safari or
-                  Chrome on your phone or computer.
+                  {ui(
+                    "Video recording is unavailable here. Try a recent Safari or Chrome on your phone or computer.",
+                  )}
                 </p>
               )}
-              <small>Portrait video · Created locally · No uploads</small>
+              <small>
+                {ui("Portrait video · Created locally · No uploads")}
+              </small>
             </>
           )}
-          {error && <p role="alert">{error}</p>}
+          {error && <p role="alert">{ui(error)}</p>}
         </div>
       </div>
     </dialog>
@@ -642,6 +660,8 @@ function ReelStudio({
 }
 
 export default function Reel(props: Props) {
+  const ui = useCopy();
+
   const [open, show] = useState(false);
   return (
     <>
@@ -656,8 +676,10 @@ export default function Reel(props: Props) {
           <Film size={26} />
         </span>
         <span>
-          <strong>Make a family reel</strong>
-          <small>Your garden, a story walk and a letter for tomorrow.</small>
+          <strong>{ui("Make a family reel")}</strong>
+          <small>
+            {ui("Your garden, a story walk and a letter for tomorrow.")}
+          </small>
         </span>
         <ArrowRight size={21} />
       </button>

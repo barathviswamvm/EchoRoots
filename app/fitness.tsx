@@ -1,4 +1,5 @@
 "use client";
+import { displayLocale, useCopy } from "./ui";
 
 import { useEffect, useRef, useState } from "react";
 import SummaryVoice from "./summary-voice";
@@ -42,9 +43,11 @@ type Props = {
 
 const num = (n: number) => n.toLocaleString("en-IN");
 const weekday = (key: string) =>
-  new Date(key + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short" });
+  new Date(key + "T12:00:00").toLocaleDateString(displayLocale(), {
+    weekday: "short",
+  });
 const dateLabel = (key: string) =>
-  new Date(key + "T12:00:00").toLocaleDateString("en-GB", {
+  new Date(key + "T12:00:00").toLocaleDateString(displayLocale(), {
     day: "numeric",
     month: "short",
   });
@@ -135,6 +138,8 @@ export default function Fitness({
   active: recording = false,
   settings,
 }: Props) {
+  const ui = useCopy();
+
   const [selected, select] = useState("");
   const { plan, cm, setCm, saveError, warn, resting, save } = settings;
   const goal = plan?.goal;
@@ -193,16 +198,20 @@ export default function Fitness({
     <section
       className="pace"
       id="pace"
-      aria-label="Walking goals and weekly activity"
+      aria-label={ui("Walking goals and weekly activity")}
     >
       <div className="moveSummary">
         <div className="moveHeading">
           <div>
             <span className="kicker">
               <Activity />{" "}
-              {detail.key === today ? "Today’s walk" : dateLabel(detail.key)}
+              {detail.key === today
+                ? ui("Today’s walk")
+                : dateLabel(detail.key)}
             </span>
-            <h2>{num(detail.steps)} steps</h2>
+            <h2>
+              {num(detail.steps)} {ui("steps")}
+            </h2>
           </div>
           {detail.steps > 0 && !recording && (
             <SummaryVoice
@@ -216,30 +225,31 @@ export default function Fitness({
         <div className="moveStats">
           <div>
             <Clock3 />
-            <span>Moving time</span>
+            <span>{ui("Moving time")}</span>
             <b>{time}</b>
           </div>
           <div>
             <Route />
-            <span>Est. distance</span>
+            <span>{ui("Est. distance")}</span>
             <b>{distance}</b>
           </div>
           <div>
             <Activity />
-            <span>Steps / min</span>
+            <span>{ui("Steps / min")}</span>
             <b>{cadence ?? "—"}</b>
           </div>
         </div>
         <details>
-          <summary>How we measure · {cm} cm per step</summary>
+          <summary>
+            {ui("How we measure ·")} {cm} {ui("cm per step")}
+          </summary>
           <p>
-            Steps × your step length gives an estimate without GPS. Set your
-            average by dividing the distance in centimetres by the steps you
-            counted. The default is 70 cm. Changing it updates previous
-            estimates too.
+            {ui(
+              "Steps × your step length gives an estimate without GPS. Set your average by dividing the distance in centimetres by the steps you counted. The default is 70 cm. Changing it updates previous estimates too.",
+            )}
           </p>
           <label>
-            Step length · {cm} cm
+            {ui("Step length ·")} {cm} cm
             <input
               type="range"
               min="25"
@@ -257,15 +267,14 @@ export default function Fitness({
             />
           </label>
           <p>
-            Moving time starts after three regular footfalls. Gaps pause the
-            timer automatically. Steps per minute are averaged over measured
-            intervals. Earlier walks without timing show a dash. Keep this page
-            visible. Locking the screen or switching tabs stops tracking until
-            you resume.
+            {ui(
+              "Moving time starts after three regular footfalls. Gaps pause the timer automatically. Steps per minute are averaged over measured intervals. Earlier walks without timing show a dash. Keep this page visible. Locking the screen or switching tabs stops tracking until you resume.",
+            )}
           </p>
           <p>
-            Spoken summaries use an installed voice in the guide language or
-            English.
+            {ui(
+              "Spoken summaries use an installed voice in the guide language or English.",
+            )}
           </p>
         </details>
       </div>
@@ -273,32 +282,34 @@ export default function Fitness({
         <div className="paceTop">
           <div>
             <span className="kicker">
-              <CalendarDays /> Last 7 days
+              <CalendarDays /> {ui("Last 7 days")}
             </span>
-            <h2>{num(total)} steps</h2>
+            <h2>
+              {num(total)} {ui("steps")}
+            </h2>
           </div>
           <button className="paceEdit" onClick={() => settings.edit(true)}>
-            <Pencil size={15} /> Edit goal
+            <Pencil size={15} /> {ui("Edit goal")}
           </button>
         </div>
         <small>
           {previous
             ? total === previous
-              ? "Level with the previous 7 days"
+              ? ui("Level with the previous 7 days")
               : num(Math.abs(total - previous)) +
                 " " +
-                (total > previous ? "more" : "fewer") +
-                " than the previous 7 days"
+                (total > previous ? ui("more") : "fewer") +
+                ui(" than the previous 7 days")
             : total
-              ? "Tap a day for step counts"
-              : "Your first walk will appear here"}{" "}
-          · Demo steps excluded
+              ? ui("Tap a day for step counts")
+              : ui("Your first walk will appear here")}{" "}
+          {ui("· Demo steps excluded")}
         </small>
 
         <div
           className="paceWeek"
           role="group"
-          aria-label="Select a day to read step counts"
+          aria-label={ui("Select a day to read step counts")}
         >
           {walk.map((d) => (
             <button
@@ -307,27 +318,31 @@ export default function Fitness({
               onClick={() => select(d.key === today ? "" : d.key)}
               aria-label={
                 dateLabel(d.key) +
-                ", you walked " +
+                ui(", you walked ") +
                 num(d.steps) +
-                " steps" +
+                ui(" steps") +
                 (partner
-                  ? ", " + partner.name + " walked " + num(d.other) + " steps"
+                  ? ", " +
+                    partner.name +
+                    " walked " +
+                    num(d.other) +
+                    ui(" steps")
                   : "") +
-                (d.earned ? ", flower earned" : "")
+                (d.earned ? ui(", flower earned") : "")
               }
             >
               <span className="paceBars" aria-hidden>
                 <i style={{ height: height(d.steps) }} />
                 {partner && <i style={{ height: height(d.other) }} />}
               </span>
-              <span>{d.key === today ? "Today" : weekday(d.key)}</span>
+              <span>{d.key === today ? ui("Today") : weekday(d.key)}</span>
             </button>
           ))}
         </div>
         <div className="paceLegend">
           <b>{dateLabel(detail.key)}</b>
           <span>
-            You · {num(detail.steps)}
+            {ui("You ·")} {num(detail.steps)}
             {partner && detail.key === today ? " / " + num(goal) : ""}
           </span>
           {partner && (
@@ -351,61 +366,67 @@ export default function Fitness({
             onClick={() => save({ ...plan, rest: resting ? "" : today })}
           >
             <Leaf size={16} />
-            {resting ? "End rest day" : "Rest today"}
+            {resting ? ui("End rest day") : ui("Rest today")}
           </button>
         </div>
         {saveError && (
           <small role="alert">
-            This device could not save preferences. Changes apply here until you
-            leave.
+            {ui(
+              "This device could not save preferences. Changes apply here until you leave.",
+            )}
           </small>
         )}
       </div>
 
       <div className="paceChallenge">
         <div className="kicker">
-          {partner ? "Family challenge" : "7-day challenge"}
+          {partner ? ui("Family challenge") : ui("7-day challenge")}
         </div>
-        <h2>Five walks in seven days</h2>
-        <p>{intro} Two days are yours to rest.</p>
+        <h2>{ui("Five walks in seven days")}</h2>
+        <p>
+          {ui(intro)} {ui("Two days are yours to rest.")}
+        </p>
         <div className="paceChain" aria-hidden="true">
           {walk.map((d) => (
             <span
               key={d.key}
-              title={dateLabel(d.key) + (d.earned ? " · Flower earned" : "")}
+              title={
+                dateLabel(d.key) + (d.earned ? ui(" · Flower earned") : "")
+              }
               className={d.earned ? "grown" : ""}
             >
               <Jasmine filled={d.earned} />
-              {d.key === today ? "Today" : weekday(d.key)}
+              {d.key === today ? ui("Today") : weekday(d.key)}
             </span>
           ))}
         </div>
         <div className="paceSummary" aria-live="polite" aria-atomic="true">
           <b>
             {achieved ? <Check size={16} /> : null}
-            {flowerCount} {partner ? "shared " : ""}flower
+            {flowerCount} {partner ? ui("shared ") : ""}flower
             {flowerCount === 1 ? "" : "s"}
           </b>
           <span>
-            {run === 7 ? "7+" : run} day{run === 1 ? "" : "s"}{" "}
-            {partner ? "in a row together" : "in a row"}
+            {run === 7 ? "7+" : run} {ui("day")}
+            {run === 1 ? "" : "s"}{" "}
+            {partner ? ui("in a row together") : ui("in a row")}
           </span>
         </div>
-        <small>{challengeMessage()}</small>
+        <small>{ui(challengeMessage())}</small>
       </div>
 
       <div className="moveTrial">
         <div className="moveHeading">
           <div>
             <span className="kicker">
-              <Sparkles /> Today’s personal challenge
+              <Sparkles /> {ui("Today’s personal challenge")}
             </span>
             <h2>
               {!trial
-                ? "A day to rest"
+                ? ui("A day to rest")
                 : active.steps >= trial.steps
-                  ? "Challenge complete"
-                  : num(trial.steps - active.steps) + " steps to go"}
+                  ? ui("Challenge complete")
+                  : num(trial.steps - active.steps) + ui(" steps to go")}
             </h2>
           </div>
           {trial && (
@@ -418,17 +439,19 @@ export default function Fitness({
           <progress
             value={Math.min(active.steps, trial.steps)}
             max={trial.steps}
-            aria-label="Personal challenge"
+            aria-label={ui("Personal challenge")}
           />
         )}
         <small>
           {!trial
-            ? "Come back tomorrow for a fresh challenge."
+            ? ui("Come back tomorrow for a fresh challenge.")
             : trial.usual
-              ? "Your recent median of " +
+              ? ui("Your recent median of ") +
                 num(trial.usual) +
-                " steps plus 50, capped at your daily goal."
-              : "Start with 500 steps or your daily goal, whichever is lower. After three active days in a week, this adapts to your walks."}
+                ui(" steps plus 50, capped at your daily goal.")
+              : ui(
+                  "Start with 500 steps or your daily goal, whichever is lower. After three active days in a week, this adapts to your walks.",
+                )}
         </small>
       </div>
     </section>
@@ -448,6 +471,8 @@ export function GoalSheet({
   saveGoal: (n: number) => void;
   onClose: () => void;
 }) {
+  const ui = useCopy();
+
   const [draft, setDraft] = useState(String(goal));
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -477,24 +502,25 @@ export function GoalSheet({
       >
         <div className="bar">
           <span className="kicker">
-            <Target /> Daily goal
+            <Target /> {ui("Daily goal")}
           </span>
           <button
             type="button"
             className="round"
             onClick={() => dialog.current?.close()}
-            aria-label="Close goal settings"
+            aria-label={ui("Close goal settings")}
           >
             <X />
           </button>
         </div>
-        <h2 id="paceTitle">Choose your pace</h2>
+        <h2 id="paceTitle">{ui("Choose your pace")}</h2>
         <p>
-          Pick a comfortable number. Every 500 steps still unlocks a story,
-          whatever goal you choose.
+          {ui(
+            "Pick a comfortable number. Every 500 steps still unlocks a story, whatever goal you choose.",
+          )}
         </p>
         <label>
-          Steps per day
+          {ui("Steps per day")}
           <input
             ref={input}
             type="number"
@@ -509,7 +535,7 @@ export function GoalSheet({
           />
         </label>
         <small id="paceRange">
-          Choose {num(minimum)} to {num(maximum)} steps.
+          {ui("Choose")} {num(minimum)} {ui("to")} {num(maximum)} {ui("steps.")}
         </small>
         <div className="paceOptions">
           {[250, 500, 1500].map((n) => (
@@ -529,20 +555,22 @@ export function GoalSheet({
             type="button"
             onClick={() => setDraft(String(suggested))}
           >
-            Use my usual pace · {num(suggested)}
+            {ui("Use my usual pace ·")} {num(suggested)}
             <small>
-              Median daily steps on walk days over the last seven full days,
-              rounded to the nearest 50.
+              {ui(
+                "Median daily steps on walk days over the last seven full days, rounded to the nearest 50.",
+              )}
             </small>
           </button>
         ) : (
           <small>
-            After three walk days in a week, you’ll see a suggestion based on
-            your own pace.
+            {ui(
+              "After three walk days in a week, you’ll see a suggestion based on your own pace.",
+            )}
           </small>
         )}
         <button className="ink" type="submit" disabled={!validGoal(candidate)}>
-          Save goal <Check />
+          {ui("Save goal")} <Check />
         </button>
       </form>
     </dialog>

@@ -1,0 +1,317 @@
+.footLanguage,
+.verifyMotion button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #455845;
+  font-weight: 700;
+  font-size: 13px;
+}
+.footLanguage select {
+  max-width: 9em;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.verifyMotion {
+  display: flex;
+  justify-content: flex-end;
+  margin: 3px 0 -5px;
+}
+.verifyMotion button {
+  min-height: 38px;
+  padding: 0 8px;
+  border-radius: 12px;
+}
+.verifyMotion button:hover {
+  background: #e8ecdf;
+}
+.dayBoard .guidePicker:focus-within {
+  outline: 3px solid #165d6d;
+  outline-offset: 3px;
+}
+.dayBoard .guidePicker {
+  box-shadow: 0 2px 12px #343e2c18;
+  cursor: pointer;
+}
+html {
+  --scripts:
+    "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Malayalam",
+    "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Gujarati",
+    "Noto Sans Bengali", "Noto Sans Oriya", "Noto Sans Gurmukhi", sans-serif;
+}
+body {
+  font-family: "DM Sans", var(--scripts);
+}
+html:not([lang="en"]) {
+  --serif: "Fraunces", var(--scripts);
+}
+html:not([lang="en"])
+  :is(h1, h2, h3, h4, button, label, summary, p, small, em, span, strong) {
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+html:not([lang="en"]) :is(h1, h2, h3, h4) {
+  line-height: 1.4;
+}
+html:not([lang="en"]) button {
+  line-height: 1.5;
+  min-width: 0;
+}
+html:not([lang="en"]) .dayMetrics span {
+  font-size: 12px;
+}
+html:not([lang="en"]) .dayHead h1 {
+  font-size: clamp(19px, 3.6vw, 32px);
+}
+html:not([lang="en"]) .walkbuttons button {
+  font-size: 14px;
+}
+html:not([lang="en"]) .dayBoard .walkbuttons {
+  flex-wrap: wrap;
+}
+html:not([lang="en"]) .dayBoard .walkbuttons button {
+  height: auto;
+  min-height: 46px;
+}
+html:not([lang="en"]) .mnChapters button {
+  line-height: 1.5;
+}
+html:not([lang="en"]) .mnChapters span {
+  font-size: 12px;
+}
+html:not([lang="en"]) .mnTop {
+  word-break: normal;
+}
+html:not([lang="en"]) .dayPlans button {
+  min-width: 0;
+}
+html:not([lang="en"]) .appHead nav button {
+  white-space: normal;
+}
+html:not([lang="en"]) .appHead nav {
+  min-width: 0;
+}
+.appHead .top .brand {
+  white-space: nowrap;
+}
+.wrap footer {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  html:not([lang="en"]) .appHead nav button {
+    font-size: 11px;
+    line-height: 1.4;
+    padding-inline: 1px;
+    text-align: center;
+    max-width: 20%;
+  }
+  html:not([lang="en"]) .appHead .headTools button {
+    padding-inline: 7px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  html:not([lang="en"]) .appHead .top .brand {
+    font-size: 17px;
+  }
+  html:not([lang="en"]) .dayHead h1 {
+    font-size: 20px;
+  }
+  html:not([lang="en"]) .dayHead span {
+    font-size: 12px;
+  }
+  html:not([lang="en"]) .dayBoard .walkbuttons button {
+    padding-inline: 10px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  html:not([lang="en"]) .dayBoard .dayData {
+    gap: 12px;
+  }
+  html:not([lang="en"]) .dayBoard .dayMetrics > div {
+    gap: 5px;
+  }
+  html:not([lang="en"]) .mnChapters span {
+    font-size: 10px;
+  }
+  .verifyMotion {
+    justify-content: center;
+  }
+}
+/* Keep the transport controls at thumb size in every script. */
+html:not([lang="en"]) :is(.mnToggle, .mnTop button, .mnChapters button) {
+  min-width: 44px;
+  flex-shrink: 0;
+}
+html:not([lang="en"]) .mnChapters button {
+  flex: 1;
+}
+html:not([lang="en"]) .mnDetail h2 {
+  font-size: clamp(23px, 2.45vw, 32px);
+  line-height: 1.4;
+}
+html:not([lang="en"]) .mnDetail {
+  gap: 12px;
+}
+html:not([lang="en"]) .mnPaper p {
+  font-size: 19px;
+}
+html:not([lang="en"]) .mnTop .mnSound span {
+  max-width: 105px;
+  font-size: 11px;
+}
+html:not([lang="en"]) .appHead .top .brand {
+  letter-spacing: -0.05em;
+  flex-shrink: 0;
+}
+html:not([lang="en"]) .appHead .top .headTools {
+  flex-shrink: 0;
+}
+html:not([lang="en"]) .appHead .top nav button {
+  min-width: 0;
+}
+html:not([lang="en"]) .appHead .top .ink {
+  white-space: nowrap;
+}
+html:not([lang="en"]) .verifyMotion button {
+  font-size: 12px;
+  padding-block: 8px;
+  text-align: center;
+}
+html:not([lang="en"]) .verifyMotion svg {
+  flex-shrink: 0;
+}
+@media (max-width: 1150px) and (min-width: 921px) {
+  html:not([lang="en"]) .appHead .top {
+    gap: 10px;
+  }
+  html:not([lang="en"]) .appHead .top nav button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  html:not([lang="en"]) .appHead .top .brand {
+    font-size: 18px;
+  }
+  html:not([lang="en"]) .appHead .headTools {
+    gap: 4px;
+  }
+  html:not([lang="en"]) .appHead .headTools button {
+    font-size: 13px;
+    gap: 3px;
+    padding-inline: 7px;
+  }
+  html:not([lang="en"]) .appHead .headTools .parentSwitch svg {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  html:not([lang="en"]) .mnBody {
+    height: 68dvh;
+  }
+  html:not([lang="en"]) .mnArt {
+    min-height: clamp(125px, 19dvh, 165px);
+    padding: 12px 16px;
+  }
+  html:not([lang="en"]) .mnArt4 {
+    padding: 24px 18px 13px;
+  }
+  html:not([lang="en"]) .mnPaper {
+    padding: 14px;
+  }
+  html:not([lang="en"]) .mnPaper p {
+    font-size: 15px;
+    line-height: 1.52;
+  }
+  html:not([lang="en"]) .mnDetail {
+    gap: 9px;
+    padding: 15px 19px;
+  }
+  html:not([lang="en"]) .mnDetail h2 {
+    font-size: clamp(19px, 5vw, 23px);
+  }
+  html:not([lang="en"]) .mnDetail p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  html:not([lang="en"]) .mnOptions button,
+  html:not([lang="en"]) .mnDetail button {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  html:not([lang="en"]) .mnDetail .mnCue {
+    min-height: auto;
+  }
+  html:not([lang="en"]) .mnTop .mnSound span {
+    max-width: 75px;
+  }
+  html:not([lang="en"]) .mnBrand {
+    font-size: 16px;
+    letter-spacing: -0.04em;
+  }
+  html:not([lang="en"]) .mnDisclosure {
+    font-size: 10px;
+  }
+  html:not([lang="en"]) .mnDial {
+    width: 115px;
+  }
+  html:not([lang="en"]) .mnBrand svg {
+    width: 18px;
+  }
+  html:not([lang="en"]) .appHead .top nav button {
+    font-size: clamp(9px, 2.58vw, 12px);
+    gap: 3px;
+  }
+  html:not([lang="en"]) .appHead .headTools {
+    gap: 6px;
+  }
+  html:not([lang="en"]) .appHead .top .parentSwitch {
+    font-size: 12px;
+  }
+  html:not([lang="en"]) .appHead .top .parentSwitch svg {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  html:not([lang="en"]) .appHead .top .headTools button.ink {
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    padding: 0;
+  }
+  html:not([lang="en"]) .appHead .top .ink span {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    white-space: normal;
+  }
+  html:not([lang="en"]) .appHead .top .ink svg {
+    display: block;
+    width: 19px;
+  }
+}
+@media (max-width: 360px) {
+  html:not([lang="en"]) .appHead .headTools {
+    gap: 0;
+  }
+  html:not([lang="en"]) .appHead .top .parentSwitch {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  html:not([lang="en"]) .appHead .top .brand {
+    font-size: 16px;
+  }
+  html:not([lang="en"]) .dayBoard .dayMetrics .goalEdit {
+    font-size: 12px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  html:not([lang="en"]) .mnBrand svg {
+    display: none;
+  }
+  html:not([lang="en"]) .appHead .top .brand svg {
+    display: none;
+  }
+}

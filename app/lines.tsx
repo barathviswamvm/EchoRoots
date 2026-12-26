@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import { useState, useEffect, useRef } from "react";
 import { Play, AudioLines } from "lucide-react";
 import chapters from "../lib/amma.json";
@@ -11,6 +13,8 @@ export default function Lines({
   player: React.RefObject<HTMLAudioElement | null>;
   id: string;
 }) {
+  const ui = useCopy();
+
   const index = Number(id.slice(-1));
   const words = chapters[index].words;
   const [active, set] = useState(-1);
@@ -56,7 +60,9 @@ export default function Lines({
   }, [player, index, words]);
   return (
     <div className="lines">
-      <small>Tap a sentence to replay it in the selected language</small>
+      <small>
+        {ui("Tap a sentence to replay it in the selected language")}
+      </small>
       {[
         [0, splits[index] - 1],
         [splits[index], words.length - 1],
@@ -93,7 +99,7 @@ export default function Lines({
                   .map((w) => w.text)
                   .join(" ")}
               </span>
-              <span lang="en">{captions[key]}</span>
+              <span lang="en">{ui(captions[key])}</span>
             </span>
           </button>
         );

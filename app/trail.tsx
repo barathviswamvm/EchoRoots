@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import { useEffect, useState, useRef } from "react";
 import {
   Footprints,
@@ -97,6 +99,8 @@ export function useSamples() {
 export default function Trail({
   screen,
   navigate,
+  language,
+  check,
   chooseGuide,
   family,
   dailyGoal,
@@ -114,6 +118,8 @@ export default function Trail({
 }: {
   screen: string;
   navigate: (dest: string) => void;
+  language: string;
+  check: () => void;
   chooseGuide: (code: string) => void;
   family: Family;
   dailyGoal: number;
@@ -129,6 +135,8 @@ export default function Trail({
   relay: () => void;
   begin: (lang: string, prompt: string) => void;
 }) {
+  const ui = useCopy();
+
   const [journey, explore] = useState(false);
   const [panel, showPanel] = useState<Panel | null>(null);
   const [duration, setDuration] = useState(10);
@@ -186,13 +194,6 @@ export default function Trail({
     go();
     window.addEventListener("hashchange", go);
     return () => window.removeEventListener("hashchange", go);
-  }, []);
-  const [language, setLanguage] = useState("en");
-  useEffect(() => {
-    try {
-      const locale = localStorage.getItem("amma:guide");
-      if (locale && Object.hasOwn(guides, locale)) setLanguage(locale);
-    } catch {}
   }, []);
   const { controls, enabled, speak, stop } = useSpoken(
     language,
@@ -342,10 +343,10 @@ export default function Trail({
       <div hidden={screen !== "insights"}>
         <div className="sectionLedger">
           <div className="kicker">
-            <Footprints /> Insights
+            <Footprints /> {ui("Insights")}
           </div>
-          <h1>Your walking rhythm</h1>
-          <p>Build a pace that feels like yours.</p>
+          <h1>{ui("Your walking rhythm")}</h1>
+          <p>{ui("Build a pace that feels like yours.")}</p>
         </div>
         {screen === "insights" && (
           <PlanRow
@@ -374,13 +375,7 @@ export default function Trail({
           <Dashboard
             w={w}
             language={language}
-            change={(code) => {
-              setLanguage(code);
-              chooseGuide(code);
-              try {
-                localStorage.setItem("amma:guide", code);
-              } catch {}
-            }}
+            change={chooseGuide}
             goal={target}
             resting={paused}
             cm={cm}
@@ -388,21 +383,37 @@ export default function Trail({
             edit={() => settings.edit(true)}
             tour={tour}
           />
+          {!demo && !w.active && (
+            <div className="verifyMotion">
+              <button onClick={check}>
+                <Footprints size={16} />
+                {ui("Check your phone in 20 steps")} <ChevronRight size={15} />
+              </button>
+            </div>
+          )}
           {settings.saveError && (
-            <p role="alert">Preferences couldn’t be saved on this device.</p>
+            <p role="alert">
+              {ui("Preferences couldn’t be saved on this device.")}
+            </p>
           )}
           {(demo || w.notice || w.active || w.storageError) && (
             <div className="walkstatus" role="status">
               {w.storageError
-                ? "Device storage unavailable. Progress may be lost. "
+                ? ui("Device storage unavailable. Progress may be lost. ")
                 : null}
               {demo
-                ? "Demo walk · Steps and sample unlocks disappear when you exit."
+                ? ui(
+                    "Demo walk · Steps and sample unlocks disappear when you exit.",
+                  )
                 : w.active
                   ? w.autoPaused
-                    ? "Resting · Moving time resumes when your steps return. Keep this page visible."
-                    : "Counting motion on this phone. Keep this page visible and the screen on. Tracking pauses in the background."
-                  : w.notice}
+                    ? ui(
+                        "Resting · Moving time resumes when your steps return. Keep this page visible.",
+                      )
+                    : ui(
+                        "Counting motion on this phone. Keep this page visible and the screen on. Tracking pauses in the background.",
+                      )
+                  : ui(w.notice)}
             </div>
           )}
           {w.active && (
@@ -412,7 +423,9 @@ export default function Trail({
                 checked={autoplay}
                 onChange={(e) => setAutoplay(e.target.checked)}
               />
-              Play new stories aloud on this page when the browser allows it
+              {ui(
+                "Play new stories aloud on this page when the browser allows it",
+              )}
             </label>
           )}
           {!demo && (
@@ -438,9 +451,9 @@ export default function Trail({
                   <Route size={23} />
                 </span>
                 <span>
-                  <small>STORY WALK · 500 STEPS</small>
-                  <strong>Walk in her footsteps</strong>
-                  <em>Follow a memory, one landmark at a time.</em>
+                  <small>{ui("STORY WALK · 500 STEPS")}</small>
+                  <strong>{ui("Walk in her footsteps")}</strong>
+                  <em>{ui("Follow a memory, one landmark at a time.")}</em>
                 </span>
                 <ChevronRight />
               </button>
@@ -452,17 +465,17 @@ export default function Trail({
                   <HeartHandshake />
                 </span>
                 <span>
-                  <small>TOGETHER</small>
+                  <small>{ui("TOGETHER")}</small>
                   <strong>
                     {family.partner
-                      ? "You & " + family.partner.name
-                      : "Walk with family"}
+                      ? ui("You & ") + family.partner.name
+                      : ui("Walk with family")}
                   </strong>
                   <em>
                     {family.partner
                       ? num(family.partner.steps[6] || 0) +
-                        " steps on their side"
-                      : "Two phones, one shared path."}
+                        ui(" steps on their side")
+                      : ui("Two phones, one shared path.")}
                   </em>
                 </span>
                 <ChevronRight />
@@ -486,13 +499,14 @@ export default function Trail({
           {incoming && !demo && (
             <button className="linkrow" onClick={relay}>
               <HeartHandshake />
-              {incoming.speaker}’s relay ·{" "}
+              {incoming.speaker}
+              {ui("’s relay ·")}{" "}
               {ready(incoming, w.total)
-                ? "Story unlocked — listen"
+                ? ui("Story unlocked — listen")
                 : interval +
                   incoming.relayStart! -
                   w.total +
-                  " steps left"}{" "}
+                  ui(" steps left")}{" "}
               <ArrowRight />
             </button>
           )}
@@ -501,7 +515,7 @@ export default function Trail({
               <h2 lang={language}>{guide.stories}</h2>
               <span>
                 <Headphones />
-                {unlocked.length} unlocked
+                {unlocked.length} {ui("unlocked")}
               </span>
             </div>
             {chosen && (
@@ -550,11 +564,13 @@ export default function Trail({
                       <Symbol size={29} strokeWidth={1.6} />
                     </span>
                     <span>
-                      <small>{num((index + 1) * interval)} steps</small>
-                      <strong>{m?.title || "Story removed"}</strong>
+                      <small>
+                        {num((index + 1) * interval)} {ui("steps")}
+                      </small>
+                      <strong>{m?.title || ui("Story removed")}</strong>
                       <small>
                         {m?.speaker}
-                        {id.startsWith("amma") ? " · AI sample" : ""}
+                        {id.startsWith("amma") ? ui(" · AI sample") : ""}
                       </small>
                     </span>
                     {locked ? (
@@ -568,7 +584,7 @@ export default function Trail({
             </div>
             {unlocked.length > 3 && (
               <label>
-                Revisit a milestone
+                {ui("Revisit a milestone")}
                 <select
                   value={current}
                   onChange={(e) => select(+e.target.value)}
@@ -586,13 +602,13 @@ export default function Trail({
           </section>
           <div className="quickFoot">
             <button onClick={() => navigate("ask")}>
-              <Radio size={18} /> Ask a story
+              <Radio size={18} /> {ui("Ask a story")}
             </button>
             <button onClick={() => navigate("studio")}>
-              <BookOpen size={18} /> Memory studio
+              <BookOpen size={18} /> {ui("Memory studio")}
             </button>
             <button onClick={relay}>
-              Try the relay <ArrowRight size={16} />
+              {ui("Try the relay")} <ArrowRight size={16} />
             </button>
           </div>
         </>
@@ -601,12 +617,13 @@ export default function Trail({
         <div className="sectionLedger">
           <div className="kicker">
             <AudioLines />
-            Memory studio
+            {ui("Memory studio")}
           </div>
-          <h1>Keep a little of this week.</h1>
+          <h1>{ui("Keep a little of this week.")}</h1>
           <p>
-            Make a film from your walks, write a letter or choose a challenge
-            for tomorrow.
+            {ui(
+              "Make a film from your walks, write a letter or choose a challenge for tomorrow.",
+            )}
           </p>
         </div>
       )}
@@ -656,7 +673,8 @@ export default function Trail({
               <div className="prompt">
                 <div>
                   <div className="kicker">
-                    Day {prompts.indexOf(prompt) + 1} of 7 · Ask your family
+                    {ui("Day")} {prompts.indexOf(prompt) + 1}{" "}
+                    {ui("of 7 · Ask your family")}
                   </div>
                   <h2 lang={language}>{prompt}</h2>
                 </div>
@@ -675,19 +693,16 @@ export default function Trail({
       )}
       {screen === "walk" && (
         <details className="rules">
-          <summary>How walking and story unlocks work</summary>
+          <summary>{ui("How walking and story unlocks work")}</summary>
           <p>
-            Allow motion on a phone and keep this page open while you walk. Step
-            counts are estimates from your phone’s movement. Each day starts at
-            local midnight. Your own recordings come first, then the Tamil
-            samples. Once you’ve heard the whole queue, stories repeat. You can
-            always revisit your own recordings in Stories.
+            {ui(
+              "Allow motion on a phone and keep this page open while you walk. Step counts are estimates from your phone’s movement. Each day starts at local midnight. Your own recordings come first, then the Tamil samples. Once you’ve heard the whole queue, stories repeat. You can always revisit your own recordings in Stories.",
+            )}
           </p>
           <p>
-            Demo mode simulates three milestones without motion access. The
-            sample narrator is fictional and AI-generated. Answers always use
-            the original clip. For your own recordings, open Stories to make an
-            optional AI translation.
+            {ui(
+              "Demo mode simulates three milestones without motion access. The sample narrator is fictional and AI-generated. Answers always use the original clip. For your own recordings, open Stories to make an optional AI translation.",
+            )}
           </p>
         </details>
       )}
@@ -705,6 +720,8 @@ function Listen({
   language: string;
   ask: (m: Memory) => void;
 }) {
+  const ui = useCopy();
+
   useEffect(() => {
     const a = player.current;
     if (!a || m.id.startsWith("amma")) return;
@@ -721,7 +738,7 @@ function Listen({
       <div>
         <div className="kicker">
           <Check />
-          Story unlocked
+          {ui("Story unlocked")}
         </div>
         <h2>{m.title}</h2>
         {m.id.startsWith("amma") ? (
@@ -736,7 +753,7 @@ function Listen({
         )}
         {eligible(m) && (
           <button className="text" onClick={() => ask(m)}>
-            <MessagesSquare size={19} /> Ask about this story{" "}
+            <MessagesSquare size={19} /> {ui("Ask about this story")}{" "}
             <ChevronRight size={16} />
           </button>
         )}
@@ -753,7 +770,9 @@ function Listen({
           </>
         ) : (
           <>
-            <b>{m.speaker} · Original recording</b>
+            <b>
+              {m.speaker} {ui("· Original recording")}
+            </b>
             <p lang={m.locale === "mixed" ? "ta" : m.locale.split("-")[0]}>
               {m.transcript}
             </p>

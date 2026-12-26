@@ -1,4 +1,6 @@
 "use client";
+import { displayLocale, useCopy } from "./ui";
+
 import {
   useEffect,
   useRef,
@@ -45,12 +47,14 @@ type Report = NonNullable<ReturnType<typeof weeklyReport>>;
 type Stats = Report["current"];
 const num = (n: number) => n.toLocaleString("en-IN");
 const date = (key: string) =>
-  new Date(key + "T12:00:00").toLocaleDateString("en-GB", {
+  new Date(key + "T12:00:00").toLocaleDateString(displayLocale(), {
     day: "numeric",
     month: "short",
   });
 const weekDay = (key: string) =>
-  new Date(key + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short" });
+  new Date(key + "T12:00:00").toLocaleDateString(displayLocale(), {
+    weekday: "short",
+  });
 const distance = (m: number) =>
   m < 1000 ? m + " m" : (m / 1000).toFixed(2) + " km";
 const time = (s: number | null) =>
@@ -145,6 +149,8 @@ function Dialog({
   children: ReactNode;
   report?: boolean;
 }) {
+  const ui = useCopy();
+
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const node = ref.current!;
@@ -168,12 +174,14 @@ function Dialog({
           ) : (
             <CalendarDays size={18} />
           )}
-          {report ? "Weekly fitness report" : "Family resolution"}
+          {report ? ui("Weekly fitness report") : ui("Family resolution")}
         </span>
         <button
           onClick={onClose}
           className="round"
-          aria-label={report ? "Close weekly report" : "Close resolution"}
+          aria-label={
+            report ? ui("Close weekly report") : ui("Close resolution")
+          }
         >
           <X />
         </button>
@@ -192,6 +200,8 @@ export function Resolution({
   onClose,
   onWorkout,
 }: Props) {
+  const ui = useCopy();
+
   const { plan, view, failed } = usePlan(days, today, partner, resting);
   const [base, setBase] = useState(goal < 500 ? 250 : 500);
   const [choice, select] = useState(0);
@@ -219,26 +229,28 @@ export function Resolution({
   }
   const current = view?.calendar[view.day - 1];
   const selected = view?.calendar[(choice || view.day || 1) - 1];
-  const name = partner?.name || "Your partner";
+  const name = partner?.name || ui("Your partner");
   return (
     <Dialog onClose={onClose}>
       {!plan || !view ? (
         <>
           <div className="resHero resStart">
-            <span>30 days · 22 walks · 8 rests</span>
-            <h2 id="resTitle">Find your rhythm</h2>
-            <p>Start with one easy walk. Each week adds a few more steps.</p>
+            <span>{ui("30 days · 22 walks · 8 rests")}</span>
+            <h2 id="resTitle">{ui("Find your rhythm")}</h2>
+            <p>
+              {ui("Start with one easy walk. Each week adds a few more steps.")}
+            </p>
             <div className="resStairs">
               {stagesFor(base).map((value, i) => (
                 <div key={i}>
                   <b>{num(value)}</b>
                   <i style={{ height: 14 + i * 8 }} />
-                  <span>{i === 4 ? "Final 2" : "Wk " + (i + 1)}</span>
+                  <span>{i === 4 ? ui("Final 2") : ui("Wk ") + (i + 1)}</span>
                 </div>
               ))}
             </div>
           </div>
-          <h3>Steps per walk in week one</h3>
+          <h3>{ui("Steps per walk in week one")}</h3>
           <div className="resTabs">
             {bases.map((n) => (
               <button
@@ -251,26 +263,30 @@ export function Resolution({
             ))}
           </div>
           <p>
-            Walk at your own pace. Rest on days four and seven each week. Your
-            usual daily goal stays the same.
+            {ui(
+              "Walk at your own pace. Rest on days four and seven each week. Your usual daily goal stays the same.",
+            )}
           </p>
           <button className="ink" disabled={!today} onClick={() => save(true)}>
-            Start my 30 days <ArrowRight />
+            {ui("Start my 30 days")} <ArrowRight />
           </button>
           <div className="resNote">
             <Heart size={18} />
             <span>
               {partner
-                ? "Start on the same day with " +
+                ? ui("Start on the same day with ") +
                   name +
-                  " and pick the same steps to match your calendars."
-                : "Pair in Together and choose the same start day and steps on both phones."}{" "}
-              Earn a heart when you both reach this plan’s target.
+                  ui(" and pick the same steps to match your calendars.")
+                : ui(
+                    "Pair in Together and choose the same start day and steps on both phones.",
+                  )}{" "}
+              {ui("Earn a heart when you both reach this plan’s target.")}
             </span>
           </div>
           <small>
-            Each device stores its own plan and the dates you both reached the
-            target. Sync weekly to keep shared walks.
+            {ui(
+              "Each device stores its own plan and the dates you both reached the target. Sync weekly to keep shared walks.",
+            )}
           </small>
         </>
       ) : (
@@ -278,62 +294,64 @@ export function Resolution({
           <div className="resHero">
             <span>
               {view.finished
-                ? "30-day resolution"
+                ? ui("30-day resolution")
                 : date(plan.start) + " – " + date(view.calendar[29].date)}
             </span>
             <h2 id="resTitle">
               {view.finished
-                ? "Your month in steps"
+                ? ui("Your month in steps")
                 : view.day
-                  ? "Day " + view.day + " of 30"
-                  : "Starting soon"}
+                  ? ui("Day ") + view.day + ui(" of 30")
+                  : ui("Starting soon")}
             </h2>
             <div className="resTotals">
               <span>
-                <Footprints size={17} /> {view.complete} / {view.walks} walks
+                <Footprints size={17} /> {view.complete} / {view.walks}{" "}
+                {ui("walks")}
               </span>
               {partner && (
                 <span>
-                  <Heart size={17} /> {view.shared} together
+                  <Heart size={17} /> {view.shared} {ui("together")}
                 </span>
               )}
             </div>
             <progress
               value={view.complete}
               max={view.walks || 1}
-              aria-label="Completed walking days"
+              aria-label={ui("Completed walking days")}
             />
             {view.finished ? (
               <p>
-                You walked {num(view.calendar.reduce((n, d) => n + d.own, 0))}{" "}
-                steps over 30 days.
+                {ui("You walked")}{" "}
+                {num(view.calendar.reduce((n, d) => n + d.own, 0))}{" "}
+                {ui("steps over 30 days.")}
               </p>
             ) : current?.rest ? (
-              <p>Rest today. Your progress stays with you.</p>
+              <p>{ui("Rest today. Your progress stays with you.")}</p>
             ) : current ? (
               <p>
                 {current.done
-                  ? "Today’s walk is complete."
+                  ? ui("Today’s walk is complete.")
                   : num(current.target - current.own) +
-                    " more to reach " +
+                    ui(" more to reach ") +
                     num(current.target) +
-                    " steps."}
+                    ui(" steps.")}
                 {partner &&
                   !current.together &&
-                  " " + name + " · " + num(current.other || 0) + " synced."}
-                {current.together && " You both made it!"}
+                  " " + name + " · " + num(current.other || 0) + ui(" synced.")}
+                {current.together && ui(" You both made it!")}
               </p>
             ) : null}
           </div>
           {current && !current.rest && !view.finished && (
             <button className="ink resGo" onClick={onWorkout}>
-              Open guided walk <ArrowRight />
+              {ui("Open guided walk")} <ArrowRight />
             </button>
           )}
           <div
             className="resGrid"
             role="group"
-            aria-label="Explore your 30-day plan"
+            aria-label={ui("Explore your 30-day plan")}
           >
             {view.calendar.map((d) => (
               <button
@@ -350,13 +368,13 @@ export function Resolution({
                           : ""
                 }
                 aria-label={
-                  "Day " +
+                  ui("Day ") +
                   d.number +
                   ", " +
                   date(d.date) +
                   ", " +
-                  (d.rest ? "rest" : num(d.target) + " steps") +
-                  (d.together ? ", together" : d.done ? ", done" : "")
+                  (d.rest ? ui("rest") : num(d.target) + ui(" steps")) +
+                  (d.together ? ui(", together") : d.done ? ui(", done") : "")
                 }
                 aria-pressed={d.number === selected?.number}
                 aria-current={d.date === today ? "date" : undefined}
@@ -377,72 +395,86 @@ export function Resolution({
           {selected && (
             <div className="resDay" aria-live="polite">
               <b>
-                Day {selected.number} · {date(selected.date)}
+                {ui("Day")} {selected.number} · {date(selected.date)}
               </b>
               <span>
                 {selected.rest
-                  ? "Recovery day"
+                  ? ui("Recovery day")
                   : selected.date > today
-                    ? num(selected.target) + " steps"
+                    ? num(selected.target) + ui(" steps")
                     : num(selected.own) +
                       " / " +
                       num(selected.target) +
-                      " steps"}
+                      ui(" steps")}
               </span>
-              {selected.together && <span>With {name}</span>}
+              {selected.together && (
+                <span>
+                  {ui("With")} {name}
+                </span>
+              )}
             </div>
           )}
           <div className="resLegend">
             <span>
-              <Check /> Walk
+              <Check /> {ui("Walk")}
             </span>
             <span>
-              <Leaf /> Rest
+              <Leaf /> {ui("Rest")}
             </span>
             <span>
-              <Heart /> Together
+              <Heart /> {ui("Together")}
             </span>
           </div>
           <small>
             {partner
-              ? "Sync at least weekly. Hearts show days you both reached your target on this device."
-              : "Pair in Together to earn hearts for reaching the same target."}{" "}
-            Resting in Insights can add a recovery day.
+              ? ui(
+                  "Sync at least weekly. Hearts show days you both reached your target on this device.",
+                )
+              : ui(
+                  "Pair in Together to earn hearts for reaching the same target.",
+                )}{" "}
+            {ui("Resting in Insights can add a recovery day.")}
           </small>
           {end ? (
             <div className="resEnd">
               <p>
-                Clear this calendar and its shared hearts? Daily step records
-                will stay.
+                {ui(
+                  "Clear this calendar and its shared hearts? Daily step records will stay.",
+                )}
               </p>
-              <button onClick={() => confirmEnd(false)}>Keep plan</button>
-              <button onClick={() => save(false)}>Clear plan</button>
+              <button onClick={() => confirmEnd(false)}>
+                {ui("Keep plan")}
+              </button>
+              <button onClick={() => save(false)}>{ui("Clear plan")}</button>
             </div>
           ) : (
             <button className="resReset" onClick={() => confirmEnd(true)}>
-              {view.finished ? "Start another month" : "End this plan"}
+              {view.finished ? ui("Start another month") : ui("End this plan")}
             </button>
           )}
         </>
       )}
       {(error || failed) && (
         <small role="alert">
-          Couldn’t save your plan. Check storage on this device and try again.
+          {ui(
+            "Couldn’t save your plan. Check storage on this device and try again.",
+          )}
         </small>
       )}
     </Dialog>
   );
 }
 
-function progress(report: Report) {
+type Copy = (s: string) => string;
+function progress(report: Report, ui: Copy) {
   const { change, percent } = report;
-  if (change === null) return "No earlier steps recorded for comparison";
-  if (change === 0) return "Level with the previous 7 days";
+  if (change === null) return ui("No earlier steps recorded for comparison");
+  if (change === 0) return ui("Level with the previous 7 days");
   return (
     num(Math.abs(change)) +
     " " +
-    (change > 0 ? "more" : "fewer") +
-    " steps" +
+    (change > 0 ? ui("more") : ui("fewer")) +
+    ui(" steps") +
     (percent ? " (" + Math.abs(percent) + "%)" : "")
   );
 }
@@ -465,21 +497,21 @@ const labels = [
   "Steps / min",
   "500-step days",
 ];
-function takeaway(s: Stats) {
+function takeaway(s: Stats, ui: Copy) {
   return s.total
     ? weekDay(s.best.date) +
-        " was your biggest walk day with " +
+        ui(" was your biggest walk day with ") +
         num(s.best.steps) +
-        " steps. " +
+        ui(" steps. ") +
         (s.active < 5
-          ? "Build on that with a short walk when you’re ready."
-          : "Keep your rhythm and make space for rest.")
-    : "Start with a short walk. Each day you walk adds to this report.";
+          ? ui("Build on that with a short walk when you’re ready.")
+          : ui("Keep your rhythm and make space for rest."))
+    : ui("Start with a short walk. Each day you walk adds to this report.");
 }
 
 // Render a private, self-contained image. No partner data, fonts or other
 // resources are fetched or transmitted for the export.
-function download(report: Report, sample: boolean, cm: number) {
+function download(report: Report, sample: boolean, cm: number, ui: Copy) {
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
   canvas.height = 1350;
@@ -503,24 +535,45 @@ function download(report: Report, sample: boolean, cm: number) {
       ? "500 " + size + "px Fraunces,serif"
       : "700 " + size + "px 'DM Sans', sans-serif";
     c.textAlign = align;
-    c.fillText(value, x, y, 930);
+    c.fillText(
+      value,
+      x,
+      y,
+      y < 100
+        ? x === 70
+          ? 565
+          : 345
+        : y === 342 || (y > 700 && y < 1250)
+          ? x === 70
+            ? 423
+            : 291
+          : 930,
+    );
   }
   c.fillStyle = cream;
   c.fillRect(0, 0, 1080, 1350);
   c.fillStyle = green;
   c.fillRect(0, 0, 1080, 685);
   text(
-    "WALK WITH AMMA     /     " + (sample ? "SAMPLE WEEK" : "WEEKLY REPORT"),
+    "WALK WITH AMMA     /     " +
+      (sample ? ui("SAMPLE WEEK") : ui("WEEKLY REPORT")),
     70,
     87,
     28,
     lime,
   );
   text(periodLabel(current), 1008, 88, 29, cream, "right");
-  text(num(current.total) + " steps", 70, 212, 97, cream, "left", true);
-  text(progress(report), 70, 282, 38, lime);
-  text("Prior 7 days  ·  " + num(prior.total), 70, 342, 27, "#a8d2c9");
-  text("Last 7 days  ·  " + num(current.total), 1008, 342, 27, orange, "right");
+  text(num(current.total) + ui(" steps"), 70, 212, 97, cream, "left", true);
+  text(progress(report, ui), 70, 282, 38, lime);
+  text(ui("Prior 7 days  ·  ") + num(prior.total), 70, 342, 27, "#a8d2c9");
+  text(
+    ui("Last 7 days  ·  ") + num(current.total),
+    1008,
+    342,
+    27,
+    orange,
+    "right",
+  );
   const max = Math.max(
     1,
     ...[...current.entries, ...prior.entries].map((d) => d.steps),
@@ -535,21 +588,21 @@ function download(report: Report, sample: boolean, cm: number) {
     });
     text(weekDay(d.date), 130 + 135 * i, 616, 28, cream, "center");
   });
-  text("METRIC", 70, 779, 25);
+  text(ui("METRIC"), 70, 779, 25);
   text(periodLabel(prior), 680, 780, 28, green, "right");
   text(periodLabel(current), 1008, 780, 28, "#a33b17", "right");
   labels.forEach((label, i) => {
     const y = 860 + i * 79;
     c.fillStyle = "#dedfd5";
     c.fillRect(70, y - 55, 940, 2);
-    text(label, 70, y, 32);
+    text(ui(label), 70, y, 32);
     text(measures(prior)[i], 680, y, 35, "#557269", "right");
     text(measures(current)[i], 1008, y, 35, "#a33b17", "right");
   });
   text(
-    "Estimated at " +
+    ui("Estimated at ") +
       cm +
-      " cm per step. Time and pace use measured intervals.",
+      ui(" cm per step. Time and pace use measured intervals."),
     70,
     1283,
     27,
@@ -565,6 +618,8 @@ function download(report: Report, sample: boolean, cm: number) {
 }
 
 export function WeeklyReport({ days, today, onClose }: Props) {
+  const ui = useCopy();
+
   const [sample, setSample] = useState(false);
   const [error, setError] = useState(false);
   const [day, pick] = useState(6);
@@ -586,23 +641,25 @@ export function WeeklyReport({ days, today, onClose }: Props) {
     <Dialog report onClose={onClose}>
       <div className="resTabs">
         <button aria-pressed={!sample} onClick={() => setSample(false)}>
-          My week
+          {ui("My week")}
         </button>
         <button aria-pressed={sample} onClick={() => setSample(true)}>
-          Sample week
+          {ui("Sample week")}
         </button>
       </div>
       <div className="resHero resReport">
         <span>
-          {sample ? "Sample · " : ""}
-          {periodLabel(current)} · including today
+          {sample ? ui("Sample · ") : ""}
+          {periodLabel(current)} {ui("· including today")}
         </span>
-        <h2 id="resTitle">{num(current.total)} steps</h2>
-        <p>{progress(report)}</p>
+        <h2 id="resTitle">
+          {num(current.total)} {ui("steps")}
+        </h2>
+        <p>{progress(report, ui)}</p>
         <div
           className="resChart"
           role="group"
-          aria-label="Explore steps by weekday"
+          aria-label={ui("Explore steps by weekday")}
         >
           {current.entries.map((d, i) => (
             <button
@@ -613,7 +670,7 @@ export function WeeklyReport({ days, today, onClose }: Props) {
                 date(d.date) +
                 ", " +
                 num(d.steps) +
-                " steps, previously " +
+                ui(" steps, previously ") +
                 num(prior.entries[i].steps)
               }
             >
@@ -645,15 +702,15 @@ export function WeeklyReport({ days, today, onClose }: Props) {
       <table>
         <thead>
           <tr>
-            <th>Activity</th>
-            <th>Prior 7</th>
-            <th>Last 7</th>
+            <th>{ui("Activity")}</th>
+            <th>{ui("Prior 7")}</th>
+            <th>{ui("Last 7")}</th>
           </tr>
         </thead>
         <tbody>
           {["Steps", ...labels].map((label, i) => (
             <tr key={label}>
-              <th scope="row">{label}</th>
+              <th scope="row">{ui(label)}</th>
               <td>{i ? measures(prior)[i - 1] : num(prior.total)}</td>
               <td>{i ? measures(current)[i - 1] : num(current.total)}</td>
             </tr>
@@ -662,33 +719,39 @@ export function WeeklyReport({ days, today, onClose }: Props) {
       </table>
       <div className="resNote">
         <Footprints size={19} />
-        <span>{takeaway(current)}</span>
+        <span>{takeaway(current, ui)}</span>
       </div>
       <button
         className="ink"
         onClick={() => {
           try {
-            download(report, sample, cm);
+            download(report, sample, cm, ui);
             setError(false);
           } catch {
             setError(true);
           }
         }}
       >
-        <Download /> Download {sample ? "sample" : "report"} · PNG
+        <Download /> {ui("Download")} {sample ? ui("sample") : ui("report")}{" "}
+        {ui("· PNG")}
       </button>
       {error && (
         <small role="alert">
-          This browser couldn’t save the image. Try a screenshot instead.
+          {ui(
+            "This browser couldn’t save the image. Try a screenshot instead.",
+          )}
         </small>
       )}
       <small>
         {sample
-          ? "Fictional example."
-          : "Only steps recorded here count. Untracked days show zero."}{" "}
-        Estimate uses {cm} cm per step. Timing covers {current.measured} of{" "}
-        {current.active} active days this week and {prior.measured} of{" "}
-        {prior.active} previously. A dash means no measured intervals.
+          ? ui("Fictional example.")
+          : ui(
+              "Only steps recorded here count. Untracked days show zero.",
+            )}{" "}
+        {ui("Estimate uses")} {cm} {ui("cm per step. Timing covers")}{" "}
+        {current.measured} {ui("of")} {current.active}{" "}
+        {ui("active days this week and")} {prior.measured} {ui("of")}{" "}
+        {prior.active} {ui("previously. A dash means no measured intervals.")}
       </small>
     </Dialog>
   );

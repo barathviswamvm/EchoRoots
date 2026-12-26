@@ -1,3 +1,4 @@
+import { useCopy } from "./ui";
 import { ChevronDown, Waypoints } from "lucide-react";
 import "./proof.css";
 
@@ -31,6 +32,8 @@ function timing({ service, ms, cached }: ProofItem) {
 }
 
 export default function Proof({ items }: { items: ProofItem[] }) {
+  const ui = useCopy();
+
   const visible = items.filter(
     (item) =>
       item &&
@@ -43,7 +46,7 @@ export default function Proof({ items }: { items: ProofItem[] }) {
     <details className="serviceProof">
       <summary>
         <Waypoints size={17} aria-hidden="true" />
-        How this worked
+        {ui("How this worked")}
         <ChevronDown size={16} aria-hidden="true" />
       </summary>
       <ol>
@@ -51,13 +54,13 @@ export default function Proof({ items }: { items: ProofItem[] }) {
           <li key={item.service + "-" + i}>
             <b>{item.service}</b>
             <span>{timing(item)}</span>
-            <div>{roles.get(item.service)}</div>
+            <div>{ui(roles.get(item.service) || "")}</div>
           </li>
         ))}
       </ol>
       {visible.some((item) => item.ms > 0 && !item.cached) && (
         <div className="proofTiming">
-          Measured per operation. Some run at the same time.
+          {ui("Measured per operation. Some run at the same time.")}
         </div>
       )}
     </details>

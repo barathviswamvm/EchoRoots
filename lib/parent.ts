@@ -1,3 +1,4 @@
+import extra from "./parent-extra.json";
 export const parentCopy = {
   en: {
     title: "Amma mode",
@@ -141,4 +142,5 @@ export const parentCopy = {
     daily: "आज के कदम",
     notice: "अगली बार जुड़ने पर उन्हें कहानी मिल जाएगी।",
   },
+  ...extra,
 } as const;

@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import Proof, { operations, type ProofItem } from "./proof";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -63,6 +65,8 @@ function Answer({
   covered: boolean;
   conversation?: "playing" | "waiting";
 }) {
+  const ui = useCopy();
+
   const {
     audio,
     start,
@@ -178,14 +182,18 @@ function Answer({
   return (
     <>
       <div className="kicker">
-        <AudioLines /> Original {nameOf(source.locale)} · {seconds(start)} –{" "}
-        {seconds(end)}
+        <AudioLines /> {ui("Original")} {nameOf(source.locale)} ·{" "}
+        {seconds(start)} – {seconds(end)}
       </div>
       {passage.resolved && (
-        <p className="resolved">In context · {passage.resolved}</p>
+        <p className="resolved">
+          {ui("In context ·")} {passage.resolved}
+        </p>
       )}
       <h2>{source.title}</h2>
-      <small>{source.speaker} · Passage checked by Sarvam Prism</small>
+      <small>
+        {source.speaker} {ui("· Passage checked by Sarvam Prism")}
+      </small>
       <div className="soundstrip">
         {conversation ? (
           <AudioLines size={34} color="var(--red)" />
@@ -193,7 +201,7 @@ function Answer({
           <button
             className="listen"
             disabled={!url}
-            aria-label={playing ? "Pause excerpt" : "Play excerpt"}
+            aria-label={playing ? ui("Pause excerpt") : ui("Play excerpt")}
             onClick={() => {
               const a = player.current;
               if (!a) return;
@@ -246,12 +254,12 @@ function Answer({
           <small>
             {conversation
               ? conversation === "playing"
-                ? "Playing"
-                : "Last answer"
+                ? ui("Playing")
+                : ui("Last answer")
               : playing
-                ? "Playing"
-                : "Play excerpt"}{" "}
-            · {seconds(end - start)} of {seconds(duration)}
+                ? ui("Playing")
+                : ui("Play excerpt")}{" "}
+            · {seconds(end - start)} {ui("of")} {seconds(duration)}
           </small>
         </div>
       </div>
@@ -264,12 +272,14 @@ function Answer({
       />
       {blocked && (
         <p role="status">
-          Tap Play to hear the excerpt. Your browser paused automatic playback.
+          {ui(
+            "Tap Play to hear the excerpt. Your browser paused automatic playback.",
+          )}
         </p>
       )}
       {failed && (
         <p role="alert">
-          Couldn’t play this excerpt. Try the full recording below.
+          {ui("Couldn’t play this excerpt. Try the full recording below.")}
         </p>
       )}
       <Proof items={passage.proof} />
@@ -280,9 +290,9 @@ function Answer({
         <small>
           {translation
             ? captions[[source.id, first, last].join(":")]
-              ? "English · sample caption"
-              : "English · automatic translation"
-            : "English translation unavailable"}
+              ? ui("English · sample caption")
+              : ui("English · automatic translation")
+            : ui("English translation unavailable")}
         </small>
       )}
       {translation && <p className="interpretation">{translation}</p>}
@@ -292,7 +302,7 @@ function Answer({
             if (!e.currentTarget.open) full.current?.pause();
           }}
         >
-          <summary>Hear the full recording</summary>
+          <summary>{ui("Hear the full recording")}</summary>
           <audio
             controls
             ref={full}
@@ -321,6 +331,8 @@ function AskFamily({
   text: string;
   stop: () => void;
 }) {
+  const ui = useCopy();
+
   const [edit, write] = useState(text.slice(0, 240)),
     [done, mark] = useState(false),
     [error, report] = useState(false);
@@ -333,7 +345,7 @@ function AskFamily({
           f.open();
         }}
       >
-        Pair to ask someone
+        {ui("Pair to ask someone")}
       </button>
     );
   return (
@@ -343,13 +355,15 @@ function AskFamily({
         if (e.currentTarget.open) stop();
       }}
     >
-      <summary>Ask {f.partner.name} directly</summary>
+      <summary>
+        {ui("Ask")} {f.partner.name} directly
+      </summary>
       <p>
-        Only the text below will sync with {f.partner.name}. It replaces your
-        last question. They can reply with their own recording.
+        {ui("Only the text below will sync with")} {f.partner.name}. It replaces
+        your last question. They can reply with their own recording.
       </p>
       <textarea
-        aria-label="Question for family"
+        aria-label={ui("Question for family")}
         maxLength={240}
         value={edit}
         onChange={(e) => {
@@ -366,16 +380,19 @@ function AskFamily({
           report(!ok);
         }}
       >
-        {done ? "Queued for sync" : "Send question"}
+        {done ? ui("Queued for sync") : ui("Send question")}
       </button>
       {done && (
         <p role="status">
-          Keep this page open to sync. Check Together for your latest question.
+          {ui(
+            "Keep this page open to sync. Check Together for your latest question.",
+          )}
         </p>
       )}
       {(error || f.error) && (
         <p role="alert">
-          {f.error || "Could not save the question. Check the connection."}
+          {ui(f.error) ||
+            ui("Could not save the question. Check the connection.")}
         </p>
       )}
     </details>
@@ -397,6 +414,8 @@ export default function Ask({
   covered,
   focus,
 }: Props) {
+  const ui = useCopy();
+
   const available = memories.filter(eligible);
   const [questionLocale, setQuestionLocale] = useState("en-IN");
   const [scope, setScope] = useState(
@@ -710,11 +729,13 @@ export default function Ask({
   return (
     <section className="ask">
       <div className="kicker">
-        <i /> Voice search
+        <i /> {ui("Voice search")}
       </div>
-      <h1>Ask a story</h1>
+      <h1>{ui("Ask a story")}</h1>
       <p>
-        Ask across languages. Hear the answer in the speaker’s original voice.
+        {ui(
+          "Ask across languages. Hear the answer in the speaker’s original voice.",
+        )}
       </p>
       <div className="ask-grid">
         <form
@@ -724,7 +745,7 @@ export default function Ask({
           }}
         >
           <label>
-            Search in
+            {ui("Search in")}
             <select
               value={scope}
               onChange={(e) => {
@@ -751,7 +772,7 @@ export default function Ask({
             </select>
           </label>
           <label>
-            Microphone language
+            {ui("Microphone language")}
             <select
               disabled={busy || talk}
               value={questionLocale}
@@ -772,7 +793,7 @@ export default function Ask({
           {talk ? (
             <div className="talk-panel">
               <div className="kicker">
-                <MessagesSquare /> Conversation
+                <MessagesSquare /> {ui("Conversation")}
               </div>
               <div role="status" className="mic-state">
                 {mic ? (
@@ -784,17 +805,20 @@ export default function Ask({
                           "0 0 0 " + (3 + mic.level * 7) + "px #ac402326",
                       }}
                     />
-                    {turns.length ? "Listening for a follow-up" : "Listening"} ·{" "}
-                    {mic.elapsed}s
+                    {turns.length
+                      ? ui("Listening for a follow-up")
+                      : ui("Listening")}{" "}
+                    · {mic.elapsed}
+                    {ui("s")}
                   </>
                 ) : voice === "playing" ? (
-                  "Playing answer · Mic muted"
+                  ui("Playing answer · Mic muted")
                 ) : voice === "permission" ? (
-                  "Waiting for mic…"
+                  ui("Waiting for mic…")
                 ) : voice === "finding" ? (
-                  "Searching · Mic muted"
+                  ui("Searching · Mic muted")
                 ) : (
-                  "Transcribing · Mic muted"
+                  ui("Transcribing · Mic muted")
                 )}
               </div>
               <div className="mic-controls">
@@ -804,24 +828,26 @@ export default function Ask({
                   onClick={() => endTalk()}
                 >
                   <Square size={14} fill="currentColor" />
-                  End conversation
+                  {ui("End conversation")}
                 </button>
                 {mic && (
                   <button type="button" className="text" onClick={mic.finish}>
-                    Search now
+                    {ui("Search now")}
                   </button>
                 )}
               </div>
               <small>
                 {mic
-                  ? "Speak now, or tap End conversation."
-                  : "Wait for Listening before speaking again."}
+                  ? ui("Speak now, or tap End conversation.")
+                  : ui("Wait for Listening before speaking again.")}
               </small>
               {answer === null && mic && (
-                <small role="status">No match. Try another question.</small>
+                <small role="status">
+                  {ui("No match. Try another question.")}
+                </small>
               )}
               {turns.length > 0 && (
-                <ol aria-label="Recent questions">
+                <ol aria-label={ui("Recent questions")}>
                   {turns.map((q, i) => (
                     <li key={i}>{q}</li>
                   ))}
@@ -839,17 +865,17 @@ export default function Ask({
                   onClick={() => void converse()}
                 >
                   <MessagesSquare />
-                  Start conversation
+                  {ui("Start conversation")}
                 </button>
                 <small id="talk-help">
-                  After each answer, the mic listens again. Tap End conversation
-                  or say “stop” in English. Ends after 7 quiet seconds or 3
-                  minutes.
+                  {ui(
+                    "After each answer, the mic listens again. Tap End conversation or say “stop” in English. Ends after 7 quiet seconds or 3 minutes.",
+                  )}
                 </small>
               </div>
               {notice && (
                 <p role="status" className="talk-notice">
-                  {notice}
+                  {ui(notice)}
                 </p>
               )}
               <div className="voice-tools">
@@ -865,16 +891,17 @@ export default function Ask({
                                 "0 0 0 " + (3 + mic.level * 7) + "px #ac402326",
                             }}
                           />
-                          Listening · {mic.elapsed}s
+                          {ui("Listening ·")} {mic.elapsed}
+                          {ui("s")}
                         </>
                       ) : (
                         <>
                           <LoaderCircle size={17} />
                           {voice === "permission"
-                            ? "Waiting for mic…"
+                            ? ui("Waiting for mic…")
                             : voice === "transcribing"
-                              ? "Transcribing…"
-                              : "Searching…"}
+                              ? ui("Transcribing…")
+                              : ui("Searching…")}
                         </>
                       )}
                     </div>
@@ -886,11 +913,11 @@ export default function Ask({
                           onClick={mic.finish}
                         >
                           <Square size={15} fill="currentColor" />
-                          Stop &amp; search
+                          {ui("Stop & search")}
                         </button>
                       )}
                       <button type="button" className="text" onClick={clear}>
-                        Cancel
+                        {ui("Cancel")}
                       </button>
                     </div>
                   </>
@@ -904,18 +931,20 @@ export default function Ask({
                       aria-describedby="mic-help"
                     >
                       <Mic />
-                      Ask by voice
+                      {ui("Ask by voice")}
                     </button>
                   </>
                 )}
                 <small id="mic-help">
                   {mic
-                    ? "Pause to search automatically, or stop now. 20 seconds max."
-                    : "Ask once. The recorded answer plays automatically."}
+                    ? ui(
+                        "Pause to search automatically, or stop now. 20 seconds max.",
+                      )
+                    : ui("Ask once. The recorded answer plays automatically.")}
                 </small>
               </div>
               <label>
-                Your question
+                {ui("Your question")}
                 <textarea
                   ref={input}
                   readOnly={!!voice && voice !== "finding"}
@@ -929,7 +958,7 @@ export default function Ask({
                   placeholder={
                     example
                       ? examples[0]
-                      : "What did Paati buy with her first salary?"
+                      : ui("What did Paati buy with her first salary?")
                   }
                 />
               </label>
@@ -938,25 +967,24 @@ export default function Ask({
                 disabled={!live || busy || !question.trim()}
               >
                 <Search />
-                {busy && !voice ? "Searching…" : "Find the moment"}
+                {busy && !voice ? ui("Searching…") : ui("Find the moment")}
               </button>
             </>
           )}
           <div className="sharing">
             <LockKeyhole size={16} />
             <small>
-              Sarvam receives your question, including mic audio if you speak,
-              plus selected transcripts and speaker labels. Conversations use
-              your last four answered questions for context. Saved recordings
-              stay on this device during search.
+              {ui(
+                "Sarvam receives your question, including mic audio if you speak, plus selected transcripts and speaker labels. Conversations use your last four answered questions for context. Saved recordings stay on this device during search.",
+              )}
             </small>
           </div>
           {!live && (
             <p className="notice">
-              Live search needs a server-side Sarvam key.
+              {ui("Live search needs a server-side Sarvam key.")}
             </p>
           )}
-          {error && <p role="alert">{error}</p>}
+          {error && <p role="alert">{ui(error)}</p>}
         </form>
         <article
           ref={result}
@@ -966,9 +994,9 @@ export default function Ask({
           {busy && (!voice || voice === "finding") ? (
             <>
               <div className="kicker">
-                <AudioLines /> Searching
+                <AudioLines /> {ui("Searching")}
               </div>
-              <h2>Finding the spoken words…</h2>
+              <h2>{ui("Finding the spoken words…")}</h2>
             </>
           ) : answer ? (
             <Answer
@@ -980,12 +1008,14 @@ export default function Ask({
             />
           ) : answer === null ? (
             <>
-              <div className="kicker">No match</div>
-              <h2>I couldn’t find an answer in these recordings.</h2>
+              <div className="kicker">{ui("No match")}</div>
+              <h2>{ui("I couldn’t find an answer in these recordings.")}</h2>
               <p>
                 {talk
-                  ? "I’m listening. Try another detail."
-                  : "Try another detail, or take this question into your next call."}
+                  ? ui("I’m listening. Try another detail.")
+                  : ui(
+                      "Try another detail, or take this question into your next call.",
+                    )}
               </p>
               <button
                 className="text"
@@ -999,7 +1029,7 @@ export default function Ask({
                 }}
               >
                 <Copy />
-                {copied ? "Copied" : "Copy question"}
+                {copied ? ui("Copied") : ui("Copy question")}
               </button>
               <AskFamily
                 key={question}
@@ -1013,12 +1043,14 @@ export default function Ask({
           ) : example ? (
             <>
               <div className="kicker">
-                <AudioLines /> Try a real voice
+                <AudioLines /> {ui("Try a real voice")}
               </div>
               <h2>{sample?.title}</h2>
               <p>
-                Amma is a fictional AI narrator. Ask “{examples[0]}” and follow
-                up with “{examples[1]}”
+                {ui("Amma is a fictional AI narrator. Ask “")}
+                {examples[0]}
+                {ui("” and follow up with “")}
+                {examples[1]}”
               </p>
               {!talk &&
                 examples.map((q) => (
@@ -1039,19 +1071,24 @@ export default function Ask({
           ) : (
             <>
               <div className="kicker">
-                <AudioLines /> Your recordings
+                <AudioLines /> {ui("Your recordings")}
               </div>
-              <h2>What do you remember?</h2>
+              <h2>{ui("What do you remember?")}</h2>
               <p>
-                Ask about a place, a person or a moment. Include the speaker’s
-                name to narrow your search.
+                {ui(
+                  "Ask about a place, a person or a moment. Include the speaker’s name to narrow your search.",
+                )}
               </p>
               {sources.slice(0, 3).map((s, i) => (
                 <div className="source" key={i}>
                   {s.title} <small>· {s.speaker}</small>
                 </div>
               ))}
-              {sources.length > 3 && <small>+ {sources.length - 3} more</small>}
+              {sources.length > 3 && (
+                <small>
+                  + {sources.length - 3} {ui("more")}
+                </small>
+              )}
             </>
           )}
         </article>
@@ -1060,15 +1097,17 @@ export default function Ask({
         <div>
           <small>
             {!available.length
-              ? "To search your own stories, record a memory and transcribe it. "
+              ? ui(
+                  "To search your own stories, record a memory and transcribe it. ",
+                )
               : ""}
-            Search works across ten Indian languages and English with intact
-            word timings. Editing a transcript removes its timings. Word
-            boundaries and translations can be approximate.
+            {ui(
+              "Search works across ten Indian languages and English with intact word timings. Editing a transcript removes its timings. Word boundaries and translations can be approximate.",
+            )}
           </small>
         </div>
         <button className="text" onClick={begin}>
-          <Mic /> Record a memory
+          <Mic /> {ui("Record a memory")}
         </button>
       </div>
     </section>

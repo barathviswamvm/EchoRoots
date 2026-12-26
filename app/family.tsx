@@ -1,4 +1,7 @@
 "use client";
+import { displayLocale, useCopy } from "./ui";
+
+import { guides } from "../lib/guides";
 import { useEffect, useRef, useState } from "react";
 import {
   HeartHandshake,
@@ -105,7 +108,7 @@ export function useFamily(
       if (
         data &&
         !localStorage.getItem(storageKey) &&
-        ["en", "ta", "hi"].includes(mode)
+        Object.hasOwn(guides, mode)
       ) {
         history.replaceState(null, "", location.pathname + "#amma");
         window.dispatchEvent(new CustomEvent("amma-invite", { detail: mode }));
@@ -360,6 +363,8 @@ export function useFamily(
 }
 export type Family = ReturnType<typeof useFamily>;
 export function PairCard({ f }: { f: Family }) {
+  const ui = useCopy();
+
   const p = f.partner,
     n = p?.steps[6] || 0;
   return (
@@ -370,34 +375,37 @@ export function PairCard({ f }: { f: Family }) {
       <span>
         <strong>
           {p
-            ? "You & " + p.name
+            ? ui("You & ") + p.name
             : f.session
-              ? "Your family walk"
-              : "Walk with family"}
+              ? ui("Your family walk")
+              : ui("Walk with family")}
         </strong>
         <small>
           {p
             ? f.error
-              ? "Sync paused · Open to retry"
+              ? ui("Sync paused · Open to retry")
               : f.status?.pending
-                ? "Voice note on its way"
-                : f.notice ||
-                  "Today · " +
+                ? ui("Voice note on its way")
+                : ui(f.notice) ||
+                  ui("Today · ") +
                     f.daily.toLocaleString("en-IN") +
                     " + " +
                     n.toLocaleString("en-IN") +
-                    " steps"
+                    ui(" steps")
             : f.session
               ? f.status?.status === "confirm"
-                ? "Check your pairing code"
+                ? ui("Check your pairing code")
                 : f.status?.status === "active"
-                  ? "Connected · Waiting for steps"
-                  : "Invitation pending"
-              : "Link two phones with a private invite"}
+                  ? ui("Connected · Waiting for steps")
+                  : ui("Invitation pending")
+              : ui("Link two phones with a private invite")}
         </small>
       </span>
       {p && (
-        <span className="pairPetals" aria-label="Shared 500 step milestones">
+        <span
+          className="pairPetals"
+          aria-label={ui("Shared 500 step milestones")}
+        >
           {[f.daily, n].map((v, i) => (
             <Flower2 key={i} className={v >= 500 ? "bloomed" : ""} />
           ))}
@@ -418,6 +426,8 @@ export function FamilySheet({
   record: () => void;
   relay: () => void;
 }) {
+  const ui = useCopy();
+
   const ref = useRef<HTMLDialogElement>(null),
     [name, setName] = useState(""),
     [selected, choose] = useState(f.storyId),
@@ -461,16 +471,16 @@ export function FamilySheet({
         e.preventDefault();
         if (!f.busy) f.close();
       }}
-      aria-label="Family connection"
+      aria-label={ui("Family connection")}
     >
       <div className="sheet pairing">
         <div className="bar">
           <span className="kicker">
-            <LockKeyhole size={15} /> Private family walk
+            <LockKeyhole size={15} /> {ui("Private family walk")}
           </span>
           <button
             className="round"
-            aria-label="Close pairing"
+            aria-label={ui("Close pairing")}
             disabled={f.busy}
             onClick={f.close}
           >
@@ -479,16 +489,20 @@ export function FamilySheet({
         </div>
         {!d ? (
           <>
-            <h2>{f.invite ? "Join a family walk" : "Two phones, one walk"}</h2>
+            <h2>
+              {f.invite ? ui("Join a family walk") : ui("Two phones, one walk")}
+            </h2>
             <p>
               {f.invite
-                ? "Check the invitation came from someone you trust."
-                : "Invite one person. Walk at different times and watch your two flowers bloom when you each reach 500 steps."}
+                ? ui("Check the invitation came from someone you trust.")
+                : ui(
+                    "Invite one person. Walk at different times and watch your two flowers bloom when you each reach 500 steps.",
+                  )}
             </p>
             <label>
-              Your nickname
+              {ui("Your nickname")}
               <input
-                placeholder="e.g. Amma"
+                placeholder={ui("e.g. Amma")}
                 maxLength={24}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -500,45 +514,51 @@ export function FamilySheet({
                 checked={consent}
                 onChange={(e) => allow(e.target.checked)}
               />
-              Share my nickname, goal and daily steps from today with my
-              partner. Voice notes need separate permission.
+              {ui(
+                "Share my nickname, goal and daily steps from today with my partner. Voice notes need separate permission.",
+              )}
             </label>
             <button
               className="ink"
               disabled={f.busy || !name.trim() || !consent}
               onClick={() => f.start(name.trim())}
             >
-              {f.invite ? "Join this walk" : "Create private invite"}
+              {f.invite ? ui("Join this walk") : ui("Create private invite")}
               <ArrowUpRight size={18} />
             </button>
             <small>
-              Private link · One use · 15 minutes. Compare the code together
-              before connecting. Encrypted on this device. Use a personal
-              browser.
+              {ui(
+                "Private link · One use · 15 minutes. Compare the code together before connecting. Encrypted on this device. Use a personal browser.",
+              )}
             </small>
           </>
         ) : (
           <>
             {f.invite && (
               <p>
-                You’re already paired or have an open invitation. End it before
-                joining another walk.
+                {ui(
+                  "You’re already paired or have an open invitation. End it before joining another walk.",
+                )}
               </p>
             )}
             {s?.status === "active" ? (
               <>
-                <h2>{p ? "You & " + p.name : "You’re connected"}</h2>
+                <h2>{p ? ui("You & ") + p.name : ui("You’re connected")}</h2>
                 <div className="pairStats">
                   {[
-                    [d.name + " · You", f.daily, f.goal],
-                    [p?.name || "Waiting for partner", p?.steps[6], p?.goal],
+                    [d.name + " · " + ui("You"), f.daily, f.goal],
+                    [
+                      p?.name || ui("Waiting for partner"),
+                      p?.steps[6],
+                      p?.goal,
+                    ],
                   ].map(([label, value, goal], i) => (
                     <div key={i}>
                       <strong>{label}</strong>
                       <span>
                         {typeof value === "number"
                           ? value.toLocaleString("en-IN") + " / " + goal
-                          : "Syncing…"}
+                          : ui("Syncing…")}
                       </span>
                       <progress
                         value={Number(value) || 0}
@@ -548,9 +568,11 @@ export function FamilySheet({
                   ))}
                 </div>
                 <small>
-                  Today’s steps · Syncs about every 20 seconds while open.{" "}
+                  {ui(
+                    "Today’s steps · Syncs about every 20 seconds while open.",
+                  )}{" "}
                   {f.synced
-                    ? "Last checked " +
+                    ? ui("Last checked ") +
                       new Date(f.synced).toLocaleTimeString([], {
                         hour: "2-digit",
                         minute: "2-digit",
@@ -565,21 +587,23 @@ export function FamilySheet({
                       relay();
                     }}
                   >
-                    Open received notes <ChevronRight />
+                    {ui("Open received notes")} <ChevronRight />
                   </button>
                 )}
-                <h3>Send a voice note</h3>
+                <h3>{ui("Send a voice note")}</h3>
                 {s.pending ? (
-                  <p>Waiting for your partner to open the app.</p>
+                  <p>{ui("Waiting for your partner to open the app.")}</p>
                 ) : f.daily < 500 ? (
                   <p>
-                    Walk {500 - f.daily} more steps today to send. Your partner
-                    can listen once they’ve walked their 500.
+                    {ui("Walk")} {500 - f.daily}{" "}
+                    {ui(
+                      "more steps today to send. Your partner can listen once they’ve walked their 500.",
+                    )}
                   </p>
                 ) : picked ? (
                   <>
                     <label>
-                      Saved story
+                      {ui("Saved story")}
                       <select
                         value={picked.id}
                         onChange={(e) => {
@@ -600,8 +624,9 @@ export function FamilySheet({
                         checked={consent}
                         onChange={(e) => allow(e.target.checked)}
                       />
-                      I have permission to send this recording, speaker name,
-                      transcript, translation and question. They keep a copy.
+                      {ui(
+                        "I have permission to send this recording, speaker name, transcript, translation and question. They keep a copy.",
+                      )}
                     </label>
                     <button
                       className="ink"
@@ -612,11 +637,13 @@ export function FamilySheet({
                       }}
                     >
                       <Send size={17} />
-                      Send to partner
+                      {ui("Send to partner")}
                     </button>
                   </>
                 ) : (
-                  <p>Record a short story, save it, then send it here.</p>
+                  <p>
+                    {ui("Record a short story, save it, then send it here.")}
+                  </p>
                 )}
                 <button
                   className="pairLink"
@@ -626,20 +653,22 @@ export function FamilySheet({
                   }}
                 >
                   <Mic size={16} />
-                  Record a new story
+                  {ui("Record a new story")}
                 </button>
                 <small>
-                  Pairing ends {new Date(s.expires).toLocaleDateString("en-GB")}
-                  . Disconnect anytime. Delivered notes stay on each phone.
+                  {ui("Pairing ends")}{" "}
+                  {new Date(s.expires).toLocaleDateString(displayLocale())}.
+                  Disconnect anytime. Delivered notes stay on each phone.
                 </small>
               </>
             ) : s?.status === "confirm" ? (
               <>
-                <h2>Same code on both phones?</h2>
+                <h2>{ui("Same code on both phones?")}</h2>
                 <p className="pairCode">{s.code}</p>
                 <p>
-                  Compare this code in person or on a call. Cancel if it
-                  differs.
+                  {ui(
+                    "Compare this code in person or on a call. Cancel if it differs.",
+                  )}
                 </p>
                 {d.role === "owner" ? (
                   <button
@@ -650,27 +679,31 @@ export function FamilySheet({
                       void f.sync(false, true);
                     }}
                   >
-                    Codes match · Connect
+                    {ui("Codes match · Connect")}
                   </button>
                 ) : (
-                  <small>Ask your partner to confirm on their phone.</small>
+                  <small>
+                    {ui("Ask your partner to confirm on their phone.")}
+                  </small>
                 )}
               </>
             ) : link ? (
               <>
-                <h2>Invite your walking partner</h2>
+                <h2>{ui("Invite your walking partner")}</h2>
                 {qr && (
                   <img
                     src={qr}
                     width={178}
                     height={178}
-                    alt="Private pairing QR code"
+                    alt={ui("Private pairing QR code")}
                   />
                 )}
                 <p>
-                  Scan with the other phone’s camera or send the link privately.{" "}
+                  {ui(
+                    "Scan with the other phone’s camera or send the link privately.",
+                  )}{" "}
                   {s &&
-                    "Expires at " +
+                    ui("Expires at ") +
                       new Date(s.expires).toLocaleTimeString([], {
                         hour: "2-digit",
                         minute: "2-digit",
@@ -690,7 +723,7 @@ export function FamilySheet({
                     }}
                   >
                     <Copy size={17} />
-                    Copy invite
+                    {ui("Copy invite")}
                   </button>
                   {typeof navigator.share === "function" && (
                     <button
@@ -701,19 +734,19 @@ export function FamilySheet({
                       }
                     >
                       <Share2 size={16} />
-                      Share
+                      {ui("Share")}
                     </button>
                   )}
                 </div>
                 <details>
-                  <summary>Invite someone in Amma mode</summary>
+                  <summary>{ui("Invite someone in Amma mode")}</summary>
                   <p>
-                    Choose a language for the simpler screen. Only share this
-                    private invitation with someone you trust. WhatsApp will
-                    receive the link if you choose it.
+                    {ui(
+                      "Choose a language for the simpler screen. Only share this private invitation with someone you trust. WhatsApp will receive the link if you choose it.",
+                    )}
                   </p>
                   <div className="pairActions">
-                    {(["ta", "hi", "en"] as const).map((code, i) => (
+                    {Object.keys(guides).map((code) => (
                       <button
                         key={code}
                         type="button"
@@ -737,47 +770,49 @@ export function FamilySheet({
                         }}
                       >
                         <Share2 size={15} />
-                        {["தமிழ்", "हिन्दी", "English"][i]}
+                        <span lang={code} translate="no">
+                          {guides[code].native}
+                        </span>
                       </button>
                     ))}
                   </div>
                 </details>
                 <details>
-                  <summary>View private link</summary>
+                  <summary>{ui("View private link")}</summary>
                   <input
                     readOnly
                     value={link}
                     onFocus={(e) => e.target.select()}
-                    aria-label="Private invite link"
+                    aria-label={ui("Private invite link")}
                   />
                 </details>
               </>
             ) : (
-              <p>Checking your connection…</p>
+              <p>{ui("Checking your connection…")}</p>
             )}
             <div className="pairActions">
               <button disabled={f.busy} onClick={() => f.sync()}>
                 <RefreshCw size={15} />
-                Sync now
+                {ui("Sync now")}
               </button>
               <button onClick={() => ask(!confirm)}>
                 {confirm
-                  ? "Keep connection"
+                  ? ui("Keep connection")
                   : s?.status === "active"
-                    ? "Disconnect"
-                    : "Cancel pairing"}
+                    ? ui("Disconnect")
+                    : ui("Cancel pairing")}
               </button>
             </div>
             {confirm && (
               <button className="danger" disabled={f.busy} onClick={f.end}>
-                End for both devices
+                {ui("End for both devices")}
               </button>
             )}
           </>
         )}
-        {f.busy && !d && <small role="status">Connecting…</small>}
-        {f.notice && <p role="status">{f.notice}</p>}
-        {f.error && <p role="alert">{f.error}</p>}
+        {f.busy && !d && <small role="status">{ui("Connecting…")}</small>}
+        {f.notice && <p role="status">{ui(f.notice)}</p>}
+        {f.error && <p role="alert">{ui(f.error)}</p>}
       </div>
     </dialog>
   );

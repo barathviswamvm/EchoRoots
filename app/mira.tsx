@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import Proof, { operations, type ProofItem } from "./proof";
 import { useEffect, useRef, useState } from "react";
 import { Mic, PhoneOff, AudioLines } from "lucide-react";
@@ -8,6 +10,8 @@ import type { ConversationAgent } from "@sarvam/voice-agents-sdk/browser";
 const offline =
   "Mira couldn’t connect. Check microphone access or record directly.";
 export default function Mira({ record }: { record: (topic: string) => void }) {
+  const ui = useCopy();
+
   const [status, setStatus] = useState(""),
     [turns, setTurns] = useState<string[]>([]),
     [active, setActive] = useState(false);
@@ -121,16 +125,17 @@ export default function Mira({ record }: { record: (topic: string) => void }) {
   }
   return (
     <>
-      <h2>Talk to Mira</h2>
+      <h2>{ui("Talk to Mira")}</h2>
       <p>
-        What did you notice today? Say it aloud. Mira asks one follow-up and
-        helps you rehearse a short voice note.
+        {ui(
+          "What did you notice today? Say it aloud. Mira asks one follow-up and helps you rehearse a short voice note.",
+        )}
       </p>
       {!active && (
         <p className="smallprint">
-          Find a safe place to stop first. Starting sends live microphone audio
-          to Sarvam Voice Agents. Sarvam may retain call audio and transcripts.
-          Avoid private details. Your journal stays separate.
+          {ui(
+            "Find a safe place to stop first. Starting sends live microphone audio to Sarvam Voice Agents. Sarvam may retain call audio and transcripts. Avoid private details. Your journal stays separate.",
+          )}
         </p>
       )}
       <button
@@ -140,16 +145,16 @@ export default function Mira({ record }: { record: (topic: string) => void }) {
         {active ? (
           <>
             <PhoneOff />
-            End conversation
+            {ui("End conversation")}
           </>
         ) : (
           <>
             <AudioLines />
-            Start voice chat · 1 min
+            {ui("Start voice chat · 1 min")}
           </>
         )}
       </button>
-      {status && <p role="status">{status}</p>}
+      {status && <p role="status">{ui(status)}</p>}
       <Proof items={proof} />
       {turns.map((line, i) => (
         <p className="speechline" key={i}>
@@ -166,7 +171,7 @@ export default function Mira({ record }: { record: (topic: string) => void }) {
           }
         >
           <Mic />
-          Record in my own voice
+          {ui("Record in my own voice")}
         </button>
       )}
     </>

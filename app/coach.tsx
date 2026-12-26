@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "./ui";
+
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Footprints, Leaf, Sparkles, X } from "lucide-react";
 import {
@@ -27,6 +29,8 @@ type Pick = { choice: "comfort" | "full"; tip: keyof typeof tips };
 type Pace = keyof typeof paceNames;
 
 function Plan({ days, today, goal, onWorkout, onGoal }: Props) {
+  const ui = useCopy();
+
   const [pace, changePace] = useState<Pace>("steady");
   const [minutes, changeMinutes] = useState(10);
   const [ai, choose] = useState<(Pick & { timing?: ProofItem }) | null>(null);
@@ -96,7 +100,7 @@ function Plan({ days, today, goal, onWorkout, onGoal }: Props) {
     }
   }
   if (!options)
-    return <p>Open the coach again when your walk history is ready.</p>;
+    return <p>{ui("Open the coach again when your walk history is ready.")}</p>;
   const choice: Pick = ai ?? (options as Pick);
   const alternate = options[choice.choice === "full" ? "comfort" : "full"];
   const target = options[choice.choice];
@@ -107,17 +111,17 @@ function Plan({ days, today, goal, onWorkout, onGoal }: Props) {
     <>
       <div className="cwHistory">
         <div>
-          <h2 id="cwTitle">Find your stride</h2>
+          <h2 id="cwTitle">{ui("Find your stride")}</h2>
           <span>
-            {active} of 7 days walked
-            {median !== null ? " · " + num(median) + " typical steps" : ""}
+            {active} {ui("of 7 days walked")}
+            {median !== null ? " · " + num(median) + ui(" typical steps") : ""}
           </span>
         </div>
         <div
           className="cwBars"
           role="img"
           aria-label={
-            "Last seven full days, oldest first. Steps " + week.join(", ")
+            ui("Last seven full days, oldest first. Steps ") + week.join(", ")
           }
         >
           {week.map((n, i) => (
@@ -138,7 +142,7 @@ function Plan({ days, today, goal, onWorkout, onGoal }: Props) {
       {!changed && (
         <>
           <fieldset>
-            <legend>Today’s effort</legend>
+            <legend>{ui("Today’s effort")}</legend>
             <div>
               {(Object.keys(paceNames) as Pace[]).map((key) => (
                 <button
@@ -151,13 +155,13 @@ function Plan({ days, today, goal, onWorkout, onGoal }: Props) {
                     }
                   }}
                 >
-                  {paceNames[key]}
+                  {ui(paceNames[key])}
                 </button>
               ))}
             </div>
           </fieldset>
           <fieldset>
-            <legend>Time for this walk</legend>
+            <legend>{ui("Time for this walk")}</legend>
             <div>
               {durations.map((n) => (
                 <button
@@ -170,7 +174,7 @@ function Plan({ days, today, goal, onWorkout, onGoal }: Props) {
                     }
                   }}
                 >
-                  {n} min
+                  {n} {ui("min")}
                 </button>
               ))}
             </div>
@@ -186,50 +190,57 @@ function Plan({ days, today, goal, onWorkout, onGoal }: Props) {
             </>
           ) : (
             <>
-              <Footprints size={16} /> On this device
+              <Footprints size={16} /> {ui("On this device")}
             </>
           )}
         </div>
         <div className="cwAmount" aria-live="polite" aria-atomic="true">
-          <strong>{num(target)}</strong> steps a day
+          <strong>{num(target)}</strong> {ui("steps a day")}
         </div>
         <progress
           value={Math.min(current, target)}
           max={target}
-          aria-label="Today’s steps toward this plan"
+          aria-label={ui("Today’s steps toward this plan")}
         />
         <div className="cwToday">
-          {num(current)} today{" "}
+          {num(current)} {ui("today")}{" "}
           <span>
             {current >= target
-              ? "Target reached"
-              : num(target - current) + " to go"}
+              ? ui("Target reached")
+              : num(target - current) + ui(" to go")}
           </span>
         </div>
-        <p>{tips[choice.tip]}</p>
+        <p>{ui(tips[choice.tip])}</p>
       </div>
       {!changed && (
         <>
           <div className="cwWhy">
             {median === null
-              ? "We start at 500 steps or less until you’ve walked on three days in a week."
-              : "Based on your median walk over the last seven full days. Only Build up can raise your goal, by at most 5%."}
+              ? ui(
+                  "We start at 500 steps or less until you’ve walked on three days in a week.",
+                )
+              : ui(
+                  "Based on your median walk over the last seven full days. Only Build up can raise your goal, by at most 5%.",
+                )}
           </div>
           {ai ? (
             <details className="cwExplain">
-              <summary>How Sarvam chose this plan</summary>
+              <summary>{ui("How Sarvam chose this plan")}</summary>
               <p>
                 {target === alternate
-                  ? "Your daily target stayed fixed. Sarvam picked a habit tip."
-                  : "Sarvam picked " +
+                  ? ui(
+                      "Your daily target stayed fixed. Sarvam picked a habit tip.",
+                    )
+                  : ui("Sarvam picked ") +
                     num(target) +
-                    " steps from two options (" +
+                    ui(" steps from two options (") +
                     num(options.comfort) +
                     " and " +
                     num(options.full) +
-                    ") and selected a habit tip."}{" "}
-                It saw your goal, walk day count, median, effort and available
-                time. Individual days and voice notes stayed private.
+                    ui(") and selected a habit tip.")}{" "}
+                {ui(
+                  "It saw your goal, walk day count, median, effort and available time. Individual days and voice notes stayed private.",
+                )}
               </p>
             </details>
           ) : (
@@ -237,18 +248,21 @@ function Plan({ days, today, goal, onWorkout, onGoal }: Props) {
               <button disabled={pending} onClick={personalize}>
                 <Sparkles size={16} />
                 {pending
-                  ? "Planning your walk…"
+                  ? ui("Planning your walk…")
                   : failed
-                    ? "Try Sarvam again"
-                    : "Personalize with Sarvam"}
+                    ? ui("Try Sarvam again")
+                    : ui("Personalize with Sarvam")}
               </button>
               <small>
-                Shares your goal, walk day count, median and choices with Sarvam
-                for this request.
+                {ui(
+                  "Shares your goal, walk day count, median and choices with Sarvam for this request.",
+                )}
               </small>
               {failed && (
                 <small role="status">
-                  Couldn’t reach the coach. Your on-device plan is ready.
+                  {ui(
+                    "Couldn’t reach the coach. Your on-device plan is ready.",
+                  )}
                 </small>
               )}
             </div>
@@ -259,8 +273,10 @@ function Plan({ days, today, goal, onWorkout, onGoal }: Props) {
         {confirmed ? (
           <div className="cwSaved" role="status">
             <Check size={17} />
-            {changed ? "Daily goal updated" : "Matches your daily goal"} ·{" "}
-            {num(goal)} steps
+            {changed
+              ? ui("Daily goal updated")
+              : ui("Matches your daily goal")}{" "}
+            · {num(goal)} {ui("steps")}
           </div>
         ) : (
           <>
@@ -272,21 +288,24 @@ function Plan({ days, today, goal, onWorkout, onGoal }: Props) {
                 onGoal(target);
               }}
             >
-              Set goal · {num(target)} steps
+              {ui("Set goal ·")} {num(target)} {ui("steps")}
             </button>
             <small>
-              Replaces your daily goal of {num(goal)} until you change it.
+              {ui("Replaces your daily goal of")} {num(goal)}{" "}
+              {ui("until you change it.")}
             </small>
           </>
         )}
         <button className="cwGo" onClick={() => onWorkout(minutes)}>
-          View {minutes} min workout <ArrowRight size={17} />
+          {ui("View")} {minutes} {ui("min workout")} <ArrowRight size={17} />
         </button>
       </div>
     </>
   );
 }
 export default function Coach(props: Props) {
+  const ui = useCopy();
+
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current!;
@@ -302,28 +321,29 @@ export default function Coach(props: Props) {
     >
       <div className="cwTop">
         <span className="kicker">
-          <Sparkles /> Walking coach
+          <Sparkles /> {ui("Walking coach")}
         </span>
-        <button aria-label="Close coach" onClick={props.onClose}>
+        <button aria-label={ui("Close coach")} onClick={props.onClose}>
           <X size={20} />
         </button>
       </div>
       {props.resting ? (
         <div className="cwRest">
           <Leaf size={38} />
-          <h2 id="cwTitle">A day to rest</h2>
+          <h2 id="cwTitle">{ui("A day to rest")}</h2>
           <p>
-            Your goal is on hold. Come back tomorrow for a fresh plan. Your walk
-            history stays right here.
+            {ui(
+              "Your goal is on hold. Come back tomorrow for a fresh plan. Your walk history stays right here.",
+            )}
           </p>
           <button className="cwApply" onClick={props.onClose}>
-            Keep my rest day
+            {ui("Keep my rest day")}
           </button>
         </div>
       ) : props.today ? (
         <Plan key={props.today} {...props} />
       ) : (
-        <h2 id="cwTitle">Loading your week…</h2>
+        <h2 id="cwTitle">{ui("Loading your week…")}</h2>
       )}
     </dialog>
   );

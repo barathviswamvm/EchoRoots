@@ -1,0 +1,256 @@
+.sunday .lpEntry {
+  width: 100%;
+  min-height: 46px;
+  margin: -5px 0 14px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  border: 1px solid #cdded1;
+  background: #edf4e8;
+  gap: 10px;
+}
+.lpEntry svg:last-child {
+  margin-left: auto;
+}
+.sunday .lpEntry:hover {
+  background: #deecde;
+}
+.sunday .lpFill,
+.sunday .lpBack {
+  min-height: 44px;
+  color: #93411e;
+}
+.sunday .lpFill {
+  margin-bottom: 6px;
+}
+.sunday .lpBack {
+  margin-top: -18px;
+}
+.lp {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.lp :is(button, a, summary):focus-visible {
+  outline: 3px solid #ad4821;
+  outline-offset: 3px;
+}
+.sunday .lp h2 {
+  text-wrap: balance;
+  margin: 1px 0 5px;
+}
+.lp .lpIntro {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #49625a;
+  margin: 7px 0 15px;
+}
+.lpRail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 18px;
+  background: #e8eee3;
+  padding: 4px;
+  gap: 4px;
+}
+.lp .lpRail button {
+  min-height: 61px;
+  padding: 6px 3px;
+  border-radius: 14px;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  text-align: center;
+}
+.lp .lpRail button:hover {
+  background: #dce8d9;
+}
+.lp .lpRail button[aria-pressed="true"] {
+  background: #16463c;
+  box-shadow: 0 3px 7px #0f392827;
+  color: white;
+}
+.lpRail button[aria-pressed="true"] svg {
+  color: #f4cb86;
+}
+.lpCard {
+  margin-top: 12px;
+  border-radius: 18px;
+  background: #fffdf8;
+  padding: clamp(13px, 3.8vw, 19px);
+  border: 1px solid #e2dfce;
+  box-shadow: 0 4px 15px #6f562109;
+}
+.lpCard h3 {
+  margin: 0 0 6px;
+  font: 500 21px/1.26 var(--serif);
+  text-wrap: balance;
+}
+.lpCard p {
+  color: #415a50;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+.lpCard .lpMeta {
+  color: #85411d;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lpCard blockquote {
+  margin: 10px 0;
+  font: 500 16px/1.45 var(--serif);
+  white-space: pre-line;
+}
+.lpCard .lpQuotes,
+.lpCard > blockquote {
+  background: linear-gradient(112deg, #fff9e9, #f9edcf);
+  padding: 12px 15px;
+  border-block: 3px double #d9b97a;
+  margin: 14px 0 8px;
+}
+.lpQuotes blockquote {
+  margin: 0;
+}
+.lpQuotes blockquote + blockquote {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed #d9b97a;
+}
+.lpCard summary,
+.lpCard details button {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+  gap: 6px;
+  list-style: none;
+  color: #803a1b;
+}
+.lpCard summary::-webkit-details-marker {
+  display: none;
+}
+.lpCard details[open] summary svg {
+  transform: rotate(180deg);
+}
+.lpCard pre {
+  cursor: text;
+  max-height: min(42dvh, 300px);
+  overflow: auto;
+  color: #1c463b;
+  background: #eef4eb;
+  margin: 0;
+  padding: 12px;
+  border-radius: 9px;
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+}
+.lpCard .lpNext {
+  min-height: 44px;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.lpCard .lpNext:hover {
+  background: #236655;
+}
+.lpLinks,
+.lpTools {
+  display: flex;
+  justify-content: space-between;
+  gap: 0 16px;
+  flex-wrap: wrap;
+}
+.lpLinks a,
+.lp .lpTools button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 13px;
+  text-decoration-color: #86a18b;
+}
+.lpLinks + blockquote {
+  margin-top: 2px;
+}
+.lpTools {
+  margin-top: 8px;
+}
+.lp .lpTools button:hover,
+.lpLinks a:hover {
+  color: #8f371b;
+}
+.lpCard .lpValidated,
+.lpCard .lpNote,
+.lp .lpStatus {
+  color: #45645a;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.lpCard .lpValidated {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 4px 0;
+}
+.lpValidated svg {
+  margin-top: 2px;
+}
+.lpChallenge {
+  margin: 14px 0;
+  border-radius: 13px;
+  background: #14483d;
+  padding: 12px;
+  color: #fff9ec;
+}
+.lpChallenge [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.lp .lpChallenge button {
+  min-height: 44px;
+  padding: 6px;
+  color: white;
+  font-size: 13px;
+  border-radius: 10px;
+  background: #2b6254;
+  text-align: center;
+  justify-content: center;
+}
+.lp .lpChallenge button:focus-visible {
+  outline-color: #ffd08a;
+}
+.lp .lpChallenge button[aria-pressed="true"] {
+  background: #fff3cb;
+  color: #164139;
+}
+.lpChallenge b {
+  display: block;
+  font-size: 13px;
+  color: #fcd091;
+  margin-top: 16px;
+}
+.lpChallenge blockquote {
+  margin: 3px 0 5px;
+}
+@media (max-width: 365px) {
+  .lpCard {
+    padding: 12px;
+  }
+  .lp .lpChallenge button {
+    flex-direction: column;
+  }
+  .lpCard .lpQuotes,
+  .lpCard > blockquote {
+    padding: 10px;
+  }
+}
