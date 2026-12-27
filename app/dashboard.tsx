@@ -1,4 +1,6 @@
 "use client";
+import { impactWords } from "./walking-impact";
+import { Mic } from "lucide-react";
 import { useCopy } from "./ui";
 import { HomeLandscape } from "./home-landscape";
 
@@ -131,6 +133,8 @@ export function Dashboard({
   const { today, day, demo, active } = w;
   const { steps, unlocked } = day;
   const guide = guides[language];
+  const impact = impactWords(language);
+  const half=Math.ceil(goal/2);
   const { metres, seconds, cadence } = movement(day, cm);
   const gap = interval - (steps % interval);
   const done = steps >= goal;
@@ -213,6 +217,8 @@ export function Dashboard({
             ? ui("Take it easy. Your goal returns tomorrow.")
             : done
               ? guide.goal
+              : !demo
+                ? (steps < half ? impact.half+" · "+num(half) : impact.left+" · "+num(goal - steps))+" "+ui("steps")
               : steps === 0
                 ? guide.intro
                 : steps % interval === 0
@@ -223,6 +229,7 @@ export function Dashboard({
                       ? ui("steps to your first story")
                       : guide.more)}
         </div>
+        {!demo && !resting && !active && <button className="voiceShortcut" type="button" data-voice-shortcut="" onClick={edit}><Mic size={17}/>{impact.voice}</button>}
         <div className="walkbuttons">
           {demo ? (
             <>

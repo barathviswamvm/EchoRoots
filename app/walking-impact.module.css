@@ -1,0 +1,142 @@
+.panel {
+  scroll-margin-top: 86px;
+  background: linear-gradient(137deg, #fff6e1, #fffdf6 45%);
+  border: 1px solid #e1d6be;
+  padding: clamp(17px, 3vw, 30px);
+  border-radius: 26px;
+  color: #113e35;
+  margin: 20px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.title,
+.read,
+.read span,
+.stats,
+.collect,
+.after {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.title {
+  align-items: flex-start;
+  gap: 12px;
+}
+.title svg {
+  margin-top: 4px;
+  color: #ac401d;
+}
+.panel svg {
+  flex: none;
+}
+.title h2 {
+  font-size: clamp(24px, 4vw, 34px);
+  margin: 0;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.options {
+  border-radius: 20px;
+  display: flex;
+  background: #efe8d7;
+  padding: 4px;
+  margin-top: 19px;
+  max-width: 510px;
+}
+.options button {
+  font-size: 15px;
+  padding: 9px 7px;
+  min-height: 44px;
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #20463b;
+  justify-content: center;
+  border-radius: 16px;
+  line-height: 1.45;
+}
+.options button[aria-pressed="true"] {
+  background: #114a3d;
+  color: #fff9e8;
+}
+.window,
+.panel p {
+  line-height: 1.55;
+  font-size: 15px;
+  margin: 14px 0;
+  color: #425b50;
+}
+.panel .window strong {
+  font:inherit;
+  font-weight:700;
+  color: #a63c16;
+}
+.collect,
+.after {
+  padding: 12px 15px;
+  border-radius: 16px;
+  font-size: 15px;
+  color: #164235;
+  background: #e8efdd;
+}
+.row {
+  margin: 19px 0;
+}
+.read,
+.stats {
+  justify-content: space-between;
+}
+.read span {
+  font-weight: 650;
+}
+.read b,
+.after b {
+  font-size: 22px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  background: #eee9dc;
+  border-radius: 99px;
+  height: 11px;
+  margin: 7px 0;
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  background: #106351;
+  border-radius: 99px;
+}
+.row + .row .track div {
+  background: #b44a20;
+}
+.stats {
+  flex-wrap: wrap;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #435e53;
+}
+.after {
+  background: #123e35;
+  color: #fff3d8;
+}
+.after b {
+  margin-left: auto;
+}
+.panel details {
+  padding: 0;
+  background: none;
+  margin: 15px 0 0;
+  border: none;
+}
+.panel summary {
+  cursor: pointer;
+  font-size: 15px;
+  padding: 7px 0;
+  font-weight: 650;
+}
+.panel .caution {
+  margin: 5px 0 0;
+  font-size: 14px;
+}

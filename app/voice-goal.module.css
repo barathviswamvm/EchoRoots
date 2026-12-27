@@ -1,0 +1,122 @@
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px solid #d1dece;
+  border-radius: 19px;
+  background: linear-gradient(123deg, #f0f5e9, #fff8e6);
+  color: #16463d;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.actions button,
+.progress {
+  min-height: 44px;
+  min-width: 0;
+  padding: 10px 13px;
+  flex: 1 1 auto;
+  border-radius: 14px;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  gap: 6px;
+}
+.speak,
+.speak:hover {
+  color: #fffaf0;
+  background: #10483d;
+}
+.capture,
+.capture:hover {
+  background: #a33920;
+  color: white;
+}
+.aux,
+.progress {
+  display: inline-flex;
+  align-items: center;
+  color: #16463d;
+  background: #ffffffab;
+  border: 1px solid #cfdfcf;
+}
+.aux:hover,
+.hear:hover {
+  color: #7c3420;
+}
+.example,
+.review strong {
+  font: 500 17px/1.5 var(--serif);
+  letter-spacing: -0.02em;
+}
+.wrap:lang(en) .example {
+  font-style: italic;
+}
+.review {
+  display: grid;
+  gap: 6px;
+}
+.review span {
+  font-size: 14px;
+}
+.wrap small {
+  color: #425a4f;
+}
+.wrap small.error {
+  color: #923416;
+  font-weight: 650;
+}
+.level {
+  border-radius: 99px;
+  background: #deeadb;
+  height: 5px;
+  overflow: hidden;
+}
+.level div {
+  height: 100%;
+  background: #a33920;
+  transform-origin: left;
+}
+.hear {
+  padding: 8px 0 0;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  color: #14463b;
+  font-size: 14px;
+  border-top: 1px solid #cfdfcf;
+}
+.hear span {
+  flex: 1;
+}
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.proof span {
+  background: #fff9e9;
+  padding: 4px 7px;
+  border-radius: 9px;
+  border: 1px solid #e4d9b7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: turn 1.25s linear infinite;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

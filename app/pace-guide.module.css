@@ -1,0 +1,157 @@
+.guide {
+  color: #103c32;
+  background: #fffaf0;
+  border: 1px solid #d9e0cf;
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin: 14px 0;
+  padding: 0 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.guide summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  gap: 12px;
+  font-weight: 700;
+  padding: 14px 0;
+}
+.guide summary:focus-visible {
+  outline: 3px solid #ad4c20;
+  outline-offset: 2px;
+}
+.guide summary::-webkit-details-marker {
+  display: none;
+}
+.guide[open] summary > svg {
+  transform: rotate(180deg);
+}
+.guide small {
+  display: block;
+  color: #496457;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 1px;
+}
+.badge {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffdfaf;
+  color: #92390d;
+}
+.inside,
+.recap {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.inside {
+  padding-bottom: 16px;
+}
+.inside p {
+  font-size: 15px;
+  line-height: 1.52;
+  margin: 0;
+  color: inherit;
+}
+.recap {
+  padding: 15px;
+  background: #163f36;
+  color: #fff7e8;
+  border-radius: 15px;
+}
+.recap label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  color: #f2ebd9;
+  cursor: pointer;
+}
+.recap input[type="checkbox"] {
+  flex: 0 0 19px;
+  min-width: 0;
+  width: 19px;
+  height: 19px;
+  accent-color: #f2b86d;
+  margin: 0;
+}
+.recap audio {
+  max-width: 100%;
+  width: 100%;
+  display: block;
+}
+.recap audio[hidden] {
+  display: none;
+}
+.inside .action {
+  background: #164e40;
+  color: white;
+  border-radius: 26px;
+  text-align: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 15px;
+  line-height: 1.45;
+}
+.inside .recap .action {
+  background: #ffcf91;
+  color: #133a30;
+}
+.effort {
+  display: flex;
+  gap: 3px;
+  background: #eaeedf;
+  border-radius: 16px;
+  padding: 4px;
+  flex-wrap: wrap;
+}
+.effort button {
+  flex: 1 1 56px;
+  min-width: 0;
+  text-align: center;
+  justify-content: center;
+  min-height: 44px;
+  line-height: 1.5;
+  font-size: 14px;
+  padding: 5px 4px;
+  border-radius: 13px;
+}
+.effort button[aria-pressed="true"] {
+  background: #164e40;
+  color: white;
+}
+.suggestion b {
+  display: block;
+  color: #a5391f;
+  font: 500 1.6rem/1.4 var(--serif);
+  margin-bottom: 3px;
+}
+.trend {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-top: 1px solid #dedfd4;
+  padding-top: 12px;
+  font-size: 14px;
+}
+.bars {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  height: 38px;
+  flex: none;
+}
+.bars span {
+  flex: none;
+  width: 9px;
+  border-radius: 12px;
+  color: #3f6549;
+}

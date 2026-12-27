@@ -175,7 +175,12 @@ const errors = [],
     await a.evaluate(() =>
       window.addEventListener("beside:heard", () => (window.heard = true)),
     );
+    await a.evaluate(() => {
+      location.hash = "field";
+    });
+    await a.locator(".fieldCheck[open] .fieldStart").click();
     await a.locator(".bmInbox input").check();
+    assert(await a.locator(".bmInbox input").isChecked());
     await startWalk(a);
     await steps(a, 49);
     await a.waitForTimeout(400);
@@ -193,6 +198,16 @@ const errors = [],
     );
     console.log(
       "PASS simulated next day 50/100 autoplay received exact equal audio",
+    );
+    const observed = await a.evaluate(() => ({
+      field: JSON.parse(localStorage.getItem("amma:field:v1")),
+      days: Object.values(JSON.parse(localStorage.getItem("amma:steps:v1"))),
+    }));
+    assert.equal(observed.field.playbackStep, 50);
+    assert.equal(observed.days.at(-1).walkMark.playedAt, 50);
+    assert.equal(observed.days.at(-2).walkMark.playedAt, null);
+    console.log(
+      "PASS first actual playback stored at step 50, locked day unaffected",
     );
     assert.deepEqual(errors, []);
     console.log(

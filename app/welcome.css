@@ -181,18 +181,58 @@
 .homeChoices button:nth-child(2):hover {
   background: #e6f0e4;
 }
-.homeChoices button:last-child {
-  justify-content: center;
-  color: #a83815;
-  border: none;
+.homeChoices button:nth-child(2) {
+  color: #16483a;
+  border: 1px solid #c2d6c6;
+}
+.homeIntroCopy .homePractice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
   min-height: 48px;
+  color: #133e32;
+  font-weight: 700;
+  letter-spacing: 0;
+  padding: 9px 16px;
+  line-height: 1.35;
+  text-align: left;
+  border-radius: 15px;
+  background: #ecf1df;
 }
-.homeChoices button:last-child svg {
-  width: 15px;
-  height: 15px;
+.homePractice svg:last-child {
+  margin-left: auto;
 }
-.homeChoices button:last-child:hover {
-  background: #fff0d8;
+.homePractice:hover {
+  background: #e1ebd1;
+}
+.homeIntroCopy .homeLead {
+  line-height: 1.5;
+  margin: 14px 0 20px;
+  max-width: none;
+  text-wrap: pretty;
+}
+.homeWelcome .halfPreview .halfInfo {
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+.homeWelcome .halfPreview .halfBadge {
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 20px;
+  padding: 4px 8px;
+  background: #fff8e8;
+}
+.homeWelcome .halfPreview .halfInfo > span:last-child {
+  font-weight: 500;
+}
+.homeWelcome .halfPreview button {
+  min-height: 72px;
+  padding-block: 9px;
+}
+.homeWelcome .halfPreview button:hover {
+  color: #783519;
 }
 .homeIntroLinks {
   border-top: 1px solid #e3ddcd;
@@ -262,7 +302,7 @@
     margin: auto;
   }
   .homeIntroCopy h1 {
-    font-size: clamp(26px, 7.15vw, 34px);
+    font-size: clamp(26px, 8vw, 35px);
   }
   .homeWelcome:not([lang="en"]) h1 {
     font-size: clamp(21px, 5.15vw, 27px);
@@ -340,21 +380,14 @@
     animation: homeScene 1.6s ease-out both;
   }
   .homeIntroCopy h1 > *,
-  .homeIntroCopy p,
-  .homeChoices {
+  .homeIntroCopy p {
     animation: homeWords 0.55s ease-out both;
   }
-  .homeIntroCopy h1 > span + span {
-    animation-delay: 0.11s;
-  }
   .homeIntroCopy h1 em {
-    animation-delay: 0.22s;
+    animation-delay: 0.07s;
   }
   .homeIntroCopy p {
-    animation-delay: 0.33s;
-  }
-  .homeChoices {
-    animation-delay: 0.4s;
+    animation-delay: 0.13s;
   }
 }
 @keyframes homeWords {
@@ -415,16 +448,64 @@
     font-size: 13px;
   }
 }
-.homeWelcome .homeChoices button:last-child{color:#16483a;justify-content:flex-start;border:1px solid #cfdac9;min-height:48px}
-.homeWelcome .homeChoices button:last-child svg{width:20px;height:20px}
-.homeWelcome .homeChoices button:last-child:hover{background:#edf3df}
-.homeWelcome .homeIntroLinks a{flex-shrink:0}
-.homeWelcome .homeIntroLinks button{line-height:1.42}
-.homeWelcome .homeIntroLinks{align-items:center}
-@media(max-width:760px){
- .homeWelcome .homeIntro .homeIntroArt{height:clamp(154px,26svh,265px)}
- .homeWelcome .homeIntro .homeIntroCopy{padding-top:14px}
- .homeWelcome .homeIntroCopy .homeChoices button{min-height:46px;padding-block:8px;font-size:15px}
- .homeWelcome .homeIntroHeader strong{line-height:1.3}
+.homeWelcome .homeIntroLinks a {
+  flex-shrink: 0;
 }
-@media(max-width:370px){.homeWelcome .homeIntroCopy .homeChoices button{font-size:14px}.homeWelcome .homeIntroLinks{flex-wrap:wrap;gap:0 6px}}
+.homeWelcome .homeIntroLinks button {
+  line-height: 1.42;
+}
+.homeWelcome .homeIntroLinks {
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .homeWelcome .homeIntro .homeIntroArt {
+    height: clamp(154px, 32svh, 305px);
+  }
+  .homeWelcome .homeIntro .homeIntroCopy {
+    padding-top: 14px;
+  }
+  .homeWelcome .homeIntroCopy .homeChoices button {
+    min-height: 47px;
+    padding-block: 8px;
+    font-size: 15px;
+  }
+  .homeWelcome .homeIntroHeader strong {
+    line-height: 1.3;
+  }
+  .homeIntroCopy .homeLead {
+    margin: 9px 0 14px;
+    font-size: 15px;
+  }
+  .homeWelcome .homeIntroCopy .halfPreview {
+    margin: 8px 0;
+  }
+}
+@media (max-width: 370px) {
+  .homeWelcome .homeIntroCopy .homeChoices button,
+  .homeWelcome .homePractice {
+    font-size: 14px;
+  }
+  .homeWelcome .homeIntroLinks {
+    flex-wrap: wrap;
+    gap: 0 6px;
+  }
+  .homeWelcome .homeLead {
+    font-size: 14px;
+  }
+}
+@media (max-height: 690px) and (max-width: 760px) {
+  .homeWelcome .homeIntro .homeIntroArt {
+    height: clamp(135px, 23svh, 156px);
+  }
+  .homeWelcome .homeIntroCopy .homeLead {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 7px 0 12px;
+  }
+  .homeWelcome .homeIntroCopy .halfPreview button {
+    padding-block: 6px;
+  }
+  .homeWelcome .homeIntroCopy .homePractice {
+    min-height: 44px;
+  }
+}

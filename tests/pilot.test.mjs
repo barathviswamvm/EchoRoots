@@ -36,6 +36,7 @@ test("two-phone field sheet keeps first events and actual delta without identify
     pairVisibleSec: 3,
     trackingStartedSec: 8,
     firstIncomingPlaybackSec: 89,
+    firstPlaybackStep: 132,
     elapsedSec: 89,
     manualSteps: 102,
     deviceStepDelta: 100,

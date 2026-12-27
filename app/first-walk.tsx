@@ -1,5 +1,5 @@
 "use client";
-import {walkWords} from "../lib/return-copy";
+import { welcomeCopy } from "../lib/welcome-copy";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
@@ -83,12 +83,12 @@ export function Halfway({
     return () => el?.pause();
   }, []);
   if (!sample) return null;
-  const button = walkWords(language).hear;
+  const label = welcomeCopy(language);
   return (
     <div className="halfPreview">
-      <p>{words(language).solo}</p>
       <button
         type="button"
+        data-start="message"
         onClick={() => {
           const el = audio.current;
           if (!el) return;
@@ -109,11 +109,12 @@ export function Halfway({
           )}
         </span>
         <span className="halfInfo">
-          <strong>{playing ? sample.title : button}</strong>
+          <strong>{playing ? sample.title : label.hear}</strong>
           <span>
             {sample.mom} 175/350 <Heart size={12} fill="currentColor" />{" "}
             {copy("You")} 750/1,500
           </span>
+          <span>{label.sample} · {Math.ceil(sample.seconds)}s</span>
         </span>
         <span className="halfBadge">50%</span>
         <i style={{ width: progress + "%" }} />
@@ -131,11 +132,7 @@ export function Halfway({
             setProgress((100 * a.currentTime) / a.duration);
         }}
       />
-      <small>
-        {error
-          ? copy("Sample unavailable. Check your connection.")
-          : copy("Fictional voice") + " · " + Math.ceil(sample.seconds) + "s"}
-      </small>
+      {error && <small role="alert">{copy("Sample unavailable. Check your connection.")}</small>}
       {playing && (
         <div className="halfCaption">
           {sample.words.map((w) => w.text).join(" ")}

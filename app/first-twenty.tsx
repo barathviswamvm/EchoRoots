@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import {
-  ArrowRight,
+  HeartHandshake,
   AudioLines,
   Check,
   CirclePlay,
@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { storyFor } from "../lib/family-stories";
 import { createTwenty, demoTick, goal, halfway } from "../lib/first-twenty.mjs";
+import { welcomeCopy } from "../lib/welcome-copy";
 import labels from "../lib/first-twenty.json";
 import { HomeLandscape } from "./home-landscape";
 import { useCopy } from "./ui";
@@ -40,7 +41,13 @@ type Motion = typeof DeviceMotionEvent & {
   requestPermission?: () => Promise<string>;
 };
 type Run = "demo" | "sensor";
-type Props = { language: string; onClose: () => void; onContinue: () => void };
+type Props = {
+  language: string;
+  onClose: () => void;
+  onContinue: () => void;
+  onFamily: () => void;
+  paired?: boolean;
+};
 
 // Audio is prepared from a tap, before waiting for motion permission. Decode
 // the selected local sample once. A normal play button remains available even
@@ -74,9 +81,16 @@ function prepareVoice(src: string, signal: AbortSignal) {
   }
 }
 
-export default function FirstTwenty({ language, onClose, onContinue }: Props) {
+export default function FirstTwenty({
+  language,
+  onClose,
+  onContinue,
+  onFamily,
+  paired,
+}: Props) {
   const copy = useCopy();
   const words = text(language);
+  const next = welcomeCopy(language);
   const story = storyFor(language) ?? storyFor("en")!;
   const title = useId();
   const modal = useRef<HTMLDialogElement>(null);
@@ -296,7 +310,7 @@ export default function FirstTwenty({ language, onClose, onContinue }: Props) {
       </div>
       <div className={s.body}>
         <h2 id={title} aria-live="polite">
-          {complete ? words.completed : open ? words.unlocked : words.title}
+          {complete ? next.question : open ? words.unlocked : words.title}
         </h2>
         {issue ? (
           <p role="alert">{copy(errors[issue])}</p>
@@ -369,17 +383,38 @@ export default function FirstTwenty({ language, onClose, onContinue }: Props) {
           </>
         )}
         {complete && (
-          <button
-            className={s.primary}
-            data-twenty="continue"
-            onClick={() => exit(onContinue)}
-          >
-            {words.start} <ArrowRight size={19} />
-          </button>
+          <>
+            <div className={s.rules} data-twenty="rules">
+              <div>
+                <b>50%</b>
+                <span>{next.half}</span>
+              </div>
+              <div>
+                <b>500</b>
+                <span>{next.story}</span>
+              </div>
+            </div>
+            <button
+              className={s.primary}
+              data-twenty="family"
+              onClick={() => exit(onFamily)}
+            >
+              <HeartHandshake size={20} />
+              {paired ? next.together : next.invite}
+            </button>
+            <button
+              className={s.secondary}
+              data-twenty="continue"
+              onClick={() => exit(onContinue)}
+            >
+              <Footprints size={19} />
+              {next.alone}
+            </button>
+          </>
         )}
         {!choosing && (
           <button
-            className={s.secondary}
+            className={complete ? s.retry : s.secondary}
             data-twenty="again"
             onClick={() => reset()}
           >

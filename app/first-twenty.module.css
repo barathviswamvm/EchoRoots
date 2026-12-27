@@ -279,10 +279,61 @@
 
 .panel .note button strong {
   min-width: 0;
-  font: 700 17px/1.42 "DM Sans", var(--scripts);
+  font:
+    700 17px/1.42 "DM Sans",
+    var(--scripts);
   letter-spacing: normal;
   overflow-wrap: anywhere;
 }
 .panel:not([lang="en"]) .body h2 {
   font: 700 23px/1.45 var(--scripts);
+}
+
+.rules {
+  display: grid;
+  gap: 10px;
+  margin: 15px 0;
+  color: #294f40;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.48;
+}
+.rules > div {
+  display: grid;
+  grid-template-columns: 53px 1fr;
+  align-items: start;
+  gap: 10px;
+}
+.rules b {
+  background: #deecdc;
+  color: #124f3e;
+  border-radius: 10px;
+  text-align: center;
+  padding: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.rules > div:last-child b {
+  background: #f9e7cf;
+  color: #893519;
+}
+.panel .retry {
+  padding: 4px 10px;
+  margin: 0 auto;
+  font-weight: 600;
+  font-size: 14px;
+  color: #526252;
+}
+.panel[data-complete="true"] .art {
+  height: clamp(115px, 17svh, 156px);
+}
+.panel[data-complete="true"] .disclosure {
+  margin-top: 0;
+}
+.panel[data-complete="true"] .note {
+  margin: 8px 0;
+  padding-block: 6px 10px;
+}
+.panel[data-complete="true"] .note p {
+  margin-top: 0;
+  font-size: 14px;
 }

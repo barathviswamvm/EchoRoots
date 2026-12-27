@@ -2,12 +2,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { advance, dayKey, pedometer, interval, goal } from "../lib/walk.mjs";
 import { mergeSteps } from "../lib/step-file.mjs";
+import { observeMotion, noteStarted } from "../lib/walking-impact.mjs";
+import { readPlan, planKey } from "../lib/fitness.mjs";
 import { recordMotion } from "../lib/fitness.mjs";
 type Day = {
   steps: number;
   unlocked: string[];
   movingMs?: number;
   intervals?: number;
+  walkMark?: { target: number; playedAt: number | null } | null;
 };
 export type Days = Record<string, Day>;
 const fresh = (): Day => ({ steps: 0, unlocked: [] });
@@ -126,7 +129,10 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
           old = data.current[key] || fresh();
         moved = seen;
         still(false);
+        let plan;
+        try { plan = readPlan(localStorage.getItem(planKey)); } catch {}
         const next = {
+          walkMark: plan ? observeMotion(old, plan.goal, plan.rest === key) : null,
           ...advance(old, delta, pool.current),
           ...recordMotion(
             old,
@@ -149,6 +155,18 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
         if (next.unlocked.length !== old.unlocked.length)
           navigator.vibrate?.([80, 60, 80]);
       };
+      const heard = () => {
+        if (document.hidden || token !== version.current) return;
+        const key = dayKey(), old = data.current[key];
+        const next = noteStarted(old);
+        if (!next || old === next) return;
+        const saved = { ...data.current, [key]: next };
+        data.current = saved;
+        setDays(saved);
+        try { localStorage.setItem(storage, JSON.stringify(saved)); }
+        catch { setStorageError(true); }
+      };
+      window.addEventListener("beside:heard", heard);
       window.addEventListener("devicemotion", sensor);
       const watch = setInterval(() => {
         if (performance.now() - seen > 5200) {
@@ -162,6 +180,7 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
       let lock: WakeLockSentinel | undefined;
       cancel.current = () => {
         clearInterval(watch);
+        window.removeEventListener("beside:heard", heard);
         window.removeEventListener("devicemotion", sensor);
         void lock?.release().catch(() => {});
       };
@@ -199,7 +218,7 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
       const prior = data.current[date] || fresh();
       const saved = {
         ...data.current,
-        [date]: mergeSteps(prior, raw, date, pool.current),
+        [date]: { ...mergeSteps(prior, raw, date, pool.current), walkMark: null },
       };
       localStorage.setItem(storage, JSON.stringify(saved));
       data.current = saved;

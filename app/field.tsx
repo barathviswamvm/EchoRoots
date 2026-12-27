@@ -1,4 +1,5 @@
 "use client";
+import { impactWords } from "./walking-impact";
 import { useEffect, useRef, useState } from "react";
 import { ClipboardCheck, Check, Download, Trash2, X } from "lucide-react";
 import type { z } from "zod";
@@ -181,6 +182,7 @@ export default function Field({
                 [ui("Walk with family"), clock(run.paired)],
                 [ui("Start walking"), clock(run.walking)],
                 [ui("Play original recording"), clock(run.heard)],
+                [impactWords(language).playStep,run.playbackStep ?? "—"],
                 [ui("Phone count"), run.phone],
                 [ui("Your count"), run.manual ?? "—"],
                 [ui("Walk complete"), clock(run.stopped)],

@@ -1,4 +1,5 @@
 "use client";
+import { impactWords } from "./walking-impact";
 import { useState, useRef } from "react";
 import { Files } from "lucide-react";
 import { useLanguage } from "./ui";
@@ -72,6 +73,10 @@ export default function FieldCompare() {
             <div>
               <dt>{copy("Play original recording")}</dt>
               <dd>{clock(r.firstIncomingPlaybackSec)}</dd>
+            </div>
+            <div>
+              <dt>{impactWords(language).playStep}</dt>
+              <dd>{r.firstPlaybackStep ?? "—"}</dd>
             </div>
             <div>
               <dt>

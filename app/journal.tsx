@@ -255,6 +255,9 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
   }
   useEffect(() => {
     const sync = () => {
+      // The field sheet overlays a walk. Preserve the active player and
+      // the walker’s autoplay choice while they start an observation.
+      if (location.hash === "#field") return;
       if(location.hash==="#tomorrow"){
         try { sessionStorage.setItem("amma:open-tomorrow","1"); }catch{}
         history.replaceState(null,"",location.pathname+location.search+"#beside");
@@ -263,7 +266,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         window.scrollTo({top:0,behavior:"instant"});
       }
       setTab(
-        location.hash.startsWith("#pocket=") || location.hash === "#pocket" ? "insights" :
+        location.hash.startsWith("#pocket=") || location.hash === "#pocket" || location.hash === "#impact" ? "insights" :
         location.hash.startsWith("#circle=") || location.hash === "#beside"
           ? "together"
           : [
@@ -337,6 +340,16 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
     refresh,
   );
   useSharedDays(walk.days, walk.today, family.partner?.steps);
+  useEffect(() => {
+    const solo = (event: Event) => {
+      event.preventDefault();
+      if (walk.demo) walk.toggleDemo();
+      navigate("walk");
+      if (!walk.active && !walk.loading) void walk.start();
+    };
+    window.addEventListener("amma:start-solo", solo);
+    return () => window.removeEventListener("amma:start-solo", solo);
+  });
   function showTour() {
     document
       .querySelectorAll<HTMLMediaElement>("main audio,main video")
@@ -931,8 +944,14 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
           </button>
         </footer>
       </main>
-      {special === "twenty" && <FirstTwenty language={guideCode}
+      {special === "twenty" && <FirstTwenty language={guideCode} paired={!!family.partner}
         onClose={()=>openSpecial(null)}
+        onFamily={()=>{
+          openSpecial(null);
+          if(walk.demo)walk.toggleDemo();
+          navigate("together");
+          if(!family.partner)family.open();
+        }}
         onContinue={()=>{
           openSpecial(null);
           if(walk.demo)walk.toggleDemo();

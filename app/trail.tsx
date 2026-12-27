@@ -42,6 +42,8 @@ import Footsteps from "./footsteps";
 import Garden from "./garden";
 import { Route, Radio, BookOpen } from "lucide-react";
 import orientation from "../lib/orientation.json";
+import PaceGuide from "./pace-guide";
+import WalkingImpact from "./walking-impact";
 import Fitness, { useTraining, GoalSheet } from "./fitness";
 import { Dashboard, PlanRow, type Panel } from "./dashboard";
 import Workout from "./workout";
@@ -156,6 +158,16 @@ export default function Trail({workoutPlan,onWorkoutHandled,
   const [duration, setDuration] = useState(10);
   const settings = useTraining(w.today, onGoal);
   const { resting, cm, saveGoal } = settings;
+  useEffect(() => {
+    function openGoal() {
+      if (location.hash !== "#voice-goal" || screen !== "walk" || !w.today || !settings.plan) return;
+      history.replaceState(null, "", location.pathname + location.search + "#walk");
+      settings.edit(true);
+    }
+    openGoal();
+    window.addEventListener("hashchange", openGoal);
+    return () => window.removeEventListener("hashchange", openGoal);
+  }, [screen, w.today, settings.plan, settings.edit]);
   const resolution = useResolution(w.days, w.today, family.partner, resting);
   function showWorkout(minutes = 10) {
     if (w.demo) w.toggleDemo();
@@ -384,6 +396,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
             rest={resting}
           />
         )}
+        {screen === "insights" && today && <WalkingImpact days={days} today={today} language={language} />}
         <Fitness
           days={days}
           today={today}
@@ -411,6 +424,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
             edit={() => settings.edit(true)}
             tour={tour}
           />
+          {!demo && !w.active && !w.loading && today && <PaceGuide days={days} today={today} language={language} partner={family.partner} settings={settings} />}
           {!demo && !w.active && !w.loading && <>
             {steps>0 && <button className="journeyLink" onClick={openTomorrow}>
               <HeartHandshake size={19}/>{tomorrowCopy(language).title}<ArrowRight size={17}/>

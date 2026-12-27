@@ -7,9 +7,11 @@ import {
   AudioLines,
   ChevronDown,
   Footprints,
+  CirclePlay,
   HeartHandshake,
   Languages,
 } from "lucide-react";
+import { welcomeCopy } from "../lib/welcome-copy";
 import { guides } from "../lib/guides";
 import { storyFor } from "../lib/family-stories";
 import { HomeLandscape, place } from "./home-landscape";
@@ -30,6 +32,7 @@ export function Welcome({
   close: () => void;
   pending: boolean;
 }) {
+  const words = welcomeCopy(language);
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
     const dialog = ref.current!;
@@ -39,7 +42,15 @@ export function Welcome({
   }, []);
   const begin = (to: string) => {
     close();
-    if (to) location.hash = to;
+    // Request iOS motion permission in this tap, before the browser navigates.
+    if (
+      to === "walk" &&
+      !window.dispatchEvent(
+        new CustomEvent("amma:start-solo", { cancelable: true }),
+      )
+    )
+      return;
+    location.hash = to;
   };
   return (
     <dialog
@@ -79,28 +90,32 @@ export function Welcome({
         </div>
         <div className="homeIntroCopy">
           <h1 id="welcome-heading">
-            <span>{copy("Amma walks at sunrise.")}</span>
-            <span>{copy("I walk at dusk.")}</span>
-            <em>{copy("We still walk together.")}</em>
+            <span>{words.title}</span>
+            <em>{words.accent}</em>
           </h1>
-          <Halfway key={language} language={language} copy={copy} />
+          <p className="homeLead">{words.why}</p>
           <div className="homeChoices">
-            <button data-start="twenty" onClick={() => begin("twenty")}>
+            <button data-start="solo" onClick={() => begin("walk")}>
               <Footprints />
-              {firstTwentyTitle(language)}
+              {words.solo}
               <ArrowRight />
             </button>
             <button data-start="beside" onClick={() => begin("beside")}>
               <HeartHandshake />
-              {copy("Walk with my family")}
-              <ArrowRight />
-            </button>
-            <button data-start="solo" onClick={() => begin("walk")}>
-              <Footprints />
-              {copy("Walk on my own")}
+              {words.together}
               <ArrowRight />
             </button>
           </div>
+          <Halfway key={language} language={language} copy={copy} />
+          <button
+            className="homePractice"
+            data-start="twenty"
+            onClick={() => begin("twenty")}
+          >
+            <CirclePlay size={21} />
+            {firstTwentyTitle(language)}
+            <ArrowRight size={17} />
+          </button>
           <div className="homeIntroLinks">
             <button onClick={() => begin("minute")}>
               {copy("Try a walk in 60 seconds")}

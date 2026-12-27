@@ -31,6 +31,7 @@ import {
 } from "../lib/fitness.mjs";
 import { interval } from "../lib/walk.mjs";
 import "./fitness.css";
+import VoiceGoal from "./voice-goal";
 
 type Props = {
   days: Record<string, { steps: number }>;
@@ -485,8 +486,7 @@ export function GoalSheet({
   const candidate = Number(draft);
   useEffect(() => {
     dialog.current?.showModal();
-    input.current?.focus({ preventScroll: true });
-    input.current?.select();
+
   }, []);
   return (
     <dialog
@@ -518,11 +518,7 @@ export function GoalSheet({
           </button>
         </div>
         <h2 id="paceTitle">{ui("Choose your pace")}</h2>
-        <p>
-          {ui(
-            "Pick a comfortable number. Every 500 steps still unlocks a story, whatever goal you choose.",
-          )}
-        </p>
+        <VoiceGoal draft={draft} onDraft={setDraft} />
         <label>
           {ui("Steps per day")}
           <input
