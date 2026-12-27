@@ -1,4 +1,6 @@
 "use client";
+import { openTomorrow } from "./return-link";
+import { tomorrowCopy } from "./tomorrow";
 import { useCopy, useLanguage } from "./ui";
 import { familyWeekTitle } from "./family-week";
 
@@ -793,6 +795,19 @@ export default function Workout({
                     ? ui("Step totals could not be saved on this device.")
                     : ui("Your workout steps count towards today’s goal.")}
               </p>
+              {!preview && (
+                <button
+                  className="fwPartner"
+                  onClick={() => {
+                    close();
+                    openTomorrow();
+                  }}
+                >
+                  <HeartHandshake size={20} />
+                  <span>{tomorrowCopy(appLanguage).title}</span>
+                  <ChevronRight size={17} />
+                </button>
+              )}
               <button
                 className="fwPartner"
                 onClick={() => {

@@ -1,4 +1,5 @@
 "use client";
+import {walkWords} from "../lib/return-copy";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
@@ -82,7 +83,7 @@ export function Halfway({
     return () => el?.pause();
   }, []);
   if (!sample) return null;
-  const button = beside[language as keyof typeof beside].demo;
+  const button = walkWords(language).hear;
   return (
     <div className="halfPreview">
       <p>{words(language).solo}</p>
@@ -401,10 +402,10 @@ export function WalkTools({
           <UserRound size={16} />
           <span dir="auto">{name || text.profile}</span>
         </button>
-        <button onClick={() => open("film")}>
+        {tab!=="conversation" && <button onClick={() => open("film")}>
           <CirclePlay size={17} />
           {text.guide}
-        </button>
+        </button>}
       </div>
       {active && (
         <button className="clockRunning" onClick={() => open("time")}>

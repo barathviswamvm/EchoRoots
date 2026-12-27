@@ -9,13 +9,13 @@ import {
   Footprints,
   HeartHandshake,
   Languages,
-  Play,
 } from "lucide-react";
 import { guides } from "../lib/guides";
 import { storyFor } from "../lib/family-stories";
 import { HomeLandscape, place } from "./home-landscape";
-import {Halfway} from "./first-walk";
+import { Halfway } from "./first-walk";
 import "./welcome.css";
+import { firstTwentyTitle } from "./first-twenty";
 
 export function Welcome({
   language,
@@ -85,23 +85,26 @@ export function Welcome({
           </h1>
           <Halfway key={language} language={language} copy={copy} />
           <div className="homeChoices">
-            <button onClick={() => begin("beside")}>
+            <button data-start="twenty" onClick={() => begin("twenty")}>
+              <Footprints />
+              {firstTwentyTitle(language)}
+              <ArrowRight />
+            </button>
+            <button data-start="beside" onClick={() => begin("beside")}>
               <HeartHandshake />
               {copy("Walk with my family")}
               <ArrowRight />
             </button>
-            <button onClick={() => begin("walk")}>
+            <button data-start="solo" onClick={() => begin("walk")}>
               <Footprints />
               {copy("Walk on my own")}
               <ArrowRight />
             </button>
-            <button onClick={() => begin("minute")}>
-              <Play size={19} fill="currentColor" />
-              {copy("Try a walk in 60 seconds")}
-            </button>
           </div>
           <div className="homeIntroLinks">
-            <button onClick={close}>{copy("Go to Today")}</button>
+            <button onClick={() => begin("minute")}>
+              {copy("Try a walk in 60 seconds")}
+            </button>
             <a href="/judge">
               {copy("Watch the film")}
               <ArrowUpRight size={16} />

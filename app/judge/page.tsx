@@ -39,6 +39,18 @@ export default function Judge() {
       </p>
       <Film />
       <div className={s.paths}>
+        <a href="/#twenty">
+          Try 20 steps <ArrowUpRight size={16} />
+        </a>
+        <a href="/#tomorrow">
+          Tomorrow’s Question <ArrowUpRight size={16} />
+        </a>
+        <a href="/#conversation">
+          Translate a voice live <ArrowUpRight size={16} />
+        </a>
+        <a href="/#field">
+          Compare two phones <ArrowUpRight size={16} />
+        </a>
         <a href="/#workout">
           Try a workout <ArrowUpRight size={16} />
         </a>
@@ -50,9 +62,6 @@ export default function Judge() {
         </a>
         <a href="/#pocket">
           Walk with Android <ArrowUpRight size={16} />
-        </a>
-        <a href="/#beside">
-          Pair two phones <ArrowUpRight size={16} />
         </a>
       </div>
       <section className={s.evidence} id="proof">

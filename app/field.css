@@ -79,3 +79,40 @@
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
+.compareChecks {
+  border-top: 1px solid #dce3d3;
+  padding: 14px 0 4px;
+  margin-top: 16px;
+}
+.compareChecks summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 0;
+}
+.compareChecks .fieldFile {
+  position: relative;
+  cursor: pointer;
+  justify-content: center;
+  background: #e8ecdc;
+  min-height: 48px;
+  font-weight: 700;
+  border-radius: 16px;
+  padding: 10px;
+}
+.compareChecks .fieldFile:focus-within {
+  outline: 3px solid #ae461f;
+}
+.compareChecks input[type="file"] {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.compareChecks dd {
+  text-align: right;
+}
+.compareChecks dd {
+  white-space: normal;
+}

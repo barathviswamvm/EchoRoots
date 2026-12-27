@@ -5,6 +5,7 @@ import { useLanguage } from "./ui";
 import labels from "../lib/beside-copy.json";
 import { available, threshold, readMarker, readClip } from "../lib/beside.mjs";
 import type { Family } from "./family";
+import { tomorrowCopy } from "./tomorrow";
 
 export function useBeside() {
   const { language } = useLanguage();
@@ -17,6 +18,7 @@ type Api = (op: string, fields: object) => Promise<any>;
 
 export function VoicePath({
   onPlaying,
+  onAnswer,
   session,
   today,
   steps,
@@ -27,6 +29,7 @@ export function VoicePath({
   api,
 }: {
   onPlaying?: (value: boolean) => void;
+  onAnswer?: (id: string) => void;
   session: Device;
   today: string;
   steps: number;
@@ -36,7 +39,7 @@ export function VoicePath({
   name: string;
   api: Api;
 }) {
-  const { copy: ui } = useLanguage(),
+  const { copy: ui, language } = useLanguage(),
     text = useBeside();
   const [rows, update] = useState<Row[]>([]),
     [auto, select] = useState(false),
@@ -54,6 +57,12 @@ export function VoicePath({
       onPlaying?.(false);
     };
   }, [onPlaying]);
+  const answered =
+    rows.find((row) => row.reply && row.reply === session.tomorrow?.id)
+      ?.reply ?? "";
+  useEffect(() => {
+    onAnswer?.(answered);
+  }, [onAnswer, answered]);
   const activeRows = rows.filter((x) => available(x, today, steps, target));
   const chosen = activeRows.find((row) => row.id === open);
   const latest = useRef({ activeRows, active, quiet, auto });
@@ -195,6 +204,9 @@ export function VoicePath({
           <button
             type="button"
             className="bmPin"
+            data-tomorrow-answer={
+              row.reply && row.reply === session.tomorrow?.id ? true : undefined
+            }
             key={row.id}
             disabled={!ready || busy || quiet}
             onClick={() => void play(row.id, true)}
@@ -202,6 +214,7 @@ export function VoicePath({
             {ready ? <Play /> : <LockKeyhole />}
             <span>
               <strong>
+                {row.reply ? tomorrowCopy(language).title + " · " : ""}
                 {name} · {Math.floor((100 * row.count) / row.goal)}%
               </strong>
               <small>

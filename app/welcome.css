@@ -415,3 +415,16 @@
     font-size: 13px;
   }
 }
+.homeWelcome .homeChoices button:last-child{color:#16483a;justify-content:flex-start;border:1px solid #cfdac9;min-height:48px}
+.homeWelcome .homeChoices button:last-child svg{width:20px;height:20px}
+.homeWelcome .homeChoices button:last-child:hover{background:#edf3df}
+.homeWelcome .homeIntroLinks a{flex-shrink:0}
+.homeWelcome .homeIntroLinks button{line-height:1.42}
+.homeWelcome .homeIntroLinks{align-items:center}
+@media(max-width:760px){
+ .homeWelcome .homeIntro .homeIntroArt{height:clamp(154px,26svh,265px)}
+ .homeWelcome .homeIntro .homeIntroCopy{padding-top:14px}
+ .homeWelcome .homeIntroCopy .homeChoices button{min-height:46px;padding-block:8px;font-size:15px}
+ .homeWelcome .homeIntroHeader strong{line-height:1.3}
+}
+@media(max-width:370px){.homeWelcome .homeIntroCopy .homeChoices button{font-size:14px}.homeWelcome .homeIntroLinks{flex-wrap:wrap;gap:0 6px}}

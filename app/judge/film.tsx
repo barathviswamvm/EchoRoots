@@ -147,8 +147,8 @@ export default function Film() {
             </span>
           </button>
         ))}
-        <a href="/#welcome">
-          Try the halfway point <ArrowRight size={17} />
+        <a href="/#twenty">
+          Walk your first 20 steps <ArrowRight size={17} />
         </a>
       </div>
     </div>

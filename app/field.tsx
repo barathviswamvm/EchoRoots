@@ -5,6 +5,7 @@ import type { z } from "zod";
 import { useLanguage } from "./ui";
 import { trial, observe, exportTrial, compareCounts } from "../lib/pilot.mjs";
 import "./field.css";
+import FieldCompare from "./field-compare";
 import { parseManualCount } from "../lib/device-check.mjs";
 const text: Record<string, string> = {
   en: "Only this device keeps the time to pair, start walking and play a received note, step counts and whether you walk again tomorrow. No audio or names. Avoid importing steps during the check.",
@@ -55,6 +56,7 @@ export default function Field({
   }, []);
   const live = run?.stopped === null && run.date === day;
   function close() {
+    ref.current?.querySelectorAll("details").forEach(el=>el.open=false);
     ref.current?.close();
     if (location.hash === "#field")
       history.replaceState(null, "", location.pathname + location.search);
@@ -247,6 +249,7 @@ export default function Field({
             </button>
           </>
         )}
+      <FieldCompare/>
       </dialog>
     </>
   );

@@ -1,0 +1,129 @@
+.returnWalk {
+  background: linear-gradient(118deg, #113e35, #1e5845);
+  border-radius: 22px;
+  margin: 12px 0 16px;
+  padding: 15px 20px;
+  color: #fffbea;
+  min-width: 0;
+}
+.returnWalk > div,
+.returnWalk summary,
+.journeyLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.returnWalk strong {
+  font: 500 24px/1.35 var(--serif);
+}
+.returnWalk > div button {
+  margin-left: auto;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  color: white;
+}
+.returnWalk p {
+  margin: 6px 0 10px;
+  color: #fff9eb;
+  line-height: 1.48;
+  font-size: 15px;
+}
+.returnWalk progress {
+  flex: 1;
+  min-width: 0;
+  height: 10px;
+  accent-color: #f5bf72;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.returnWalk progress::-webkit-progress-bar {
+  background: #ffffff30;
+}
+.returnWalk progress::-webkit-progress-value {
+  background: #f5bf72;
+}
+.returnWalk b {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.returnWalk .returnStart {
+  color: #143c31;
+  background: #ffe1a7;
+  padding: 10px 18px;
+  border-radius: 28px;
+  min-height: 44px;
+  margin: 10px 0 3px;
+}
+.returnWalk summary {
+  color: #fff8da;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.returnWalk summary:after {
+  content: "+";
+  margin-left: auto;
+}
+.returnWalk details[open] summary:after {
+  content: "−";
+}
+.returnWalk audio {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+.returnWalk small {
+  color: #ffe1a7;
+}
+.journeyLink {
+  color: #164b3b;
+  background: #e8f0df;
+  border-radius: 17px;
+  font-weight: 700;
+  padding: 13px 17px;
+  min-height: 48px;
+  width: 100%;
+  margin: 12px 0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.journeyLink svg:last-child {
+  margin-left: auto;
+}
+.journeyLink:hover {
+  background: #e0ebd2;
+}
+.homeJourney {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0;
+}
+.homeJourney button {
+  background: #f9edd5;
+  margin: 0;
+  padding: 13px;
+  line-height: 1.45;
+}
+@media (max-width: 540px) {
+  .homeJourney button {
+    font-size: 14px;
+    padding: 11px 9px;
+    gap: 6px;
+  }
+  .homeJourney button svg:last-child {
+    display: none;
+  }
+}
+.homeJourney button:nth-child(1) {
+  background: #e6efdf;
+}
+.homeJourney button:only-child {
+  grid-column: 1/-1;
+}
+.returnWalk:not(:lang(en)) strong {
+  font: 700 20px/1.4 var(--scripts);
+}

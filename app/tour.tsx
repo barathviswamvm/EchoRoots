@@ -478,7 +478,7 @@ export default function Tour({ close, walk, pair, film }: Props) {
             {muted ? <VolumeX /> : <Volume2 />}
           </button>
           <button onClick={() => finish(film)} className="tourFilm">
-            2:18 film <ArrowRight size={15} />
+            {ui("Watch the film")} <ArrowRight size={15} />
           </button>
         </div>
         <div className="tourInfo">

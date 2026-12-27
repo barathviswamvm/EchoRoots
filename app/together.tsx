@@ -35,6 +35,8 @@ import "./together.css";
 import { GoalSheet, useTraining } from "./fitness";
 import type { Days } from "./use-walk";
 import { useBeside, VoicePath } from "./beside";
+import Tomorrow, { tomorrowCopy } from "./tomorrow";
+import { tomorrowPoint } from "../lib/tomorrow.mjs";
 import { storyFor } from "../lib/family-stories";
 import {
   packMarker,
@@ -335,10 +337,18 @@ async function postcard(svg: SVGSVGElement, caption: string, steps: string) {
 
 export function Cheers({
   workout,
+  reply,
+  otherEditing,
+  onAnswer,
+  onEditing,
   session,
   name,
   beside,
 }: {
+  reply?: { question: NonNullable<Family["tomorrow"]>; delivered: () => void };
+  otherEditing?: boolean;
+  onAnswer?: (id: string)=>void;
+  onEditing?: (editing: boolean)=>void;
   workout?: {onPlaying:(v:boolean)=>void;onDraft:(v:boolean)=>void};
   beside?: {
     daily: number;
@@ -353,6 +363,8 @@ export function Cheers({
   const ui = useCopy();
 
   const text = useBeside();
+  const { language }=useLanguage();
+  const tomorrow = tomorrowCopy(language);
   const [later, delay] = useState(false);
   const [point, mark] = useState<ReturnType<typeof placeMarker> | null>(null);
   const [draft, setDraft] = useState(""),
@@ -366,7 +378,8 @@ export function Cheers({
     alive = useRef(true);
   const auth = { room: session.room, token: session.token };
   const editing = recording || loading || !!draft;
-  const setEditing = workout?.onDraft;
+  const setEditing = workout?.onDraft ?? onEditing;
+  useEffect(()=>()=>onEditing?.(false), [onEditing]);
   useEffect(()=>{setEditing?.(editing)},[editing,setEditing]);
   useEffect(() => {
     alive.current = true;
@@ -429,7 +442,8 @@ export function Cheers({
           busy(false);
         }
       };
-      if (beside)
+      if (reply) mark(tomorrowPoint(reply.question));
+      else if (beside)
         mark(placeMarker(beside.today, beside.daily, beside.target, false));
       mic.start();
       record(true);
@@ -448,11 +462,12 @@ export function Cheers({
     tell("");
     try {
       if (beside && point) {
-        const at = placeMarker(point.from, point.count, point.goal, later);
+        const at = reply ? tomorrowPoint(reply.question) : placeMarker(point.from, point.count, point.goal, later);
         const envelope = await packMarker(session, random(), at, draft);
         await api("mark", { ...auth, ...envelope });
         setDraft("");
-        tell(text.sent);
+        if (reply) reply.delivered();
+        tell(reply ? tomorrow.ready : text.sent);
         delay(false);
         return;
       }
@@ -486,8 +501,10 @@ export function Cheers({
     }
   }
   return (
-    <div className="ttCheers">
-      {beside ? (
+    <div className="ttCheers" data-tomorrow-reply={reply ? true:undefined}>
+      {reply ? (
+        <p>{beside?.active ? ui("Pause walk") : tomorrow.voice}</p>
+      ) : beside ? (
         <>
           {!workout && <h3>{text.here}</h3>}
           <VoicePath
@@ -498,7 +515,8 @@ export function Cheers({
             today={beside.today}
             steps={beside.daily}
             active={beside.active}
-            quiet={editing}
+            quiet={editing || !!otherEditing}
+            onAnswer={onAnswer}
             onPlaying={workout?.onPlaying}
           />
           {!draft && (!workout || !beside.active) && <p>{beside.daily ? text.hint : text.start}</p>}
@@ -532,7 +550,7 @@ export function Cheers({
       {workout && beside?.active ? null : draft ? (
         <>
           <audio
-            aria-label={ui("Preview your cheer")}
+            aria-label={ui(reply ? "Preview the voice" : "Preview your cheer")}
             controls
             src={"data:audio/wav;base64," + draft}
           />
@@ -542,14 +560,14 @@ export function Cheers({
                 {Math.floor((100 * point.count) / point.goal)}% · {name} ·{" "}
                 {fmt(threshold(point, beside.otherGoal))} {ui("steps")}
               </div>
-              <label className="bmTomorrow">
+              {!reply && <label className="bmTomorrow">
                 <input
                   type="checkbox"
                   checked={later}
                   onChange={(e) => delay(e.target.checked)}
                 />
                 {text.later}
-              </label>
+              </label>}
               <small>{text.private}</small>
             </>
           )}
@@ -571,7 +589,8 @@ export function Cheers({
         <button
           disabled={
             loading ||
-            (!!beside && !recording && (beside.daily < 1 || beside.active))
+            !!otherEditing ||
+            (!!beside && !recording && ((!reply && beside.daily < 1) || beside.active))
           }
           className="ttQuiet"
           onClick={() => (recording ? own.current?.stop() : begin())}
@@ -584,7 +603,7 @@ export function Cheers({
           ) : (
             <>
               <Mic />
-              {beside
+              {reply ? tomorrow.reply : beside
                 ? text.record +
                   " · " +
                   Math.floor(100 * progress(beside.daily, beside.target)) +
@@ -1050,6 +1069,9 @@ export default function Together({
   const demo = preview && !f.session && !classic && !!sample;
   const [live, go] = useState(false),
     [error, warn] = useState("");
+  const [answerId, setAnswer] = useState("");
+  const [replyEditing, editReply] = useState(false);
+  const [noteEditing, editNote] = useState(false);
   const art = useRef<SVGSVGElement>(null);
   const partner = f.partner,
     other = partner?.steps[6] || 0;
@@ -1109,6 +1131,29 @@ export default function Together({
                 )
             : text.intro}
         </p>
+        {!partner && <PairCard f={f} inviteAction />}
+        {!classic && !demo && (
+          <Tomorrow
+            family={f}
+            today={today}
+            answerId={answerId}
+            target={target}
+            reply={partner && f.session && f.tomorrow && (
+              <Cheers
+                key={f.session.room + f.tomorrow.id}
+                session={f.session}
+                name={partner.name}
+                beside={{target, daily:f.daily, today, active, otherGoal:otherTarget}}
+                otherEditing={noteEditing}
+                onEditing={editReply}
+                reply={{
+                  question:f.tomorrow,
+                  delivered:()=>f.changeTomorrow({answered:f.tomorrow!.id}),
+                }}
+              />
+            )}
+          />
+        )}
         <div className="bmScene">
           <Landscape
             steps={500 * a}
@@ -1168,7 +1213,6 @@ export default function Together({
             </small>
           </div>
         )}
-        {!partner && <PairCard f={f} />}
         {!classic && (
           <div className="bmOptions">
             {!demo && (
@@ -1260,6 +1304,9 @@ export default function Together({
         {partner && f.session && (
           <Cheers
             key={f.session.room + String(classic)}
+            otherEditing={replyEditing}
+            onAnswer={setAnswer}
+            onEditing={editNote}
             beside={
               classic
                 ? undefined

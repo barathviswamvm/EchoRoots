@@ -1,4 +1,9 @@
 "use client";
+import {firstTwentyTitle} from "./first-twenty";
+import {walkWords} from "../lib/return-copy";
+import Comeback from "./comeback";
+import {openTomorrow} from "./return-link";
+import {tomorrowCopy} from "./tomorrow";
 import { useCopy } from "./ui";
 import {FamilyStory} from "./family-name";
 import {isDemoStory} from "../lib/journey.mjs";
@@ -394,6 +399,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
       )}
       {screen === "walk" && (
         <>
+          {!demo && !paused && <Comeback key={today} w={w} goal={dailyGoal} library={library}/>}
           <Dashboard
             w={w}
             language={language}
@@ -405,14 +411,15 @@ export default function Trail({workoutPlan,onWorkoutHandled,
             edit={() => settings.edit(true)}
             tour={tour}
           />
-          {!demo && !w.active && (
-            <><FamilyStory preview={()=>{location.hash="stories"}}/><div className="verifyMotion">
-              <button onClick={check}>
-                <Footprints size={16} />
-                {ui("Check your phone in 20 steps")} <ChevronRight size={15} />
-              </button>
-            </div></>
-          )}
+          {!demo && !w.active && !w.loading && <>
+            {steps>0 && <button className="journeyLink" onClick={openTomorrow}>
+              <HeartHandshake size={19}/>{tomorrowCopy(language).title}<ArrowRight size={17}/>
+            </button>}
+            <div className="homeJourney">
+              <button className="journeyLink" onClick={()=>{location.hash="beside"}}><HeartHandshake size={19}/>{ui("Walk with my family")}<ArrowRight size={17}/></button>
+              <button className="journeyLink" onClick={()=>{location.hash="stories"}}><Headphones size={19}/>{walkWords(language).hear}<ArrowRight size={17}/></button>
+            </div>
+          </>}
           {settings.saveError && (
             <p role="alert">
               {ui("Preferences couldn’t be saved on this device.")}
@@ -455,6 +462,18 @@ export default function Trail({workoutPlan,onWorkoutHandled,
               <summary>
                 {orientation[language as keyof typeof orientation].more}
               </summary>
+              {!w.active && <>
+                <button className="journeyLink" onClick={()=>{location.hash="twenty"}}><Footprints size={20}/>{firstTwentyTitle(language)}<ArrowRight size={17}/></button>
+                <button className="linkrow" onClick={w.toggleDemo}><Play size={17}/> {guide.demo}</button>
+              </>}
+          {!demo && !w.active && (
+            <><FamilyStory preview={()=>{location.hash="stories"}}/><div className="verifyMotion">
+              <button onClick={check}>
+                <Footprints size={16} />
+                {ui("Check your phone in 20 steps")} <ChevronRight size={15} />
+              </button>
+            </div></>
+          )}
               {!!today && !w.active && (
                 <Seven
                   key={language}

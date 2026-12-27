@@ -118,7 +118,7 @@ export default function Relay({
         <div className="kicker">
           <HeartHandshake /> {ui("Family relay")}
         </div>
-        <button onClick={tour}>▷ Watch demo · 2:18</button>
+        <button onClick={tour}>▷ {ui("Watch the film")}</button>
       </div>
       <h1>{ui("One walk, two cities")}</h1>
       <p>

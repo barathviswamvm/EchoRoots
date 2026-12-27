@@ -50,6 +50,8 @@ import "./shell.css";
 import Tour from "./tour";
 import Minute from "./minute";
 import DeviceCheck from "./device-check";
+import FirstTwenty from "./first-twenty";
+import Conversation,{conversationTitle} from "./conversation";
 import { LanguageProvider, useLanguage, LanguageControl } from "./ui";
 import { FamilySheet, PairCard, useFamily } from "./family";
 import Relay, { ready } from "./relay";
@@ -81,7 +83,7 @@ const empty: Memory = {
   words: [],
 };
 type View =
-  "tour" | "new" | "review" | "confirm" | "story" | "privacy" | "delete";
+  "new" | "review" | "confirm" | "story" | "privacy" | "delete";
 function Mark() {
   return (
     <svg
@@ -252,7 +254,14 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
     window.scrollTo(0, 0);
   }
   useEffect(() => {
-    const sync = () =>
+    const sync = () => {
+      if(location.hash==="#tomorrow"){
+        try { sessionStorage.setItem("amma:open-tomorrow","1"); }catch{}
+        history.replaceState(null,"",location.pathname+location.search+"#beside");
+        window.dispatchEvent(new Event("amma:tomorrow"));
+      } else if(["#walk","#beside","#conversation","#together"].includes(location.hash)) {
+        window.scrollTo({top:0,behavior:"instant"});
+      }
       setTab(
         location.hash.startsWith("#pocket=") || location.hash === "#pocket" ? "insights" :
         location.hash.startsWith("#circle=") || location.hash === "#beside"
@@ -261,6 +270,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
                 "#ask",
                 "#relay",
                 "#journal",
+                "#conversation",
                 "#together",
                 "#insights",
                 "#garden",
@@ -270,6 +280,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             ? location.hash.slice(1)
             : "walk",
       );
+    };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
@@ -292,8 +303,8 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
     }
   };
 
-  const [special, openSpecial] = useState<"minute" | "stories" | "check" | null>(null);
-  function launchSample(mode: "minute" | "stories" | "check") {
+  const [special, openSpecial] = useState<"minute" | "stories" | "check" | "twenty" | null>(null);
+  function launchSample(mode: "minute" | "stories" | "check" | "twenty") {
     walk.pause();
     document
       .querySelectorAll<HTMLMediaElement>("main audio,main video")
@@ -334,7 +345,10 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
   }
   useEffect(() => {
     const launch = () => {
-      if (location.hash === "#stories" || location.hash === "#check" || location.hash === "#minute") {
+      if(location.hash==="#twenty"){
+        history.replaceState(null, "", location.pathname+location.search);
+        launchSample("twenty");
+      } else if (location.hash === "#stories" || location.hash === "#check" || location.hash === "#minute") {
         const mode = location.hash==="#stories" ? "stories" : location.hash === "#minute" ? "minute" : "check";
         history.replaceState(null, "", location.pathname + location.search);
         launchSample(mode);
@@ -626,7 +640,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
       />
     );
   const area =
-    tab === "ask" || tab === "studio"
+    tab === "ask" || tab === "studio" || tab === "conversation"
       ? "journal"
       : tab === "relay"
         ? "together"
@@ -744,7 +758,9 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             </button>
           </div>
         )}
-        {tab === "together" ? (
+        {tab === "conversation" ? (
+          <Conversation key={guideCode} language={guideCode}/>
+        ) : tab === "together" ? (
           <>
             {family.session?.outgoing && (
               <div className="askRibbon">
@@ -801,7 +817,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         ) : tab === "relay" ? (
           <Relay
             pairCard={<PairCard f={family} />}
-            tour={() => setView("tour")}
+            tour={() => location.assign("/judge")}
             sampleAsk={() => {
               if (!walk.demo) walk.toggleDemo();
               askStory(stock.find(m=>m.id==="amma0")!);
@@ -864,6 +880,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
               {ui("On this device")}
             </div>
             <h1>{ui("Family stories")}</h1>
+            <button className="journeyLink" onClick={()=>navigate("conversation")}><Languages size={20}/>{conversationTitle(guideCode)}<ArrowRight size={17}/></button>
             <p>
               {ui(
                 "Record a voice note to put it first on your next walk. Save separate replies after a family call.",
@@ -904,10 +921,9 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
           <button onClick={showTour}>
             <Play size={16} /> {ui("Experience the walk")}
           </button>
-          <button onClick={() => setView("tour")}>
-            <Play size={16} />
-            {ui("Watch the demo · 2:18")}
-          </button>
+          <a className="fnProof" href="/judge">
+            <Play size={16} /> {ui("Watch the film")}
+          </a>
           <FamilyWeek family={family} days={walk.days} today={walk.today} goal={dailyGoal} />
           <Field day={walk.today} paired={!!family.partner} walking={walk.active && !walk.demo} steps={walk.days[walk.today]?.steps??0} go={()=>{if(walk.demo)walk.toggleDemo();navigate("together")}}/>
           <button onClick={() => setView("privacy")}>
@@ -915,6 +931,15 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
           </button>
         </footer>
       </main>
+      {special === "twenty" && <FirstTwenty language={guideCode}
+        onClose={()=>openSpecial(null)}
+        onContinue={()=>{
+          openSpecial(null);
+          if(walk.demo)walk.toggleDemo();
+          navigate("walk");
+          void walk.start();
+        }}
+      />}
       {special === "stories" && <WalkStories
           close={()=>openSpecial(null)}
           total={walk.total}
@@ -952,10 +977,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             setTour(false);
             family.open();
           }}
-          film={() => {
-            setTour(false);
-            setView("tour");
-          }}
+          film={() => location.assign("/judge")}
           walk={() => {
             setTour(false);
             navigate("walk");
@@ -972,7 +994,6 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         />
       )}
       <dialog
-        className={view === "tour" ? "film" : undefined}
         ref={modal}
         aria-labelledby="heading"
         onCancel={(e) => {
@@ -998,83 +1019,6 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
               <X />
             </button>
           </div>
-          {view === "tour" && (
-            <>
-              <h2 id="heading">{ui("Two cities, one walking habit")}</h2>
-              <video
-                controls
-                playsInline
-                autoPlay
-                preload="metadata"
-                aria-label={ui("Guided workouts and family relay")}
-                src="/demo.mp4?v=walk5"
-              >
-                <track
-                  kind="captions"
-                  src="/demo.vtt?v=walk5"
-                  label={ui("English")}
-                  srcLang="en"
-                  default
-                />
-              </video>
-              <div className="filmChapters">
-                {[
-                  "Two cities",
-                  "Daily goal",
-                  "Tamil workout",
-                  "Weekly report",
-                  "Family plan",
-                  "A Hindi guide",
-                  "Ask in English",
-                  "Follow up",
-                  "English dub",
-                  "Talk to Mira",
-                  "Send a reply",
-                  "Paper to walk",
-                  "Sunday Letter",
-                  "Week & reel",
-                  "App language",
-                  "20-step check",
-                  "View Cowork run",
-                  "60s tour",
-                ].map((text, i) => {
-                  const start = [
-                    0, 8, 15, 30, 33, 36, 48, 57, 64, 67, 78, 89, 100, 109, 118,
-                    124, 129, 133,
-                  ][i];
-                  return (
-                    <button
-                      key={i}
-                      onClick={() => {
-                        const video = modal.current?.querySelector("video");
-                        if (video) {
-                          video.currentTime = start;
-                          void video.play().catch(() => {});
-                        }
-                      }}
-                    >
-                      {Math.floor(start / 60)}:
-                      {String(start % 60).padStart(2, "0")} · {ui(text)}
-                    </button>
-                  );
-                })}
-              </div>
-              <p>
-                {ui(
-                  "Fictional voices and simulated steps. Try the relay to compare the Tamil original with its new English dub.",
-                )}
-              </p>
-              <button
-                className="ink"
-                onClick={() => {
-                  close();
-                  navigate("relay");
-                }}
-              >
-                {ui("Open family relay")} <ArrowRight />
-              </button>
-            </>
-          )}
           {view === "privacy" && (
             <>
               <h2 id="heading">{ui("Your voice, your choice")}</h2>

@@ -484,3 +484,31 @@
     gap: 4px;
   }
 }
+.ttDuo .pairCard + [data-tomorrow] {
+  margin-bottom: 16px;
+}
+@media (max-width: 480px) {
+  .ttDuo .pairCard {
+    padding: 13px;
+    gap: 9px;
+  }
+  .ttDuo .pairCard .heartSeal {
+    padding: 9px;
+  }
+  .ttDuo .pairCard strong {
+    font-size: 19px;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+  .ttDuo .pairCard small {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .ttDuo .ttPair {
+    padding: 13px;
+  }
+  .ttDuo .ttPair strong {
+    font-size: 16px;
+    letter-spacing: normal;
+  }
+}

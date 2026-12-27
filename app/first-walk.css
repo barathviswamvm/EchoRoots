@@ -460,3 +460,5 @@ main .firstBar ~ .dayBoard {
     font-size: 14px;
   }
 }
+.firstBar button:only-child {color:#275943;text-align:left;justify-content:flex-start}
+.firstBar button:first-child span:lang(ta),.firstBar button:first-child span:lang(ml){white-space:normal;text-align:left}

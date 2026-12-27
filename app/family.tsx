@@ -26,6 +26,7 @@ import {
   unseal,
   parseLink,
 } from "../lib/pair-client.mjs";
+import { questionOpen } from "../lib/tomorrow.mjs";
 import { recentWeek, dayKey } from "../lib/walk.mjs";
 import { startWeek, weekMessage } from "../lib/family-week.mjs";
 import { pack, unpack } from "../lib/relay.mjs";
@@ -71,6 +72,7 @@ export function useFamily(
     [error, warn] = useState(""),
     [notice, say] = useState(""),
     [busy, working] = useState(false),
+    [sentQuestion, setSentQuestion] = useState(""),
     [synced, when] = useState(0);
   const running = useRef(false),
     last = useRef(""),
@@ -85,6 +87,7 @@ export function useFamily(
     update(null);
     say("");
     warn("");
+    setSentQuestion("");
     when(0);
   }
   useEffect(() => {
@@ -197,6 +200,7 @@ export function useFamily(
           name: d.name,
           goal: w.goal,
           question: d.outgoing,
+          tomorrow: questionOpen(d.tomorrow, w.today) ? d.tomorrow : undefined,
           week: weekMessage(d.week, w.days, w.today),
           days: recentWeek(w.today)
             .filter((k: string) => k >= d.since)
@@ -218,7 +222,10 @@ export function useFamily(
         return;
       set(s);
       when(Date.now());
-      if (publish) last.current = payload;
+      if (publish) {
+        last.current = payload;
+        setSentQuestion(d.tomorrow?.id ?? "");
+      }
       if (s.status !== "waiting" && d.invite) {
         const clean = { ...d, invite: undefined };
         localStorage.setItem(storageKey, JSON.stringify(clean));
@@ -327,6 +334,41 @@ export function useFamily(
       return false;
     }
   }
+  function changeTomorrow(
+    change:
+      | { prompt: NonNullable<Device["tomorrow"]>["prompt"] }
+      | { clear: true }
+      | { answered: string },
+  ) {
+    if (!session || !today || status?.status !== "active") return false;
+    try {
+      const saved = device.parse(
+        JSON.parse(localStorage.getItem(storageKey) || "null"),
+      );
+      if (saved.token !== session.token || saved.room !== session.room)
+        return false;
+      const next = device.parse({
+        ...saved,
+        ...("answered" in change
+          ? { answeredTomorrow: change.answered }
+          : {
+              tomorrow:
+                "clear" in change
+                  ? undefined
+                  : {
+                      id: random(),
+                      asked: today,
+                      prompt: change.prompt,
+                    },
+            }),
+      });
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      connect(next);
+      return true;
+    } catch {
+      return false;
+    }
+  }
   function changeWeek(week?: Device["week"]) {
     if (!session || status?.status !== "active" || running.current)
       return false;
@@ -352,6 +394,9 @@ export function useFamily(
   return {
     visible,
     changeQuestion,
+    changeTomorrow,
+    sentQuestion,
+    tomorrow: questionOpen(peer?.tomorrow, today) ? peer?.tomorrow : undefined,
     changeWeek,
     incomingQuestion:
       peer?.question && peer.question.id !== session?.dismissed
@@ -386,7 +431,13 @@ export function useFamily(
   };
 }
 export type Family = ReturnType<typeof useFamily>;
-export function PairCard({ f }: { f: Family }) {
+export function PairCard({
+  f,
+  inviteAction = false,
+}: {
+  f: Family;
+  inviteAction?: boolean;
+}) {
   const ui = useCopy();
 
   const p = f.partner,
@@ -402,7 +453,11 @@ export function PairCard({ f }: { f: Family }) {
             ? ui("You & ") + p.name
             : f.session
               ? ui("Your family walk")
-              : ui("Walk with family")}
+              : ui(
+                  inviteAction
+                    ? "Invite your walking partner"
+                    : "Walk with family",
+                )}
         </strong>
         <small>
           {p
