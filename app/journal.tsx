@@ -50,6 +50,7 @@ import "./shell.css";
 import Tour from "./tour";
 import Minute from "./minute";
 import DeviceCheck from "./device-check";
+import Childhood, { trailWords } from "./childhood";
 import FirstTwenty from "./first-twenty";
 import Conversation,{conversationTitle} from "./conversation";
 import { LanguageProvider, useLanguage, LanguageControl } from "./ui";
@@ -262,7 +263,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         try { sessionStorage.setItem("amma:open-tomorrow","1"); }catch{}
         history.replaceState(null,"",location.pathname+location.search+"#beside");
         window.dispatchEvent(new Event("amma:tomorrow"));
-      } else if(["#walk","#beside","#conversation","#together"].includes(location.hash)) {
+      } else if(["#walk","#beside","#conversation","#childhood","#together"].includes(location.hash)) {
         window.scrollTo({top:0,behavior:"instant"});
       }
       setTab(
@@ -274,6 +275,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
                 "#relay",
                 "#journal",
                 "#conversation",
+                "#childhood",
                 "#together",
                 "#insights",
                 "#garden",
@@ -653,7 +655,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
       />
     );
   const area =
-    tab === "ask" || tab === "studio" || tab === "conversation"
+    tab === "ask" || tab === "studio" || tab === "conversation" || tab === "childhood"
       ? "journal"
       : tab === "relay"
         ? "together"
@@ -709,7 +711,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
       </header>
       <main className="wrap">
         <WalkTools tab={tab} goal={dailyGoal} walk={walk} onGoal={setDailyGoal} />
-        {tab !== "walk" &&
+        {tab !== "walk" && (tab !== "childhood" || walk.demo) &&
           (tab !== "together" || walk.demo || !family.partner) &&
           (walk.active || walk.demo) && (
             <div className="walkstatus">
@@ -771,7 +773,12 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             </button>
           </div>
         )}
-        {tab === "conversation" ? (
+        {tab === "childhood" ? (
+          <Childhood walk={walk} goal={dailyGoal} mine={mine} live={live}
+            covered={!!view || tour || !!special || family.visible}
+            record={()=>begin(undefined,guideCode)}
+            back={()=>navigate("walk")} />
+        ) : tab === "conversation" ? (
           <Conversation key={guideCode} language={guideCode}/>
         ) : tab === "together" ? (
           <>
@@ -893,6 +900,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
               {ui("On this device")}
             </div>
             <h1>{ui("Family stories")}</h1>
+            <button className="journeyLink" onClick={()=>navigate("childhood")}><Footprints size={20}/>{trailWords(guideCode).title}<ArrowRight size={17}/></button>
             <button className="journeyLink" onClick={()=>navigate("conversation")}><Languages size={20}/>{conversationTitle(guideCode)}<ArrowRight size={17}/></button>
             <p>
               {ui(

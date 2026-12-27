@@ -39,6 +39,10 @@ import "./workout.css";
 import { walkCopy } from "../lib/walk-talk.mjs";
 import type { Memory } from "../lib/archive";
 import WalkTalk from "./walk-talk";
+import EncourageRest from "./encourage-rest";
+import { restWords } from "../lib/encourage-copy.mjs";
+import { simulatedPace } from "../lib/encourage-walk.mjs";
+import { Leaf } from "lucide-react";
 import Mira from "./mira";
 import type { Family } from "./family";
 import FamilyWorkout, { useWorkoutWords } from "./family-workout";
@@ -157,10 +161,12 @@ function useVoice() {
 
 function Dial({
   part,
+  phaseName,
   label,
 }: {
   part: ReturnType<typeof workoutAt>;
   label: string;
+  phaseName: string;
 }) {
   const ui = useCopy();
 
@@ -177,7 +183,7 @@ function Dial({
         ui(" percent, ") +
         clock(part.left) +
         ui(" left in ") +
-        ui(phases[part.index].name)
+        ui(phaseName)
       }
     >
       <svg viewBox="0 0 240 240" aria-hidden="true">
@@ -268,11 +274,16 @@ export default function Workout({
   const [voice, enable] = useState(true);
   const [screen, setScreen] = useState<Screen>("setup");
   const [talk, chat] = useState(false);
-  const [gentle, ease] = useState(false);
+  const [easySince, ease] = useState<number | null>(null);
+  const gentle = easySince !== null;
+  const [resting, offerRest] = useState(false);
   const [rehearse, reflect] = useState(false);
   const words = walkCopy(lang);
   const [preview, simulate] = useState(false);
   const [seconds, tick] = useState(0);
+  const elapsed = useRef(seconds);
+  elapsed.current = seconds;
+  const selectEasy = () => ease((prior) => prior ?? elapsed.current);
   const measured = useRef(sessionStats(null, null));
   const start = useRef<{
     days: typeof walk.days;
@@ -344,23 +355,17 @@ export default function Workout({
     if (live) measured.current = combined;
   }, [live, combined]);
 
-  const simTime = [
-    Math.min(seconds, part.total * 0.2),
-    Math.max(0, Math.min(seconds - part.total * 0.2, part.total * 0.6)),
-    Math.max(0, seconds - part.total * 0.8),
-  ];
+  const simulation = simulatedPace(part.total, seconds, easySince);
   const stats = preview
     ? {
-        steps: Math.floor(
-          (simTime[0] * 80 + simTime[1] * 96 + simTime[2] * 72) / 60,
-        ),
+        steps: simulation.steps,
         intervals: 0,
         movingMs: 0,
       }
     : live
       ? combined
       : measured.current;
-  const cadence = preview ? [80, 96, 72][part.index] : sessionCadence(stats);
+  const cadence = preview ? simulation.cadence : sessionCadence(stats);
   const still = !preview && (walk.autoPaused || !moving);
   const active = running && (preview || (walk.active && !still));
   const tracking = useRef(false);
@@ -455,12 +460,17 @@ export default function Workout({
     else stop();
     return stop;
   }, [audible, lang, speak, stop]);
+  function restNow() {
+    offerRest(true);
+    pause();
+  }
   function begin(demo: boolean) {
+    offerRest(false);
     stop();
     if (voice) unlock();
     if (!paused) {
       tick(0);
-      ease(false);
+      ease(null);
       choose("");
       measured.current = sessionStats(null, null);
       warm.current = sessionStats(null, null);
@@ -544,7 +554,7 @@ export default function Workout({
     <dialog
       className={[
         "wo",
-        talk && "talking",
+        (talk || (paused && resting)) && "talking",
         !setup && !summary && (family.partner || preview) && "woDuet",
       ]
         .filter(Boolean)
@@ -683,6 +693,7 @@ export default function Workout({
             ) : (
               <Dial
                 part={part}
+                phaseName={title}
                 label={
                   paused
                     ? ui("Paused")
@@ -708,7 +719,7 @@ export default function Workout({
             </div>
             <div className="woStats">
               <div>
-                <b>{stats.steps.toLocaleString("en-IN")}</b>
+                <b>{stats.steps.toLocaleString(appLanguage + "-IN")}</b>
                 <span>
                   <Footprints size={14} />
                   {ui("Steps")}
@@ -736,6 +747,18 @@ export default function Workout({
               </div>
             </div>
           </div>
+          {paused && resting && (
+            <EncourageRest
+              lang={lang}
+              stories={stories}
+              voice={voice}
+              preview={preview}
+              available={!playing && !drafting}
+              canEase={part.index < 2}
+              easy={gentle}
+              selectEasy={selectEasy}
+            />
+          )}
           {!summary && (
             <FamilyWorkout
               family={family}
@@ -761,23 +784,29 @@ export default function Workout({
                 voice={voice}
                 close={() => chat(false)}
                 live={liveVoice}
-                onPause={pause}
-                onSlow={() => ease(true)}
+                onPause={restNow}
+                onSlow={selectEasy}
               />
             ) : (
-              <button
-                className="wtLaunch"
-                onClick={() => {
-                  stop();
-                  chat(true);
-                }}
-              >
-                <AudioLines size={19} /> {words.title}
-              </button>
+              <div className="woCoachRow" lang={lang}>
+                <button className="woTired" onClick={restNow}>
+                  <Leaf size={18} />
+                  {restWords(lang).tired.split("|")[0]}
+                </button>
+                <button
+                  className="wtLaunch"
+                  onClick={() => {
+                    stop();
+                    chat(true);
+                  }}
+                >
+                  <AudioLines size={19} /> {words.title}
+                </button>
+              </div>
             ))}
           {!talk && !playing && hint && (
             <div className="woCue" role="status">
-              <p lang={alert ? "en" : lang}>{ui(hint)}</p>
+              <p lang={alert ? appLanguage : lang}>{ui(hint)}</p>
               {!alert && (
                 <small>
                   {guides[lang].native} ·{" "}

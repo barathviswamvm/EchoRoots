@@ -74,14 +74,14 @@ export default function Field({
       return false;
     }
   }
-  function update(heard = false, stop = false) {
+  function update(heard = false, stop = false, unlockedAt?:number) {
     if (!run || !day) return;
     const next = observe(run, {
       day,
       steps,
       paired,
       walking,
-      heard,
+      heard, unlockedAt,
       now: Date.now(),
       stop,
       manual: parseManualCount(manual, 5),
@@ -92,7 +92,7 @@ export default function Field({
     update();
   }, [day, steps, paired, walking, run?.started]);
   useEffect(() => {
-    const heard = () => update(true);
+    const heard = (e: Event) => update(true,false,(e as CustomEvent).detail);
     window.addEventListener("beside:heard", heard);
     return () => window.removeEventListener("beside:heard", heard);
   });
@@ -182,7 +182,7 @@ export default function Field({
                 [ui("Walk with family"), clock(run.paired)],
                 [ui("Start walking"), clock(run.walking)],
                 [ui("Play original recording"), clock(run.heard)],
-                [impactWords(language).playStep,run.playbackStep ?? "—"],
+                [impactWords(language).playStep,run.unlockedAt!==undefined && run.playbackStep!=null ? "🔓 "+run.unlockedAt+" → ▶ "+run.playbackStep+" (+"+(run.playbackStep-run.unlockedAt)+")":run.playbackStep ?? "—"],
                 [ui("Phone count"), run.phone],
                 [ui("Your count"), run.manual ?? "—"],
                 [ui("Walk complete"), clock(run.stopped)],

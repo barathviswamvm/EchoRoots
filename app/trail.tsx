@@ -1,4 +1,5 @@
 "use client";
+import { trailWords } from "./childhood";
 import {firstTwentyTitle} from "./first-twenty";
 import {walkWords} from "../lib/return-copy";
 import Comeback from "./comeback";
@@ -405,7 +406,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
           language={language}
           active={w.active}
         />
-        <ImportSteps w={w} />
+        <ImportSteps w={w} onListen={() => navigate("childhood")} />
       </div>
       {screen === "garden" && (
         <Garden w={w} stories={allowed} partner={family.partner} ask={ask} />
@@ -429,6 +430,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
             {steps>0 && <button className="journeyLink" onClick={openTomorrow}>
               <HeartHandshake size={19}/>{tomorrowCopy(language).title}<ArrowRight size={17}/>
             </button>}
+            <button data-open-childhood="" className="journeyLink" onClick={()=>navigate("childhood")}><Footprints size={19}/>{trailWords(language).title}<ArrowRight size={17}/></button>
             <div className="homeJourney">
               <button className="journeyLink" onClick={()=>{location.hash="beside"}}><HeartHandshake size={19}/>{ui("Walk with my family")}<ArrowRight size={17}/></button>
               <button className="journeyLink" onClick={()=>{location.hash="stories"}}><Headphones size={19}/>{walkWords(language).hear}<ArrowRight size={17}/></button>

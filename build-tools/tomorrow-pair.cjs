@@ -204,6 +204,7 @@ const errors = [],
       days: Object.values(JSON.parse(localStorage.getItem("amma:steps:v1"))),
     }));
     assert.equal(observed.field.playbackStep, 50);
+    assert.equal(observed.field.unlockedAt, 50);
     assert.equal(observed.days.at(-1).walkMark.playedAt, 50);
     assert.equal(observed.days.at(-2).walkMark.playedAt, null);
     console.log(

@@ -42,30 +42,33 @@ export default function Judge() {
         <Experience />
         <section id="film" className={s.reel} aria-labelledby="feature-film">
           <small>60 SECONDS · ENGLISH CAPTIONS</small>
-          <h2 id="feature-film">One more step</h2>
+          <h2 id="feature-film">Walk Through My Childhood</h2>
           <video
-            aria-label="One more step, a family walking demo"
-            poster="/one-more-step.jpg"
+            aria-label="Walk Through My Childhood, a family walking demo"
+            poster="/childhood.jpg"
             width="1920"
             height="1080"
             controls
             playsInline
             preload="none"
-            src="/one-more-step.mp4"
+            src="/childhood.mp4"
           >
             <track
               default
               label="English"
               kind="captions"
               srcLang="en"
-              src="/one-more-step.vtt"
+              src="/childhood.vtt"
             />
           </video>
           <p>
-            Simulated steps and fictional voices. The spoken goal and recap use
-            live Sarvam responses. The comparison uses example days. Outdoor
-            accuracy and return rates await testing.
+            A bakery, a cricket pitch and a market. Hear a different memory at
+            each stop. This preview uses fictional voices in English, Hindi and
+            Tamil with simulated steps.
           </p>
+          <a href="/#childhood">
+            Try the three stops <ArrowUpRight size={16} />
+          </a>
           <a href="#proof">
             Check the continuous paired walk <ArrowUpRight size={16} />
           </a>
@@ -106,14 +109,14 @@ export default function Judge() {
         <a href="/#workout">
           Try a workout <ArrowUpRight size={16} />
         </a>
-        <a href="/#family-week-demo">
-          See a sample week <ArrowUpRight size={16} />
+        <a href="/#generations">
+          Walk with three generations <ArrowUpRight size={16} />
         </a>
         <a href="/accuracy">
           Check the answers <ArrowUpRight size={16} />
         </a>
         <a href="/#pocket">
-          Walk with Android <ArrowUpRight size={16} />
+          Import phone steps <ArrowUpRight size={16} />
         </a>
       </div>
       <section className={s.evidence} id="tomorrow" aria-labelledby="next-walk">
@@ -210,6 +213,11 @@ export default function Judge() {
         <a href="https://github.com/barathviswamvm/EchoRoots/blob/walk-with-amma/docs/walking-architecture.md">
           Architecture
         </a>
+        <a href="https://github.com/barathviswamvm/EchoRoots/blob/walk-with-amma/docs/goal-checks.md">
+          Goal checks
+        </a>
+        <a href="/one-more-step.mp4">One More Step</a>
+        <a href="/#family-week-demo">Sample week</a>
         <a href="/family-workout.mp4">Earlier workout · 1:30</a>
         <a href="/beside.mp4">Walk Beside Me</a>
         <a href="/judge.mp4">One-minute film</a>

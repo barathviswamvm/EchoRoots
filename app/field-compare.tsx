@@ -76,7 +76,7 @@ export default function FieldCompare() {
             </div>
             <div>
               <dt>{impactWords(language).playStep}</dt>
-              <dd>{r.firstPlaybackStep ?? "—"}</dd>
+              <dd>{r.unlockStep!==undefined && r.firstPlaybackStep!==undefined ? "🔓 "+r.unlockStep+" → ▶ "+r.firstPlaybackStep+" (+"+(r.firstPlaybackStep-r.unlockStep)+")" : r.firstPlaybackStep ?? "—"}</dd>
             </div>
             <div>
               <dt>

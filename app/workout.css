@@ -353,3 +353,75 @@ dialog.wo {
     margin-bottom: 8px;
   }
 }
+
+.wo .woCoachRow,
+.wo .woRestChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.wo .woCoachRow button,
+.wo .woRestChoices button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1 1 132px;
+  min-width: 0;
+  min-height: 48px;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  border-radius: 14px;
+  line-height: 1.45;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+}
+.wo .woCoachRow svg,
+.wo .woRest svg {
+  flex: none;
+}
+.wo .woTired {
+  background: #fae5c8;
+  color: #763516;
+}
+.wo .woRest {
+  margin-top: 10px;
+  border-radius: 18px;
+  background: linear-gradient(128deg, #ffedc9, #f9e6d3);
+  border: 1px solid #ecc798;
+  padding: 14px;
+  color: #573522;
+  overflow-wrap: anywhere;
+  scroll-margin-block: 30px 130px;
+}
+.wo .woRest h3 {
+  margin: 0 0 4px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  line-height: 1.35;
+  font-size: 18px;
+}
+.wo .woRestChoices {
+  margin-bottom: 0;
+}
+.wo .woRestPlay {
+  background: #fffaf0;
+  color: #793a1b;
+}
+.wo .woRestEasy {
+  background: #16483c;
+  color: #fffaf0;
+}
+.wo .woRestEasy:disabled {
+  color: #114137;
+  background: #d2e6cb;
+  opacity: 1;
+}
+.wo .woRestPlay:disabled {
+  opacity: 0.6;
+}

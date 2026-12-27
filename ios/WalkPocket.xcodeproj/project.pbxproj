@@ -1,0 +1,511 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4CEEF2B0D778F653D87730CB92BA2BBB /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47F546EB41CC329043D6A25C3E59B642 /* Foundation.framework */; };
+		6777727A01E7632570939914E1B996E1 /* words.json in Resources */ = {isa = PBXBuildFile; fileRef = 4882CC944ED0B1875F1D8B11D6694845 /* words.json */; };
+		6F6C5C53E56F72607B9491C78E1E26DA /* StepFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DEFCF411CB5196E50C7AE2E733C2767 /* StepFile.swift */; };
+		7BFE768E38F359A40B91836C8274CE02 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47F546EB41CC329043D6A25C3E59B642 /* Foundation.framework */; };
+		876DC2527D9D145C1C8E5A128CEC95C9 /* StepReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC9C1B00050617A4DBEBD6ECDE20DB6A /* StepReader.swift */; };
+		9216C114D4D44F67023EBDBB00B5EEB6 /* words.json in Resources */ = {isa = PBXBuildFile; fileRef = 4882CC944ED0B1875F1D8B11D6694845 /* words.json */; };
+		9716167FA57161E389D2F9112188DF19 /* PocketApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6768359EB11F0E7A48162728AE8DC4F1 /* PocketApp.swift */; };
+		9F6D7251C7C546E59535F70F895C7EA4 /* StepFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DEFCF411CB5196E50C7AE2E733C2767 /* StepFile.swift */; };
+		BDE2D3627D628EAA2A19547A18F2A867 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E622DD0A6BD49B97ACF954552C382D21 /* InfoPlist.strings */; };
+		C3E63E9E00F77A03AD883638080E9368 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E622DD0A6BD49B97ACF954552C382D21 /* InfoPlist.strings */; };
+		D28C63897821BD68734E743368A0389D /* StepReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC9C1B00050617A4DBEBD6ECDE20DB6A /* StepReader.swift */; };
+		E015802B26D6C256FB966E1D5CCD8347 /* PocketApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6768359EB11F0E7A48162728AE8DC4F1 /* PocketApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0B36F24A388467F76F1AB9CC85F4F472 /* pa */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = pa; path = pa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		0EC73F0B13B399E2C46ABA73954DF895 /* hi */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		1DEFCF411CB5196E50C7AE2E733C2767 /* StepFile.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StepFile.swift; sourceTree = "<group>"; };
+		363599853D876650EA11D6437C08FFBE /* gu */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = gu; path = gu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3D32F3E586079B567171194EF8A09519 /* kn */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = kn; path = kn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		47F546EB41CC329043D6A25C3E59B642 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		4882CC944ED0B1875F1D8B11D6694845 /* words.json */ = {isa = PBXFileReference; includeInIndex = 1; path = words.json; sourceTree = "<group>"; };
+		6768359EB11F0E7A48162728AE8DC4F1 /* PocketApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PocketApp.swift; sourceTree = "<group>"; };
+		6A3CEAF5864B28A58D70E0EF5B024470 /* ta */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ta; path = ta.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		6E2F5EB7DD789DD099E420D5E8B7ACCE /* or */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = or; path = or.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		78F63323080A94EBA7C5D36EE0296F1C /* Pocket.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Pocket.entitlements; sourceTree = "<group>"; };
+		7976F017DB4450495B52980CE0D8F030 /* bn */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		87168FD11A860A970B01A74C0C79EFE1 /* WalkPocket.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WalkPocket.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8999A77F23914650C409000DFF63FFED /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		8C14CFB61C3A96E0E4D80551BF8C2DBC /* mr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = mr; path = mr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AC9C1B00050617A4DBEBD6ECDE20DB6A /* StepReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StepReader.swift; sourceTree = "<group>"; };
+		B699E78A35F4AAA6DC5ABA5A3EEA241A /* ml */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ml; path = ml.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		BE231B0439D1C70490FEBFDE0F12C143 /* WalkPocketHealth.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WalkPocketHealth.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA02E4A0C1F675D65C0E11F47589897E /* te */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = te; path = te.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6BCC311EEE9A32C7364BBC0A26C22428 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7BFE768E38F359A40B91836C8274CE02 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C25DAF902C8EF6C7A77E47FFAE64695A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4CEEF2B0D778F653D87730CB92BA2BBB /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1C5685A750C34CEC3DC7C1DB70333C2C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				87168FD11A860A970B01A74C0C79EFE1 /* WalkPocket.app */,
+				BE231B0439D1C70490FEBFDE0F12C143 /* WalkPocketHealth.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A2A9361AB48777EBE97035D598746BF7 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				47F546EB41CC329043D6A25C3E59B642 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		A83DA418A368A27BE27D47EA7994BC85 = {
+			isa = PBXGroup;
+			children = (
+				1C5685A750C34CEC3DC7C1DB70333C2C /* Products */,
+				CA52A5CA8CCE55D2EAB7484B4374B433 /* Frameworks */,
+				B1DF624348C5749E35D52000C4414AB9 /* Pocket */,
+			);
+			sourceTree = "<group>";
+		};
+		B1DF624348C5749E35D52000C4414AB9 /* Pocket */ = {
+			isa = PBXGroup;
+			children = (
+				6768359EB11F0E7A48162728AE8DC4F1 /* PocketApp.swift */,
+				1DEFCF411CB5196E50C7AE2E733C2767 /* StepFile.swift */,
+				AC9C1B00050617A4DBEBD6ECDE20DB6A /* StepReader.swift */,
+				4882CC944ED0B1875F1D8B11D6694845 /* words.json */,
+				78F63323080A94EBA7C5D36EE0296F1C /* Pocket.entitlements */,
+				E622DD0A6BD49B97ACF954552C382D21 /* InfoPlist.strings */,
+			);
+			name = Pocket;
+			path = Pocket;
+			sourceTree = "<group>";
+		};
+		CA52A5CA8CCE55D2EAB7484B4374B433 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A2A9361AB48777EBE97035D598746BF7 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5C4D5C5CE96AF555095667D97B10204F /* WalkPocketHealth */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FD8EFD268D364575E75F295AED939A19 /* Build configuration list for PBXNativeTarget "WalkPocketHealth" */;
+			buildPhases = (
+				96C9986F643260E6C7DB6AC2FD8D4AE0 /* Sources */,
+				6BCC311EEE9A32C7364BBC0A26C22428 /* Frameworks */,
+				DF3B9502492AEEF38745AE32AF704FEE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WalkPocketHealth;
+			productName = WalkPocketHealth;
+			productReference = BE231B0439D1C70490FEBFDE0F12C143 /* WalkPocketHealth.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E0DFB6C7F2AD6B058AE4136C1CF377B2 /* WalkPocket */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 208AA72628DBA1404CC8B2F542E03565 /* Build configuration list for PBXNativeTarget "WalkPocket" */;
+			buildPhases = (
+				70A1BACBAC801B60A8F5CF46902A4E00 /* Sources */,
+				C25DAF902C8EF6C7A77E47FFAE64695A /* Frameworks */,
+				5E71542A6FD75474E59E0CF9363E0475 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WalkPocket;
+			productName = WalkPocket;
+			productReference = 87168FD11A860A970B01A74C0C79EFE1 /* WalkPocket.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B624F8FEF833851E2503D324C216F07A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 6EA70305E68DE1EB4CE5C15948C59520 /* Build configuration list for PBXProject "WalkPocket" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				bn,
+				en,
+				gu,
+				hi,
+				kn,
+				ml,
+				mr,
+				or,
+				pa,
+				ta,
+				te,
+			);
+			mainGroup = A83DA418A368A27BE27D47EA7994BC85;
+			minimizedProjectReferenceProxies = 0;
+			productRefGroup = 1C5685A750C34CEC3DC7C1DB70333C2C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E0DFB6C7F2AD6B058AE4136C1CF377B2 /* WalkPocket */,
+				5C4D5C5CE96AF555095667D97B10204F /* WalkPocketHealth */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5E71542A6FD75474E59E0CF9363E0475 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9216C114D4D44F67023EBDBB00B5EEB6 /* words.json in Resources */,
+				BDE2D3627D628EAA2A19547A18F2A867 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DF3B9502492AEEF38745AE32AF704FEE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6777727A01E7632570939914E1B996E1 /* words.json in Resources */,
+				C3E63E9E00F77A03AD883638080E9368 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		70A1BACBAC801B60A8F5CF46902A4E00 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9716167FA57161E389D2F9112188DF19 /* PocketApp.swift in Sources */,
+				9F6D7251C7C546E59535F70F895C7EA4 /* StepFile.swift in Sources */,
+				876DC2527D9D145C1C8E5A128CEC95C9 /* StepReader.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		96C9986F643260E6C7DB6AC2FD8D4AE0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E015802B26D6C256FB966E1D5CCD8347 /* PocketApp.swift in Sources */,
+				6F6C5C53E56F72607B9491C78E1E26DA /* StepFile.swift in Sources */,
+				D28C63897821BD68734E743368A0389D /* StepReader.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		E622DD0A6BD49B97ACF954552C382D21 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7976F017DB4450495B52980CE0D8F030 /* bn */,
+				8999A77F23914650C409000DFF63FFED /* en */,
+				363599853D876650EA11D6437C08FFBE /* gu */,
+				0EC73F0B13B399E2C46ABA73954DF895 /* hi */,
+				3D32F3E586079B567171194EF8A09519 /* kn */,
+				B699E78A35F4AAA6DC5ABA5A3EEA241A /* ml */,
+				8C14CFB61C3A96E0E4D80551BF8C2DBC /* mr */,
+				6E2F5EB7DD789DD099E420D5E8B7ACCE /* or */,
+				0B36F24A388467F76F1AB9CC85F4F472 /* pa */,
+				6A3CEAF5864B28A58D70E0EF5B024470 /* ta */,
+				DA02E4A0C1F675D65C0E11F47589897E /* te */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		4872600B96333B10AB8256140CF542A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5E57BC0D8089EF43021C7EFD60687E51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Pocket/Pocket.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Amma Health";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read only today's total step count to review your walk and optionally save your total.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Read today's iPhone step count to review your walk and save your total.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = in.walkwithamma.walkpockethealth;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) HEALTH_ACCESS";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		63780C21E6781701D5DB0C1224ACCFFE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8262C683A2E637A1D9858C75DF458A31 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Amma Walk";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Read today's iPhone step count to review your walk and save your total.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = in.walkwithamma.walkpocket;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		983C9AE7F6946F21BF0DBE287F6E1E4A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Amma Walk";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Read today's iPhone step count to review your walk and save your total.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = in.walkwithamma.walkpocket;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E1D5A5125220FEDC5E1906A5DA16825A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Pocket/Pocket.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Amma Health";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read only today's total step count to review your walk and optionally save your total.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Read today's iPhone step count to review your walk and save your total.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = in.walkwithamma.walkpockethealth;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) HEALTH_ACCESS";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		208AA72628DBA1404CC8B2F542E03565 /* Build configuration list for PBXNativeTarget "WalkPocket" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				983C9AE7F6946F21BF0DBE287F6E1E4A /* Release */,
+				8262C683A2E637A1D9858C75DF458A31 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6EA70305E68DE1EB4CE5C15948C59520 /* Build configuration list for PBXProject "WalkPocket" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4872600B96333B10AB8256140CF542A5 /* Debug */,
+				63780C21E6781701D5DB0C1224ACCFFE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FD8EFD268D364575E75F295AED939A19 /* Build configuration list for PBXNativeTarget "WalkPocketHealth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E57BC0D8089EF43021C7EFD60687E51 /* Release */,
+				E1D5A5125220FEDC5E1906A5DA16825A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B624F8FEF833851E2503D324C216F07A /* Project object */;
+}

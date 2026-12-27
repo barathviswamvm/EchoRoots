@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from "react";
+import { trailWords } from "./childhood";
 import { useLanguage } from "./ui";
 import { parseSteps } from "../lib/step-file.mjs";
 import { pocketFile } from "../lib/pocket.mjs";
 import type useWalk from "./use-walk";
 
-export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
+export default function ImportSteps({
+  w,
+  onListen,
+}: {
+  w: ReturnType<typeof useWalk>;
+  onListen: () => void;
+}) {
   const { language, copy: ui } = useLanguage();
+  const t = trailWords(language);
   const [raw, load] = useState("");
   const [msg, info] = useState("");
   const panel = useRef<HTMLDetailsElement>(null);
@@ -57,7 +65,15 @@ export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
   const higher = candidate > w.day.steps;
   return (
     <details className="stepImport" id="pocket" ref={panel}>
-      <summary>{ui("Pocket walk")} · Android</summary>
+      <summary>{ui("Pocket walk")} · Android / iPhone</summary>
+      {!candidate && (
+        <p>
+          {t.file}{" "}
+          <a href="https://github.com/barathviswamvm/EchoRoots/tree/walk-with-amma/ios">
+            {t.ios} ↗
+          </a>
+        </p>
+      )}
       <p>
         {candidate > 0
           ? ui("Review today’s steps")
@@ -75,7 +91,7 @@ export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
         >
           {[
             [ui("In this browser"), w.day.steps],
-            [ui("In the Android app"), candidate],
+            [ui("Step file"), candidate],
           ].map(([label, count]) => (
             <div
               key={label}
@@ -112,6 +128,17 @@ export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
       <p role="status" style={{ padding: 0, margin: 0 }}>
         {w.demo ? ui("Exit demo to import steps.") : ui(message)}
       </p>
+      {message === "Imported today’s total." && !w.demo && (
+        <button
+          type="button"
+          data-import-listen=""
+          className="ink"
+          style={{ minHeight: 44 }}
+          onClick={onListen}
+        >
+          {t.title} →
+        </button>
+      )}
       {higher && !w.demo && (
         <div className="actions" style={{ flexWrap: "wrap", gap: 8 }}>
           <button

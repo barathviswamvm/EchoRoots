@@ -19,6 +19,7 @@ import { listeningHint } from "../lib/listening.mjs";
 import { intent, remainingId, replyText, walkCopy } from "../lib/walk-talk.mjs";
 import Proof, { operations, type ProofItem } from "./proof";
 import "./walk-talk.css";
+import { restWords } from "../lib/encourage-copy.mjs";
 
 type Props = {
   lang: string;
@@ -323,6 +324,7 @@ export default function WalkTalk({
         {[
           words.progress,
           words.slow,
+          restWords(lang).tired,
           words.rest,
           ...(picked ? [words.story] : []),
         ].map((s) => {

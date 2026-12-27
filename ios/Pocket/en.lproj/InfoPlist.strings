@@ -1,0 +1,2 @@
+"NSMotionUsageDescription" = "Show the steps this iPhone counted today, including while the screen was locked. You choose whether to save the total.";
+"NSHealthShareUsageDescription" = "Read today’s step total so you can review it and optionally save a file for your walk. The app never writes to Apple Health.";

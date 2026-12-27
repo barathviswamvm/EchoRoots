@@ -12,4 +12,6 @@ The [initial speech run](spoken-goals.json) sent nine synthetic requests to the 
 
 We added a narrowly matched Hindi first-person pattern for both चाहती and चाहता, kept explicit user review, and [tested](../tests/voice-goal.test.mjs) a negation and a choice of two numbers as well. The original run remains available. This small test used clean digital audio. It cannot establish accuracy for speakers outdoors.
 
+The [second live run](spoken-goals-repeat.json) got the 350-step phrase right. It also exposed an inconsistent result for “आज मेरा लक्ष्य 750 कदम है।” The same transcript returned 750 in the first run and no goal in the second. Both runs scored 8/9. We now handle that specific pattern locally as well, including Devanagari numerals. The person walking still reviews the goal before saving.
+
 Run `node --test tests/voice-goal.test.mjs` offline. For a fresh speech run on macOS with Aman, Lekha and Vani installed and ffmpeg available, set `WALK_TEST_ORIGIN` to a deployment you own and run `node build-tools/spoken-goals.mjs`. This makes nine metered requests. The temporary audio is deleted after the run.

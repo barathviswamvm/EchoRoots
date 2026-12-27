@@ -1,3 +1,4 @@
+import { ChildhoodDetail } from "./childhood-details";
 import { memo } from "react";
 
 const seq = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -290,7 +291,9 @@ function Tea() {
 export const Landscape = memo(function Landscape({
   motif,
   moving,
+  detail,
 }: {
+  detail?: string;
   motif: string;
   moving: boolean;
 }) {
@@ -508,7 +511,8 @@ export const Landscape = memo(function Landscape({
           )}
         </g>
       ))}
-      {motif === "tea" && <Tea />}
+      {!detail && motif === "tea" && <Tea />}
+      {detail && <ChildhoodDetail scene={detail} />}
       {motif === "garland" && (
         <g>
           {seq(33).map((i) => (

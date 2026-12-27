@@ -31,6 +31,8 @@ The 90-second film uses edited screen captures, simulated motion, a fictional re
 | Advance the listener’s date and reach 49 steps | The player still had no access through the walking UI |
 | Turn on autoplay before walking and reach 50 | The received WAV matched the preview byte for byte. The active field check and local comparison recorded the first playback at 50 |
 
+The report now compares the expected unlock step with the first step at which playback actually began. The next-day test recorded **50 → 50**, a difference of zero steps. If playback waits for a tap, the difference includes that wait. A missing playback stays unmeasured. Neither value measures sensor accuracy.
+
 ### Repeat locally
 
 With Node 22, Chrome and the app dependencies installed, run these in the repository root. The optional Playwright install leaves the manifest and lockfile unchanged.

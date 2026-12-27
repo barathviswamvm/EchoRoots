@@ -4,9 +4,17 @@
 
 Amma walks at sunrise. I walk after work. She pauses at step 175 of 350 to leave a voice note. I hear her at step 750 of 1,500. **Halfway is the same place for both of us.**
 
-[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Try the interactive walkthrough](https://walk-with-amma.vercel.app/judge#minute) · [Watch One More Step · 60 seconds](https://walk-with-amma.vercel.app/one-more-step.mp4) · [Full walk in 4K](https://walk-with-amma.vercel.app/judge#full-film)
+[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Try the interactive walkthrough](https://walk-with-amma.vercel.app/judge#minute) · [Watch Walk Through My Childhood · 60 seconds](https://walk-with-amma.vercel.app/childhood.mp4) · [Full walk in 4K](https://walk-with-amma.vercel.app/judge#full-film)
 
-[![One more step. Two different goals. A voice at halfway.](public/one-more-step.jpg)](https://walk-with-amma.vercel.app/judge#film)
+[![Walk Through My Childhood. Listen at the start, halfway and finish.](public/childhood.jpg)](https://walk-with-amma.vercel.app/judge#film)
+
+## Walk Through My Childhood
+
+[Try the three stops](https://walk-with-amma.vercel.app/#childhood) with sound on. Walk past a bakery in [English](https://walk-with-amma.vercel.app/?lang=en#childhood), play street cricket in [Hindi](https://walk-with-amma.vercel.app/?lang=hi#childhood) or visit a market in [Tamil](https://walk-with-amma.vercel.app/?lang=ta#childhood). Each of the 11 languages has its own illustrated stories. The preview uses fictional recordings and leaves your steps unchanged.
+
+For your own route, choose a saved recording with word timings. A passage opens at the start, another halfway and the last at your goal. Tap to hear the original audio. Short recordings get fewer stops. The app can choose the passages locally. If you opt in, Sarvam 105B selects from numbered transcript excerpts. Only the text goes to that service. The player cuts the clips on your device and skips private paired messages.
+
+[Try a guided workout](https://walk-with-amma.vercel.app/#workout) and tap **I’m tired today**. Rest, switch the remaining brisk intervals to easy walking or listen to encouragement before you decide whether to resume.
 
 ## Three generations, one lighthouse
 
@@ -47,8 +55,9 @@ Live translation is a separate, optional activity on one device. Use a fictional
 ## Verify the build
 
 - [Watch a paired unlock](https://walk-with-amma.vercel.app/judge#proof) or [repeat the next-day test](docs/field-test.md#a-next-day-reply-across-two-languages). Two isolated browser profiles used simulated motion, date and microphone input. The reply stayed locked at 49/100 and played at 50/100 with autoplay enabled.
-- [Compare two phone reports locally](https://walk-with-amma.vercel.app/#field). Check the exact step when playback began. Physical accuracy and next-day participation still need volunteer tests.
-- [Architecture](docs/walking-architecture.md) · [Next-day demo](https://walk-with-amma.vercel.app/judge#tomorrow) · [Inspect the answer benchmark](docs/answer-benchmark.md), [trace all eleven Sarvam integrations](docs/feature-guide.md#how-the-eleven-sarvam-products-work) or [review the Cowork runs](https://walk-with-amma.vercel.app/cowork).
+- [Compare two phone reports locally](https://walk-with-amma.vercel.app/#field). Compare the expected step with the first step when playback actually began. Physical accuracy and next-day participation still need volunteer tests.
+- [Import today’s steps](https://walk-with-amma.vercel.app/#pocket) from the [Android companion](android/) or the [iPhone development project](ios/README.md). Review the count and keep the higher total. The iPhone version needs Xcode and device testing. It is not distributed through the App Store or TestFlight.
+- [One More Step · earlier film](https://walk-with-amma.vercel.app/one-more-step.mp4) · [Architecture](docs/walking-architecture.md) · [Next-day demo](https://walk-with-amma.vercel.app/judge#tomorrow) · [Inspect the answer benchmark](docs/answer-benchmark.md), [trace all eleven Sarvam integrations](docs/feature-guide.md#how-the-eleven-sarvam-products-work) or [review the Cowork runs](https://walk-with-amma.vercel.app/cowork).
 
 ## Run locally
 

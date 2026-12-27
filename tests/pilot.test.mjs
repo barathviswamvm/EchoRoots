@@ -70,3 +70,30 @@ test("field test accepts local digits but ambiguous entries cannot become a sile
   for (const raw of ["३0x", "-12", "0", "999999"])
     assert.equal(parseManualCount(raw, 5), null);
 });
+test("reports unlock and observed play separately, even after replay", () => {
+  const args = {
+    now: 2000,
+    day: date,
+    heard: true,
+    steps: 754,
+    unlockedAt: 750,
+  };
+  const r = observe(run, args);
+  const report = exportTrial(
+    observe(r, {
+      ...args,
+      now: 3000,
+      unlockedAt: 800,
+      steps: 801,
+      manual: null,
+      stop: true,
+    }),
+    "hi",
+  );
+  assert.equal(report.unlockStep, 750);
+  assert.equal(report.firstPlaybackStep, 754);
+  assert.equal(
+    observe(run, { ...args, unlockedAt: 755 }).unlockedAt,
+    undefined,
+  );
+});

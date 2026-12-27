@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-27T19:07:36.940Z",
+  "metric": "Exact spoken step goal, synthetic speech in a quiet digital channel",
+  "correct": 8,
+  "total": 9,
+  "samples": [
+    {
+      "language": "en",
+      "voice": "Aman",
+      "phrase": "I want to walk three hundred and fifty steps today",
+      "expected": 350,
+      "status": 200,
+      "ms": 2677,
+      "transcript": "I want to walk 350 steps today.",
+      "goal": 350,
+      "correct": true
+    },
+    {
+      "language": "en",
+      "voice": "Aman",
+      "phrase": "My goal is seven hundred and fifty steps",
+      "expected": 750,
+      "status": 200,
+      "ms": 2105,
+      "transcript": "My goal is seven hundred and fifty steps.",
+      "goal": 750,
+      "correct": true
+    },
+    {
+      "language": "en",
+      "voice": "Aman",
+      "phrase": "I want to walk one thousand steps today",
+      "expected": 1000,
+      "status": 200,
+      "ms": 1201,
+      "transcript": "I want to walk 1000 steps today.",
+      "goal": 1000,
+      "correct": true
+    },
+    {
+      "language": "hi",
+      "voice": "Lekha",
+      "phrase": "आज मैं तीन सौ पचास कदम चलना चाहती हूँ",
+      "expected": 350,
+      "status": 200,
+      "ms": 2800,
+      "transcript": "आज मैं 350 कदम चलना चाहती हूँ।",
+      "goal": 350,
+      "correct": true
+    },
+    {
+      "language": "hi",
+      "voice": "Lekha",
+      "phrase": "आज मेरा लक्ष्य सात सौ पचास कदम है",
+      "expected": 750,
+      "status": 200,
+      "ms": 2243,
+      "transcript": "आज मेरा लक्ष्य 750 कदम है।",
+      "goal": null,
+      "correct": false
+    },
+    {
+      "language": "hi",
+      "voice": "Lekha",
+      "phrase": "आज मुझे एक हज़ार कदम चलना है",
+      "expected": 1000,
+      "status": 200,
+      "ms": 1188,
+      "transcript": "आज मुझे 1000 कदम चलना है।",
+      "goal": 1000,
+      "correct": true
+    },
+    {
+      "language": "ta",
+      "voice": "Vani (Tamil (India))",
+      "phrase": "இன்று முந்நூற்று ஐம்பது அடிகள் நடக்க வேண்டும்",
+      "expected": 350,
+      "status": 200,
+      "ms": 1393,
+      "transcript": "இன்று 350 அடிகள் நடக்க வேண்டும்.",
+      "goal": 350,
+      "correct": true
+    },
+    {
+      "language": "ta",
+      "voice": "Vani (Tamil (India))",
+      "phrase": "இன்று எழுநூற்று ஐம்பது அடிகள் நடக்க வேண்டும்",
+      "expected": 750,
+      "status": 200,
+      "ms": 1465,
+      "transcript": "இன்று 750 அடிகள் நடக்க வேண்டும்.",
+      "goal": 750,
+      "correct": true
+    },
+    {
+      "language": "ta",
+      "voice": "Vani (Tamil (India))",
+      "phrase": "இன்று ஆயிரம் அடிகள் நடக்க வேண்டும்",
+      "expected": 1000,
+      "status": 200,
+      "ms": 1339,
+      "transcript": "இன்று 1000 அடிகள் நடக்க வேண்டும்.",
+      "goal": 1000,
+      "correct": true
+    }
+  ]
+}

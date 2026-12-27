@@ -162,3 +162,10 @@ test("recognises first-person Hindi walk goals while preserving ambiguity checks
   assert.notEqual(directGoal("hi", "मैं 350 कदम नहीं चलना चाहती हूँ।"), 350);
   assert.equal(directGoal("hi", "आज मैं 350 या 750 कदम चलना चाहती हूँ।"), null);
 });
+test("extracts an explicit Hindi target without choosing among alternatives", () => {
+  assert.equal(directGoal("hi", "आज मेरा लक्ष्य 750 कदम है।"), 750);
+  assert.equal(directGoal("hi", "मेरा लक्ष्य १,५०० कदम है।"), 1500);
+  assert.notEqual(directGoal("hi", "आज मेरा लक्ष्य 750 कदम नहीं है।"), 750);
+  assert.equal(directGoal("hi", "मेरा लक्ष्य 750 या 850 कदम है।"), null);
+  assert.equal(directGoal("hi", "मेरा लक्ष्य ५१,००० कदम है।"), null);
+});

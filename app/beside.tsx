@@ -234,7 +234,7 @@ export function VoicePath({
         onPlay={() => onPlaying?.(true)}
         onPause={() => onPlaying?.(false)}
         onError={() => onPlaying?.(false)}
-        onPlaying={() => window.dispatchEvent(new Event("beside:heard"))}
+        onPlaying={() => window.dispatchEvent(new CustomEvent("beside:heard",{detail:chosen ? threshold(chosen,target):undefined}))}
         onEnded={(event) => {
           onPlaying?.(false);
           event.currentTarget.removeAttribute("src");
