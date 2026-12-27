@@ -24,6 +24,8 @@ import "./style.css";
 import "./walk.css";
 import "./ui.css";
 export const metadata = {
+  appleWebApp: { capable: true, title: "Walk with Amma" },
+  icons: { apple: "/apple-touch-icon.png" },
   title: "Walk with Amma · Guided family walks",
   description:
     "Build a walking habit with guided workouts in 11 languages. Walk 500 steps to unlock a family voice story.",

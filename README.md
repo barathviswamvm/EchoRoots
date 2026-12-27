@@ -8,6 +8,14 @@ Amma pauses at 175 of her 350 steps and leaves a voice note. I hear her at 750 o
 
 [Open Walk with Amma](https://walk-with-amma.vercel.app/) · [Watch the 90-second film](https://walk-with-amma.vercel.app/judge) · [Explore the 11-product architecture](https://walk-with-amma.vercel.app/judge#how-it-works) · [Run locally](#run-locally)
 
+### Try it on iPhone
+
+Open [Walk with Amma](https://walk-with-amma.vercel.app/) in Safari. Tap **Share → Add to Home Screen**, enable **Open as Web App** if shown, then tap **Add**. Launch from the icon before pairing so your family link and local progress stay in the same browser context.
+
+- [Try the 60-second tour](https://walk-with-amma.vercel.app/#minute) with simulated steps. Explore the family chapter to compare the two unlock rules.
+- [Try the halfway point](https://walk-with-amma.vercel.app/#beside) with sample goals of 350 and 1,500 steps. A note at step 175 reaches the other walker at 750.
+- [Check your phone](https://walk-with-amma.vercel.app/#check) by allowing motion, counting 20 steps yourself and comparing the result. Keep the app visible and the screen awake. The iPhone web app needs a connection and does not read Apple Health or count steps in the background.
+
 <p align="center">
 <img src="docs/intro-hi.jpg" width="23%" alt="Hindi onboarding with a morning park walk">
 <img src="docs/family-workout.jpg" width="23%" alt="The family note unlocks at 750 out of 1,500 steps">
