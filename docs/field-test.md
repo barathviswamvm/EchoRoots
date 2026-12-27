@@ -19,6 +19,34 @@ Two independent Chrome profiles used separate storage, synthetic motion events a
 
 The 90-second film uses edited screen captures, simulated motion, a fictional recording and recorded service responses. Its original-audio search uses a separate, transcribed copy of the full bicycle story. Short private notes never enter that search.
 
+## A next-day reply across two languages
+
+[Reproduce this test](../build-tools/tomorrow-pair.cjs) in two separate Chrome contexts. The run uses synthetic motion, a fictional microphone input and a simulated change of date. Nothing goes to a speech service.
+
+| Action | Observed result |
+| --- | --- |
+| Approve the same pairing code, then choose a childhood question in English | The other browser displayed the Hindi wording |
+| Record a short answer in the Hindi interface and send it | The relay received encrypted audio and the first browser showed a locked note |
+| Reach 55 of 100 steps on the day of the question | The note remained locked |
+| Advance the listener’s date and reach 49 steps | The player still had no access through the walking UI |
+| Turn on autoplay before walking and reach 50 | The received WAV matched the preview byte for byte and the playback event fired |
+
+### Repeat locally
+
+With Node 22, Chrome and the app dependencies installed, run these in the repository root. The optional Playwright install leaves the manifest and lockfile unchanged.
+
+```sh
+npm install --no-save --package-lock=false playwright
+npm run build
+LOCAL_PAIR_TEST=1 npm start
+```
+
+In a second terminal, run `node build-tools/tomorrow-pair.cjs`. Both terminals should use the same `PORT` if you change it from 3000. The script accepts only localhost, blocks external requests and uses disposable browser profiles. Pairing resets when the local server stops.
+
+### Compare two field checks
+
+Open [Check two phones](https://walk-with-amma.vercel.app/#field) and expand **Compare two checks**. Select a different export from each participant in the same walk. The app reads the two files locally. A blank event means it was not observed. Two different exports cannot prove that they came from the same walk, so confirm that with the walkers. The checks in the film use test data.
+
 ## Physical pilot protocol
 
 No volunteer results have been collected here. The automated exercise does not establish real pedometer accuracy or habit retention.

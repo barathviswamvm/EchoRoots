@@ -37,6 +37,12 @@ export default function Judge() {
         Amma walks at sunrise. Anu walks after work. A voice note left at step
         175 of 350 reaches Anu at step 750 of 1,500.
       </p>
+      <p>
+        <a href="#tomorrow">
+          Watch the new one-minute film · See you tomorrow{" "}
+          <ArrowUpRight size={16} />
+        </a>
+      </p>
       <Film />
       <div className={s.paths}>
         <a href="/#twenty">
@@ -64,6 +70,44 @@ export default function Judge() {
           Walk with Android <ArrowUpRight size={16} />
         </a>
       </div>
+      <section className={s.evidence} id="tomorrow" aria-labelledby="next-walk">
+        <div>
+          <small>NEW FILM · 60 SECONDS · ENGLISH CAPTIONS</small>
+          <h2 id="next-walk">See you tomorrow</h2>
+          <p>
+            Try 20 steps. Ask a question in English that Maa reads in Hindi.
+            Tomorrow her voice meets you halfway.
+          </p>
+          <p>
+            The paired walk uses two browsers, simulated motion and a simulated
+            date. At 0:34, hear separate fictional stories from a live Tamil and
+            Hindi translation test.
+          </p>
+          <a href="/#twenty">
+            Try your first 20 steps <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <video
+          aria-label="See you tomorrow, one minute with Walk with Amma"
+          controls
+          playsInline
+          preload="none"
+          width="1920"
+          height="1080"
+          style={{ height: "auto", aspectRatio: "16 / 9" }}
+          src="/tomorrow.mp4"
+          poster="/tomorrow.jpg"
+        >
+          <track
+            src="/tomorrow.vtt"
+            kind="captions"
+            srcLang="en"
+            label="English"
+            default
+          />
+          <a href="/tomorrow.mp4">Open the one-minute film</a>
+        </video>
+      </section>
       <section className={s.evidence} id="proof">
         <div>
           <small>CONTINUOUS CAPTURE · SIMULATED STEPS</small>
