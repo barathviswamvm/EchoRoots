@@ -7,6 +7,7 @@ import {
   routeSteps,
   localStops,
 } from "../lib/childhood.mjs";
+import { selectionPlan, readSelection } from "../lib/childhood-selection.mjs";
 const words = [
   { text: "வீடு.", start: 0.1, end: 0.5 },
   { text: "School", start: 0.7, end: 1.2 },
@@ -65,4 +66,28 @@ test("all editions have three audio stories and complete route controls", () => 
     for (const s of edition)
       assert.ok(readFileSync("public" + s.audio).length > 1000);
   }
+});
+test("each selection slot accepts only its own source passages for all clip lengths", () => {
+  for (let n = 1; n <= 24; n++) {
+    const lines = Array.from({ length: n }, (_, i) => "voice " + i);
+    const plan = selectionPlan(lines);
+    const all = Object.values(plan.sections).flat();
+    assert.deepEqual(all.map((p) => p.text), lines);
+    const answer = {};
+    for (const [slot, rows] of Object.entries(plan.sections)) {
+      const ids = rows.map((p) => p.id);
+      assert.deepEqual(plan.schema.properties[slot].enum, ids);
+      answer[slot] = ids.at(-1);
+      answer[slot + "Art"] = "hills";
+    }
+    const stops = readSelection(answer, n);
+    assert.equal(stops.length, Math.min(n, 3));
+    assert.equal(stops.at(-1).index, n - 1);
+    assert.equal(readSelection({ ...answer, first: "p999" }, n), null);
+    assert.equal(readSelection({ ...answer, firstArt: "made up" }, n), null);
+    if (n > 1)
+      assert.equal(readSelection({ ...answer, first: answer.second }, n), null);
+  }
+  assert.throws(() => selectionPlan([]));
+  assert.equal(readSelection({}, 0), null);
 });
