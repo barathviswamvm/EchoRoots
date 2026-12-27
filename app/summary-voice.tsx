@@ -24,10 +24,12 @@ export default function SummaryVoice({
   language,
   steps,
   metres,
+  narration,
 }: {
   language: string;
   steps: number;
   metres: number;
+  narration?: (language: string) => string;
 }) {
   const ui = useCopy();
 
@@ -67,7 +69,7 @@ export default function SummaryVoice({
     voices.find((v) => v.lang.split(/[-_]/)[0] === key);
   const lang =
     Object.hasOwn(summaries, language) && find(language) ? language : "en";
-  const text = summaries[lang](steps, metres);
+  const text = narration ? narration(lang) : summaries[lang](steps, metres);
   const voice = find(lang);
   function speak() {
     if (!voice || speaking) return;

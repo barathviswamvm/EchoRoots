@@ -156,3 +156,9 @@ test("plain step counts work without model inference in every edition", () => {
   assert.equal(directGoal("hi", "एक हजार कदम"), 1000);
   assert.equal(directGoal("en", "one thousand steps"), 1000);
 });
+test("recognises first-person Hindi walk goals while preserving ambiguity checks", () => {
+  assert.equal(directGoal("hi", "आज मैं 350 कदम चलना चाहती हूँ।"), 350);
+  assert.equal(directGoal("hi", "मैं २,३४५ कदम चलना चाहता हूँ।"), 2345);
+  assert.notEqual(directGoal("hi", "मैं 350 कदम नहीं चलना चाहती हूँ।"), 350);
+  assert.equal(directGoal("hi", "आज मैं 350 या 750 कदम चलना चाहती हूँ।"), null);
+});

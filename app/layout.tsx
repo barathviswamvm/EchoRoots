@@ -23,12 +23,29 @@ import "@fontsource/noto-sans-tamil/tamil-700.css";
 import "./style.css";
 import "./walk.css";
 import "./ui.css";
+const title = "Walk with Amma · Guided family walks";
+const description =
+  "Walk at different times, with different goals. Hear a voice from home at the same point in your walk.";
+const image = "https://walk-with-amma.vercel.app/one-more-step.jpg";
 export const metadata = {
   appleWebApp: { capable: true, title: "Walk with Amma" },
   icons: { apple: "/apple-touch-icon.png" },
-  title: "Walk with Amma · Guided family walks",
-  description:
-    "Build a walking habit with guided workouts in 11 languages. Walk 500 steps to unlock a family voice story.",
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    images: [
+      {
+        url: image,
+        width: 1920,
+        height: 1080,
+        alt: "One more step, a family walk at two different paces",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

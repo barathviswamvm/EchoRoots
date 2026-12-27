@@ -1,0 +1,25 @@
+{
+  "minimum": 50,
+  "maximum": 50000,
+  "receiverGoals": 49951,
+  "localizedConfirmationTexts": 549461,
+  "languages": 11,
+  "examples": [
+    {
+      "goal": 50,
+      "opensAt": 25
+    },
+    {
+      "goal": 101,
+      "opensAt": 51
+    },
+    {
+      "goal": 351,
+      "opensAt": 176
+    },
+    {
+      "goal": 1500,
+      "opensAt": 750
+    }
+  ]
+}

@@ -267,7 +267,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
       }
       setTab(
         location.hash.startsWith("#pocket=") || location.hash === "#pocket" || location.hash === "#impact" ? "insights" :
-        location.hash.startsWith("#circle=") || location.hash === "#beside"
+        location.hash.startsWith("#circle=") || location.hash === "#generations" || location.hash === "#beside"
           ? "together"
           : [
                 "#ask",

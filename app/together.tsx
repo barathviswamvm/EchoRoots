@@ -32,6 +32,8 @@ import {
 } from "../lib/group.mjs";
 import { wave } from "../lib/audio";
 import "./together.css";
+import Generations, { type Trail, type Action } from "./generations";
+import { journey, recordDay } from "../lib/generations.mjs";
 import { GoalSheet, useTraining } from "./fitness";
 import type { Days } from "./use-walk";
 import { useBeside, VoicePath } from "./beside";
@@ -618,7 +620,9 @@ export function Cheers({
   );
 }
 
-function Race({ total }: { total: number }) {
+function Race({ total, today, days, settings }: Pick<Props,"total"|"today"|"days"> & {settings:ReturnType<typeof useTraining>}) {
+  const [trails,setTrails]=useState<Trail[]>([]);
+  const [mine,own]=useState(-1);
   const ui = useCopy();
 
   const [session, set] = useState<Runner | null>(null),
@@ -646,6 +650,7 @@ function Race({ total }: { total: number }) {
         tell("Enable browser storage to join.");
       }
       update([]);
+      setTrails([]); own(-1);
       setLink("");
       sent.current = -1;
       at(0);
@@ -679,6 +684,7 @@ function Race({ total }: { total: number }) {
     localStorage.removeItem(storage);
     set(null);
     update([]);
+    setTrails([]); own(-1);
     setLink("");
     sent.current = -1;
     at(0);
@@ -690,6 +696,7 @@ function Race({ total }: { total: number }) {
   async function run(
     op: "join" | "host" | "sync" | "invite" | "leave",
     quiet = false,
+    action?: Action,
   ) {
     if (running.current) return;
     running.current = true;
@@ -718,7 +725,19 @@ function Race({ total }: { total: number }) {
       const publish = start || (op === "sync" && sent.current !== steps);
       const ticket =
         op === "invite" ? random() : op === "join" ? invite?.invite : undefined;
+      let sealedJourney: string | null | undefined;
+      if (op === "sync" && mine >= 0) {
+        const previous = trails[mine];
+        if (action === "leave") sealedJourney = null;
+        else if (settings.plan && today && (previous || action === "join")) {
+          const next = recordDay(previous, today, settings.plan, days, action === "heart");
+          if (JSON.stringify(previous) !== JSON.stringify(next))
+            sealedJourney = await seal(box, "generations", JSON.stringify(next));
+        }
+      }
       const result = await api(op, {
+        journey: sealedJourney,
+        joinJourney: action === "join" ? true : undefined,
         room: s.room || undefined,
         token: s.token,
         invite: ticket,
@@ -765,6 +784,18 @@ function Race({ total }: { total: number }) {
           member.parse(JSON.parse(await unseal(box, "progress", value))),
         ),
       );
+      const paths = await Promise.all((result.journeys || []).map(async(value:string|null)=>{
+        if(!value) return null;
+        try {
+          return journey.parse(JSON.parse(await unseal(box,"generations",value)));
+        } catch {
+          // A damaged optional week must not break marathon profiles.
+          return null;
+        }
+      }));
+      if (JSON.parse(localStorage.getItem(storage) || "null")?.token !== s.token) return;
+      setTrails(paths);
+      own(result.mine ?? 0);
       update(members);
       at(Date.now());
       if (quiet) tell((old) => (old.startsWith("Sync paused") ? "" : old));
@@ -798,8 +829,25 @@ function Race({ total }: { total: number }) {
       document.removeEventListener("visibilitychange", tick);
     };
   }, [session]);
+  useEffect(()=>{
+    if (!session || !trails[mine] || !today || !settings.plan) return;
+    const expected = recordDay(trails[mine],today,settings.plan,days);
+    if (JSON.stringify(trails[mine]) !== JSON.stringify(expected))
+      void ref.current("sync",true);
+    // Step changes use the existing 20s polling interval.
+  },[session,mine,trails,today,settings.plan]);
   const { steps, km, progress, stop } = marathon(people);
   return (
+    <div className="gnRail">
+    <Generations today={today} people={people} trails={trails} mine={mine} busy={busy || !settings.plan} session={!!session}
+      action={(a)=>void run("sync",false,a)}
+      start={()=>{show(true); requestAnimationFrame(()=>document.getElementById("marathon")?.scrollIntoView({block:"start"}));}}
+      rest={()=>{
+        if(settings.plan) {
+          settings.save({...settings.plan,rest:settings.resting?"":today});
+          window.dispatchEvent(new Event("amma-plan-change"));
+        }
+      }}/>
     <section className="ttRace" id="marathon">
       <div className="ttLabel">
         <Users /> {ui("Family marathon")}
@@ -1045,6 +1093,7 @@ function Race({ total }: { total: number }) {
       )}
       {notice && <p role="status">{ui(notice || "")}</p>}
     </section>
+    </div>
   );
 }
 
@@ -1324,7 +1373,7 @@ export default function Together({
         )}
         {partner && <PairCard f={f} />}
       </section>
-      <Race total={total} />
+      <Race total={total} today={today} days={days} settings={settings} />
     </div>
   );
 }

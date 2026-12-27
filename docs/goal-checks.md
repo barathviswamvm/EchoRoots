@@ -1,0 +1,15 @@
+# How we test a walking goal
+
+## The last step before halfway
+
+[Run the boundary check](../build-tools/verify-halfway.mjs) with `node build-tools/verify-halfway.mjs` from the project root on Node 22. One sender leaves a note at 175 of 350. For every integer goal from 50 to 50,000, the receiver must wait until the eligible date and the first whole step at or beyond half the goal. For 351 steps that means 176.
+
+[The recorded run](halfway-benchmark.json) covers 49,951 goals and checks both numbers in 549,461 confirmation strings across 11 languages. It checks text and the unlock rule. It does not measure a pedometer or evaluate pronunciation.
+
+## What happened to 350?
+
+The [initial speech run](spoken-goals.json) sent nine synthetic requests to the live walking app. English, Hindi and Tamil each had targets of 350, 750 and 1,000 steps. Eight returned the intended number. In the ninth, Saaras transcribed “आज मैं 350 कदम चलना चाहती हूँ।” correctly, but the goal interpreter returned no number.
+
+We added a narrowly matched Hindi first-person pattern for both चाहती and चाहता, kept explicit user review, and [tested](../tests/voice-goal.test.mjs) a negation and a choice of two numbers as well. The original run remains available. This small test used clean digital audio. It cannot establish accuracy for speakers outdoors.
+
+Run `node --test tests/voice-goal.test.mjs` offline. For a fresh speech run on macOS with Aman, Lekha and Vani installed and ffmpeg available, set `WALK_TEST_ORIGIN` to a deployment you own and run `node build-tools/spoken-goals.mjs`. This makes nine metered requests. The temporary audio is deleted after the run.

@@ -8,6 +8,14 @@ Amma walks at sunrise. I walk after work. She pauses at step 175 of 350 to leave
 
 [![One more step. Two different goals. A voice at halfway.](public/one-more-step.jpg)](https://walk-with-amma.vercel.app/judge#film)
 
+## Three generations, one lighthouse
+
+[Try the three-person walk](https://walk-with-amma.vercel.app/#generations) in any of 11 languages. Grandma has a 350-step goal, Amma has 700 and you have 1,500. Finish the simulated Friday walk to light the lighthouse. Nothing from the example is saved.
+
+For a real walk, open Together and invite family to a private marathon. Joining the weekly challenge is a separate choice. Each day, the group averages the fraction each participant has walked toward their own goal. Rest days sit out and each contribution stops at 100%. Five full days of progress by Sunday light the beacon. Open Together to sync. A weekly recap can be read aloud using a voice installed on the device.
+
+[Read the goal checks](docs/goal-checks.md) for the halfway calculation, a nine-command speech test and the Hindi phrase that caught a bug.
+
 ## Can a familiar voice help me finish a walk?
 
 [Try the last step](https://walk-with-amma.vercel.app/judge#minute) in any of 11 languages. Advance to the locked note and tap **+1**. At 750, the original sample plays. No account, microphone or motion access needed. The walkthrough uses fictional voices and simulated counts.
