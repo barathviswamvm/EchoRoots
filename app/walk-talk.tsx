@@ -13,6 +13,7 @@ import {
   QuietMic,
   transcribeQuestion,
 } from "../lib/question";
+import { requestAnswer } from "../lib/answer-request.mjs";
 import { excerpt } from "../lib/evidence.mjs";
 import { listeningHint } from "../lib/listening.mjs";
 import { intent, remainingId, replyText, walkCopy } from "../lib/walk-talk.mjs";
@@ -94,9 +95,11 @@ export default function WalkTalk({
     const exit = () => stop();
     document.addEventListener("visibilitychange", hide);
     window.addEventListener("pagehide", exit);
+    window.addEventListener("workout:yield-audio", exit);
     return () => {
       document.removeEventListener("visibilitychange", hide);
       window.removeEventListener("pagehide", exit);
+      window.removeEventListener("workout:yield-audio", exit);
       pending.current?.abort();
     };
   }, [stop]);
@@ -197,8 +200,7 @@ export default function WalkTalk({
         return;
       }
       setStatus("Searching · Mic muted");
-      const result = await post(
-        "/api/ask",
+      const { response: result, data } = await requestAnswer(
         {
           question: input,
           uiLanguage: language,
@@ -213,7 +215,7 @@ export default function WalkTalk({
         },
         signal,
       );
-      const { match, unverified } = await result.json();
+      const { match, unverified } = data;
       signal.throwIfAborted();
       if (!result.ok) throw Error();
       events.push(...operations(result));

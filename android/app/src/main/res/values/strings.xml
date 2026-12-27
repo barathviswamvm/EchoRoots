@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Walk with Amma</string>
+    <string name="language">Language</string>
+    <string name="pocket">Pocket walk</string>
+    <string name="today">Steps today</string>
+    <string name="start">Start walking</string>
+    <string name="resume">Resume walk</string>
+    <string name="stop">Stop and save</string>
+    <string name="ready">Start here, then lock your screen. Stop from the notification or return here.</string>
+    <string name="active">Counting with the screen off</string>
+    <string name="fallback">Motion estimate · Uses more battery</string>
+    <string name="counter">Phone step counter</string>
+    <string name="limit">Each walk ends after 2 hours or at midnight. Steps stay on this phone.</string>
+    <string name="unavailable">No motion sensor. Try Health Connect.</string>
+    <string name="failure">Could not start. Check activity and notification permissions in Settings.</string>
+    <string name="settings">App settings</string>
+    <string name="review">Review in browser</string>
+    <string name="privacy">Your browser will see today’s date and count in a link. Confirm there to update your family walk.</string>
+    <string name="save">Save step file</string>
+    <string name="file_hint">Save privately. Choose this file in Insights before midnight.</string>
+    <string name="saved">Saved on this device.</string>
+    <string name="health">Read today’s steps from Health Connect</string>
+    <string name="health_hint">Optional. Reads only today’s total. The higher count wins.</string>
+    <string name="health_error">Check step access in Health Connect and try again.</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Clear this phone’s count?</string>
+    <string name="clear">Clear count</string>
+    <string name="retry">Please try again.</string>
+</resources>

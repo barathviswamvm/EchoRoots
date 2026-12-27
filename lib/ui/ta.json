@@ -1344,5 +1344,13 @@
   "Go to Today": "இன்றைய நடைக்குச் செல்ல",
   "Choose a walk": "நடையைத் தேர்வுசெய்",
   "Watch the film": "படத்தைப் பாருங்கள்",
-  "Coastal path": "கடற்கரைப் பாதை"
+  "Coastal path": "கடற்கரைப் பாதை",
+  "Pocket walk": "பையில் வைத்து நடக்க",
+  "Start in the Android app and lock the screen. Stop and review here before midnight. Paired walks will see your new total.": "Android செயலியில் தொடங்கி திரையைப் பூட்டுங்கள். நிறுத்திய பின் நள்ளிரவுக்குள் இங்கே சரிபாருங்கள். இணைந்த குடும்பத்தினர் புதிய மொத்தத்தைக் காணலாம்.",
+  "In this browser": "உலாவி",
+  "In the Android app": "Android செயலி",
+  "Android 14+ test build": "Android 14+ சோதிப்புப் பதிப்பு",
+  "Review today’s steps": "இன்றைய அடிகளைச் சரிபார்க்க",
+  "Keep higher count": "அதிக எண்ணை ஏற்க",
+  "This stops your current walk. Paired walkers will see your new total.": "இப்போது நடக்கும் நடை நிறுத்தப்படும். இணைந்துள்ள குடும்பத்தினர் புதிய மொத்தத்தைக் காணலாம்."
 }

@@ -1344,5 +1344,13 @@
   "Go to Today": "నేటి నడకకు వెళ్లండి",
   "Choose a walk": "నడకను ఎంచుకోండి",
   "Watch the film": "సినిమా చూడండి",
-  "Lakeside path": "చెరువు గట్టు"
+  "Lakeside path": "చెరువు గట్టు",
+  "Pocket walk": "ఫోన్ జేబులో పెట్టుకుని నడవండి",
+  "Start in the Android app and lock the screen. Stop and review here before midnight. Paired walks will see your new total.": "Android యాప్‌లో మొదలుపెట్టి స్క్రీన్ లాక్ చేయండి. ఆపాక అర్ధరాత్రికి ముందు ఇక్కడ చూడండి. కలిసిన కుటుంబానికి కొత్త లెక్క కనిపిస్తుంది.",
+  "In this browser": "ఈ బ్రౌజర్‌లో",
+  "In the Android app": "Android యాప్‌లో",
+  "Android 14+ test build": "Android 14+ పరీక్ష వెర్షన్",
+  "Review today’s steps": "నేటి అడుగులు చూడండి",
+  "Keep higher count": "ఎక్కువ లెక్క ఉంచండి",
+  "This stops your current walk. Paired walkers will see your new total.": "ఇప్పటి నడక ఆగుతుంది. మీతో కలిసిన కుటుంబానికి కొత్త మొత్తం కనిపిస్తుంది."
 }

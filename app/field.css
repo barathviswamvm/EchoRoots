@@ -62,3 +62,20 @@
   border-color: #b13314;
   outline: 2px solid #b13314;
 }
+.fieldDelta {
+  background: #164738;
+  display: grid;
+  gap: 5px;
+  color: #fff9e7;
+  border-radius: 18px;
+  padding: 15px;
+  font-size: 14px;
+}
+.fieldDelta b {
+  color: #ffe1a7;
+  font-size: 21px;
+}
+.fieldDelta small {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">आईसोबत चालूया</string>
+    <string name="language">भाषा</string>
+    <string name="pocket">फोन खिशात ठेवून चाला</string>
+    <string name="today">आजची पावले</string>
+    <string name="start">चालायला सुरुवात करा</string>
+    <string name="resume">पुन्हा चाला</string>
+    <string name="stop">थांबा आणि जतन करा</string>
+    <string name="ready">इथे सुरू करून स्क्रीन लॉक करा. सूचनेतून किंवा इथे परत येऊन थांबवा.</string>
+    <string name="active">स्क्रीन बंद असतानाही मोजणी सुरू</string>
+    <string name="fallback">हालचालींवरून अंदाज · बॅटरी जास्त लागते</string>
+    <string name="counter">फोनचा पावले मोजणारा सेन्सर</string>
+    <string name="limit">दोन तासांनी किंवा मध्यरात्री फेरी थांबते. पावले याच फोनवर राहतात.</string>
+    <string name="unavailable">हालचाल सेन्सर नाही. Health Connect वापरा.</string>
+    <string name="failure">सुरू करता आले नाही. सेटिंग्जमध्ये हालचाली आणि सूचनांच्या परवानग्या तपासा.</string>
+    <string name="settings">अ‍ॅप सेटिंग्ज</string>
+    <string name="review">ब्राउझरमध्ये तपासा</string>
+    <string name="privacy">ब्राउझरला लिंकवरून आजची तारीख आणि पावले दिसतील. कुटुंबाची फेरी अद्ययावत करण्यासाठी तिथे पुष्टी करा.</string>
+    <string name="save">पावलांची फाइल जतन करा</string>
+    <string name="file_hint">खाजगी फोल्डरमध्ये जतन करा. मध्यरात्रीपूर्वी इनसाइट्समध्ये ही फाइल निवडा.</string>
+    <string name="saved">या डिव्हाइसवर सेव्ह केले.</string>
+    <string name="health">Health Connect मधून आजची पावले घ्या</string>
+    <string name="health_hint">ऐच्छिक. फक्त आजची एकूण पावले वाचली जातील. मोठा आकडा ठेवला जाईल.</string>
+    <string name="health_error">Health Connect मध्ये पावलांची परवानगी तपासून पुन्हा प्रयत्न करा.</string>
+    <string name="cancel">रद्द करा</string>
+    <string name="delete">या फोनची मोजणी मिटवायची?</string>
+    <string name="clear">मोजणी मिटवा</string>
+    <string name="retry">पुन्हा प्रयत्न करा.</string>
+</resources>

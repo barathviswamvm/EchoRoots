@@ -1,0 +1,338 @@
+.wo .fwPartner,
+.wo .fwDuet {
+  border: 1px solid #d4e1cd;
+  background: linear-gradient(120deg, #e4efdc, #f2f4e8);
+  color: #173f36;
+  border-radius: 18px;
+  width: 100%;
+  padding: 10px 14px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.wo .fwPartner {
+  display: flex;
+  gap: 12px;
+  text-align: left;
+  align-items: center;
+  min-height: 52px;
+}
+.wo .fwPartner span {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.wo .fwPartner small {
+  text-align: left;
+}
+.wo .fwPartner:hover {
+  background: #d6e8d8;
+}
+.wo .fwPartner svg,
+.wo .fwDuet svg {
+  flex-shrink: 0;
+}
+.ttTogether .fwGuided {
+  margin: 10px auto;
+  width: 100%;
+  justify-content: center;
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+.wo .fwDuet header,
+.wo .fwDuet header span,
+.wo .fwSample label,
+.wo .fwSample button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.wo .fwDuet header span {
+  color: #a43814;
+  margin-left: auto;
+}
+.wo .fwGoals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 6px 0 0;
+}
+.wo .fwGoals > div > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 14px;
+}
+.wo .fwGoals strong {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.wo .fwGoals > div span {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.wo .fwLane {
+  height: 7px;
+  position: relative;
+  background: #d0dccb;
+  border-radius: 10px;
+  margin: 4px 0;
+  overflow: hidden;
+}
+.wo .fwLane:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  inset-block: 0;
+  width: 2px;
+  background: #fff9eb;
+}
+.wo .fwLane i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #147160;
+}
+.wo .fwGoals > div + div i {
+  background: #cc5529;
+}
+.wo .fwSample,
+.wo .fwDuet .ttCheers {
+  margin: 6px 0 0;
+  padding: 2px 0 0;
+  border-top: 1px solid #cddbc6;
+}
+.wo .fwSample label,
+.wo .fwSample button,
+.wo .fwDuet .bmInbox label {
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+}
+.wo .fwSample input {
+  margin-left: auto;
+  accent-color: #126e58;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+.wo .fwSample audio {
+  width: 100%;
+  height: 34px;
+}
+.wo .fwSample button {
+  justify-content: center;
+  color: #124737;
+}
+.wo .fwDuet .bmPin {
+  padding: 8px 12px;
+  min-height: 44px;
+  margin: 2px 0;
+}
+.wo .fwDuet .bmPin span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wo .fwDuet .bmPin strong {
+  font-size: 14px;
+}
+.wo .fwDuet .bmPin:disabled {
+  background: #fff9eb;
+}
+.wo .fwDuet .bmPin:enabled small {
+  color: white;
+}
+.wo .fwDuet .ttQuiet,
+.wo .fwDuet .ttMain {
+  border-radius: 14px;
+  padding: 8px 10px;
+  min-height: 44px;
+  justify-content: center;
+  flex: 1;
+}
+.wo .fwDuet .ttCheers > .ttQuiet {
+  width: 100%;
+}
+.wo .fwDuet .ttCheers p {
+  font-size: 13px;
+  margin: 7px 0;
+}
+.wo .fwDuet .ttCheers audio {
+  width: 100%;
+  height: 36px;
+  margin-block: 6px;
+}
+.wo.woDuet .woLive {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  grid-template-rows: auto auto auto;
+  gap: 9px 12px;
+  align-items: center;
+  padding: 12px 14px;
+}
+.wo.woDuet .woLive h2 {
+  font-size: clamp(21px, 6vw, 27px);
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+.wo.woDuet .woDial {
+  grid-area: 1/2/3/3;
+  width: 110px;
+  max-width: 100%;
+  margin: 0;
+}
+.wo.woDuet .woDial b {
+  font-size: 26px;
+}
+.wo.woDuet .woDial small {
+  display: none;
+}
+.wo.woDuet .woDial span {
+  font-size: 10px;
+  letter-spacing: 0;
+  max-width: 74%;
+  line-height: 1.28;
+}
+.wo.woDuet .woTrack {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 0;
+  margin: 0;
+}
+.wo.woDuet .woTrack div {
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.wo.woDuet .woStats {
+  grid-column: 1/-1;
+  grid-row: 3;
+  border-top: 1px solid #ffffff28;
+  padding-top: 8px;
+}
+.wo.woDuet .woStats b {
+  font-size: 19px;
+}
+.wo.woDuet .woCue {
+  margin: 6px auto;
+}
+.wo.woDuet .woCue p {
+  font-size: 14px;
+}
+.wo.woDuet .woBar {
+  min-height: 54px;
+}
+.wo .fwSticky {
+  position: sticky;
+  bottom: -16px;
+  z-index: 2;
+  background: #fffaf0;
+  padding: 6px 0 12px;
+  box-shadow: 0 -6px 8px #fffaf0a0;
+}
+.wo .fwSticky button:disabled {
+  opacity: 0.5;
+}
+.wo:not(:lang(en)) {
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+.wo:not(:lang(en)) .woBar > span,
+.wo:not(:lang(en)) h2 {
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+.wo:not(:lang(en)) .woIntro h2 {
+  max-width: 75%;
+}
+.wo:not(:lang(en)) .woPlan,
+.wo:not(:lang(en)) .woOptions,
+.wo .woSound {
+  overflow-wrap: anywhere;
+}
+.wo:not(:lang(en)) .woSound {
+  max-width: 47%;
+  height: auto;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.wo.woDuet:not(:lang(en)) .woTrack div {
+  font-size: 0;
+}
+.wo.woDuet:not(:lang(en)) .woTrack {
+  align-self: start;
+}
+@media (max-width: 374px) {
+  .wo.woDuet .woLive {
+    grid-template-columns: minmax(0, 1fr) 94px;
+    gap: 5px 9px;
+    padding: 10px;
+  }
+  .wo.woDuet .woDial b {
+    font-size: 23px;
+  }
+  .wo.woDuet .woTrack div {
+    font-size: 0;
+  }
+  .wo .fwDuet {
+    padding: 8px 10px;
+  }
+  .wo .woRow button {
+    padding: 6px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+}
+dialog.wo .fwGoals strong,
+dialog.wo .bmPin span strong {
+  min-width: 0;
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+dialog.wo .fwGoals b {
+  white-space: nowrap;
+  font-size: 14px;
+}
+dialog.wo .fwDuet header {
+  position: static;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  justify-content: flex-start;
+}
+dialog.wo .woDial span {
+  align-self: center;
+  text-align: center;
+  line-height: 1.4;
+}
+.wo.woDuet .woDial {
+  align-items: center;
+}
+.wo.woDuet .woDial b {
+  font-size: 24px;
+}
+dialog.wo .fwPartner small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+}
+dialog.wo .fwPartner b {
+  display: block;
+}
+dialog.wo .woRow button:disabled {
+  cursor: not-allowed;
+}

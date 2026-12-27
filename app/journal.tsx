@@ -42,6 +42,7 @@ import {
 import { useSharedDays } from "./growth";
 import Together from "./together";
 import Field from "./field";
+import FamilyWeek from "./family-week";
 import { readPlan, planKey } from "../lib/fitness.mjs";
 import Parent from "./parent";
 import "./shell.css";
@@ -252,6 +253,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
   useEffect(() => {
     const sync = () =>
       setTab(
+        location.hash.startsWith("#pocket=") || location.hash === "#pocket" ? "insights" :
         location.hash.startsWith("#circle=") || location.hash === "#beside"
           ? "together"
           : [
@@ -904,6 +906,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             <Play size={16} />
             {ui("Watch the demo · 2:18")}
           </button>
+          <FamilyWeek family={family} days={walk.days} today={walk.today} goal={dailyGoal} />
           <Field day={walk.today} paired={!!family.partner} walking={walk.active && !walk.demo} steps={walk.days[walk.today]?.steps??0} go={()=>{if(walk.demo)walk.toggleDemo();navigate("together")}}/>
           <button onClick={() => setView("privacy")}>
             <ShieldCheck /> {ui("Privacy & storage")}

@@ -1344,5 +1344,13 @@
   "Go to Today": "ಇಂದಿನ ನಡಿಗೆಗೆ ಹೋಗಿ",
   "Choose a walk": "ನಡಿಗೆ ಆಯ್ಕೆ ಮಾಡಿ",
   "Watch the film": "ಚಿತ್ರ ನೋಡಿ",
-  "Coffee trail": "ಕಾಫಿ ತೋಟದ ಹಾದಿ"
+  "Coffee trail": "ಕಾಫಿ ತೋಟದ ಹಾದಿ",
+  "Pocket walk": "ಫೋನ್ ಜೇಬಿನಲ್ಲಿಟ್ಟು ನಡೆಯಿರಿ",
+  "Start in the Android app and lock the screen. Stop and review here before midnight. Paired walks will see your new total.": "Android ಆ್ಯಪ್‌ನಲ್ಲಿ ಆರಂಭಿಸಿ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಮಾಡಿ. ನಿಲ್ಲಿಸಿದ ನಂತರ ಮಧ್ಯರಾತ್ರಿಯೊಳಗೆ ಇಲ್ಲಿ ಪರಿಶೀಲಿಸಿ. ಜೊತೆಯಾದ ಕುಟುಂಬಕ್ಕೆ ಹೊಸ ಎಣಿಕೆ ಕಾಣುತ್ತದೆ.",
+  "In this browser": "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ",
+  "In the Android app": "Android ಆ್ಯಪ್‌ನಲ್ಲಿ",
+  "Android 14+ test build": "Android 14+ ಪರೀಕ್ಷಾ ಆವೃತ್ತಿ",
+  "Review today’s steps": "ಇಂದಿನ ಹೆಜ್ಜೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+  "Keep higher count": "ಹೆಚ್ಚಿನ ಎಣಿಕೆ ಉಳಿಸಿ",
+  "This stops your current walk. Paired walkers will see your new total.": "ಈಗಿನ ನಡಿಗೆ ನಿಲ್ಲುತ್ತದೆ. ಜೊತೆಯಾದ ಕುಟುಂಬಕ್ಕೆ ಹೊಸ ಎಣಿಕೆ ಕಾಣುತ್ತದೆ."
 }

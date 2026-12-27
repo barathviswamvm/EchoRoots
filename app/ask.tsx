@@ -17,6 +17,7 @@ import {
   Copy,
 } from "lucide-react";
 import type { Memory } from "../lib/archive";
+import { requestAnswer } from "../lib/answer-request.mjs";
 import { eligible, excerpt } from "../lib/evidence.mjs";
 import {
   captureQuestion,
@@ -532,25 +533,17 @@ function AskPanel({
     history: Reference[] = [],
     speech: ProofItem[] = [],
   ) {
-    const res = await fetch("/api/ask", {
-      method: "POST",
-      signal,
-      headers: {
-        "Content-Type": "application/json",
-        "x-echo-request": "story",
-      },
-      body: JSON.stringify({
-        question: query,
-        uiLanguage: language,
-        history,
-        sources: sources.map((s) => ({
-          speaker: s.speaker,
-          locale: s.locale,
-          words: s.words.map((w) => w.text),
-        })),
-      }),
-    });
-    const { match, error, unverified, resolved } = await res.json();
+    const { response: res, data } = await requestAnswer({
+      question: query,
+      uiLanguage: language,
+      history,
+      sources: sources.map((s) => ({
+        speaker: s.speaker,
+        locale: s.locale,
+        words: s.words.map((w) => w.text),
+      })),
+    }, signal);
+    const { match, error, unverified, resolved } = data;
     signal.throwIfAborted();
     if (!res.ok) throw Error(error || "Search unavailable. Try again.");
     if (unverified)

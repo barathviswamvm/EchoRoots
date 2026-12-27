@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">ಅಮ್ಮನ ಜೊತೆ ನಡೆಯೋಣ</string>
+    <string name="language">ಭಾಷೆ</string>
+    <string name="pocket">ಫೋನ್ ಜೇಬಿನಲ್ಲಿಟ್ಟು ನಡೆಯಿರಿ</string>
+    <string name="today">ಇಂದಿನ ಹೆಜ್ಜೆಗಳು</string>
+    <string name="start">ನಡೆಯಲು ಆರಂಭಿಸಿ</string>
+    <string name="resume">ಮತ್ತೆ ನಡೆಯಿರಿ</string>
+    <string name="stop">ನಿಲ್ಲಿಸಿ ಉಳಿಸಿ</string>
+    <string name="ready">ಇಲ್ಲಿ ಆರಂಭಿಸಿ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಮಾಡಿ. ಸೂಚನೆಯ ಮೂಲಕ ಅಥವಾ ಇಲ್ಲಿಗೆ ಮರಳಿ ನಿಲ್ಲಿಸಿ.</string>
+    <string name="active">ಸ್ಕ್ರೀನ್ ಆಫ್ ಆಗಿದ್ದರೂ ಎಣಿಕೆ ಮುಂದುವರಿಯುತ್ತದೆ</string>
+    <string name="fallback">ಚಲನೆಯ ಅಂದಾಜು · ಹೆಚ್ಚು ಬ್ಯಾಟರಿ ಬಳಕೆ</string>
+    <string name="counter">ಫೋನಿನ ಹೆಜ್ಜೆ ಎಣಿಕೆ ಸಾಧನ</string>
+    <string name="limit">ಎರಡು ಗಂಟೆಗಳ ಬಳಿಕ ಅಥವಾ ಮಧ್ಯರಾತ್ರಿ ನಡಿಗೆ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ. ಎಣಿಕೆ ಈ ಫೋನಿನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.</string>
+    <string name="unavailable">ಚಲನೆಯ ಸೆನ್ಸರ್ ಇಲ್ಲ. Health Connect ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="failure">ಆರಂಭವಾಗಲಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ದೈಹಿಕ ಚಟುವಟಿಕೆ ಮತ್ತು ಸೂಚನೆಗಳ ಅನುಮತಿ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="settings">ಆ್ಯಪ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="review">ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ</string>
+    <string name="privacy">ಬ್ರೌಸರ್‌ಗೆ ಲಿಂಕ್‌ನಲ್ಲಿ ಇಂದಿನ ದಿನಾಂಕ ಮತ್ತು ಎಣಿಕೆ ಕಾಣುತ್ತದೆ. ಕುಟುಂಬದ ನಡಿಗೆ ನವೀಕರಿಸಲು ಅಲ್ಲಿ ದೃಢೀಕರಿಸಿ.</string>
+    <string name="save">ಹೆಜ್ಜೆಗಳ ಫೈಲ್ ಉಳಿಸಿ</string>
+    <string name="file_hint">ಖಾಸಗಿ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಸಿ. ಮಧ್ಯರಾತ್ರಿಯೊಳಗೆ ಇನ್‌ಸೈಟ್ಸ್‌ನಲ್ಲಿ ಈ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="saved">ಈ ಡಿವೈಸ್‌ನಲ್ಲಿ ಸೇವ್ ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="health">Health Connect ನಿಂದ ಇಂದಿನ ಹೆಜ್ಜೆಗಳನ್ನು ಪಡೆಯಿರಿ</string>
+    <string name="health_hint">ಐಚ್ಛಿಕ. ಇಂದಿನ ಒಟ್ಟು ಮೊತ್ತ ಮಾತ್ರ ಓದಿ ಹೆಚ್ಚಿನ ಎಣಿಕೆ ಉಳಿಸುತ್ತೇವೆ.</string>
+    <string name="health_error">Health Connect ನಲ್ಲಿ ಹೆಜ್ಜೆಗಳ ಅನುಮತಿ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="cancel">ರದ್ದುಗೊಳಿಸಿ</string>
+    <string name="delete">ಈ ಫೋನಿನ ಎಣಿಕೆ ಅಳಿಸುವುದೇ?</string>
+    <string name="clear">ಎಣಿಕೆ ಅಳಿಸಿ</string>
+    <string name="retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+</resources>

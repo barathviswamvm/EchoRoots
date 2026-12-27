@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">ମାଆଙ୍କ ସହ ଚାଲିବା</string>
+    <string name="language">ଭାଷା</string>
+    <string name="pocket">ଫୋନ୍ ପକେଟରେ ରଖି ଚାଲନ୍ତୁ</string>
+    <string name="today">ଆଜିର ପାଦ</string>
+    <string name="start">ଚାଲିବା ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="resume">ପୁଣି ଚାଲନ୍ତୁ</string>
+    <string name="stop">ବନ୍ଦ କରି ସାଇତନ୍ତୁ</string>
+    <string name="ready">ଏଠି ଆରମ୍ଭ କରି ସ୍କ୍ରିନ୍ ଲକ୍ କରନ୍ତୁ। ସୂଚନାରୁ କିମ୍ବା ଏଠିକୁ ଫେରି ବନ୍ଦ କରନ୍ତୁ।</string>
+    <string name="active">ସ୍କ୍ରିନ୍ ବନ୍ଦ ଥିଲେ ବି ଗଣନା ଚାଲିଛି</string>
+    <string name="fallback">ଗତିରୁ ଆକଳନ · ଅଧିକ ବ୍ୟାଟେରି ଲାଗେ</string>
+    <string name="counter">ଫୋନ୍‌ର ପାଦ ଗଣନା ଯନ୍ତ୍ର</string>
+    <string name="limit">ଦୁଇ ଘଣ୍ଟା ପରେ କିମ୍ବା ମଧ୍ୟରାତ୍ରିରେ ଚାଲିବା ଶେଷ ହେବ। ହିସାବ ଏହି ଫୋନ୍‌ରେ ରହିବ।</string>
+    <string name="unavailable">ମୋସନ୍ ସେନ୍ସର ନାହିଁ। Health Connect ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="failure">ଆରମ୍ଭ ହେଲା ନାହିଁ। ସେଟିଂରେ ଶାରୀରିକ କାର୍ଯ୍ୟ ଓ ସୂଚନା ଅନୁମତି ଦେଖନ୍ତୁ।</string>
+    <string name="settings">ଆପ୍ ସେଟିଂ</string>
+    <string name="review">ବ୍ରାଉଜରରେ ଦେଖନ୍ତୁ</string>
+    <string name="privacy">ଲିଙ୍କରେ ବ୍ରାଉଜର ଆଜିର ତାରିଖ ଓ ହିସାବ ଦେଖିବ। ପରିବାରର ଚାଲିବା ହିସାବ ବଦଳାଇବାକୁ ସେଠି ନିଶ୍ଚିତ କରନ୍ତୁ।</string>
+    <string name="save">ପାଦ ଗଣନା ଫାଇଲ୍ ସାଇତନ୍ତୁ</string>
+    <string name="file_hint">ବ୍ୟକ୍ତିଗତ ଫୋଲ୍ଡରରେ ରଖନ୍ତୁ। ମଧ୍ୟରାତ୍ରି ପୂର୍ବରୁ ଇନସାଇଟ୍ସରେ ଏହି ଫାଇଲ୍ ବାଛନ୍ତୁ।</string>
+    <string name="saved">ଏହି ଡିଭାଇସ୍‌ରେ ସେଭ୍ ହୋଇଛି।</string>
+    <string name="health">Health Connectରୁ ଆଜିର ପାଦ ଗଣନା ଆଣନ୍ତୁ</string>
+    <string name="health_hint">ଇଚ୍ଛାଧୀନ। କେବଳ ଆଜିର ମୋଟ ପଢ଼ାଯିବ। ଅଧିକ ଗଣନା ରହିବ।</string>
+    <string name="health_error">Health Connectରେ ପାଦ ଗଣନା ଅନୁମତି ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="cancel">ବାତିଲ୍ କରନ୍ତୁ</string>
+    <string name="delete">ଏହି ଫୋନ୍‌ର ହିସାବ ଲିଭାଇବେ କି?</string>
+    <string name="clear">ହିସାବ ଲିଭାନ୍ତୁ</string>
+    <string name="retry">ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+</resources>

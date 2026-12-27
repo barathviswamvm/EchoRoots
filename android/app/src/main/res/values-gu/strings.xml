@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">મમ્મી સાથે ચાલીએ</string>
+    <string name="language">ભાષા</string>
+    <string name="pocket">ફોન ખિસ્સામાં રાખીને ચાલો</string>
+    <string name="today">આજનાં પગલાં</string>
+    <string name="start">ચાલવાનું શરૂ કરો</string>
+    <string name="resume">ફરી ચાલો</string>
+    <string name="stop">રોકો અને સાચવો</string>
+    <string name="ready">અહીં શરૂ કરીને સ્ક્રીન લૉક કરો. સૂચનામાંથી અથવા અહીં પાછા આવીને રોકો.</string>
+    <string name="active">સ્ક્રીન બંધ હોય ત્યારે પણ ગણતરી ચાલુ</string>
+    <string name="fallback">હલનચલનથી અંદાજ · વધુ બૅટરી વપરાય છે</string>
+    <string name="counter">ફોનનું પગલાં ગણતું સેન્સર</string>
+    <string name="limit">બે કલાક પછી અથવા મધરાતે ચાલવાનું અટકશે. ગણતરી આ ફોનમાં જ રહેશે.</string>
+    <string name="unavailable">મોશન સેન્સર નથી. Health Connect અજમાવો.</string>
+    <string name="failure">શરૂ ન થયું. સેટિંગમાં પ્રવૃત્તિ અને સૂચનાઓની પરવાનગી તપાસો.</string>
+    <string name="settings">ઍપ સેટિંગ</string>
+    <string name="review">બ્રાઉઝરમાં તપાસો</string>
+    <string name="privacy">બ્રાઉઝર લિંકમાં આજની તારીખ અને ગણતરી જોઈ શકશે. પરિવારની ચાલ અપડેટ કરવા ત્યાં પુષ્ટિ કરો.</string>
+    <string name="save">પગલાંની ફાઇલ સાચવો</string>
+    <string name="file_hint">ખાનગી ફોલ્ડરમાં સાચવો. મધરાત પહેલાં ઇનસાઇટ્સમાં આ ફાઇલ પસંદ કરો.</string>
+    <string name="saved">આ ઉપકરણ પર સેવ કરેલ છે.</string>
+    <string name="health">Health Connectમાંથી આજનાં પગલાં લો</string>
+    <string name="health_hint">વૈકલ્પિક. ફક્ત આજનો કુલ આંકડો વંચાશે. મોટો આંકડો રાખવામાં આવશે.</string>
+    <string name="health_error">Health Connectમાં પગલાંની પરવાનગી તપાસીને ફરી પ્રયાસ કરો.</string>
+    <string name="cancel">રદ કરો</string>
+    <string name="delete">આ ફોનની ગણતરી ભૂંસવી છે?</string>
+    <string name="clear">ગણતરી ભૂંસો</string>
+    <string name="retry">ફરી પ્રયાસ કરો.</string>
+</resources>

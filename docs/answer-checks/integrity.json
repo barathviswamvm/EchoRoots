@@ -1,0 +1,57 @@
+{
+  "hi": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 502048
+  },
+  "ta": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 494944
+  },
+  "te": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 537408
+  },
+  "kn": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 519008
+  },
+  "ml": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 380128
+  },
+  "mr": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 441184
+  },
+  "bn": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 445696
+  },
+  "gu": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 485568
+  },
+  "pa": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 425536
+  },
+  "or": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 423520
+  },
+  "en": {
+    "stories": 3,
+    "excerpts": 6,
+    "originalBytes": 653888
+  }
+}

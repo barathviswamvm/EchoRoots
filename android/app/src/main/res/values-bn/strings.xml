@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">মায়ের সঙ্গে হাঁটি</string>
+    <string name="language">ভাষা</string>
+    <string name="pocket">ফোন পকেটে রেখে হাঁটুন</string>
+    <string name="today">আজকের পা ফেলা</string>
+    <string name="start">হাঁটা শুরু করুন</string>
+    <string name="resume">আবার হাঁটুন</string>
+    <string name="stop">থামিয়ে সংরক্ষণ করুন</string>
+    <string name="ready">এখান থেকে শুরু করে স্ক্রিন লক করুন। বিজ্ঞপ্তি থেকে বা এখানে ফিরে থামান।</string>
+    <string name="active">স্ক্রিন বন্ধ থাকলেও গুনছে</string>
+    <string name="fallback">নড়াচড়া থেকে অনুমান · ব্যাটারি বেশি লাগে</string>
+    <string name="counter">ফোনের পদক্ষেপ গণক</string>
+    <string name="limit">দুই ঘণ্টা পরে বা মধ্যরাতে হাঁটা শেষ হবে। হিসাব এই ফোনেই থাকে।</string>
+    <string name="unavailable">মোশন সেন্সর নেই। Health Connect চেষ্টা করুন।</string>
+    <string name="failure">শুরু হয়নি। সেটিংসে শারীরিক কার্যকলাপ ও বিজ্ঞপ্তির অনুমতি দেখুন।</string>
+    <string name="settings">অ্যাপের সেটিংস</string>
+    <string name="review">ব্রাউজারে যাচাই করুন</string>
+    <string name="privacy">লিঙ্কে আজকের তারিখ ও হিসাব ব্রাউজার দেখতে পাবে। পরিবারের হাঁটা আপডেট করতে সেখানে নিশ্চিত করুন।</string>
+    <string name="save">পদক্ষেপের ফাইল রাখুন</string>
+    <string name="file_hint">ব্যক্তিগত ফোল্ডারে রাখুন। মধ্যরাতের আগে ইনসাইটসে এই ফাইলটি বাছুন।</string>
+    <string name="saved">এই ডিভাইসে সেভ করা হয়েছে।</string>
+    <string name="health">Health Connect থেকে আজকের পদক্ষেপ নিন</string>
+    <string name="health_hint">ঐচ্ছিক। শুধু আজকের মোট পড়া হবে। বেশি সংখ্যাটি রাখা হবে।</string>
+    <string name="health_error">Health Connect-এ পদক্ষেপের অনুমতি দেখে আবার চেষ্টা করুন।</string>
+    <string name="cancel">বাতিল করুন</string>
+    <string name="delete">এই ফোনের হিসাব মুছবেন?</string>
+    <string name="clear">হিসাব মুছুন</string>
+    <string name="retry">আবার চেষ্টা করুন।</string>
+</resources>

@@ -1,5 +1,6 @@
 "use client";
-import { useCopy } from "./ui";
+import { useCopy, useLanguage } from "./ui";
+import { familyWeekTitle } from "./family-week";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -37,8 +38,12 @@ import { walkCopy } from "../lib/walk-talk.mjs";
 import type { Memory } from "../lib/archive";
 import WalkTalk from "./walk-talk";
 import Mira from "./mira";
+import type { Family } from "./family";
+import FamilyWorkout, { useWorkoutWords } from "./family-workout";
+import { HeartHandshake, ChevronRight } from "lucide-react";
 
 type Props = {
+  family: Family;
   walk: ReturnType<typeof useWalk>;
   language: string;
   onClose: () => void;
@@ -170,7 +175,7 @@ function Dial({
         ui(" percent, ") +
         clock(part.left) +
         ui(" left in ") +
-        phases[part.index].name
+        ui(phases[part.index].name)
       }
     >
       <svg viewBox="0 0 240 240" aria-hidden="true">
@@ -236,6 +241,7 @@ function Dial({
 }
 
 export default function Workout({
+  family,
   walk,
   language,
   onClose,
@@ -278,12 +284,37 @@ export default function Workout({
   const warm = useRef(sessionStats(null, null)),
     [check, choose] = useState("");
   const { unlock, stop, speak, source, proof } = useVoice();
+  const familyWords = useWorkoutWords();
+  const appLanguage = useLanguage().language;
+  const [playing, setPlaying] = useState(false);
+  const [drafting, setDrafting] = useState(false);
+  const noteFocus = useRef(false);
+  const notePlaying = useCallback(
+    (value: boolean) => {
+      noteFocus.current = value;
+      if (value) {
+        window.dispatchEvent(new Event("workout:yield-audio"));
+        stop();
+        chat(false);
+      }
+      setPlaying(value);
+    },
+    [stop],
+  );
   const part = workoutAt(minutes, seconds);
   const phase = phases[part.index];
   const running = screen === "running",
     paused = screen === "paused",
     setup = screen === "setup",
     summary = screen === "summary";
+  // Publish the last few steps even when the walker stops between refreshes.
+  const syncAtStop = useRef(family.sync);
+  syncAtStop.current = family.sync;
+  useEffect(() => {
+    if (preview || !family.partner || !(paused || summary)) return;
+    const timer = setTimeout(() => void syncAtStop.current(true), 350);
+    return () => clearTimeout(timer);
+  }, [paused, summary, preview, family.partner?.id]);
   const previous = start.current.date;
   const today = sessionStats(
     walk.days[walk.today],
@@ -418,7 +449,7 @@ export default function Workout({
       ? cue
       : "";
   useEffect(() => {
-    if (audible) void speak(lang, audible);
+    if (audible && !noteFocus.current) void speak(lang, audible);
     else stop();
     return stop;
   }, [audible, lang, speak, stop]);
@@ -454,6 +485,7 @@ export default function Workout({
       return;
     }
     if (paused) {
+      if (drafting) return;
       finish();
       return;
     }
@@ -471,7 +503,7 @@ export default function Workout({
       }}
     >
       {voice ? <Volume2 size={18} /> : <VolumeX size={18} />}{" "}
-      {voice ? ui("Voice on") : ui("Muted")}
+      {voice ? ui("Voice on") : ui("Captions")}
     </button>
   );
   useEffect(() => {
@@ -508,7 +540,13 @@ export default function Workout({
   const alert = paused || (!preview && (walk.autoPaused || walk.loading));
   return (
     <dialog
-      className={talk ? "wo talking" : "wo"}
+      className={[
+        "wo",
+        talk && "talking",
+        !setup && !summary && (family.partner || preview) && "woDuet",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       ref={modal}
       onCancel={(e) => {
         e.preventDefault();
@@ -521,7 +559,9 @@ export default function Workout({
           <Headphones size={17} />
           {!setup && preview
             ? ui("Preview · ") + (talk ? 1 : minutes * 2) + "×"
-            : ui("Guided workout")}
+            : family.partner
+              ? familyWords[0]
+              : ui("Guided workout")}
         </span>
         {setup || summary ? (
           <button
@@ -581,6 +621,24 @@ export default function Workout({
             </label>
             {voiceToggle}
           </div>
+          <button
+            className="fwPartner"
+            onClick={() => {
+              close();
+              family.open();
+            }}
+          >
+            <HeartHandshake size={22} />
+            <span>
+              <b>
+                {family.partner
+                  ? ui("You & ") + family.partner.name
+                  : ui("Walk with family")}
+              </b>
+              <small>{family.partner ? familyWords[6] : familyWords[0]}</small>
+            </span>
+            <ChevronRight size={17} />
+          </button>
           <p className="woNote">
             {voice
               ? ui(
@@ -676,8 +734,22 @@ export default function Workout({
               </div>
             </div>
           </div>
+          {!summary && (
+            <FamilyWorkout
+              family={family}
+              today={walk.today}
+              steps={stats.steps}
+              preview={preview}
+              minutes={minutes}
+              running={running}
+              playing={playing}
+              onPlaying={notePlaying}
+              onDraft={setDrafting}
+            />
+          )}
           {running &&
             !part.done &&
+            !playing &&
             (talk ? (
               <WalkTalk
                 stories={stories}
@@ -701,12 +773,12 @@ export default function Workout({
                 <AudioLines size={19} /> {words.title}
               </button>
             ))}
-          {!talk && hint && (
+          {!talk && !playing && hint && (
             <div className="woCue" role="status">
               <p lang={alert ? "en" : lang}>{ui(hint)}</p>
               {!alert && (
                 <small>
-                  {guides[lang].name} ·{" "}
+                  {guides[lang].native} ·{" "}
                   {voice ? ui(source) || ui("Voice on") : ui("Captions")}
                 </small>
               )}
@@ -721,6 +793,17 @@ export default function Workout({
                     ? ui("Step totals could not be saved on this device.")
                     : ui("Your workout steps count towards today’s goal.")}
               </p>
+              <button
+                className="fwPartner"
+                onClick={() => {
+                  close();
+                  location.hash = preview ? "family-week-demo" : "family-week";
+                }}
+              >
+                <HeartHandshake size={20} />
+                <span>{familyWeekTitle(appLanguage)}</span>
+                <ChevronRight size={17} />
+              </button>
               {agent &&
                 (!rehearse ? (
                   <button
@@ -759,10 +842,11 @@ export default function Workout({
               {voice && !!proof.length && <Proof items={proof} />}
             </div>
           ) : (
-            <div className="woActions">
+            <div className="woActions fwSticky">
               <div className="woRow">
                 <button
                   className="woGo"
+                  disabled={drafting}
                   onClick={paused ? () => begin(preview) : pause}
                 >
                   {paused ? (
@@ -777,7 +861,7 @@ export default function Workout({
                     </>
                   )}
                 </button>
-                <button className="woEnd" onClick={finish}>
+                <button className="woEnd" disabled={drafting} onClick={finish}>
                   <Square size={14} fill="currentColor" />
                   {ui("Finish")}
                 </button>
@@ -797,9 +881,11 @@ export default function Workout({
                 <small>
                   {preview
                     ? ui("Simulated steps never count.")
-                    : still
-                      ? ui("Waiting for a walking rhythm")
-                      : ui("Keep this screen visible as you walk")}
+                    : paused
+                      ? ui("Paused")
+                      : still
+                        ? ui("Waiting for a walking rhythm")
+                        : ui("Keep this screen visible as you walk")}
                 </small>
               )}
             </div>

@@ -1,6 +1,7 @@
 "use client";
 import { displayLocale, useCopy, useLanguage } from "./ui";
 import besideCopy from "../lib/beside-copy.json";
+import weekCopy from "../lib/family-week-copy.json";
 
 import { guides } from "../lib/guides";
 import { useEffect, useRef, useState } from "react";
@@ -26,6 +27,7 @@ import {
   parseLink,
 } from "../lib/pair-client.mjs";
 import { recentWeek, dayKey } from "../lib/walk.mjs";
+import { startWeek, weekMessage } from "../lib/family-week.mjs";
 import { pack, unpack } from "../lib/relay.mjs";
 import { list, save, type Memory } from "../lib/archive";
 import type { Days } from "./use-walk";
@@ -195,6 +197,7 @@ export function useFamily(
           name: d.name,
           goal: w.goal,
           question: d.outgoing,
+          week: weekMessage(d.week, w.days, w.today),
           days: recentWeek(w.today)
             .filter((k: string) => k >= d.since)
             .map((k: string) => [k, w.days[k]?.steps || 0]),
@@ -265,11 +268,12 @@ export function useFamily(
     };
   }, [session, today, status?.status, goal]);
   const daily = days[today]?.steps || 0;
+  const reachedWeekGoal = !!session?.week && daily >= session.week.goal;
   useEffect(() => {
     if (status?.status !== "active") return;
     const id = setTimeout(() => void tick.current(true), 1200);
     return () => clearTimeout(id);
-  }, [Math.floor(daily / 100), status?.status]);
+  }, [Math.floor(daily / 100), status?.status, reachedWeekGoal]);
   async function send(m: Memory) {
     if (!session || daily < 500 || m.relayStart !== undefined) return;
     await action(async () => {
@@ -296,6 +300,7 @@ export function useFamily(
       ? {
           name: peer.name,
           goal: peer.goal,
+          week: peer.week,
           id: session.room,
           steps: recentWeek(today).map(
             (date: string) => peer.days.find(([d]) => d === date)?.[1] || 0,
@@ -322,6 +327,23 @@ export function useFamily(
       return false;
     }
   }
+  function changeWeek(week?: Device["week"]) {
+    if (!session || status?.status !== "active" || running.current)
+      return false;
+    try {
+      const saved = device.parse(
+        JSON.parse(localStorage.getItem(storageKey) || "null"),
+      );
+      if (saved.token !== session.token || saved.room !== session.room)
+        return false;
+      const next = device.parse({ ...saved, week });
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      connect(next);
+      return true;
+    } catch {
+      return false;
+    }
+  }
   function close() {
     setInvite(null);
     show(false);
@@ -330,6 +352,7 @@ export function useFamily(
   return {
     visible,
     changeQuestion,
+    changeWeek,
     incomingQuestion:
       peer?.question && peer.question.id !== session?.dismissed
         ? peer.question.text
@@ -439,6 +462,9 @@ export function FamilySheet({
   const d = f.session,
     s = f.status,
     p = f.partner;
+  const week = weekCopy[language as keyof typeof weekCopy] ?? weekCopy.en;
+  const invited =
+    !d?.week && p?.week && startWeek(p.week.start, dayKey(), f.goal);
   const link =
     d?.invite && typeof location !== "undefined"
       ? location.origin + "/#pair=" + d.room + "." + d.invite + "." + d.key
@@ -582,6 +608,15 @@ export function FamilySheet({
                       })
                     : ""}
                 </small>
+                <button
+                  className="pairLink"
+                  onClick={() => {
+                    f.close();
+                    location.hash = "family-week";
+                  }}
+                >
+                  {invited ? week.join : week.title} <ChevronRight />
+                </button>
                 {incoming && (
                   <button
                     className="pairLink"

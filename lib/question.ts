@@ -1,3 +1,4 @@
+import { readQuestion } from "./answer-request.mjs";
 import { wave } from "./audio";
 import { detectPause } from "./listening.mjs";
 
@@ -119,17 +120,14 @@ export async function transcribeQuestion(
 ) {
   const body = await wave(blob);
   signal.throwIfAborted();
-  const response = await fetch(
+  const { response, data } = await readQuestion(
     "/api/transcribe?locale=" + encodeURIComponent(locale),
-    {
-      method: "POST",
-      body,
-      signal,
-      headers: { "Content-Type": "audio/wav", "x-echo-request": "story" },
-    },
+    body,
+    "audio/wav",
+    signal,
   );
   received?.(response);
-  const { transcript, error } = await response.json();
+  const { transcript, error } = data;
   if (!response.ok)
     throw Error(
       error || "Couldn’t transcribe. Try again or type your question.",

@@ -337,6 +337,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
       )}
       {today && panel === "workout" && (
         <Workout
+          family={family}
           stories={allowed.filter((m) => eligible(m))}
           liveVoice={live}
           agent={voice}

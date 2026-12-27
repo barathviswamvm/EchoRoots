@@ -1344,5 +1344,13 @@
   "Go to Today": "ഇന്നത്തെ നടത്തത്തിലേക്ക്",
   "Choose a walk": "നടത്തം തിരഞ്ഞെടുക്കുക",
   "Watch the film": "ചിത്രം കാണാം",
-  "Backwaters": "കായലോരം"
+  "Backwaters": "കായലോരം",
+  "Pocket walk": "ഫോൺ പോക്കറ്റിലിട്ട് നടക്കാം",
+  "Start in the Android app and lock the screen. Stop and review here before midnight. Paired walks will see your new total.": "Android ആപ്പിൽ തുടങ്ങി സ്‌ക്രീൻ ലോക്ക് ചെയ്യൂ. നിർത്തിയ ശേഷം അർധരാത്രിക്കു മുൻപ് ഇവിടെ പരിശോധിക്കൂ. ഒപ്പം ചേർന്ന കുടുംബം പുതിയ കണക്ക് കാണും.",
+  "In this browser": "ഈ ബ്രൗസറിൽ",
+  "In the Android app": "Android ആപ്പിൽ",
+  "Android 14+ test build": "Android 14+ പരീക്ഷണ പതിപ്പ്",
+  "Review today’s steps": "ഇന്നത്തെ ചുവടുകൾ പരിശോധിക്കൂ",
+  "Keep higher count": "വലിയ എണ്ണം എടുക്കുക",
+  "This stops your current walk. Paired walkers will see your new total.": "ഇപ്പോഴത്തെ നടത്തം നിർത്തും. ഒപ്പം ചേർന്ന കുടുംബം പുതിയ കണക്ക് കാണും."
 }

@@ -1343,5 +1343,13 @@
   "Go to Today": "आज की सैर पर जाएँ",
   "Choose a walk": "सैर चुनें",
   "Watch the film": "फ़िल्म देखें",
-  "Neighbourhood garden": "मोहल्ले का बाग़"
+  "Neighbourhood garden": "मोहल्ले का बाग़",
+  "Pocket walk": "जेब में फ़ोन रखकर चलें",
+  "Start in the Android app and lock the screen. Stop and review here before midnight. Paired walks will see your new total.": "Android ऐप में शुरू करके स्क्रीन लॉक करें। रोकने के बाद आधी रात से पहले यहाँ जाँचें। जुड़े हुए परिवार को आपकी नई गिनती दिखेगी।",
+  "In this browser": "इस ब्राउज़र में",
+  "In the Android app": "Android ऐप में",
+  "Android 14+ test build": "Android 14+ परीक्षण संस्करण",
+  "Review today’s steps": "आज के कदमों की पुष्टि करें",
+  "Keep higher count": "बड़ी गिनती रखें",
+  "This stops your current walk. Paired walkers will see your new total.": "यह बदलाव अभी की सैर रोक देगा। आपके साथ जुड़े परिवार को नई कुल गिनती दिखेगी।"
 }

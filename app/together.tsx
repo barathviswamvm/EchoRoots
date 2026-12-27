@@ -333,11 +333,13 @@ async function postcard(svg: SVGSVGElement, caption: string, steps: string) {
   }
 }
 
-function Cheers({
+export function Cheers({
+  workout,
   session,
   name,
   beside,
 }: {
+  workout?: {onPlaying:(v:boolean)=>void;onDraft:(v:boolean)=>void};
   beside?: {
     daily: number;
     target: number;
@@ -363,6 +365,9 @@ function Cheers({
     timer = useRef(0),
     alive = useRef(true);
   const auth = { room: session.room, token: session.token };
+  const editing = recording || loading || !!draft;
+  const setEditing = workout?.onDraft;
+  useEffect(()=>{setEditing?.(editing)},[editing,setEditing]);
   useEffect(() => {
     alive.current = true;
     const refresh = async () => {
@@ -484,7 +489,7 @@ function Cheers({
     <div className="ttCheers">
       {beside ? (
         <>
-          <h3>{text.here}</h3>
+          {!workout && <h3>{text.here}</h3>}
           <VoicePath
             session={session}
             name={name}
@@ -493,9 +498,10 @@ function Cheers({
             today={beside.today}
             steps={beside.daily}
             active={beside.active}
-            quiet={recording || loading || !!draft}
+            quiet={editing}
+            onPlaying={workout?.onPlaying}
           />
-          {!draft && <p>{beside.daily ? text.hint : text.start}</p>}
+          {!draft && (!workout || !beside.active) && <p>{beside.daily ? text.hint : text.start}</p>}
         </>
       ) : (
         <>
@@ -523,7 +529,7 @@ function Cheers({
             src={"data:audio/wav;base64," + received}
           />
         ))}
-      {draft ? (
+      {workout && beside?.active ? null : draft ? (
         <>
           <audio
             aria-label={ui("Preview your cheer")}
@@ -1193,6 +1199,7 @@ export default function Together({
         )}
         {partner && (
           <>
+            {!classic && !active && <button className="ttMain fwGuided" onClick={()=>{location.hash="workout"}}><Footprints size={18}/>{ui("Guided workout")} · {partner.name}</button>}
             <div className="ttRow">
               <button className="ttMain" onClick={onWalk}>
                 {active ? (

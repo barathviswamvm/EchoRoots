@@ -1,63 +1,119 @@
-import { useCopy } from "./ui";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "./ui";
 import { parseSteps } from "../lib/step-file.mjs";
+import { pocketFile } from "../lib/pocket.mjs";
 import type useWalk from "./use-walk";
-export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
-  const ui = useCopy();
 
-  const [raw, load] = useState(""),
-    [msg, info] = useState("");
+export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
+  const { language, copy: ui } = useLanguage();
+  const [raw, load] = useState("");
+  const [msg, info] = useState("");
+  const panel = useRef<HTMLDetailsElement>(null);
+  const revision = useRef(0);
+  const picker = useRef<HTMLInputElement>(null);
+  const today = w.today;
+  useEffect(() => {
+    if (!today) return;
+    let frame = 0;
+    function receive() {
+      const hash = location.hash;
+      if (hash !== "#pocket" && !hash.startsWith("#pocket=")) return;
+      if (hash.startsWith("#pocket=")) {
+        // Drop the count immediately. A refresh cannot reapply the link.
+        history.replaceState(history.state, "", "#pocket");
+        revision.current++;
+        load("");
+        info("");
+        try {
+          load(pocketFile(hash, today));
+        } catch (error) {
+          info((error as Error).message);
+        }
+      }
+      if (panel.current) panel.current.open = true;
+      frame = requestAnimationFrame(() =>
+        panel.current?.scrollIntoView({ block: "center" }),
+      );
+    }
+    receive();
+    window.addEventListener("hashchange", receive);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", receive);
+    };
+  }, [today]);
+  let candidate = 0;
+  let message = msg;
+  if (raw) {
+    try {
+      candidate = parseSteps(raw, today);
+      if (candidate <= w.day.steps)
+        message = "Already counted. Your total is unchanged.";
+    } catch (error) {
+      message = (error as Error).message;
+    }
+  }
+  const number = new Intl.NumberFormat(language + "-IN");
+  const higher = candidate > w.day.steps;
   return (
-    <details className="stepImport">
-      <summary>{ui("Bring in steps from Android")}</summary>
+    <details className="stepImport" id="pocket" ref={panel}>
+      <summary>{ui("Pocket walk")} · Android</summary>
       <p>
-        {ui("Already walked with a tracker? The optional")}{" "}
-        <a href="https://github.com/barathviswamvm/EchoRoots/tree/walk-with-amma/android">
-          {ui("Android 14 companion")}
-        </a>{" "}
-        {ui(
-          "exports today’s Health Connect total. Choose that JSON file here. Review it before importing. The file stays on this phone. Your new total will sync to any connected family walks and marathon.",
-        )}
+        {candidate > 0
+          ? ui("Review today’s steps")
+          : ui(
+              "Start in the Android app and lock the screen. Stop and review here before midnight. Paired walks will see your new total.",
+            )}
       </p>
-      <p>
-        {ui(
-          "The higher of the two counts wins. Cadence and moving time only reflect steps timed here. Import stops the current walk.",
-        )}
-      </p>
-      <label>
-        {ui("Step file")}{" "}
-        <input
-          type="file"
-          accept=".json,application/json"
-          disabled={w.demo}
-          onChange={async (e) => {
-            load("");
-            info("");
-            const file = e.target.files?.[0];
-            e.target.value = "";
-            if (!file) return;
-            try {
-              if (file.size > 192)
-                throw Error("Choose the original step file.");
-              const s = await file.text(),
-                n = parseSteps(s, w.today);
-              info(
-                n.toLocaleString("en-IN") +
-                  " steps in this file · " +
-                  w.day.steps.toLocaleString("en-IN") +
-                  " here",
-              );
-              if (n > w.day.steps) load(s);
-              else info("Already counted. Your total is unchanged.");
-            } catch (err) {
-              info((err as Error).message);
-            }
+      {candidate > 0 && !w.demo && (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+            gap: 8,
           }}
-        />
-      </label>
-      <p role="status">{w.demo ? ui("Exit demo to import steps.") : ui(msg)}</p>
-      {raw && !w.demo && (
-        <div className="actions">
+        >
+          {[
+            [ui("In this browser"), w.day.steps],
+            [ui("In the Android app"), candidate],
+          ].map(([label, count]) => (
+            <div
+              key={label}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                overflowWrap: "anywhere",
+                borderRadius: 16,
+                padding: 10,
+                background: "#e8f2ea",
+                color: "#144f46",
+              }}
+            >
+              <div>{label}</div>
+              <strong style={{ fontSize: "clamp(1rem, 5vw, 1.5rem)" }}>
+                {number.format(Number(count))}
+              </strong>
+            </div>
+          ))}
+        </div>
+      )}
+      {!w.demo && (!candidate || higher) && (
+        <p>
+          {higher
+            ? ui(
+                "This stops your current walk. Paired walkers will see your new total.",
+              )
+            : ui(
+                "The higher of the two counts wins. Cadence and moving time only reflect steps timed here. Import stops the current walk.",
+              )}
+        </p>
+      )}
+      <p role="status" style={{ padding: 0, margin: 0 }}>
+        {w.demo ? ui("Exit demo to import steps.") : ui(message)}
+      </p>
+      {higher && !w.demo && (
+        <div className="actions" style={{ flexWrap: "wrap", gap: 8 }}>
           <button
             className="ink"
             onClick={() => {
@@ -70,7 +126,7 @@ export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
               load("");
             }}
           >
-            {ui("Use higher total")}
+            {ui("Keep higher count")}
           </button>
           <button
             onClick={() => {
@@ -82,6 +138,48 @@ export default function ImportSteps({ w }: { w: ReturnType<typeof useWalk> }) {
           </button>
         </div>
       )}
+      <p>
+        <a href="/walk-pocket.apk" download>
+          {ui("Download")} · {ui("Android 14+ test build")}
+        </a>
+        <br />
+        <a href="https://github.com/barathviswamvm/EchoRoots/tree/walk-with-amma/android">
+          {ui("Android 14 companion")}
+        </a>
+      </p>
+      <button
+        type="button"
+        disabled={w.demo}
+        style={{ minHeight: 44 }}
+        onClick={() => picker.current?.click()}
+      >
+        {ui("Step file")} · JSON ↑
+      </button>
+      <input
+        hidden
+        ref={picker}
+        aria-label={ui("Step file")}
+        type="file"
+        accept=".json,application/json"
+        disabled={w.demo}
+        onChange={async (event) => {
+          const file = event.target.files?.[0];
+          event.target.value = "";
+          if (!file) return;
+          const id = ++revision.current;
+          load("");
+          info("");
+          try {
+            if (file.size > 192) throw Error();
+            const text = await file.text();
+            if (id !== revision.current) return;
+            if (!text) throw Error();
+            load(text);
+          } catch {
+            if (id === revision.current) info("Choose the original step file.");
+          }
+        }}
+      />
     </details>
   );
 }

@@ -5,9 +5,9 @@ import WalkMap from "./map";
 import s from "./judge.module.css";
 
 export const metadata = {
-  title: "Walk Beside Me · Walk with Amma",
+  title: "The family workout · Walk with Amma",
   description:
-    "See two family walks unlock a recording, then make tomorrow’s challenge with Sarvam Cowork.",
+    "Walk at two different speeds, hear a family note halfway through a guided workout and build a weekly habit.",
 };
 
 export default function Judge() {
@@ -27,19 +27,57 @@ export default function Judge() {
       </p>
       <Film />
       <div className={s.paths}>
-        <a href="/#beside">
-          Try the halfway point <ArrowUpRight size={16} />
-        </a>
         <a href="/#workout">
-          Talk as you walk <ArrowUpRight size={16} />
+          Try a workout <ArrowUpRight size={16} />
         </a>
-        <a href="/#week">
-          Plan a week <ArrowUpRight size={16} />
+        <a href="/#family-week-demo">
+          See a sample week <ArrowUpRight size={16} />
         </a>
-        <a href="/#field">
-          Check two phones <ArrowUpRight size={16} />
+        <a href="/accuracy">
+          Check the answers <ArrowUpRight size={16} />
+        </a>
+        <a href="/#pocket">
+          Walk with Android <ArrowUpRight size={16} />
+        </a>
+        <a href="/#beside">
+          Pair two phones <ArrowUpRight size={16} />
         </a>
       </div>
+      <section className={s.evidence} id="proof">
+        <div>
+          <small>CONTINUOUS CAPTURE · SIMULATED STEPS</small>
+          <h2>Watch the lock open at 750.</h2>
+          <p>
+            On the left, Amma pauses at 175 of 350 steps, checks a Hindi voice
+            note and sends it privately. On the right, Anu’s phone waits until
+            750 of 1,500 steps to play it.
+          </p>
+          <p>
+            Two isolated Chrome profiles ran the production build with local
+            test storage and simulated motion. The clip uses the received audio.
+            Outdoor accuracy and family retention still need field tests.
+          </p>
+          <a href="/#field">
+            Run your own two-phone check <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <video
+          aria-label="Uninterrupted paired workout in two browser profiles"
+          controls
+          playsInline
+          preload="metadata"
+          src="/paired-check.mp4"
+          poster="/paired-check.jpg"
+        >
+          <track
+            src="/paired-check.vtt"
+            kind="captions"
+            srcLang="en"
+            label="English"
+            default
+          />
+        </video>
+      </section>
       <WalkMap />
       <section>
         <h2>Try a story in your language</h2>
@@ -61,6 +99,7 @@ export default function Judge() {
         <a href="https://github.com/barathviswamvm/EchoRoots/blob/walk-with-amma/docs/walking-architecture.md">
           Architecture
         </a>
+        <a href="/beside.mp4">Walk Beside Me</a>
         <a href="/judge.mp4">One-minute film</a>
         <a href="/demo.mp4?v=walk5">Full film · 2:18</a>
       </footer>

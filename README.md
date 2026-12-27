@@ -10,21 +10,30 @@ Amma pauses at 175 of her 350 steps and leaves a voice note. I hear her at 750 o
 
 <p align="center">
 <img src="docs/intro-hi.jpg" width="23%" alt="Hindi onboarding with a morning park walk">
-<img src="docs/beside-playing.png" width="23%" alt="The family note unlocks at 750 out of 1,500 steps">
-<img src="docs/talk-left.jpg" width="23%" alt="Asking the coach how much further">
-<img src="docs/week-en.jpg" width="23%" alt="A sample week with two individual targets">
+<img src="docs/family-workout.jpg" width="23%" alt="The family note unlocks at 750 out of 1,500 steps">
+<img src="docs/pocket-emulator.png" width="23%" alt="Android emulator after a screen-off motion test">
+<img src="docs/family-week-bn.png" width="23%" alt="A sample week with two individual targets">
 </p>
 
-## Judge the walk in one minute
+## Try it in one minute
 
-| Time | Try it on one screen |
+| Time | What to do |
 | --- | --- |
-| 0–15 s | Open [Walk Beside Me](https://walk-with-amma.vercel.app/#beside) and select **Try the halfway point** before pairing. Listen for a voice at equal progress across different goals. |
-| 15–30 s | Open the [workout](https://walk-with-amma.vercel.app/#workout), select **Preview in 30s → Talk as you walk**, then try **How much further?** or **Slow down**. Command buttons work without a mic. |
-| 30–45 s | Open [the Hindi bicycle story](https://walk-with-amma.vercel.app/?lang=hi#stories). Play the two prepared questions. The second answer highlights a different word range in the same source. |
-| 45–60 s | Open [the next seven days](https://walk-with-amma.vercel.app/#week), try the sample week and compare a walk day with a recovery day. Optionally ask Cowork for two prompts. |
+| 0–15 seconds | Open [Family workout](https://walk-with-amma.vercel.app/#workout), select **Preview in 30s**, then check **Hear a sample halfway**. The two progress bars show independent goals. |
+| 15–30 seconds | Listen for the fictional voice. The coach yields to the recording. No steps are added to your day. |
+| 30–45 seconds | Choose **Seven days together** on the summary. Explore a [fictional week](https://walk-with-amma.vercel.app/#family-week-demo) and tap a recovery day. |
+| 45–60 seconds | Open [the multilingual checks](https://walk-with-amma.vercel.app/accuracy). Pick a language and listen to the whole recording, then the exact excerpt. Inspect the missing-detail question too. |
 
-The [guided 60-second tour](https://walk-with-amma.vercel.app/#minute) covers the classic 500-step journey. The [90-second film](public/beside.mp4) shows two isolated browser profiles with simulated motion, fictional voices, captured playback and recorded Sarvam results. [English captions](public/beside.vtt) · [Earlier one-minute film](public/judge.mp4) · [Day 1 blueprint](docs/blueprint.png)
+[90-second film](public/family-workout.mp4) · [English captions](public/family-workout.vtt) · [Continuous paired capture](https://walk-with-amma.vercel.app/judge#proof) · [11-product architecture](docs/walking-architecture.md) · [Earlier film](public/beside.mp4)
+
+## What the new release demonstrates
+
+- **[One guided walk](app/family-workout.tsx)** keeps workout time, cadence, both daily goals and encrypted notes together. Pair in Together, then start a guided workout. Pause somewhere safe, record up to five seconds, review and send. The recipient opts in to automatic playback. Playback closes voice search and stops spoken cues. A reply stays on the paused screen until sent or discarded.
+- **[Pocket walk for Android 14+](android)** counted 16 synthetic accelerometer pulses while an emulator was asleep. [Review the count](https://walk-with-amma.vercel.app/#pocket) before importing. Browser coaching and notes still require the open screen. [Test APK](https://walk-with-amma.vercel.app/walk-pocket.apk) · [Emulator capture](docs/pocket-emulator.png).
+- **[Two-browser test](public/paired-check.mp4)** uses synthetic motion, a fictional Hindi clip and local test storage. Both views were captured continuously, with the received audio synchronized to the playback event. Step 749 stayed locked and 750 played. [Field check](https://walk-with-amma.vercel.app/#field) now shows signed error relative to a manual count. Outdoor accuracy and retention remain unverified.
+- **[Voice search](docs/answer-benchmark.md)** indexes the exact timed transcripts of 33 sample stories to avoid repeat translation. Live playback still requires Prism verification. Search has a 12-second browser timeout and a retry message.
+- **[Multilingual evidence](https://walk-with-amma.vercel.app/accuracy)** separates the prior release’s live question results from local sample preservation. All 66 prepared excerpts matched their source audio. This does not measure microphone recognition across accents.
+- **[Seven days together](docs/family-week.md)** requires both walkers to opt in. Each chooses a target. Five walk days and two planned recovery days support different abilities. Last week’s comparison stays local. Sample results use fictional activity.
 
 ## What makes the walks work
 
@@ -154,7 +163,7 @@ The original Tamil preview takes you through a temple street at 100 steps, past 
 <img src="docs/reel.jpg" width="23%" alt="On-device voice film with captions">
 </p>
 
-**Tracking limits.** Browser motion pauses on screen lock or tab changes. An optional [Android 14 companion](android) can read a total already recorded by a separate Health Connect provider. Export a private JSON file and import it in Insights. The higher of the two totals wins. Moving time and cadence only use measured browser intervals. Counts are estimates, and imported files are user-controlled.
+**Tracking limits.** Browser motion pauses on screen lock or tab changes. The [Android companion](android) can count independently or read a Health Connect total. Confirm the higher count in Insights. Browser cadence and moving time use measured intervals only. Imported totals are user-controlled estimates.
 
 ## Two ways to try it
 

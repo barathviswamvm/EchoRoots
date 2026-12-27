@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">అమ్మతో నడుద్దాం</string>
+    <string name="language">భాష</string>
+    <string name="pocket">ఫోన్ జేబులో పెట్టుకుని నడవండి</string>
+    <string name="today">నేటి అడుగులు</string>
+    <string name="start">నడక మొదలుపెట్టండి</string>
+    <string name="resume">మళ్లీ నడవండి</string>
+    <string name="stop">ఆపి భద్రపరచండి</string>
+    <string name="ready">ఇక్కడ మొదలుపెట్టి స్క్రీన్ లాక్ చేయండి. నోటిఫికేషన్ నుంచి లేదా ఇక్కడికి తిరిగి వచ్చి ఆపండి.</string>
+    <string name="active">స్క్రీన్ ఆఫ్‌లోనూ లెక్క కొనసాగుతుంది</string>
+    <string name="fallback">కదలిక ఆధారంగా అంచనా · ఎక్కువ బ్యాటరీ వాడుతుంది</string>
+    <string name="counter">ఫోన్ అడుగుల కౌంటర్</string>
+    <string name="limit">రెండు గంటల తర్వాత లేదా అర్ధరాత్రి నడక ముగుస్తుంది. లెక్క ఈ ఫోన్‌లోనే ఉంటుంది.</string>
+    <string name="unavailable">కదలిక సెన్సర్ లేదు. Health Connect ప్రయత్నించండి.</string>
+    <string name="failure">మొదలు కాలేదు. సెట్టింగ్‌లలో శారీరక శ్రమ, నోటిఫికేషన్ అనుమతులు చూడండి.</string>
+    <string name="settings">యాప్ సెట్టింగ్‌లు</string>
+    <string name="review">బ్రౌజర్‌లో చూడండి</string>
+    <string name="privacy">లింకులో నేటి తేదీ, లెక్క బ్రౌజర్‌కు కనిపిస్తాయి. కుటుంబ నడకను నవీకరించడానికి అక్కడ నిర్ధారించండి.</string>
+    <string name="save">అడుగుల ఫైల్ భద్రపరచండి</string>
+    <string name="file_hint">వ్యక్తిగత ఫోల్డర్‌లో ఉంచండి. అర్ధరాత్రికి ముందు ఇన్‌సైట్స్‌లో ఈ ఫైల్ ఎంచుకోండి.</string>
+    <string name="saved">ఈ పరికరంలో సేవ్ చేయబడింది.</string>
+    <string name="health">Health Connect నుంచి నేటి అడుగులు తీసుకోండి</string>
+    <string name="health_hint">ఐచ్ఛికం. నేటి మొత్తం మాత్రమే చదివి ఎక్కువ లెక్కను ఉంచుతాం.</string>
+    <string name="health_error">Health Connectలో అడుగుల అనుమతి చూసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="cancel">రద్దు చేయండి</string>
+    <string name="delete">ఈ ఫోన్‌లోని లెక్క తుడిచేయాలా?</string>
+    <string name="clear">లెక్క తుడవండి</string>
+    <string name="retry">మళ్లీ ప్రయత్నించండి.</string>
+</resources>

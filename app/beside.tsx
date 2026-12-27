@@ -16,6 +16,7 @@ type Row = Awaited<ReturnType<typeof readMarker>>;
 type Api = (op: string, fields: object) => Promise<any>;
 
 export function VoicePath({
+  onPlaying,
   session,
   today,
   steps,
@@ -25,6 +26,7 @@ export function VoicePath({
   name,
   api,
 }: {
+  onPlaying?: (value: boolean) => void;
   session: Device;
   today: string;
   steps: number;
@@ -45,6 +47,13 @@ export function VoicePath({
     played = useRef(new Set<string>()),
     manual = useRef(false);
   const live = useRef(false);
+  useEffect(() => {
+    const player = audio.current;
+    return () => {
+      player?.pause();
+      onPlaying?.(false);
+    };
+  }, [onPlaying]);
   const activeRows = rows.filter((x) => available(x, today, steps, target));
   const chosen = activeRows.find((row) => row.id === open);
   const latest = useRef({ activeRows, active, quiet, auto });
@@ -126,9 +135,11 @@ export function VoicePath({
         !now.activeRows.some((row) => row.id === id && row.expires > Date.now())
       )
         return;
+      onPlaying?.(true);
       show(id);
       player.src = "data:audio/wav;base64," + clip;
       await player.play().catch(() => {
+        onPlaying?.(false);
         manual.current = true;
         select(false);
       });
@@ -142,6 +153,7 @@ export function VoicePath({
     const player = audio.current;
     if (!chosen || quiet || (!manual.current && (!auto || !active))) {
       player?.pause();
+      if (player?.paused && open && !chosen) onPlaying?.(false);
       if (!chosen && open) {
         show("");
         player?.removeAttribute("src");
@@ -206,8 +218,12 @@ export function VoicePath({
         controls
         ref={audio}
         hidden={!chosen}
+        onPlay={() => onPlaying?.(true)}
+        onPause={() => onPlaying?.(false)}
+        onError={() => onPlaying?.(false)}
         onPlaying={() => window.dispatchEvent(new Event("beside:heard"))}
         onEnded={(event) => {
+          onPlaying?.(false);
           event.currentTarget.removeAttribute("src");
           event.currentTarget.load();
           show("");

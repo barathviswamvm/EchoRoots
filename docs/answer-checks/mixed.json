@@ -1,0 +1,324 @@
+{
+  "origin": "https://walk-with-amma.vercel.app",
+  "batch": "mixed",
+  "rows": [
+    {
+      "code": "hi",
+      "question": "Where did she learn to ride the साइकिल?",
+      "expected": [
+        0,
+        7
+      ],
+      "at": "2026-12-27T03:18:48.426Z",
+      "pass": true,
+      "http": 200,
+      "ms": 3228,
+      "operations": [
+        {
+          "service": "Sarvam 105B",
+          "ms": 696
+        },
+        {
+          "service": "Mayura",
+          "ms": 1190
+        },
+        {
+          "service": "Sarvam Prism",
+          "ms": 233
+        }
+      ],
+      "actual": [
+        0,
+        7
+      ],
+      "status": "verified",
+      "identical": true
+    },
+    {
+      "code": "en",
+      "question": "What did they share on the सीढ़ियाँ?",
+      "expected": [
+        12,
+        19
+      ],
+      "at": "2026-12-27T03:18:51.661Z",
+      "pass": true,
+      "http": 200,
+      "ms": 781,
+      "operations": [
+        {
+          "service": "Sarvam 105B",
+          "ms": 264
+        },
+        {
+          "service": "Sarvam Prism",
+          "ms": 233
+        }
+      ],
+      "actual": [
+        12,
+        19
+      ],
+      "status": "verified",
+      "identical": true
+    },
+    {
+      "code": "ta",
+      "question": "அம்மா met whom at the beach?",
+      "expected": [
+        4,
+        8
+      ],
+      "at": "2026-12-27T03:18:52.445Z",
+      "pass": false,
+      "http": 200,
+      "ms": 1562,
+      "operations": [
+        {
+          "service": "Sarvam 105B",
+          "ms": 262
+        },
+        {
+          "service": "Mayura",
+          "ms": 755
+        },
+        {
+          "service": "Sarvam Prism",
+          "ms": 233
+        }
+      ],
+      "status": "silent"
+    },
+    {
+      "code": "te",
+      "question": "గాలిపటం ఏ colour లో ఉంది?",
+      "expected": [
+        4,
+        7
+      ],
+      "at": "2026-12-27T03:18:54.007Z",
+      "pass": true,
+      "http": 200,
+      "ms": 1516,
+      "operations": [
+        {
+          "service": "Sarvam 105B",
+          "ms": 264
+        },
+        {
+          "service": "Mayura",
+          "ms": 730
+        },
+        {
+          "service": "Sarvam Prism",
+          "ms": 232
+        }
+      ],
+      "actual": [
+        4,
+        7
+      ],
+      "status": "verified",
+      "identical": true
+    },
+    {
+      "code": "kn",
+      "question": "Where did she go every day, ಅಮ್ಮ?",
+      "expected": [
+        0,
+        3
+      ],
+      "at": "2026-12-27T03:18:55.526Z",
+      "pass": true,
+      "http": 200,
+      "ms": 1568,
+      "operations": [
+        {
+          "service": "Sarvam 105B",
+          "ms": 249
+        },
+        {
+          "service": "Mayura",
+          "ms": 786
+        },
+        {
+          "service": "Sarvam Prism",
+          "ms": 232
+        }
+      ],
+      "actual": [
+        0,
+        3
+      ],
+      "status": "verified",
+      "identical": true
+    },
+    {
+      "code": "ml",
+      "question": "Who came by വള്ളം?",
+      "expected": [
+        3,
+        5
+      ],
+      "at": "2026-12-27T03:18:57.103Z",
+      "pass": true,
+      "http": 200,
+      "ms": 1537,
+      "operations": [
+        {
+          "service": "Sarvam 105B",
+          "ms": 271
+        },
+        {
+          "service": "Mayura",
+          "ms": 747
+        },
+        {
+          "service": "Sarvam Prism",
+          "ms": 232
+        }
+      ],
+      "actual": [
+        3,
+        5
+      ],
+      "status": "verified",
+      "identical": true
+    },
+    {
+      "code": "mr",
+      "question": "तिने paper ची काय बनवली?",
+      "expected": [
+        0,
+        3
+      ],
+      "at": "2026-12-27T03:18:58.641Z",
+      "pass": true,
+      "http": 200,
+      "ms": 1560,
+      "operations": [
+        {
+          "service": "Sarvam 105B",
+          "ms": 256
+        },
+        {
+          "service": "Mayura",
+          "ms": 794
+        },
+        {
+          "service": "Sarvam Prism",
+          "ms": 222
+        }
+      ],
+      "actual": [
+        0,
+        3
+      ],
+      "status": "verified",
+      "identical": true
+    },
+    {
+      "code": "bn",
+      "question": "How many আম were in her bag?",
+      "expected": [
+        4,
+        7
+      ],
+      "at": "2026-12-27T03:19:00.203Z",
+      "pass": true,
+      "http": 200,
+      "ms": 1542,
+      "operations": [
+        {
+          "service": "Sarvam 105B",
+          "ms": 266
+        },
+        {
+          "service": "Mayura",
+          "ms": 777
+        },
+        {
+          "service": "Sarvam Prism",
+          "ms": 221
+        }
+      ],
+      "actual": [
+        4,
+        7
+      ],
+      "status": "verified",
+      "identical": true
+    },
+    {
+      "code": "gu",
+      "question": "Where did she dance ગરબા?",
+      "expected": [
+        0,
+        4
+      ],
+      "at": "2026-12-27T03:19:01.748Z",
+      "pass": false,
+      "status": "error",
+      "ms": 32473
+    },
+    {
+      "code": "pa",
+      "question": "What did she carry to the ਖੇਤ?",
+      "expected": [
+        6,
+        10
+      ],
+      "at": "2026-12-27T03:19:34.224Z",
+      "pass": false,
+      "http": 200,
+      "ms": 2645,
+      "operations": [
+        {
+          "service": "Sarvam 105B",
+          "ms": 640
+        },
+        {
+          "service": "Mayura",
+          "ms": 1223
+        },
+        {
+          "service": "Sarvam Prism",
+          "ms": 223
+        }
+      ],
+      "status": "silent"
+    },
+    {
+      "code": "or",
+      "question": "ମାଆ କେଉଁଠି run କରୁଥିଲେ?",
+      "expected": [
+        0,
+        3
+      ],
+      "at": "2026-12-27T03:19:36.869Z",
+      "pass": true,
+      "http": 200,
+      "ms": 1641,
+      "operations": [
+        {
+          "service": "Sarvam 105B",
+          "ms": 274
+        },
+        {
+          "service": "Mayura",
+          "ms": 779
+        },
+        {
+          "service": "Sarvam Prism",
+          "ms": 227
+        }
+      ],
+      "actual": [
+        0,
+        3
+      ],
+      "status": "verified",
+      "identical": true
+    }
+  ]
+}

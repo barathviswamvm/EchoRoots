@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">माँ के साथ चलें</string>
+    <string name="language">भाषा</string>
+    <string name="pocket">जेब में फ़ोन रखकर चलें</string>
+    <string name="today">आज के कदम</string>
+    <string name="start">चलना शुरू करें</string>
+    <string name="resume">फिर से चलें</string>
+    <string name="stop">रोकें और सहेजें</string>
+    <string name="ready">यहाँ शुरू करके स्क्रीन लॉक करें। सूचना से या यहाँ आकर रोकें।</string>
+    <string name="active">स्क्रीन बंद होने पर भी गिनती जारी है</string>
+    <string name="fallback">गति से अनुमान · अधिक बैटरी लगती है</string>
+    <string name="counter">फ़ोन का कदम गिनने वाला सेंसर</string>
+    <string name="limit">हर सैर दो घंटे बाद या आधी रात को रुकती है। कदम इसी फ़ोन पर रहते हैं।</string>
+    <string name="unavailable">मोशन सेंसर नहीं है। Health Connect आज़माएँ।</string>
+    <string name="failure">शुरू नहीं हुआ। सेटिंग में गतिविधि और सूचनाओं की अनुमति जाँचें।</string>
+    <string name="settings">ऐप की सेटिंग</string>
+    <string name="review">ब्राउज़र में जाँचें</string>
+    <string name="privacy">ब्राउज़र को लिंक में आज की तारीख़ और कदम मिलेंगे। परिवार की सैर अपडेट करने के लिए वहाँ पुष्टि करें।</string>
+    <string name="save">कदमों की फ़ाइल सहेजें</string>
+    <string name="file_hint">निजी फ़ोल्डर में सहेजें। आधी रात से पहले इनसाइट्स में यह फ़ाइल चुनें।</string>
+    <string name="saved">इस डिवाइस पर सेव किया गया।</string>
+    <string name="health">Health Connect से आज के कदम लें</string>
+    <string name="health_hint">वैकल्पिक। सिर्फ़ आज का कुल पढ़ेंगे। बड़ी संख्या रखेंगे।</string>
+    <string name="health_error">Health Connect में कदमों की अनुमति जाँचकर फिर कोशिश करें।</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="delete">इस फ़ोन से गिनती मिटाएँ?</string>
+    <string name="clear">गिनती मिटाएँ</string>
+    <string name="retry">फिर कोशिश करें।</string>
+</resources>

@@ -1344,5 +1344,13 @@
   "Go to Today": "আজকের হাঁটায় যান",
   "Choose a walk": "হাঁটা বেছে নিন",
   "Watch the film": "ছবিটি দেখুন",
-  "Riverbank": "নদীর পাড়"
+  "Riverbank": "নদীর পাড়",
+  "Pocket walk": "ফোন পকেটে রেখে হাঁটুন",
+  "Start in the Android app and lock the screen. Stop and review here before midnight. Paired walks will see your new total.": "Android অ্যাপে শুরু করে স্ক্রিন লক করুন। থামিয়ে মধ্যরাতের আগে এখানে যাচাই করুন। যুক্ত পরিবার নতুন হিসাব দেখতে পাবে।",
+  "In this browser": "এই ব্রাউজারে",
+  "In the Android app": "Android অ্যাপে",
+  "Android 14+ test build": "Android 14+ পরীক্ষামূলক সংস্করণ",
+  "Review today’s steps": "আজকের হিসাব দেখুন",
+  "Keep higher count": "বেশি সংখ্যাটি রাখুন",
+  "This stops your current walk. Paired walkers will see your new total.": "এখনকার হাঁটা থামবে। যুক্ত পরিবার আপনার নতুন হিসাব দেখতে পাবে।"
 }

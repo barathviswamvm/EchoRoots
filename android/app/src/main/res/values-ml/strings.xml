@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">അമ്മയ്‌ക്കൊപ്പം നടക്കാം</string>
+    <string name="language">ഭാഷ</string>
+    <string name="pocket">ഫോൺ പോക്കറ്റിലിട്ട് നടക്കാം</string>
+    <string name="today">ഇന്നത്തെ ചുവടുകൾ</string>
+    <string name="start">നടത്തം തുടങ്ങുക</string>
+    <string name="resume">വീണ്ടും നടക്കുക</string>
+    <string name="stop">നിർത്തി സൂക്ഷിക്കുക</string>
+    <string name="ready">ഇവിടെ തുടങ്ങി സ്‌ക്രീൻ ലോക്ക് ചെയ്യൂ. അറിയിപ്പിൽ നിന്നോ ഇവിടെ തിരിച്ചെത്തിയോ നിർത്താം.</string>
+    <string name="active">സ്‌ക്രീൻ ഓഫായാലും എണ്ണുന്നു</string>
+    <string name="fallback">ചലനം നോക്കിയുള്ള കണക്ക് · കൂടുതൽ ബാറ്ററി ഉപയോഗിക്കും</string>
+    <string name="counter">ഫോണിലെ ചുവടെണ്ണി</string>
+    <string name="limit">രണ്ടു മണിക്കൂർ കഴിഞ്ഞോ അർധരാത്രിയിലോ നടത്തം അവസാനിക്കും. കണക്ക് ഈ ഫോണിൽ തുടരും.</string>
+    <string name="unavailable">ചലന സെൻസറില്ല. Health Connect പരീക്ഷിക്കൂ.</string>
+    <string name="failure">തുടങ്ങാനായില്ല. ക്രമീകരണങ്ങളിൽ ശാരീരിക പ്രവർത്തനത്തിനും അറിയിപ്പുകൾക്കുമുള്ള അനുമതി നോക്കൂ.</string>
+    <string name="settings">ആപ്പ് ക്രമീകരണങ്ങൾ</string>
+    <string name="review">ബ്രൗസറിൽ പരിശോധിക്കുക</string>
+    <string name="privacy">ലിങ്കിലെ ഇന്നത്തെ തീയതിയും എണ്ണവും ബ്രൗസർ കാണും. കുടുംബ നടത്തം പുതുക്കാൻ അവിടെ സ്ഥിരീകരിക്കൂ.</string>
+    <string name="save">ചുവടുകളുടെ ഫയൽ സൂക്ഷിക്കുക</string>
+    <string name="file_hint">സ്വകാര്യ ഫോൾഡറിൽ സൂക്ഷിക്കൂ. അർധരാത്രിക്കു മുൻപ് ഇൻസൈറ്റ്സിൽ ഈ ഫയൽ തിരഞ്ഞെടുക്കൂ.</string>
+    <string name="saved">ഈ ഉപകരണത്തിൽ സേവ് ചെയ്തു.</string>
+    <string name="health">Health Connect ൽ നിന്ന് ഇന്നത്തെ ചുവടുകൾ നേടുക</string>
+    <string name="health_hint">വേണമെങ്കിൽ മാത്രം. ഇന്നത്തെ മൊത്തം വായിച്ച് വലിയ സംഖ്യ നിലനിർത്തും.</string>
+    <string name="health_error">Health Connect ലെ അനുമതി പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="cancel">റദ്ദാക്കുക</string>
+    <string name="delete">ഈ ഫോണിലെ കണക്ക് മായ്ക്കണോ?</string>
+    <string name="clear">കണക്ക് മായ്ക്കുക</string>
+    <string name="retry">വീണ്ടും ശ്രമിക്കൂ.</string>
+</resources>

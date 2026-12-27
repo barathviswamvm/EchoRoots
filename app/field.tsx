@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ClipboardCheck, Check, Download, Trash2, X } from "lucide-react";
 import type { z } from "zod";
 import { useLanguage } from "./ui";
-import { trial, observe, exportTrial } from "../lib/pilot.mjs";
+import { trial, observe, exportTrial, compareCounts } from "../lib/pilot.mjs";
 import "./field.css";
 import { parseManualCount } from "../lib/device-check.mjs";
 const text: Record<string, string> = {
@@ -124,6 +124,20 @@ export default function Field({
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
+  const comparison = run && compareCounts(run.phone, run.manual);
+  const deltaLabel: Record<string, string> = {
+    en: "Phone minus your count",
+    hi: "फ़ोन और आपकी गिनती का अंतर",
+    ta: "உங்கள் எண்ணிக்கையுடன் உள்ள வேறுபாடு",
+    te: "మీ లెక్కతో తేడా",
+    kn: "ನಿಮ್ಮ ಎಣಿಕೆಗೆ ವ್ಯತ್ಯಾಸ",
+    bn: "আপনার গণনার সঙ্গে পার্থক্য",
+    or: "ଆପଣଙ୍କ ଗଣନାରୁ ତଫାତ",
+    pa: "ਤੁਹਾਡੀ ਗਿਣਤੀ ਨਾਲ ਫ਼ਰਕ",
+    gu: "તમારી ગણતરીથી તફાવત",
+    mr: "तुमच्या मोजणीतील फरक",
+    ml: "നിങ്ങളുടെ എണ്ണവുമായുള്ള വ്യത്യാസം",
+  };
   const clock = (v: number | null) => (v === null ? "—" : v + " s");
   return (
     <>
@@ -175,6 +189,25 @@ export default function Field({
                 </div>
               ))}
             </dl>
+            {comparison && (
+              <div className="fieldDelta" role="status">
+                <span>{deltaLabel[language] ?? deltaLabel.en}</span>
+                <b>
+                  {comparison.difference.toLocaleString(language + "-IN", {
+                    signDisplay: "exceptZero",
+                  })}{" "}
+                  {ui("steps")} ·{" "}
+                  {comparison.relative.toLocaleString(language + "-IN", {
+                    style: "percent",
+                    maximumFractionDigits: 1,
+                    signDisplay: "exceptZero",
+                  })}
+                </b>
+                <small>
+                  {run.phone} − {run.manual} = {comparison.difference}
+                </small>
+              </div>
+            )}
             {live ? (
               <>
                 <label>

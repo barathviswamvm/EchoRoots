@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">ਮਾਂ ਨਾਲ ਤੁਰੀਏ</string>
+    <string name="language">ਭਾਸ਼ਾ</string>
+    <string name="pocket">ਫ਼ੋਨ ਜੇਬ ਵਿੱਚ ਰੱਖ ਕੇ ਤੁਰੋ</string>
+    <string name="today">ਅੱਜ ਦੇ ਕਦਮ</string>
+    <string name="start">ਤੁਰਨਾ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="resume">ਮੁੜ ਤੁਰੋ</string>
+    <string name="stop">ਰੋਕੋ ਅਤੇ ਸੰਭਾਲੋ</string>
+    <string name="ready">ਇੱਥੇ ਸ਼ੁਰੂ ਕਰਕੇ ਸਕ੍ਰੀਨ ਲੌਕ ਕਰੋ। ਸੂਚਨਾ ਤੋਂ ਜਾਂ ਇੱਥੇ ਵਾਪਸ ਆ ਕੇ ਰੋਕੋ।</string>
+    <string name="active">ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ ਤੇ ਵੀ ਗਿਣਤੀ ਜਾਰੀ ਹੈ</string>
+    <string name="fallback">ਹਿਲਜੁਲ ਤੋਂ ਅੰਦਾਜ਼ਾ · ਬੈਟਰੀ ਵੱਧ ਵਰਤੀ ਜਾਂਦੀ ਹੈ</string>
+    <string name="counter">ਫ਼ੋਨ ਦਾ ਕਦਮ ਗਿਣਨ ਵਾਲਾ ਸੈਂਸਰ</string>
+    <string name="limit">ਦੋ ਘੰਟਿਆਂ ਬਾਅਦ ਜਾਂ ਅੱਧੀ ਰਾਤ ਨੂੰ ਸੈਰ ਮੁੱਕੇਗੀ। ਗਿਣਤੀ ਇਸ ਫ਼ੋਨ ਵਿਚ ਹੀ ਰਹਿੰਦੀ ਹੈ।</string>
+    <string name="unavailable">ਮੋਸ਼ਨ ਸੈਂਸਰ ਨਹੀਂ ਹੈ। Health Connect ਅਜ਼ਮਾਓ।</string>
+    <string name="failure">ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸਰਗਰਮੀ ਅਤੇ ਸੂਚਨਾਵਾਂ ਦੀ ਇਜਾਜ਼ਤ ਜਾਂਚੋ।</string>
+    <string name="settings">ਐਪ ਸੈਟਿੰਗਾਂ</string>
+    <string name="review">ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਵੇਖੋ</string>
+    <string name="privacy">ਲਿੰਕ ਵਿੱਚ ਬ੍ਰਾਊਜ਼ਰ ਨੂੰ ਅੱਜ ਦੀ ਮਿਤੀ ਤੇ ਗਿਣਤੀ ਦਿਸੇਗੀ। ਪਰਿਵਾਰ ਦੀ ਸੈਰ ਅੱਪਡੇਟ ਕਰਨ ਲਈ ਉੱਥੇ ਪੁਸ਼ਟੀ ਕਰੋ।</string>
+    <string name="save">ਕਦਮਾਂ ਦੀ ਫਾਈਲ ਸੰਭਾਲੋ</string>
+    <string name="file_hint">ਨਿੱਜੀ ਫੋਲਡਰ ਵਿੱਚ ਸੰਭਾਲੋ। ਅੱਧੀ ਰਾਤ ਤੋਂ ਪਹਿਲਾਂ ਇਨਸਾਈਟਸ ਵਿੱਚ ਇਹ ਫਾਈਲ ਚੁਣੋ।</string>
+    <string name="saved">ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਸੇਵ ਕੀਤਾ ਗਿਆ।</string>
+    <string name="health">Health Connect ਤੋਂ ਅੱਜ ਦੇ ਕਦਮ ਲਵੋ</string>
+    <string name="health_hint">ਚੋਣਵਾਂ। ਸਿਰਫ਼ ਅੱਜ ਦੀ ਕੁੱਲ ਗਿਣਤੀ ਪੜ੍ਹੀ ਜਾਵੇਗੀ। ਵੱਡੀ ਗਿਣਤੀ ਰੱਖੀ ਜਾਵੇਗੀ।</string>
+    <string name="health_error">Health Connect ਵਿੱਚ ਕਦਮਾਂ ਦੀ ਇਜਾਜ਼ਤ ਜਾਂਚ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="delete">ਇਸ ਫ਼ੋਨ ਤੋਂ ਗਿਣਤੀ ਮਿਟਾਉਣੀ ਹੈ?</string>
+    <string name="clear">ਗਿਣਤੀ ਮਿਟਾਓ</string>
+    <string name="retry">ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+</resources>

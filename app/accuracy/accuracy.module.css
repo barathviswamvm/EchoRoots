@@ -1,0 +1,236 @@
+.page {
+  width: min(1060px, 90vw);
+  margin: auto;
+  padding: 0 0 46px;
+  color: #153f38;
+  overflow-wrap: anywhere;
+  font-family:
+    "DM Sans", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Kannada",
+    "Noto Sans Telugu", "Noto Sans Malayalam", "Noto Sans Bengali",
+    "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", sans-serif;
+}
+.page header,
+.page a,
+.tag,
+.languages,
+.miss,
+.good {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.page a {
+  font-size: 15px;
+  color: #165846;
+  font-weight: bold;
+  text-decoration: none;
+  min-height: 44px;
+}
+.page a:hover {
+  text-decoration: underline;
+}
+.page header {
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #d7ded1;
+}
+.page header a:first-child {
+  font: 500 23px var(--serif);
+}
+.tag {
+  font-weight: bold;
+  font-size: 14px;
+  color: #984121;
+  margin-top: 36px;
+}
+.page h1 {
+  font: 500 clamp(33px, 5.1vw, 57px)/1.12 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 12px 0 16px;
+}
+.page p {
+  font-size: 17px;
+  color: #38584d;
+  line-height: 1.55;
+  max-width: 750px;
+  margin: 0 0 15px;
+}
+.metrics,
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.metrics {
+  padding: 19px 26px;
+  border-radius: 20px;
+  background: #17483f;
+  color: #f8f6ed;
+  line-height: 1.4;
+  font-size: 15px;
+  margin: 26px 0;
+}
+.metrics b {
+  display: block;
+  font: 500 33px var(--serif);
+  color: #ffda97;
+  margin-bottom: 4px;
+}
+.inspect {
+  padding: 0;
+  margin: 0;
+}
+.languages {
+  margin-bottom: 22px;
+}
+.languages button {
+  min-height: 44px;
+  border-radius: 22px;
+  padding: 7px 15px;
+  border: 1px solid #c3cec3;
+  font-size: 15px;
+}
+.languages [aria-pressed="true"] {
+  color: #fff;
+  background: #a13a19;
+  border-color: #a13a19;
+}
+.languages button:hover {
+  box-shadow: 0 0 0 2px #e9b797;
+}
+.details {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #dce0d2;
+  background: #fffdf7;
+}
+.story,
+.results {
+  padding: clamp(19px, 3vw, 34px);
+  min-width: 0;
+}
+.story {
+  background: #f0f0e5;
+}
+.page small {
+  display: block;
+  color: #52665d;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.page .story h2 {
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 23px;
+  letter-spacing: normal;
+  line-height: 1.6;
+  margin: 4px 0 14px;
+}
+.story audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 20px;
+}
+.words,
+.page .results p {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.8;
+  color: #183f38;
+  margin: 6px 0;
+}
+.words mark {
+  background: #ffdda0;
+  color: #303423;
+  border-radius: 4px;
+}
+.page .story p {
+  font-size: 15px;
+  margin: 18px 0 0;
+}
+.good,
+.miss {
+  font-size: 14px;
+  font-weight: bold;
+  color: #226248;
+  margin-top: 12px;
+}
+.miss {
+  color: #973710;
+}
+.results hr {
+  border: 0;
+  border-top: 1px solid #e3e5da;
+  margin: 20px 0;
+}
+.results a {
+  margin-top: 18px;
+}
+.method {
+  margin: 32px 0 0;
+}
+.method h2 {
+  font: 500 28px var(--serif);
+  margin: 0 0 12px;
+}
+.method p {
+  font-size: 16px;
+}
+@media (max-width: 700px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page header a:first-child {
+    font-size: 19px;
+  }
+  .page header a {
+    font-size: 13px;
+  }
+  .tag {
+    margin-top: 22px;
+  }
+  .metrics {
+    padding: 15px;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .metrics b {
+    font-size: 23px;
+  }
+  .languages button {
+    padding: 7px 12px;
+  }
+}
+@media (max-width: 420px) {
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+  .metrics div {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    align-items: center;
+  }
+}
+.modes {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+.modes button {
+  padding: 8px 10px;
+  min-height: 44px;
+  font-size: 14px;
+  border-radius: 10px;
+  border: 1px solid #bdcbbf;
+}
+.modes [aria-pressed="true"] {
+  background: #21594d;
+  border-color: #21594d;
+  color: #fff;
+}
