@@ -105,6 +105,7 @@ test("direct Tamil ↔ Hindi translation and all 110 language directions send on
       }
   assert.equal(log.length, 220);
   assert.deepEqual(JSON.parse(log[1].messages[1].content), {
+    source: note.transcript,
     translated: "translated sample",
   });
   assert.equal(log[1].model, "sarvam-105b");
@@ -129,4 +130,56 @@ test("a missing translation never goes to the chat model", async (t) => {
   );
   await assert.rejects(conversationTurn(note));
   assert.equal(spy.mock.callCount(), 1);
+});
+
+test("the bilingual editor can correct relationship errors using the source, with no audio in the second request", async (t) => {
+  const source = "அங்கே என் பழைய தோழியைப் பார்த்தேன்.";
+  const draft = "मैं वहाँ अपनी बूढ़ी औरत से मिली।";
+  const corrected = "वहाँ मुझे मेरी पुरानी सहेली मिली।";
+  const model = t.mock.method(globalThis, "fetch", async (url) =>
+    url.endsWith("/translate")
+      ? Response.json({ translated_text: draft })
+      : Response.json({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  translation: corrected,
+                  question: "आपकी सहेली कैसी हैं?",
+                }),
+              },
+            },
+          ],
+        }),
+  );
+  const result = await conversationTurn({ ...note, transcript: source });
+  assert.equal(result.translated, corrected);
+  assert.deepEqual(
+    JSON.parse(
+      JSON.parse(model.mock.calls[1].arguments[1].body).messages[1].content,
+    ),
+    { source, translated: draft },
+  );
+});
+test("a revision in the wrong script does not displace the Mayura draft", async (t) => {
+  t.mock.method(globalThis, "fetch", async (url) =>
+    url.endsWith("/translate")
+      ? Response.json({ translated_text: hindi })
+      : Response.json({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  translation: "Wrong language",
+                  question: "Another language?",
+                }),
+              },
+            },
+          ],
+        }),
+  );
+  assert.deepEqual(await conversationTurn(note), {
+    translated: hindi,
+    question: null,
+  });
 });
