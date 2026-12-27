@@ -1,6 +1,7 @@
 import { ArrowUpRight, Footprints } from "lucide-react";
 import { guides } from "../../lib/guides";
 import Film from "./film";
+import Experience from "./experience";
 import WalkMap from "./map";
 import s from "./judge.module.css";
 
@@ -9,7 +10,7 @@ export const metadata = {
   openGraph: {
     title: "Meet Me Halfway · Walk with Amma",
     description:
-      "Two walking goals. One voice note. A 96-second family walk in 4K.",
+      "Try the halfway unlock in 11 languages. Hear a family note, set a voice goal and compare completed walks.",
     url: "https://walk-with-amma.vercel.app/judge",
     images: [
       {
@@ -37,12 +38,57 @@ export default function Judge() {
         Amma walks at sunrise. Anu walks after work. A voice note left at step
         175 of 350 reaches Anu at step 750 of 1,500.
       </p>
-      <p>
-        <a href="#tomorrow">
-          Watch the new one-minute film · See you tomorrow{" "}
-          <ArrowUpRight size={16} />
+      <div className={s.spotlight}>
+        <Experience />
+        <section id="film" className={s.reel} aria-labelledby="feature-film">
+          <small>60 SECONDS · ENGLISH CAPTIONS</small>
+          <h2 id="feature-film">One more step</h2>
+          <video
+            aria-label="One more step, a family walking demo"
+            poster="/one-more-step.jpg"
+            width="1920"
+            height="1080"
+            controls
+            playsInline
+            preload="none"
+            src="/one-more-step.mp4"
+          >
+            <track
+              default
+              label="English"
+              kind="captions"
+              srcLang="en"
+              src="/one-more-step.vtt"
+            />
+          </video>
+          <p>
+            Simulated steps and fictional voices. The spoken goal and recap use
+            live Sarvam responses. The comparison uses example days. Outdoor
+            accuracy and return rates await testing.
+          </p>
+          <a href="#proof">
+            Check the continuous paired walk <ArrowUpRight size={16} />
+          </a>
+          <a href="#how-it-works">
+            Explore the eleven integrations <ArrowUpRight size={16} />
+          </a>
+        </section>
+      </div>
+      <div className={s.paths}>
+        <a href="/#voice-goal">
+          Set a voice goal <ArrowUpRight size={16} />
         </a>
-      </p>
+        <a href="/#impact">
+          Compare your walks <ArrowUpRight size={16} />
+        </a>
+        <a href="#tomorrow">
+          See you tomorrow <ArrowUpRight size={16} />
+        </a>
+        <a href="#full-film">
+          Watch in 4K <ArrowUpRight size={16} />
+        </a>
+      </div>
+      <h2 id="full-film">The full walk in 4K</h2>
       <Film />
       <div className={s.paths}>
         <a href="/#twenty">
@@ -72,7 +118,7 @@ export default function Judge() {
       </div>
       <section className={s.evidence} id="tomorrow" aria-labelledby="next-walk">
         <div>
-          <small>NEW FILM · 60 SECONDS · ENGLISH CAPTIONS</small>
+          <small>NEXT-DAY REPLIES · 60 SECONDS · ENGLISH CAPTIONS</small>
           <h2 id="next-walk">See you tomorrow</h2>
           <p>
             Try 20 steps. Ask a question in English that Maa reads in Hindi.

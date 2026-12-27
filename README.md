@@ -4,18 +4,27 @@
 
 Amma walks at sunrise. I walk after work. She pauses at step 175 of 350 to leave a voice note. I hear her at step 750 of 1,500. **Halfway is the same place for both of us.**
 
-[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Watch the new 60-second demo](https://walk-with-amma.vercel.app/tomorrow.mp4) · [Watch Meet Me Halfway in 4K](https://walk-with-amma.vercel.app/judge) · [Explore the architecture](docs/walking-architecture.md)
+[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Try the interactive walkthrough](https://walk-with-amma.vercel.app/judge#minute) · [Watch One More Step · 60 seconds](https://walk-with-amma.vercel.app/one-more-step.mp4) · [Full walk in 4K](https://walk-with-amma.vercel.app/judge#full-film)
 
-[![See you tomorrow. One question today. A reason to walk again.](public/tomorrow.jpg)](https://walk-with-amma.vercel.app/judge#tomorrow)
+[![One more step. Two different goals. A voice at halfway.](public/one-more-step.jpg)](https://walk-with-amma.vercel.app/judge#film)
+
+## Can a familiar voice help me finish a walk?
+
+[Try the last step](https://walk-with-amma.vercel.app/judge#minute) in any of 11 languages. Advance to the locked note and tap **+1**. At 750, the original sample plays. No account, microphone or motion access needed. The walkthrough uses fictional voices and simulated counts.
+
+[Compare your walks](https://walk-with-amma.vercel.app/#impact) groups the last 28 complete local days that reached halfway by whether an incoming family note played before the finish. See goals met, steps after playback and next-day walks. It waits for three days in each group. The example is separate from your activity. This comparison can show a pattern but cannot tell you what caused it. [Counting rules and limitations](docs/walking-impact.md)
 
 ## Try it now
 
 | Start here | What to do |
 | --- | --- |
 | [The First 20 Steps](https://walk-with-amma.vercel.app/#twenty) | Turn on sound. Walk with the phone or simulate 20 steps. Hear a fictional family voice at step 10. Practice leaves your daily count unchanged. |
+| [Set a goal by voice](https://walk-with-amma.vercel.app/?lang=ta#voice-goal) | Say “இன்று ஆயிரம் அடிகள் நடக்க வேண்டும்” or try the example. Saaras transcribes a spoken goal. Hear Bulbul confirm 1,000 steps and halfway at 500. Edit or save explicitly. |
 | [Walk on my own](https://walk-with-amma.vercel.app/#walk) | Pick a goal or follow a [guided workout](https://walk-with-amma.vercel.app/#workout). Keep the page visible for step counting. On iPhone the screen-off timer tracks time only. |
 | [Tomorrow’s Question](https://walk-with-amma.vercel.app/#tomorrow) | Try the preview alone, or pair with someone and compare codes. Pick a question. Your partner can pause, record up to five seconds, review and send. Hear the reply halfway through your next day’s walk. |
 | [Two languages, one walk](https://walk-with-amma.vercel.app/#conversation) | Translate a sample live, tap a transcript word to hear the original and swap languages to reply. Watch the three service timings. |
+
+After a walk, pause and open **Your walk, in words**. Preview the recap and opt in to hear it. The coach suggests a next goal from seven days of walks, recorded rest days, gaps and your effort choice. It explains why the target changed. A partner counts as active only when their synced steps show it.
 
 **Our own goals** uses each walker’s progress. The separate **500 steps** story needs 500 steps from each person. After two full days away, an optional shorter target based on recent walks helps you restart without changing your goal.
 
@@ -30,8 +39,8 @@ Live translation is a separate, optional activity on one device. Use a fictional
 ## Verify the build
 
 - [Watch a paired unlock](https://walk-with-amma.vercel.app/judge#proof) or [repeat the next-day test](docs/field-test.md#a-next-day-reply-across-two-languages). Two isolated browser profiles used simulated motion, date and microphone input. The reply stayed locked at 49/100 and played at 50/100 with autoplay enabled.
-- [Compare two phone reports locally](https://walk-with-amma.vercel.app/#field). Outdoor step accuracy and next-day participation still need volunteer tests.
-- [Inspect the answer benchmark](docs/answer-benchmark.md), [trace all eleven Sarvam integrations](docs/feature-guide.md#how-the-eleven-sarvam-products-work) or [review the Cowork runs](https://walk-with-amma.vercel.app/cowork).
+- [Compare two phone reports locally](https://walk-with-amma.vercel.app/#field). Check the exact step when playback began. Physical accuracy and next-day participation still need volunteer tests.
+- [Architecture](docs/walking-architecture.md) · [Next-day demo](https://walk-with-amma.vercel.app/judge#tomorrow) · [Inspect the answer benchmark](docs/answer-benchmark.md), [trace all eleven Sarvam integrations](docs/feature-guide.md#how-the-eleven-sarvam-products-work) or [review the Cowork runs](https://walk-with-amma.vercel.app/cowork).
 
 ## Run locally
 

@@ -29,7 +29,7 @@ The 90-second film uses edited screen captures, simulated motion, a fictional re
 | Record a short answer in the Hindi interface and send it | The relay received encrypted audio and the first browser showed a locked note |
 | Reach 55 of 100 steps on the day of the question | The note remained locked |
 | Advance the listener’s date and reach 49 steps | The player still had no access through the walking UI |
-| Turn on autoplay before walking and reach 50 | The received WAV matched the preview byte for byte and the playback event fired |
+| Turn on autoplay before walking and reach 50 | The received WAV matched the preview byte for byte. The active field check and local comparison recorded the first playback at 50 |
 
 ### Repeat locally
 
@@ -45,7 +45,7 @@ In a second terminal, run `node build-tools/tomorrow-pair.cjs`. Both terminals s
 
 ### Compare two field checks
 
-Open [Check two phones](https://walk-with-amma.vercel.app/#field) and expand **Compare two checks**. Select a different export from each participant in the same walk. The app reads the two files locally. A blank event means it was not observed. Two different exports cannot prove that they came from the same walk, so confirm that with the walkers. The checks in the film use test data.
+Open [Check two phones](https://walk-with-amma.vercel.app/#field) and expand **Compare two checks**. Select a different export from each participant in the same walk. The app reads the two files locally. A blank event means it was not observed. Two different exports cannot prove that they came from the same walk, so confirm that with the walkers. The checks in the film use test data. New exports include the absolute daily step at first incoming playback when observed, separately from the number of steps taken during this check. An older export or a walk with no playback shows a dash. A playback step alone does not establish how many physical steps the walker took.
 
 ## Physical pilot protocol
 
