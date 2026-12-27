@@ -225,3 +225,35 @@
     font-size: 15px;
   }
 }
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 2px 0 8px;
+  gap: 0 10px;
+}
+.controls > div {
+  display: flex;
+  padding: 3px;
+  border-radius: 30px;
+  background: #e6eadd;
+}
+.controls button {
+  justify-content: center;
+  color: #154438;
+  min-height: 40px;
+  min-width: 52px;
+  border-radius: 23px;
+  font-size: 14px;
+}
+.controls button[aria-pressed="true"] {
+  background: #164c3e;
+  color: white;
+}
+.page .controls a {
+  font-size: 14px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

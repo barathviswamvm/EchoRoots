@@ -6,7 +6,22 @@
 
 Amma pauses at 175 of her 350 steps and leaves a voice note. I hear her at 750 of my 1,500 steps. We can walk hours apart and finish together, each at our own pace.
 
-[Open Walk with Amma](https://walk-with-amma.vercel.app/) · [Watch the 90-second film](https://walk-with-amma.vercel.app/judge) · [Explore the 11-product architecture](https://walk-with-amma.vercel.app/judge#how-it-works) · [Run locally](#run-locally)
+[Open Walk with Amma](https://walk-with-amma.vercel.app/) · [Watch Meet Me Halfway in 4K](https://walk-with-amma.vercel.app/judge) · [Explore the 11-product architecture](https://walk-with-amma.vercel.app/judge#how-it-works) · [Run locally](#run-locally)
+
+[![Play Meet Me Halfway, a 96-second film about walking together at different times of day](public/halfway.jpg)](https://walk-with-amma.vercel.app/judge)
+
+### Meet Me Halfway · 1 min 36 sec
+
+[Watch with chapters](https://walk-with-amma.vercel.app/judge) · [Stream in 4K](https://walk-with-amma.vercel.app/halfway-4k.mp4) · [Smaller HD stream](https://walk-with-amma.vercel.app/halfway-hd.mp4) · [Download the original 4K master and captions](https://github.com/barathviswamvm/EchoRoots/releases/tag/meet-me-halfway-4k)
+
+| Jump to | What to look for |
+| --- | --- |
+| [0:11](https://walk-with-amma.vercel.app/halfway-hd.mp4#t=11) | Hear the halfway sample in one tap. Then set a solo goal, try the screen-off timer and follow a Tamil warm-up. |
+| [0:38](https://walk-with-amma.vercel.app/halfway-hd.mp4#t=38) | Pair two walkers with different goals. The note stays locked at 749 and plays at 750 with autoplay enabled. |
+| [0:57](https://walk-with-amma.vercel.app/halfway-hd.mp4#t=57) | See the separate 500-steps-each story. Ask two questions in English and hear the matching passages of the original Hindi recording. |
+| [1:19](https://walk-with-amma.vercel.app/halfway-hd.mp4#t=79) | Plan five walks, two rest days and a Sunday letter. |
+
+The film uses real app screens, fictional voices and simulated steps. See the [continuous two-browser test](https://walk-with-amma.vercel.app/judge#proof) for the actual unlock and the [source passages](docs/three-questions.json) for the answers. Outdoor accuracy and long-term use still need field testing.
 
 ### Your first walk
 
@@ -40,7 +55,7 @@ Open [Walk with Amma](https://walk-with-amma.vercel.app/) in Safari. Tap **Share
 | 30–45 seconds | Choose **Seven days together** on the summary. Explore a [fictional week](https://walk-with-amma.vercel.app/#family-week-demo) and tap a recovery day. |
 | 45–60 seconds | Open [the multilingual checks](https://walk-with-amma.vercel.app/accuracy). Pick a language and listen to the whole recording, then the exact excerpt. Inspect the missing-detail question too. |
 
-[90-second film](public/family-workout.mp4) · [English captions](public/family-workout.vtt) · [Continuous paired capture](https://walk-with-amma.vercel.app/judge#proof) · [11-product architecture](docs/walking-architecture.md) · [Earlier film](public/beside.mp4)
+[Earlier 90-second workout](public/family-workout.mp4) · [Workout captions](public/family-workout.vtt) · [Continuous paired capture](https://walk-with-amma.vercel.app/judge#proof) · [11-product architecture](docs/walking-architecture.md) · [Earlier film](public/beside.mp4)
 
 ## What the new release demonstrates
 

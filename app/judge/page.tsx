@@ -5,7 +5,19 @@ import WalkMap from "./map";
 import s from "./judge.module.css";
 
 export const metadata = {
-  title: "The family workout · Walk with Amma",
+  title: "Meet Me Halfway · Walk with Amma",
+  openGraph: {
+    title: "Meet Me Halfway · Walk with Amma",
+    description:
+      "Two walking goals. One voice note. A 96-second family walk in 4K.",
+    url: "https://walk-with-amma.vercel.app/judge",
+    images: [
+      {
+        url: "https://walk-with-amma.vercel.app/halfway.jpg",
+        alt: "Amma walking at sunrise in Madurai",
+      },
+    ],
+  },
   description:
     "Walk at two different speeds, hear a family note halfway through a guided workout and build a weekly habit.",
 };
@@ -20,10 +32,10 @@ export default function Judge() {
         </a>
         <span>Hit the Gym · Sarvam Year-End Hackathon</span>
       </header>
-      <h1>Two cities. One walking habit.</h1>
+      <h1>Meet Me Halfway</h1>
       <p>
-        Amma leaves a voice note halfway through her 350 steps. Hear it halfway
-        through your 1,500, even hours later.
+        Amma walks at sunrise. Anu walks after work. A voice note left at step
+        175 of 350 reaches Anu at step 750 of 1,500.
       </p>
       <Film />
       <div className={s.paths}>
@@ -99,9 +111,10 @@ export default function Judge() {
         <a href="https://github.com/barathviswamvm/EchoRoots/blob/walk-with-amma/docs/walking-architecture.md">
           Architecture
         </a>
+        <a href="/family-workout.mp4">Earlier workout · 1:30</a>
         <a href="/beside.mp4">Walk Beside Me</a>
         <a href="/judge.mp4">One-minute film</a>
-        <a href="/demo.mp4?v=walk5">Full film · 2:18</a>
+        <a href="/demo.mp4?v=walk5">Family week · 2:18</a>
       </footer>
     </main>
   );
