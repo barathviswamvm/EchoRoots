@@ -1,5 +1,6 @@
 "use client";
-import { displayLocale, useCopy } from "./ui";
+import { displayLocale, useCopy, useLanguage } from "./ui";
+import besideCopy from "../lib/beside-copy.json";
 
 import { guides } from "../lib/guides";
 import { useEffect, useRef, useState } from "react";
@@ -428,6 +429,7 @@ export function FamilySheet({
 }) {
   const ui = useCopy();
 
+  const { language } = useLanguage();
   const ref = useRef<HTMLDialogElement>(null),
     [name, setName] = useState(""),
     [selected, choose] = useState(f.storyId),
@@ -495,9 +497,10 @@ export function FamilySheet({
             <p>
               {f.invite
                 ? ui("Check the invitation came from someone you trust.")
-                : ui(
-                    "Invite one person. Walk at different times and watch your two flowers bloom when you each reach 500 steps.",
-                  )}
+                : (
+                    besideCopy[language as keyof typeof besideCopy] ??
+                    besideCopy.en
+                  ).intro}
             </p>
             <label>
               {ui("Your nickname")}

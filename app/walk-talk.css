@@ -1,0 +1,160 @@
+.wo .wtLaunch,
+.wo .wtStart,
+.wo .wtPermission summary,
+.wo .wtEnd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 16px;
+  width: 100%;
+  background: #e4efe3;
+  color: #174238;
+  font-size: 14px;
+  margin: 10px 0;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 7px 10px;
+  text-align: center;
+}
+.wo .wtPanel,
+.wo .wtMira {
+  margin: 10px 0;
+  background: #f2efdf;
+  border: 1px solid #dfdcc8;
+  padding: 10px 12px;
+  border-radius: 19px;
+  overflow-wrap: anywhere;
+}
+.wo .wtHeading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+}
+.wo .wtHeading button {
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+}
+.wo .wtPanel label {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+.wo .wtPanel select {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  padding: 6px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid #c9cab8;
+  background: #fffcf4;
+}
+.wo .wtPrompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.wo .wtPrompts button {
+  padding: 6px 10px;
+  color: #174238;
+  background: #fffdf6;
+  border: 1px solid #cacbb9;
+  min-height: 40px;
+  border-radius: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  font-size: 13px;
+  text-align: left;
+  flex: auto;
+  justify-content: center;
+}
+.wo .wtPrompts button:disabled {
+  opacity: 1;
+  background: #eeecdf;
+}
+.wo .wtStart,
+.wo .wtPermission summary {
+  background: #143e35;
+  color: #fffaf0;
+  margin-bottom: 0;
+}
+.wo .wtPermission summary::-webkit-details-marker {
+  display: none;
+}
+.wo .wtPermission[open] summary {
+  background: none;
+  color: #143e35;
+  min-height: 36px;
+}
+.wo .wtPermission p {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+.wo .wtEnd {
+  color: white;
+  background: #a43818;
+}
+.wo .wtStatus {
+  font-weight: 700;
+  color: #9b380f;
+  margin: 8px 0;
+}
+.wo .wtCaption {
+  margin-top: 8px;
+  border-radius: 12px;
+  background: #fffaf0;
+  padding: 10px;
+  line-height: 1.5;
+}
+.wo .wtCaption b {
+  color: #98411c;
+  font-size: 12px;
+}
+.wo .wtCaption p {
+  font-size: 15px;
+}
+.wo.talking .woDial {
+  width: 100%;
+  aspect-ratio: auto;
+  margin: 5px 0 8px;
+}
+.wo.talking .woDial b {
+  font-size: 28px;
+}
+.wo.talking .woDial svg,
+.wo.talking .woDial span,
+.wo.talking .woTrack {
+  display: none;
+}
+.wo.talking .woLive h2 {
+  font-size: 21px;
+}
+.wo.talking .woLive {
+  padding: 12px;
+}
+.wo .wtMira h2 {
+  font-size: 20px;
+}
+.wo .wtMira p {
+  font-size: 13px;
+}
+.wo .wtPanel [role="status"] {
+  display: block;
+  padding: 0;
+}
+.wo .wtPanel [role="status"]:not(:empty) {
+  margin-top: 10px;
+}
+.wo .wtPanel [role="status"] small {
+  line-height: 1.65;
+}

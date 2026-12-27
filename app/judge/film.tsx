@@ -3,11 +3,14 @@ import { useRef, useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
 import s from "./judge.module.css";
 const chapters = [
-  [0, "Walk apart", "Set a goal from last week’s activity."],
-  [15, "Hear the coach", "Tamil warm-up and Hindi milestone cues."],
-  [23, "Meet at 500", "Each person walks their half."],
-  [31, "Find the answer", "Two Hindi questions, one recording."],
-  [46, "Bring it back tomorrow", "Two stories become a Cowork challenge."],
+  [0, "Two cities", "One family, eleven languages."],
+  [10, "Pair privately", "Choose a different goal on each phone."],
+  [21, "Leave a note", "Amma pauses at 175 of 350."],
+  [32, "Talk as you walk", "Ask the coach to ease off."],
+  [43, "Meet halfway", "The other phone reaches 750 of 1,500."],
+  [55, "Ask a follow-up", "Hear the answer in the Hindi source."],
+  [70, "Plan the week", "Cowork adds two story challenges."],
+  [82, "Finish together", "Leave a reply for tomorrow."],
 ] as const;
 export default function Film() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -20,22 +23,22 @@ export default function Film() {
           playsInline
           preload="metadata"
           ref={ref}
-          poster="/judge-cover.jpg"
-          aria-label="One-minute film"
+          poster="/beside-cover.jpg"
+          aria-label="Walk Beside Me in 90 seconds"
           onTimeUpdate={(e) => setAt(e.currentTarget.currentTime)}
-          src="/judge.mp4"
+          src="/beside.mp4"
         >
           <track
             kind="captions"
             srcLang="en"
             label="English"
-            src="/judge.vtt"
+            src="/beside.vtt"
             default
           />
         </video>
         <small>
-          Simulated steps · Fictional voices · Prepared search examples ·
-          Recorded Cowork result
+          Two browser sessions · Simulated motion · Fictional voices · Edited
+          for time · Live service results recorded
         </small>
       </div>
       <div className={s.chapters}>
@@ -43,7 +46,7 @@ export default function Film() {
           <button
             key={time}
             aria-current={
-              at >= time && at < (chapters[i + 1]?.[0] ?? 61)
+              at >= time && at < (chapters[i + 1]?.[0] ?? 91)
                 ? "step"
                 : undefined
             }
@@ -55,7 +58,7 @@ export default function Film() {
           >
             <span>
               <Play size={13} />
-              0:{String(time).padStart(2, "0")}
+              {Math.floor(time / 60)}:{String(time % 60).padStart(2, "0")}
             </span>
             <span>
               <b>{label}</b>

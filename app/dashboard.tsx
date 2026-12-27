@@ -1,8 +1,10 @@
 "use client";
 import { useCopy } from "./ui";
+import { HomeLandscape } from "./home-landscape";
 
 import {
   Activity,
+  Compass,
   AudioLines,
   ChevronRight,
   Clock3,
@@ -235,18 +237,8 @@ export function Dashboard({
             </>
           ) : (
             <>
-              {!active && !w.loading && (
-                <button
-                  className="primary"
-                  onClick={() => open("workout")}
-                  disabled={!today}
-                >
-                  <Timer />
-                  {ui("Guided workout")}
-                </button>
-              )}
               <button
-                className={active ? "primary" : "freeWalk"}
+                className="primary"
                 lang={language}
                 disabled={w.loading || !today}
                 onClick={active ? w.pause : w.start}
@@ -262,18 +254,35 @@ export function Dashboard({
               </button>
               {!active && !w.loading && (
                 <button
-                  className="sampleSteps"
-                  lang={language}
-                  onClick={w.toggleDemo}
+                  className="freeWalk"
+                  onClick={() => open("workout")}
+                  disabled={!today}
                 >
-                  {guide.demo}
+                  <Timer />
+                  {ui("Guided workout")}
                 </button>
+              )}
+              {!active && !w.loading && (
+                <div className="homeShortcuts">
+                  <button onClick={() => (location.hash = "welcome")}>
+                    <Compass />
+                    {ui("Choose a walk")}
+                  </button>
+                  <button
+                    className="sampleSteps"
+                    lang={language}
+                    onClick={w.toggleDemo}
+                  >
+                    {guide.demo}
+                  </button>
+                </div>
               )}
             </>
           )}
         </div>
       </div>
       <div className="dayLandscape">
+        {language !== "en" && <HomeLandscape language={language} />}
         <label className="guidePicker">
           <Languages size={17} />
           <span lang={language}>{guide.native}</span>

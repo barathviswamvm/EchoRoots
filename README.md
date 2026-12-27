@@ -1,12 +1,51 @@
 # Walk with Amma
 
-**EchoRoots · Sarvam Year-End Hackathon 2026 · Hit the Gym**
+**Hit the Gym · Sarvam Year-End Hackathon 2026**
 
-[Watch the new one-minute film](https://walk-with-amma.vercel.app/judge) · [Take the interactive tour](https://walk-with-amma.vercel.app/#minute) · [Try a guided workout](https://walk-with-amma.vercel.app/#workout) · [Open Today](https://walk-with-amma.vercel.app) · [Watch the 2:18 film](https://walk-with-amma.vercel.app/demo.mp4?v=walk5) · [Day 1 blueprint](docs/blueprint.png)
+**Amma walks at sunrise. I walk at dusk. We still walk together.**
 
-**A daily walking habit for families living apart.** Start a guided walk, hear cues in your language and compare this week with last week. Every 500 steps unlocks a voice story. When you and a relative both finish your walk, you can trade recordings in your own voices.
+Amma pauses at 175 of her 350 steps and leaves a voice note. I hear her at 750 of my 1,500 steps. We can walk hours apart and finish together, each at our own pace.
 
-[Try the Hindi story shelf](https://walk-with-amma.vercel.app/?lang=hi#stories) · [15-second Hindi recording](https://walk-with-amma.vercel.app/checkpoint2.mp4) · [Architecture and data flow](docs/walking-architecture.md) · [Try Cowork](https://walk-with-amma.vercel.app/#stories)
+[Open Walk with Amma](https://walk-with-amma.vercel.app/) · [Watch the 90-second film](https://walk-with-amma.vercel.app/judge) · [Explore the 11-product architecture](https://walk-with-amma.vercel.app/judge#how-it-works) · [Run locally](#run-locally)
+
+<p align="center">
+<img src="docs/intro-hi.jpg" width="23%" alt="Hindi onboarding with a morning park walk">
+<img src="docs/beside-playing.png" width="23%" alt="The family note unlocks at 750 out of 1,500 steps">
+<img src="docs/talk-left.jpg" width="23%" alt="Asking the coach how much further">
+<img src="docs/week-en.jpg" width="23%" alt="A sample week with two individual targets">
+</p>
+
+## Judge the walk in one minute
+
+| Time | Try it on one screen |
+| --- | --- |
+| 0–15 s | Open [Walk Beside Me](https://walk-with-amma.vercel.app/#beside) and select **Try the halfway point** before pairing. Listen for a voice at equal progress across different goals. |
+| 15–30 s | Open the [workout](https://walk-with-amma.vercel.app/#workout), select **Preview in 30s → Talk as you walk**, then try **How much further?** or **Slow down**. Command buttons work without a mic. |
+| 30–45 s | Open [the Hindi bicycle story](https://walk-with-amma.vercel.app/?lang=hi#stories). Play the two prepared questions. The second answer highlights a different word range in the same source. |
+| 45–60 s | Open [the next seven days](https://walk-with-amma.vercel.app/#week), try the sample week and compare a walk day with a recovery day. Optionally ask Cowork for two prompts. |
+
+The [guided 60-second tour](https://walk-with-amma.vercel.app/#minute) covers the classic 500-step journey. The [90-second film](public/beside.mp4) shows two isolated browser profiles with simulated motion, fictional voices, captured playback and recorded Sarvam results. [English captions](public/beside.vtt) · [Earlier one-minute film](public/judge.mp4) · [Day 1 blueprint](docs/blueprint.png)
+
+## What makes the walks work
+
+- **[Walk Beside Me](docs/walk-beside-me.md)** uses a private invitation, two different daily goals and a fraction of each walk. The sender records while stopped, reviews the note and can choose tomorrow. The receiver can opt into playback on the open walking screen. The four most recent encrypted messages per sender are available for up to 48 hours while paired. The separate classic mode still requires 500 steps each.
+- **[Talk as you walk](docs/walk-talk.md)** can pause a workout, ease the brisk interval, report remaining minutes or search an eligible saved recording. With consent, a spoken follow-up uses the preceding answer for context. The coach has its own synthetic voice. Family answers play from the original WAV. Short private milestone notes stay outside search.
+- **[A week for two](https://walk-with-amma.vercel.app/#week)** uses recent walking days and each walker’s limit to suggest targets locally. Pick a starting story. Two optional Cowork runs each get two fictional story IDs and an active-day count. They supply observations and questions. The phone keeps the step targets, assigns recovery days and can save the schedule. Start today’s guided walk from its card. After the target, record an answer. The Sunday Letter opens separately for a reviewed weekly reflection.
+- **[Two-phone check](docs/field-test.md)** records pairing, tracking and first incoming playback times on the device. Compare manual and recorded steps, download a report without names or audio and check for activity the next day. Browser checks are complete. Real family field results are pending.
+
+## Show the evidence
+
+The paired browser test kept the note locked at **749** and played the received audio at **750**. Each walker reached 100% at a different count. [See the paired test](docs/field-test.md).
+
+We also sent three English questions to live search against the complete fictional Hindi bicycle story. Prism verified the first two passages. The third request returned no match. View the [recorded requests and results](docs/three-questions.json).
+
+| Question | Source result |
+| --- | --- |
+| Where did the narrator learn to ride a bike? | 0.061–2.379 s · In the field |
+| When did he let go? | 2.740–5.065 s · When she laughed |
+| What colour was the bike? | Detail absent. No invented recording. |
+
+[Architecture and data flow](docs/walking-architecture.md) · [Voice and privacy](docs/walk-talk.md) · [Live agent evidence](https://walk-with-amma.vercel.app/cowork) · [15-second Hindi recording](https://walk-with-amma.vercel.app/checkpoint2.mp4)
 
 ## One family, three reasons to go out
 
@@ -47,7 +86,7 @@ In the [Hindi walkthrough](https://walk-with-amma.vercel.app/?lang=hi#minute), j
 
 ## Try a workout in 30 seconds
 
-1. Choose **Guided workout**, select a language and tap **Preview in 30s**. Hear the warm-up, brisk walk, midpoint check and cool-down. Preview steps stay out of your goals, reports, family totals and story unlocks.
+1. On Today, choose **Guided workout**, select a language and tap **Preview in 30s**. Hear the warm-up, brisk walk, midpoint check and cool-down. Preview steps stay out of your goals, reports, family totals and story unlocks.
 2. Open [My AI coach](https://walk-with-amma.vercel.app/#coach). Choose an effort and time. Compare the local suggestion with **Personalize with Sarvam**. Review the reason, then decide whether to apply the goal or go straight to a workout.
 3. Open the [weekly report](https://walk-with-amma.vercel.app/#report) and select **Sample week**. Tap the bars to compare weekdays. Export a labelled PNG without changing your own history.
 4. For a real walk, open the app on a phone. Pick **Start workout** for a timed session or **Start walking** for a free walk. Allow motion and keep the screen visible. Follow the voice cues and stop before using the controls.
@@ -100,7 +139,7 @@ The original Tamil preview takes you through a temple street at 100 steps, past 
 
 | Destination | What to try |
 | --- | --- |
-| [Together](https://walk-with-amma.vercel.app/#together) | Pair the phones and select **Join live sync** on both. The two walkers move toward a banyan tree. Record a five-second cheer and review it before sending. At 500 steps each, download a postcard. |
+| [Together](https://walk-with-amma.vercel.app/#together) | For the classic challenge, select **500 steps**. Pair the phones and select **Join live sync** on both. The two walkers move toward a banyan tree. Record a five-second cheer and review it before sending. At 500 steps each, download a postcard. |
 | [Family marathon](https://walk-with-amma.vercel.app/#together) | Start a private virtual 42.195 km route along the Coromandel Coast. Invite up to seven other people, one private invitation at a time. Only steps contributed since joining count. The route assumes 0.70 m per step for everyone and uses no GPS. |
 | [Amma mode](https://walk-with-amma.vercel.app/#amma) | Choose any of the eleven interface languages. Hear the guide, walk, record or listen with large controls. Caption manually or opt into Saaras. To invite a parent, expand **Invite someone in Amma mode** in the pairing dialog and share the selected language link privately, for example via WhatsApp. |
 | [Ask](https://walk-with-amma.vercel.app/#ask) | Ask across up to 20 eligible recordings. After a verified miss, review the question and choose **Send question**. The paired walker can record a reply, then share it with permission. Only the latest question is shared. Clear it in Together. |
@@ -256,7 +295,7 @@ Use **Record** to add a voice note up to 25 seconds. Review the transcript, tran
 - **Journeys and video** run on the device except for explicitly selected text processing. Anyone receiving a video can keep it. Record or export only with permission.
 
 - **Private pairing** uses a single-use invitation. Its link fragment carries the shared secret, so treat the link and QR like a password. The app clears the fragment when opening it. Credentials remain in the browser. [Web Crypto](lib/pair-client.mjs) encrypts the profile and selected note with AES-GCM before sync. [The pairing service](lib/pair-server.mjs) keeps token digests, pairing status, expiry and encrypted data in private Vercel Blob. It can see request metadata, sizes and timing. Processing a recording through Sarvam is a separate choice.
-- **Delivery** checks roughly every 20 seconds in the foreground. Each walker can have one pending note. The receiving phone stores it locally before acknowledging delivery. The service removes acknowledged envelopes. Pairing expires after 30 days. Disconnect ends access for both phones and requests removal of pending notes. Stored objects also have expiry rules. Already delivered copies remain on each device. Disconnect before clearing browser data.
+- **Classic relay delivery** checks roughly every 20 seconds in the foreground. Each walker can have one pending note. The receiving phone stores it locally before acknowledging delivery. The service removes acknowledged envelopes. Pairing expires after 30 days. Disconnect ends access for both phones and requests removal of pending notes. Stored objects also have expiry rules. Already delivered copies remain on each device. Disconnect before clearing browser data.
 
 - Saved recordings and their text live in IndexedDB. Step totals and earned story IDs live in local storage. Clearing site data removes them. Browser profiles and deployments have separate storage.
 - No GPS or account is required. Sensor samples stay on this device. Spoken milestones use a fixed set of phrases. The screen wake lock is best effort. Changing tabs or locking the screen pauses the counter.

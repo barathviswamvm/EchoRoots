@@ -7,7 +7,10 @@ import { measure } from "../../../lib/measurement.mjs";
 
 export const maxDuration = 60;
 const input = z
-  .object({ stories: z.tuple([z.string().max(14), z.string().max(14)]) })
+  .object({
+    activeDays: z.number().int().min(0).max(7).optional(),
+    stories: z.tuple([z.string().max(14), z.string().max(14)]),
+  })
   .strict();
 export async function POST(req: Request) {
   return measure(async () => {
@@ -20,7 +23,12 @@ export async function POST(req: Request) {
       const [a, b] = parsed.data.stories.map(storyById);
       if (!a || !b || a.code !== b.code || a.id === b.id)
         throw new Problem("Choose two different stories in the same language.");
-      const card = await createWalk(a, b, nameOf(a.code + "-IN"));
+      const card = await createWalk(
+        a,
+        b,
+        nameOf(a.code + "-IN"),
+        parsed.data.activeDays,
+      );
       return Response.json(
         { card, stories: [a.id, b.id], language: a.code },
         { headers: { "Cache-Control": "no-store" } },

@@ -6,9 +6,12 @@ import {
   useEffect,
   useState,
   useMemo,
+  useRef,
   type ReactNode,
 } from "react";
-import { Languages } from "lucide-react";
+import { showFirstWalk } from "../lib/welcome.mjs";
+import { Welcome } from "./welcome";
+import { AudioLines, Languages } from "lucide-react";
 import { guides } from "../lib/guides";
 import { localizer } from "../lib/localizer.mjs";
 
@@ -35,19 +38,42 @@ export const useLanguage = () => useContext(Language);
 export const useCopy = () => useLanguage().copy;
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, select] = useState("en");
-  const [loaded, store] = useState<{ code: string; copy: Copy } | null>(null);
-  const change = useCallback((code: string) => {
+  const [loaded, store] = useState<{ language: string; copy: Copy } | null>(
+    null,
+  );
+  const [welcome, showWelcome] = useState(false);
+  const [pending, setPending] = useState(false);
+  const version = useRef(0);
+  const change = useCallback(async (code: string, persist = true) => {
     if (!Object.hasOwn(guides, code)) return;
-    select(code);
+    const token = ++version.current;
+    setPending(true);
+    let copy: Copy = (key) => key;
     try {
-      localStorage.setItem("amma:guide", code);
-    } catch {}
-    const url = new URL(location.href);
-    if (url.searchParams.has("lang")) {
-      url.searchParams.set("lang", code);
-      history.replaceState(history.state, "", url);
+      if (Object.hasOwn(catalogs, code)) {
+        const labels = await catalogs[code]();
+        copy = localizer(labels.default);
+      }
+    } catch {
+      if (token !== version.current) return;
+      setPending(false);
+      store((current) => current || { language: "en", copy });
+      return;
     }
+    if (token !== version.current) return;
+    if (persist) {
+      try {
+        localStorage.setItem("amma:guide", code);
+      } catch {}
+      const url = new URL(location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", code);
+        history.replaceState(history.state, "", url);
+      }
+    }
+    document.documentElement.lang = code;
+    store({ language: code, copy });
+    setPending(false);
   }, []);
   useEffect(() => {
     const requested = new URLSearchParams(location.search).get("lang");
@@ -57,33 +83,45 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {}
     const code =
       requested && Object.hasOwn(guides, requested) ? requested : saved;
-    if (code && Object.hasOwn(guides, code)) select(code);
-  }, []);
-  useEffect(() => {
-    let active = true;
-    document.documentElement.lang = language;
-    if (Object.hasOwn(catalogs, language)) {
-      catalogs[language]()
-        .then(({ default: labels }) => {
-          if (active) store({ code: language, copy: localizer(labels) });
-        })
-        .catch(() => {
-          if (active) select("en");
-        });
-    }
+    void change(code && Object.hasOwn(guides, code) ? code : "en", false);
+    showWelcome(
+      showFirstWalk(location.hash, (key: string) => localStorage.getItem(key)),
+    );
+    const visit = () => showWelcome(location.hash === "#welcome");
+    window.addEventListener("hashchange", visit);
     return () => {
-      active = false;
+      version.current++;
+      window.removeEventListener("hashchange", visit);
     };
-  }, [language]);
+  }, [change]);
+  const finish = () => {
+    if (location.hash === "#welcome")
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search,
+      );
+    try {
+      localStorage.setItem("amma:welcomed", "1");
+    } catch {}
+    showWelcome(false);
+  };
   const value = useMemo(
-    () => ({
-      language,
-      change,
-      copy: loaded?.code === language ? loaded.copy : (s: string) => s,
-    }),
-    [language, change, loaded],
+    () => loaded && { ...loaded, change },
+    [loaded, change],
   );
-  return <Language.Provider value={value}>{children}</Language.Provider>;
+  if (!value)
+    return (
+      <div className="homeLoad" aria-busy="true" role="status">
+        <AudioLines size={44} />
+      </div>
+    );
+  return (
+    <Language.Provider value={value}>
+      {children}
+      {welcome && <Welcome {...value} close={finish} pending={pending} />}
+    </Language.Provider>
+  );
 }
 export function LanguageControl() {
   const { language, change, copy } = useLanguage();

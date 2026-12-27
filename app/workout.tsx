@@ -3,6 +3,7 @@ import { useCopy } from "./ui";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  AudioLines,
   Activity,
   CircleCheck,
   Footprints,
@@ -32,12 +33,20 @@ import {
   workoutCue,
 } from "../lib/workout.mjs";
 import "./workout.css";
+import { walkCopy } from "../lib/walk-talk.mjs";
+import type { Memory } from "../lib/archive";
+import WalkTalk from "./walk-talk";
+import Mira from "./mira";
 
 type Props = {
   walk: ReturnType<typeof useWalk>;
   language: string;
   onClose: () => void;
   duration?: number;
+  stories: Memory[];
+  liveVoice: boolean;
+  agent: boolean;
+  record: (lang: string, topic: string) => void;
 };
 type Screen = "setup" | "running" | "paused" | "summary";
 
@@ -231,6 +240,10 @@ export default function Workout({
   language,
   onClose,
   duration = 10,
+  stories,
+  liveVoice,
+  agent,
+  record,
 }: Props) {
   const ui = useCopy();
 
@@ -246,6 +259,10 @@ export default function Workout({
   }, [language]);
   const [voice, enable] = useState(true);
   const [screen, setScreen] = useState<Screen>("setup");
+  const [talk, chat] = useState(false);
+  const [gentle, ease] = useState(false);
+  const [rehearse, reflect] = useState(false);
+  const words = walkCopy(lang);
   const [preview, simulate] = useState(false);
   const [seconds, tick] = useState(0);
   const measured = useRef(sessionStats(null, null));
@@ -319,6 +336,7 @@ export default function Workout({
     if (tracking.current) pauseWalk();
     tracking.current = false;
     stop();
+    chat(false);
     setScreen((s) => (s === "running" ? "paused" : s));
   }, [pauseWalk, stop]);
   useEffect(() => {
@@ -340,7 +358,7 @@ export default function Workout({
 
   useEffect(() => {
     if (active) {
-      const speed = preview ? minutes * 2 : 1;
+      const speed = preview && !talk ? minutes * 2 : 1;
       let last = performance.now();
       const timer = setInterval(() => {
         const now = performance.now();
@@ -350,7 +368,7 @@ export default function Workout({
       }, 200);
       return () => clearInterval(timer);
     }
-  }, [active, minutes, preview]);
+  }, [active, minutes, preview, talk]);
 
   useEffect(() => {
     if (!running) return;
@@ -361,6 +379,7 @@ export default function Workout({
     if (part.done) {
       if (tracking.current) pauseWalk();
       tracking.current = false;
+      chat(false);
       setScreen("summary");
     }
   }, [
@@ -385,11 +404,15 @@ export default function Workout({
       ? part.done
         ? "done"
         : ""
-      : phase.key === "brisk" && check
-        ? check
-        : phase.key;
+      : gentle && phase.key === "brisk"
+        ? "cool"
+        : phase.key === "brisk" && check
+          ? check
+          : phase.key;
   const audible =
     voice &&
+    !talk &&
+    !rehearse &&
     ((running && (preview || walk.active) && (preview || !walk.autoPaused)) ||
       summary)
       ? cue
@@ -404,6 +427,7 @@ export default function Workout({
     if (voice) unlock();
     if (!paused) {
       tick(0);
+      ease(false);
       choose("");
       measured.current = sessionStats(null, null);
       warm.current = sessionStats(null, null);
@@ -468,7 +492,9 @@ export default function Workout({
         : part.done
           ? "Walk complete"
           : "Workout ended"
-      : phase.name;
+      : gentle && phase.key === "brisk"
+        ? words.easy
+        : phase.name;
   const hint =
     !preview && walk.notice && paused
       ? walk.notice
@@ -482,7 +508,7 @@ export default function Workout({
   const alert = paused || (!preview && (walk.autoPaused || walk.loading));
   return (
     <dialog
-      className="wo"
+      className={talk ? "wo talking" : "wo"}
       ref={modal}
       onCancel={(e) => {
         e.preventDefault();
@@ -494,7 +520,7 @@ export default function Workout({
         <span>
           <Headphones size={17} />
           {!setup && preview
-            ? ui("Preview · ") + minutes * 2 + "×"
+            ? ui("Preview · ") + (talk ? 1 : minutes * 2) + "×"
             : ui("Guided workout")}
         </span>
         {setup || summary ? (
@@ -614,7 +640,9 @@ export default function Workout({
                   data-active={i <= part.index}
                 >
                   <i />
-                  {ui(p.name)}
+                  {gentle && !setup && p.key === "brisk"
+                    ? words.easy
+                    : ui(p.name)}
                 </div>
               ))}
             </div>
@@ -648,7 +676,32 @@ export default function Workout({
               </div>
             </div>
           </div>
-          {hint && (
+          {running &&
+            !part.done &&
+            (talk ? (
+              <WalkTalk
+                stories={stories}
+                preview={preview}
+                lang={lang}
+                remaining={part.total - part.elapsed}
+                voice={voice}
+                close={() => chat(false)}
+                live={liveVoice}
+                onPause={pause}
+                onSlow={() => ease(true)}
+              />
+            ) : (
+              <button
+                className="wtLaunch"
+                onClick={() => {
+                  stop();
+                  chat(true);
+                }}
+              >
+                <AudioLines size={19} /> {words.title}
+              </button>
+            ))}
+          {!talk && hint && (
             <div className="woCue" role="status">
               <p lang={alert ? "en" : lang}>{ui(hint)}</p>
               {!alert && (
@@ -668,6 +721,27 @@ export default function Workout({
                     ? ui("Step totals could not be saved on this device.")
                     : ui("Your workout steps count towards today’s goal.")}
               </p>
+              {agent &&
+                (!rehearse ? (
+                  <button
+                    className="wtLaunch"
+                    onClick={() => {
+                      stop();
+                      reflect(true);
+                    }}
+                  >
+                    <AudioLines size={19} /> {ui("Talk to Mira")}
+                  </button>
+                ) : (
+                  <div className="wtMira">
+                    <Mira
+                      record={(topic) => {
+                        close();
+                        record(lang, topic);
+                      }}
+                    />
+                  </div>
+                ))}
               <button className="woGo" onClick={close}>
                 {ui("Done")}
               </button>
@@ -675,6 +749,7 @@ export default function Workout({
                 className="woAlt"
                 onClick={() => {
                   stop();
+                  reflect(false);
                   setScreen("setup");
                 }}
               >
@@ -712,6 +787,7 @@ export default function Workout({
                   className="woAlt"
                   onClick={() => {
                     stop();
+                    reflect(false);
                     setScreen("setup");
                   }}
                 >
@@ -720,7 +796,7 @@ export default function Workout({
               ) : (
                 <small>
                   {preview
-                    ? ui("Simulated steps · Nothing saved")
+                    ? ui("Simulated steps never count.")
                     : still
                       ? ui("Waiting for a walking rhythm")
                       : ui("Keep this screen visible as you walk")}

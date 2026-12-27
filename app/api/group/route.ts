@@ -32,7 +32,9 @@ const storage = {
   },
 };
 type TestRows = Map<string, { data: unknown; version: string }>;
-const local = new Map() as TestRows;
+const local = ((
+  globalThis as typeof globalThis & { ammaTestGroups?: TestRows }
+).ammaTestGroups ??= new Map());
 const memory = {
   async read(bucket: string, id: string) {
     if (bucket === "pair")
@@ -65,7 +67,8 @@ const rates = new Map<string, { n: number; until: number }>();
 function limit(req: Request, op: string) {
   const now = Date.now();
   for (const [k, v] of rates) if (now >= v.until) rates.delete(k);
-  const type = op === "host" ? "host" : op === "cheer" ? "cheer" : "sync";
+  const type =
+    op === "host" ? "host" : op === "cheer" || op === "mark" ? "cheer" : "sync";
   const id =
     type +
     ":" +

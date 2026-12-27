@@ -1,0 +1,64 @@
+.fieldOpen {
+  font-size: 13px;
+  color: #39594e;
+}
+.fieldCheck {
+  padding: 24px;
+  color: #183e35;
+  overflow-wrap: anywhere;
+}
+.fieldCheck .round {
+  float: right;
+  justify-content: center;
+}
+.fieldCheck h2 {
+  font: 500 30px var(--serif);
+  max-width: 85%;
+}
+.fieldCheck p {
+  font-size: 14px;
+}
+.fieldCheck dl {
+  padding: 13px;
+  background: #e9eddf;
+  border-radius: 14px;
+}
+.fieldCheck dl div,
+.fieldCheck label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  gap: 10px;
+  padding: 5px;
+}
+.fieldCheck dd {
+  margin: 0;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.fieldCheck input {
+  width: 90px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #918e84;
+}
+.fieldCheck .fieldStart,
+.fieldCheck .fieldErase {
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 10px;
+  width: 100%;
+  border-radius: 30px;
+}
+.fieldCheck .fieldStart {
+  background: #18463d;
+  color: white;
+}
+.fieldCheck .fieldErase {
+  color: #954024;
+}
+.fieldCheck input[aria-invalid="true"] {
+  border-color: #b13314;
+  outline: 2px solid #b13314;
+}

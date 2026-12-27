@@ -40,6 +40,7 @@ import Fitness, { useTraining, GoalSheet } from "./fitness";
 import { Dashboard, PlanRow, type Panel } from "./dashboard";
 import Workout from "./workout";
 import Coach from "./coach";
+import Seven from "./seven";
 import { Resolution, WeeklyReport, useResolution } from "./resolution";
 import Reel from "./reel";
 import Companion from "./companion";
@@ -336,6 +337,10 @@ export default function Trail({workoutPlan,onWorkoutHandled,
       )}
       {today && panel === "workout" && (
         <Workout
+          stories={allowed.filter((m) => eligible(m))}
+          liveVoice={live}
+          agent={voice}
+          record={begin}
           walk={w}
           language={workoutVoice||language}
           duration={duration}
@@ -443,6 +448,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
               )}
             </label>
           )}
+          {!demo && !!today && !w.active && <Seven key={language} days={days} today={today} partner={family.partner} goal={dailyGoal} resting={resting} start={showWorkout} record={begin}/>}
           {!demo && (
             <PlanRow
               days={days}

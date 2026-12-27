@@ -41,6 +41,8 @@ import {
 } from "lucide-react";
 import { useSharedDays } from "./growth";
 import Together from "./together";
+import Field from "./field";
+import { readPlan, planKey } from "../lib/fitness.mjs";
 import Parent from "./parent";
 import "./shell.css";
 import Tour from "./tour";
@@ -250,7 +252,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
   useEffect(() => {
     const sync = () =>
       setTab(
-        location.hash.startsWith("#circle=")
+        location.hash.startsWith("#circle=") || location.hash === "#beside"
           ? "together"
           : [
                 "#ask",
@@ -305,6 +307,14 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
   }, []);
   const [dailyGoal, setDailyGoal] = useState(1500),
     [tour, setTour] = useState(false);
+  useEffect(() => {
+    function restore() {
+      try { setDailyGoal(readPlan(localStorage.getItem(planKey)).goal); } catch {}
+    }
+    restore();
+    window.addEventListener("storage", restore);
+    return () => window.removeEventListener("storage", restore);
+  }, []);
   const family = useFamily(
     walk.days,
     walk.today,
@@ -745,6 +755,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
               </div>
             )}
             <Together
+              today={walk.today} days={walk.days} onGoal={setDailyGoal}
               notice={walk.notice}
               family={family}
               total={walk.total}
@@ -893,6 +904,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             <Play size={16} />
             {ui("Watch the demo · 2:18")}
           </button>
+          <Field day={walk.today} paired={!!family.partner} walking={walk.active && !walk.demo} steps={walk.days[walk.today]?.steps??0} go={()=>{if(walk.demo)walk.toggleDemo();navigate("together")}}/>
           <button onClick={() => setView("privacy")}>
             <ShieldCheck /> {ui("Privacy & storage")}
           </button>

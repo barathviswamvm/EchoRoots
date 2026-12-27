@@ -1,0 +1,417 @@
+.homeLoad {
+  display: grid;
+  min-height: 85svh;
+  place-items: center;
+  color: #b44421;
+}
+.homeLoad svg {
+  animation: welcomePulse 1.3s ease-in-out infinite alternate;
+}
+@keyframes welcomePulse {
+  from {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.homeWelcome {
+  width: min(1080px, 94vw);
+  max-width: 100%;
+  max-height: 96dvh;
+  margin: auto;
+  background: #fffcf3;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 30px;
+  box-shadow: 0 26px 90px #081f1844;
+}
+.homeWelcome::backdrop {
+  background: #123d32ad;
+  backdrop-filter: blur(8px);
+}
+.homeIntro {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: stretch;
+  isolation: isolate;
+}
+.homeIntroArt {
+  position: relative;
+  overflow: hidden;
+  background: #fddda6;
+  min-width: 0;
+}
+.homeIntroArt > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.homeIntroHeader,
+.homeIntroHeader strong,
+.homeIntroHeader label,
+.homeIntroLinks,
+.homeIntroLinks a {
+  display: flex;
+  align-items: center;
+}
+.homeIntroHeader {
+  position: relative;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 28px;
+  background: linear-gradient(#fff6dce0 46%, #fff6dc99 74%, transparent);
+}
+.homeIntroHeader strong {
+  font: 500 clamp(21px, 2.25vw, 29px)/1.16 var(--serif);
+  letter-spacing: -0.05em;
+  gap: 7px;
+}
+.homeIntroHeader strong svg {
+  color: #a93717;
+}
+.homeIntroHeader label {
+  position: relative;
+  gap: 7px;
+  border-radius: 30px;
+  flex: none;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 7px 13px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #143e35;
+  background: #fffdf4f5;
+  box-shadow: 0 3px 16px #532b1720;
+  cursor: pointer;
+}
+.homeIntroHeader label:has(:focus-visible) {
+  outline: 3px solid #136257;
+  outline-offset: 3px;
+}
+.homeIntroHeader label[aria-busy="true"] {
+  animation: welcomePulse 0.65s ease-in-out infinite alternate;
+}
+.homeIntroHeader select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.homePostmark {
+  position: absolute;
+  bottom: 22px;
+  left: 28px;
+  color: #fff9dd;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 1px 4px #183029;
+}
+.homeIntroCopy {
+  padding: clamp(28px, 4vw, 60px);
+  margin: auto 0;
+  min-width: 0;
+}
+.homeIntroCopy h1 {
+  font: 500 clamp(27px, 2.89vw, 38px)/1.12 var(--serif);
+  margin: 0;
+  letter-spacing: -0.046em;
+  text-wrap: balance;
+}
+.homeIntroCopy h1 > span,
+.homeIntroCopy em {
+  display: block;
+}
+.homeIntroCopy h1 em {
+  color: #af401e;
+  font-style: normal;
+}
+.homeIntroCopy p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 18px 0 26px;
+  color: #455d52;
+  max-width: 38ch;
+}
+.homeWelcome:not([lang="en"]) h1 {
+  font: 700 clamp(24px, 2.5vw, 34px)/1.42 var(--scripts);
+  letter-spacing: normal;
+}
+.homeWelcome:not([lang="en"]) .homeIntroHeader strong {
+  font: 700 clamp(18px, 1.65vw, 25px)/1.4 var(--scripts);
+  letter-spacing: normal;
+}
+.homeChoices {
+  display: grid;
+  gap: 11px;
+}
+.homeChoices button {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 56px;
+  border-radius: 18px;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--ink);
+  padding: 12px 18px;
+  border: 1px solid #cfdac9;
+}
+.homeChoices button svg {
+  width: 22px;
+  height: 22px;
+}
+.homeChoices button svg:last-child:not(:first-child) {
+  margin-left: auto;
+  width: 19px;
+  height: 19px;
+}
+.homeChoices button:first-child {
+  background: #174c40;
+  color: #fff;
+  border-color: #174c40;
+}
+.homeChoices button:first-child:hover {
+  background: #0b362c;
+}
+.homeChoices button:nth-child(2):hover {
+  background: #e6f0e4;
+}
+.homeChoices button:last-child {
+  justify-content: center;
+  color: #a83815;
+  border: none;
+  min-height: 48px;
+}
+.homeChoices button:last-child svg {
+  width: 15px;
+  height: 15px;
+}
+.homeChoices button:last-child:hover {
+  background: #fff0d8;
+}
+.homeIntroLinks {
+  border-top: 1px solid #e3ddcd;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  margin-top: 13px;
+}
+.homeIntroLinks button,
+.homeIntroLinks a {
+  font:
+    700 14px/1.45 "DM Sans",
+    var(--scripts);
+  color: #4c6559;
+  min-height: 44px;
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.homeIntroLinks a:hover,
+.homeIntroLinks button:hover {
+  color: var(--red);
+}
+@media (max-width: 920px) {
+  .homeIntroHeader {
+    padding: 20px;
+  }
+  .homeIntroCopy {
+    padding: 28px;
+  }
+  .homeIntroHeader strong {
+    font-size: 21px;
+  }
+  .homeIntroHeader label {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .homeWelcome {
+    max-height: 100dvh;
+    width: 100%;
+    border-radius: 0;
+    max-width: 100%;
+    background: #fffaf0;
+  }
+  .homeIntro {
+    min-height: 100dvh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .homeIntroArt {
+    height: clamp(192px, 39svh, 395px);
+    border-radius: 0 0 34px 34px;
+  }
+  .homeIntroHeader {
+    padding: max(13px, env(safe-area-inset-top)) 5% 16px;
+  }
+  .homePostmark {
+    bottom: 12px;
+    left: 6%;
+    font-size: 12px;
+  }
+  .homeIntroCopy {
+    padding: clamp(18px, 3.8svh, 34px) 6% max(10px, env(safe-area-inset-bottom));
+    width: min(100%, 530px);
+    margin: auto;
+  }
+  .homeIntroCopy h1 {
+    font-size: clamp(26px, 7.15vw, 34px);
+  }
+  .homeWelcome:not([lang="en"]) h1 {
+    font-size: clamp(21px, 5.15vw, 27px);
+  }
+  .homeIntroCopy p {
+    margin: 13px 0 19px;
+    font-size: 15px;
+  }
+  .homeChoices {
+    gap: 8px;
+  }
+  .homeChoices button {
+    min-height: 51px;
+    font-size: 15px;
+    padding: 10px 15px;
+    border-radius: 15px;
+  }
+  .homeIntroLinks {
+    margin-top: 4px;
+    padding-top: 5px;
+  }
+  .homeIntroLinks a,
+  .homeIntroLinks button {
+    font-size: 13px;
+  }
+  .homeWelcome:not([lang="en"]) .homeIntroHeader strong {
+    font-size: clamp(16px, 4.8vw, 19px);
+  }
+}
+@media (max-width: 760px) and (max-height: 735px) {
+  .homeIntroArt {
+    height: clamp(166px, 29svh, 208px);
+  }
+  .homeIntroCopy {
+    padding-top: 16px;
+  }
+  .homeIntroCopy h1 {
+    font-size: clamp(24px, 6.7vw, 32px);
+  }
+  .homeIntroCopy p {
+    font-size: 14px;
+    margin: 9px 0 12px;
+  }
+  .homeChoices {
+    gap: 6px;
+  }
+  .homeChoices button {
+    min-height: 48px;
+    padding-block: 9px;
+  }
+}
+@media (max-width: 360px) {
+  .homeIntroHeader label > svg:first-child,
+  .homeIntroHeader strong svg {
+    display: none;
+  }
+  .homeIntroHeader strong {
+    font-size: 19px;
+  }
+  .homeIntroHeader label {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .homeChoices button {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .homeIntroLinks a,
+  .homeIntroLinks button {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .homeIntroArt > svg {
+    animation: homeScene 1.6s ease-out both;
+  }
+  .homeIntroCopy h1 > *,
+  .homeIntroCopy p,
+  .homeChoices {
+    animation: homeWords 0.55s ease-out both;
+  }
+  .homeIntroCopy h1 > span + span {
+    animation-delay: 0.11s;
+  }
+  .homeIntroCopy h1 em {
+    animation-delay: 0.22s;
+  }
+  .homeIntroCopy p {
+    animation-delay: 0.33s;
+  }
+  .homeChoices {
+    animation-delay: 0.4s;
+  }
+}
+@keyframes homeWords {
+  from {
+    transform: translateY(7px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes homeScene {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homeLoad svg,
+  .homeIntroHeader label[aria-busy="true"] {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .homeIntroHeader {
+    background: linear-gradient(#fff6dcfc 36%, #fff6dcb8 72%, transparent);
+  }
+  .homeIntroHeader strong {
+    text-wrap: balance;
+  }
+  .homePostmark {
+    background: #123d32c9;
+    padding: 3px 9px;
+    border-radius: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .homeWelcome:not([lang="en"]) .homeIntroHeader strong {
+    font-size: 16px;
+  }
+  .homeWelcome:not([lang="en"]) .homeIntroHeader strong svg {
+    display: none;
+  }
+}
+@media (max-height: 700px) and (max-width: 380px) {
+  .homeWelcome:not([lang="en"]) h1 {
+    font-size: 18px;
+  }
+  .homeChoices button {
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .homeIntroCopy p {
+    font-size: 13px;
+  }
+}

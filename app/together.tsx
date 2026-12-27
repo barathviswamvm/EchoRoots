@@ -1,5 +1,5 @@
 "use client";
-import { displayLocale, useCopy } from "./ui";
+import { displayLocale, useCopy, useLanguage } from "./ui";
 
 import { useState, useEffect, useRef, type RefObject } from "react";
 import { type z } from "zod";
@@ -32,11 +32,24 @@ import {
 } from "../lib/group.mjs";
 import { wave } from "../lib/audio";
 import "./together.css";
+import { GoalSheet, useTraining } from "./fitness";
+import type { Days } from "./use-walk";
+import { useBeside, VoicePath } from "./beside";
+import { storyFor } from "../lib/family-stories";
+import {
+  packMarker,
+  placeMarker,
+  progress,
+  threshold,
+} from "../lib/beside.mjs";
 
 type Runner = z.infer<typeof runner>;
 type Person = z.infer<typeof member>;
 type Props = {
   family: Family;
+  today: string;
+  days: Days;
+  onGoal: (n: number) => void;
   total: number;
   active: boolean;
   onWalk: () => void;
@@ -323,12 +336,23 @@ async function postcard(svg: SVGSVGElement, caption: string, steps: string) {
 function Cheers({
   session,
   name,
+  beside,
 }: {
+  beside?: {
+    daily: number;
+    target: number;
+    today: string;
+    active: boolean;
+    otherGoal: number;
+  };
   session: NonNullable<Family["session"]>;
   name: string;
 }) {
   const ui = useCopy();
 
+  const text = useBeside();
+  const [later, delay] = useState(false);
+  const [point, mark] = useState<ReturnType<typeof placeMarker> | null>(null);
   const [draft, setDraft] = useState(""),
     [received, setReceived] = useState(""),
     [recording, record] = useState(false),
@@ -350,8 +374,8 @@ function Cheers({
         /* the paired walk shows connectivity errors */
       }
     };
-    void refresh();
-    const t = setInterval(refresh, 10000);
+    if (!beside) void refresh();
+    const t = beside ? undefined : setInterval(refresh, 10000);
     const stop = () => {
       if (document.hidden && own.current?.state === "recording")
         own.current.stop();
@@ -400,6 +424,8 @@ function Cheers({
           busy(false);
         }
       };
+      if (beside)
+        mark(placeMarker(beside.today, beside.daily, beside.target, false));
       mic.start();
       record(true);
       timer.current = window.setTimeout(() => {
@@ -416,6 +442,15 @@ function Cheers({
     busy(true);
     tell("");
     try {
+      if (beside && point) {
+        const at = placeMarker(point.from, point.count, point.goal, later);
+        const envelope = await packMarker(session, random(), at, draft);
+        await api("mark", { ...auth, ...envelope });
+        setDraft("");
+        tell(text.sent);
+        delay(false);
+        return;
+      }
       const voice = await seal(session, "cheer:" + session.role, draft);
       await api("cheer", { ...auth, voice });
       setDraft("");
@@ -447,11 +482,32 @@ function Cheers({
   }
   return (
     <div className="ttCheers">
-      <h3>{ui("A little encouragement")}</h3>
-      <p>
-        {ui("Record up to five seconds for")} {name}. Your encrypted cheer
-        replaces the last one and expires in 24 hours.
-      </p>
+      {beside ? (
+        <>
+          <h3>{text.here}</h3>
+          <VoicePath
+            session={session}
+            name={name}
+            api={api}
+            target={beside.target}
+            today={beside.today}
+            steps={beside.daily}
+            active={beside.active}
+            quiet={recording || loading || !!draft}
+          />
+          {!draft && <p>{beside.daily ? text.hint : text.start}</p>}
+        </>
+      ) : (
+        <>
+          <h3>{ui("A little encouragement")}</h3>
+          <p>
+            {ui("Record up to five seconds for")} {name}
+            {ui(
+              ". Your encrypted cheer replaces the last one and expires in 24 hours.",
+            )}
+          </p>
+        </>
+      )}
       {stamp > 0 &&
         !recording &&
         (!received ? (
@@ -474,10 +530,27 @@ function Cheers({
             controls
             src={"data:audio/wav;base64," + draft}
           />
+          {beside && point && (
+            <>
+              <div className="bmDraft">
+                {Math.floor((100 * point.count) / point.goal)}% · {name} ·{" "}
+                {fmt(threshold(point, beside.otherGoal))} {ui("steps")}
+              </div>
+              <label className="bmTomorrow">
+                <input
+                  type="checkbox"
+                  checked={later}
+                  onChange={(e) => delay(e.target.checked)}
+                />
+                {text.later}
+              </label>
+              <small>{text.private}</small>
+            </>
+          )}
           <div className="ttRow">
             <button className="ttMain" onClick={send} disabled={loading}>
               <Send />
-              {ui("Send cheer")}
+              {beside ? text.send : ui("Send cheer")}
             </button>
             <button
               className="ttQuiet"
@@ -490,7 +563,10 @@ function Cheers({
         </>
       ) : (
         <button
-          disabled={loading}
+          disabled={
+            loading ||
+            (!!beside && !recording && (beside.daily < 1 || beside.active))
+          }
           className="ttQuiet"
           onClick={() => (recording ? own.current?.stop() : begin())}
         >
@@ -502,7 +578,12 @@ function Cheers({
           ) : (
             <>
               <Mic />
-              {ui("Record a cheer")}
+              {beside
+                ? text.record +
+                  " · " +
+                  Math.floor(100 * progress(beside.daily, beside.target)) +
+                  "%"
+                : ui("Record a cheer")}
             </>
           )}
         </button>
@@ -944,6 +1025,9 @@ function Race({ total }: { total: number }) {
 
 export default function Together({
   family: f,
+  today,
+  days,
+  onGoal,
   total,
   active,
   onWalk,
@@ -951,12 +1035,26 @@ export default function Together({
 }: Props) {
   const ui = useCopy();
 
+  const settings = useTraining(today, onGoal);
+  const text = useBeside();
+  const { language } = useLanguage();
+  const sample = storyFor(language);
+  const [classic, toggle] = useState(false),
+    [preview, tryIt] = useState(false);
+  const demo = preview && !f.session && !classic && !!sample;
   const [live, go] = useState(false),
     [error, warn] = useState("");
   const art = useRef<SVGSVGElement>(null);
   const partner = f.partner,
     other = partner?.steps[6] || 0;
-  const met = f.daily >= 500 && other >= 500;
+  const target = classic ? 500 : demo ? 1500 : settings.plan?.goal || f.goal;
+  const otherTarget = classic ? 500 : demo ? 350 : partner?.goal || 500;
+  const left = demo ? 750 : f.daily,
+    right = demo ? 175 : other;
+  const a = progress(left, target),
+    b = progress(right, otherTarget);
+  const met = a === 1 && b === 1;
+  const person = partner?.name || (demo ? sample.mom : ui("Your partner"));
   const sync = useRef(f.sync);
   sync.current = f.sync;
   useEffect(() => {
@@ -975,35 +1073,124 @@ export default function Together({
   return (
     <div className="ttTogether">
       <section className="ttDuo">
-        <div className="ttLabel">
-          <CloudSun /> {ui("Live together")}
+        <div className="bmTabs">
+          <button aria-pressed={!classic} onClick={() => toggle(false)}>
+            {text.goals}
+          </button>
+          <button
+            aria-pressed={classic}
+            onClick={() => {
+              toggle(true);
+              tryIt(false);
+            }}
+          >
+            500 {ui("steps")}
+          </button>
         </div>
         <h2>
-          {met ? ui("We made it together!") : ui("Meet under the banyan")}
+          {met
+            ? ui("We made it together!")
+            : classic
+              ? ui("Meet under the banyan")
+              : text.name}
         </h2>
         <p>
-          {partner
-            ? ui("Walk 500 steps each today. Your walkers meet in the shade.")
-            : ui(
-                "Pair two phones, take 500 steps each and meet at the tree. Walk at the same time or whenever you’re free.",
-              )}
+          {classic
+            ? partner
+              ? ui("Walk 500 steps each today. Your walkers meet in the shade.")
+              : ui(
+                  "Pair two phones, take 500 steps each and meet at the tree. Walk at the same time or whenever you’re free.",
+                )
+            : text.intro}
         </p>
-        <Landscape steps={f.daily} other={other} active={active} refArt={art} />
+        <div className="bmScene">
+          <Landscape
+            steps={500 * a}
+            other={500 * b}
+            active={active}
+            refArt={art}
+          />
+          {!classic && (
+            <span>
+              <Heart size={14} fill="#aa3c1b" />
+              {text.pace}
+            </span>
+          )}
+        </div>
         <div className="ttPair">
           <div>
             {ui("You")}
             <strong>
-              {fmt(f.daily)} {ui("steps")}
+              {fmt(left)} / {fmt(target)}
             </strong>
+            <div className="bmBar">
+              <i style={{ width: 100 * a + "%" }} />
+            </div>
+            {Math.floor(100 * a)}%
           </div>
           <Heart fill={met ? "#b6411b" : "none"} />
           <div>
-            {partner?.name || ui("Your partner")}
+            {person}
             <strong>
-              {partner ? fmt(other) + ui(" steps") : ui("Waiting to pair")}
+              {partner || demo
+                ? fmt(right) + " / " + fmt(otherTarget)
+                : ui("Waiting to pair")}
             </strong>
+            {(partner || demo) && (
+              <>
+                <div className="bmBar">
+                  <i style={{ width: 100 * b + "%" }} />
+                </div>
+                {Math.floor(100 * b)}%
+              </>
+            )}
           </div>
         </div>
+        {demo && (
+          <div className="bmDemo">
+            <strong>
+              {sample.mom} · {sample.title}
+            </strong>
+            <audio
+              autoPlay
+              controls
+              src={sample.audio}
+              aria-label={sample.title}
+            />
+            <small>
+              {ui("Simulated steps · Fictional voices · Nothing saved")}
+            </small>
+          </div>
+        )}
+        {!partner && <PairCard f={f} />}
+        {!classic && (
+          <div className="bmOptions">
+            {!demo && (
+              <button onClick={() => settings.edit(true)}>
+                <Goal size={16} />
+                {ui("Edit goal")}
+              </button>
+            )}
+            {!f.session && sample && (
+              <button onClick={() => tryIt(!demo)}>
+                <Heart size={16} />
+                {demo ? ui("Exit demo") : text.demo}
+              </button>
+            )}
+          </div>
+        )}
+        {settings.editing && (
+          <GoalSheet
+            days={days}
+            today={today}
+            goal={target}
+            saveGoal={settings.saveGoal}
+            onClose={() => settings.edit(false)}
+          />
+        )}
+        {settings.saveError && (
+          <p role="alert">{ui("Enable browser storage to pair.")}</p>
+        )}
         {partner && (
           <>
             <div className="ttRow">
@@ -1048,9 +1235,10 @@ export default function Together({
                     if (art.current)
                       postcard(
                         art.current,
-                        "Our walk together",
+                        ui("Our walk together"),
                         fmt(f.daily + other) +
-                          " steps   •   Two walkers, one banyan tree",
+                          " " +
+                          ui("steps • Two walkers, one banyan tree"),
                       ).catch(() => warn("Couldn’t download. Try again."));
                   }}
                 >
@@ -1062,14 +1250,25 @@ export default function Together({
             )}
           </>
         )}
-        <PairCard f={f} />
         {partner && f.session && (
           <Cheers
-            key={f.session.room}
+            key={f.session.room + String(classic)}
+            beside={
+              classic
+                ? undefined
+                : {
+                    target,
+                    daily: f.daily,
+                    today,
+                    active,
+                    otherGoal: otherTarget,
+                  }
+            }
             session={f.session}
             name={partner.name}
           />
         )}
+        {partner && <PairCard f={f} />}
       </section>
       <Race total={total} />
     </div>

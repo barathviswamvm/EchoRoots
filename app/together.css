@@ -299,3 +299,188 @@
     transform: scale(1);
   }
 }
+
+.bmTabs,
+.bmOptions,
+.bmInbox label,
+.bmTomorrow,
+.bmPin,
+.bmScene span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bmTabs {
+  background: #f3eee3;
+  padding: 4px;
+  border-radius: 24px;
+  gap: 4px;
+}
+.bmTabs button {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 21px;
+  color: #356053;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px;
+  line-height: 1.4;
+}
+.bmTabs button[aria-pressed="true"] {
+  background: #18493e;
+  color: #fff9e6;
+}
+.bmOptions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.bmOptions button {
+  min-height: 44px;
+  color: #9f3818;
+  font-size: 14px;
+}
+.bmScene {
+  position: relative;
+}
+.bmScene span {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: auto;
+  max-width: 90%;
+  background: #fff8e9ee;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 13px;
+  color: #873115;
+}
+.bmBar {
+  margin: 6px 0;
+  height: 4px;
+  border-radius: 4px;
+  background: #396858;
+  overflow: hidden;
+}
+.bmBar i {
+  display: block;
+  height: 100%;
+  background: #ffb778;
+  transition: width 0.3s;
+}
+.ttPair > div:last-child .bmBar i {
+  margin-left: auto;
+  background: #acdaa4;
+}
+.bmDemo {
+  border-radius: 16px;
+  background: #faead5;
+  padding: 12px;
+  font-size: 14px;
+}
+.bmDemo audio,
+.bmInbox audio:not([hidden]) {
+  width: 100%;
+  display: block;
+  margin: 10px 0;
+}
+.bmInbox audio[hidden] {
+  display: none;
+}
+.bmInbox label,
+.bmTomorrow {
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.bmInbox label input,
+.bmTomorrow input {
+  width: 20px;
+  height: 20px;
+  accent-color: #156153;
+  flex-shrink: 0;
+}
+.bmInbox label input {
+  margin-left: auto;
+}
+.bmPin {
+  background: #f5f0df;
+  border-radius: 16px;
+  padding: 12px;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  color: #183d35;
+  gap: 12px;
+}
+.bmPin svg {
+  width: 20px;
+  flex-shrink: 0;
+}
+.bmPin span {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+.bmPin:disabled {
+  opacity: 1;
+  color: #52665b;
+}
+.bmPin:enabled {
+  color: #fffaea;
+  background: #16483b;
+}
+.bmPin b {
+  color: #ffd69d;
+  font-size: 13px;
+  max-width: 32%;
+}
+.bmPin strong,
+.bmDraft {
+  font-size: 16px;
+  font-weight: 700;
+}
+.bmPin small {
+  color: inherit;
+  font-size: 13px;
+}
+.ttTogether .ttCheers [role="status"] {
+  display: block;
+}
+.ttTogether h2:lang(ta),
+.ttTogether h2:not(:lang(en)) {
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.bmTabs button {
+  justify-content: center;
+  text-align: center;
+}
+.ttTogether .ttCheers h3:not(:lang(en)),
+.ttTogether .pairCard strong:not(:lang(en)) {
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+.ttDuo .bmDemo strong {
+  display: block;
+  font: 600 19px/1.4 var(--serif);
+  letter-spacing: normal;
+}
+.ttDuo .bmDemo small {
+  font-size: 13px;
+  line-height: 1.45;
+}
+@media (max-width: 360px) {
+  .ttDuo .bmScene span {
+    font-size: 11px;
+    padding: 4px 8px;
+    left: 6px;
+    top: 6px;
+  }
+  .ttDuo .ttPair {
+    padding: 12px 10px;
+    gap: 4px;
+  }
+}

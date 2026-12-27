@@ -34,6 +34,14 @@ flowchart TB
   G --> U[Play the source audio between two timestamps]
 ```
 
+## Two walkers, one meeting point
+
+[Explore the interactive map](https://walk-with-amma.vercel.app/judge#how-it-works) · [Private delivery and expiry](walk-beside-me.md) · [Conversation and mic controls](walk-talk.md) · [Two-phone protocol](field-test.md)
+
+A phone estimates steps from motion events while the app remains visible. The approved pair exchanges encrypted goal and step summaries. A separate encrypted marker carries a frozen fraction and the earliest local date. The recipient checks the fraction against their own goal before asking for the WAV. A fresh server membership check precedes a replay. The incentive depends on browser-controlled step data. The classic 500-step archive gate is independent.
+
+The [seven-day planner](../app/seven.tsx) uses the prior seven complete local days and up to six complete partner days. Three or more active days enable a median estimate. Otherwise a suggested baseline stays at or below 500 and the chosen goal. Saved plans respect a subsequently lowered goal. Fewer than four active days give three walk days. Otherwise there are five. A saved schedule stays local to its language and expires after seven days. The optional live layer uses two pairs drawn from three published stories. The [schedule](../lib/seven-days.mjs) and targets remain under device control even if either request fails.
+
 ## One answer, traced
 
 **[पहली साइकिल](https://walk-with-amma.vercel.app/?lang=hi#minute)** is a fictional memory voiced with Bulbul. Its two questions are “Who taught me to cycle?” and “When did he let go?” The [timing file](../lib/family-stories.json) puts the first answer at 0.061–2.379 seconds and the second at 2.740–5.065 seconds in [one recording](../public/family/hi.wav). The tour plays those prepared ranges. The 15-second capture shows the questions and both playheads. No live inference is implied by the recording.
@@ -43,7 +51,7 @@ flowchart TB
 ## One walking challenge, traced
 
 1. In [Stories from home](../app/walk-stories.tsx), select two cards and tap **Plan a walk**. Each language has three possible pairs.
-2. [POST /api/cowork](../app/api/cowork/route.ts) accepts exactly two distinct IDs from one language. A free-text prompt, an extra property, a personal archive ID or a mixed-language pair fails before a model call.
+2. [POST /api/cowork](../app/api/cowork/route.ts) accepts exactly two distinct IDs from one language. Weekly planning can add an integer active-day count from zero to seven. A free-text prompt, an unknown property, a personal archive ID or a mixed-language pair fails before a model call.
 3. The server fills in two published scenes, opens an isolated conversation with [Walk with Amma](../lib/walking-agent.mjs) and reads its structured response. The agent has no built-in tools enabled. The app checks all three fields and restricts the walking cue to an authored line. It never uses the model to count steps.
 4. The walker chooses whether to keep the result. The [pinned challenge](../app/companion.tsx) stores a baseline on this device. Only an increase of 500 in the saved step total opens the question. Demo steps cannot do that. A question is an invitation to record, with no automatic upload.
 5. The separate [Sunday Letter](../cowork/README.md) still lets someone review an export before using Cowork. The [MCP route](../app/api/mcp/route.ts) is read-only. These are distinct from the live agent.

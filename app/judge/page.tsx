@@ -1,10 +1,11 @@
 import { ArrowUpRight, Footprints } from "lucide-react";
 import { guides } from "../../lib/guides";
 import Film from "./film";
+import WalkMap from "./map";
 import s from "./judge.module.css";
 
 export const metadata = {
-  title: "One minute with Walk with Amma",
+  title: "Walk Beside Me · Walk with Amma",
   description:
     "See two family walks unlock a recording, then make tomorrow’s challenge with Sarvam Cowork.",
 };
@@ -21,10 +22,25 @@ export default function Judge() {
       </header>
       <h1>Two cities. One walking habit.</h1>
       <p>
-        Walk 500 steps each, even hours apart. Hear a family story, then take a
-        question on your next walk.
+        Amma leaves a voice note halfway through her 350 steps. Hear it halfway
+        through your 1,500, even hours later.
       </p>
       <Film />
+      <div className={s.paths}>
+        <a href="/#beside">
+          Try the halfway point <ArrowUpRight size={16} />
+        </a>
+        <a href="/#workout">
+          Talk as you walk <ArrowUpRight size={16} />
+        </a>
+        <a href="/#week">
+          Plan a week <ArrowUpRight size={16} />
+        </a>
+        <a href="/#field">
+          Check two phones <ArrowUpRight size={16} />
+        </a>
+      </div>
+      <WalkMap />
       <section>
         <h2>Try a story in your language</h2>
         <p>
@@ -45,6 +61,7 @@ export default function Judge() {
         <a href="https://github.com/barathviswamvm/EchoRoots/blob/walk-with-amma/docs/walking-architecture.md">
           Architecture
         </a>
+        <a href="/judge.mp4">One-minute film</a>
         <a href="/demo.mp4?v=walk5">Full film · 2:18</a>
       </footer>
     </main>

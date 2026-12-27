@@ -1,0 +1,200 @@
+.sevenLaunch,
+.sevenTop,
+.sevenTop b,
+.sevenNumbers,
+.sevenActions,
+.sevenSample,
+.sevenLetter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sevenLaunch {
+  width: 100%;
+  background: #f6edda;
+  border: 1px solid #e7dbc5;
+  border-radius: 17px;
+  padding: 13px 18px;
+  color: #194a3e;
+  line-height: 1.35;
+  margin: 12px 0;
+}
+.sevenLaunch span {
+  flex: 1;
+}
+.sevenLaunch small {
+  display: block;
+  font-size: 12px;
+  color: #784229;
+  font-weight: 500;
+  margin-top: 2px;
+}
+dialog.seven {
+  width: min(560px, 96%);
+  overscroll-behavior: contain;
+  color: #163f35;
+  --s: clamp(12px, 4vw, 24px);
+}
+.sevenTop {
+  padding: 10px var(--s);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  justify-content: space-between;
+  background: var(--paper);
+  color: #994325;
+  font-size: 14px;
+}
+.sevenTop .round {
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+}
+.sevenBody {
+  padding: 0 var(--s) 14px;
+  overflow-wrap: anywhere;
+}
+.sevenBody h2 {
+  font: 500 clamp(1.65rem, 5vw, 2.3rem)/1.2 var(--serif);
+  margin: 0 0 6px;
+}
+.sevenSub,
+.sevenBody small,
+.sevenSample,
+.sevenSelect {
+  color: #4a5d54;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.sevenSample {
+  padding: 9px 0;
+  cursor: pointer;
+}
+.sevenSample input {
+  accent-color: #1e5c4e;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.sevenStrip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 6px 0 12px;
+}
+.sevenStrip button {
+  align-self: stretch;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 0;
+  line-height: 1.25;
+  border-radius: 17px;
+  background: #e8ecdf;
+  justify-content: center;
+}
+.sevenStrip button small {
+  font-size: clamp(10px, 2.5vw, 12px);
+  color: inherit;
+  text-align: center;
+}
+.sevenStrip svg {
+  width: 15px;
+  height: 15px;
+}
+.sevenStrip [aria-pressed="true"] {
+  color: white;
+  background: #a13d1c;
+}
+.sevenPanel {
+  padding: 17px;
+  border-radius: 19px;
+  color: #fffaf0;
+  background:
+    radial-gradient(ellipse at 100% 0%, #366754, transparent 78%), #113b32;
+  margin-bottom: 9px;
+}
+.sevenPanel h3 {
+  font: 500 26px/1.28 var(--serif);
+  color: inherit;
+  margin: 4px 0 10px;
+}
+.sevenPanel > span {
+  color: #f9d4a2;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sevenPanel p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #fffaf0;
+  margin: 6px 0;
+}
+.sevenPanel small {
+  font-size: 12px;
+  color: #fffaf0;
+}
+.sevenNumbers {
+  gap: 0;
+  padding: 10px 0;
+  border-block: 1px solid #fff3;
+  margin: 10px 0;
+}
+.sevenNumbers div {
+  flex: 1;
+  font-size: 13px;
+}
+.sevenNumbers b {
+  display: block;
+  font-size: 20px;
+}
+.sevenActions {
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+.sevenActions button,
+.sevenGen,
+.sevenSave,
+.sevenLetter {
+  border-radius: 24px;
+  justify-content: center;
+  background: #f9e8c5;
+  color: #143c31;
+  min-height: 44px;
+  padding: 8px 14px;
+}
+.sevenGen,
+.sevenSave,
+.sevenLetter {
+  width: 100%;
+  margin: 8px 0 2px;
+  text-align: center;
+}
+.sevenSelect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 10px 0;
+  font-weight: 700;
+}
+.sevenSelect select {
+  font-size: 14px;
+  border-radius: 10px;
+  padding: 8px;
+  min-height: 42px;
+  max-width: 100%;
+  background: white;
+  border: 1px solid #c8cbbb;
+  flex: 1;
+}
+.sevenSave {
+  background: #194a3e;
+  color: white;
+}
+.sevenSave:hover {
+  background: #326450;
+  color: white;
+}
+.sevenLetter {
+  background: transparent;
+}

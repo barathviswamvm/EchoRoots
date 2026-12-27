@@ -1,0 +1,42 @@
+[
+  {
+    "question": "Where did the narrator learn to ride a bike?",
+    "elapsedMs": 28884,
+    "response": {
+      "match": {
+        "source": 0,
+        "first": 0,
+        "last": 7,
+        "translation": "My grandfather taught me cycling on the field."
+      },
+      "verifiedBy": "Sarvam Prism"
+    },
+    "start": 0.061,
+    "end": 2.379
+  },
+  {
+    "question": "When did he let go?",
+    "elapsedMs": 3398,
+    "response": {
+      "match": {
+        "source": 0,
+        "first": 8,
+        "last": 14,
+        "translation": "When I laughed, they let go."
+      },
+      "verifiedBy": "Sarvam Prism",
+      "resolved": "When did Maa's grandfather let go of the bike when he taught the narrator to ride a bike in the field?"
+    },
+    "start": 2.74,
+    "end": 5.065
+  },
+  {
+    "question": "What colour was the bike?",
+    "elapsedMs": 2176,
+    "response": {
+      "match": null,
+      "reason": "unsupported",
+      "resolved": "What colour was the bike that Nana taught the narrator to ride in the field when he let go after the narrator laughed?"
+    }
+  }
+]
