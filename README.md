@@ -8,6 +8,13 @@ Amma pauses at 175 of her 350 steps and leaves a voice note. I hear her at 750 o
 
 [Open Walk with Amma](https://walk-with-amma.vercel.app/) · [Watch the 90-second film](https://walk-with-amma.vercel.app/judge) · [Explore the 11-product architecture](https://walk-with-amma.vercel.app/judge#how-it-works) · [Run locally](#run-locally)
 
+### Your first walk
+
+1. On the [welcome screen](https://walk-with-amma.vercel.app/#welcome), tap **Try the halfway point** to hear a fictional sample in your language. No phone pairing or microphone permission is needed. The separate **500 steps** mode opens a story once both walkers have completed 500 steps each.
+2. Choose **Walk on my own → Start walking** for a solo step count. **More ways to walk** holds plans, challenges and story walks. For two people, choose **Walk with my family**. Try the sample before sending a private invitation.
+3. Tap **Show me how** to watch a short, silent screen recording of the current page with localized instructions. Close it with × or Done. Nine guides in each of 11 languages use simulated steps and fictional data. They do not award progress or send invitations.
+4. **My profile** shows the past seven days and lets you set a device-local nickname and a daily step goal. Language changes apply immediately. Pairing has a separate nickname and consent step.
+
 ### Try it on iPhone
 
 Open [Walk with Amma](https://walk-with-amma.vercel.app/) in Safari. Tap **Share → Add to Home Screen**, enable **Open as Web App** if shown, then tap **Add**. Launch from the icon before pairing so your family link and local progress stay in the same browser context.
@@ -15,6 +22,7 @@ Open [Walk with Amma](https://walk-with-amma.vercel.app/) in Safari. Tap **Share
 - [Try the 60-second tour](https://walk-with-amma.vercel.app/#minute) with simulated steps. Explore the family chapter to compare the two unlock rules.
 - [Try the halfway point](https://walk-with-amma.vercel.app/#beside) with sample goals of 350 and 1,500 steps. A note at step 175 reaches the other walker at 750.
 - [Check your phone](https://walk-with-amma.vercel.app/#check) by allowing motion, counting 20 steps yourself and comparing the result. Keep the app visible and the screen awake. The iPhone web app needs a connection and does not read Apple Health or count steps in the background.
+- To put your phone away, choose **Screen-off timer → Start walking**. Return to the same browser or Home Screen app and tap the timer, then **Finish**. The timer subtracts a locally saved start time from the current clock. Breaks count, and changing your system clock affects the result. The timer adds no steps, moving minutes or story unlocks.
 
 <p align="center">
 <img src="docs/intro-hi.jpg" width="23%" alt="Hindi onboarding with a morning park walk">

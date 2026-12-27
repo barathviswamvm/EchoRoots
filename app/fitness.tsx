@@ -95,7 +95,11 @@ export function useTraining(today: string, onGoal: (value: number) => void) {
     };
     load();
     window.addEventListener("storage", changed);
-    return () => window.removeEventListener("storage", changed);
+    window.addEventListener("amma-plan-change", load);
+    return () => {
+      window.removeEventListener("storage", changed);
+      window.removeEventListener("amma-plan-change", load);
+    };
   }, []);
 
   const goal = plan?.goal;

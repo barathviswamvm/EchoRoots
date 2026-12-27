@@ -14,6 +14,7 @@ import {
 import { guides } from "../lib/guides";
 import { storyFor } from "../lib/family-stories";
 import { HomeLandscape, place } from "./home-landscape";
+import {Halfway} from "./first-walk";
 import "./welcome.css";
 
 export function Welcome({
@@ -82,18 +83,14 @@ export function Welcome({
             <span>{copy("I walk at dusk.")}</span>
             <em>{copy("We still walk together.")}</em>
           </h1>
-          <p>
-            {copy(
-              "Take your own route. Hear a voice from home as you reach the same point in your walks.",
-            )}
-          </p>
+          <Halfway key={language} language={language} copy={copy} />
           <div className="homeChoices">
             <button onClick={() => begin("beside")}>
               <HeartHandshake />
               {copy("Walk with my family")}
               <ArrowRight />
             </button>
-            <button onClick={() => begin("workout")}>
+            <button onClick={() => begin("walk")}>
               <Footprints />
               {copy("Walk on my own")}
               <ArrowRight />

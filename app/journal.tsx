@@ -1,6 +1,7 @@
 "use client";
 import { useCopy } from "./ui";
 
+import {WalkTools} from "./first-walk";
 import Proof, { operations, type ProofItem } from "./proof";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -680,6 +681,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         </div>
       </header>
       <main className="wrap">
+        <WalkTools tab={tab} goal={dailyGoal} walk={walk} onGoal={setDailyGoal} />
         {tab !== "walk" &&
           (tab !== "together" || walk.demo || !family.partner) &&
           (walk.active || walk.demo) && (

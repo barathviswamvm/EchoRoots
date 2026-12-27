@@ -36,6 +36,7 @@ import ImportSteps from "./step-import";
 import Footsteps from "./footsteps";
 import Garden from "./garden";
 import { Route, Radio, BookOpen } from "lucide-react";
+import orientation from "../lib/orientation.json";
 import Fitness, { useTraining, GoalSheet } from "./fitness";
 import { Dashboard, PlanRow, type Panel } from "./dashboard";
 import Workout from "./workout";
@@ -449,60 +450,74 @@ export default function Trail({workoutPlan,onWorkoutHandled,
               )}
             </label>
           )}
-          {!demo && !!today && !w.active && <Seven key={language} days={days} today={today} partner={family.partner} goal={dailyGoal} resting={resting} start={showWorkout} record={begin}/>}
           {!demo && (
-            <PlanRow
-              days={days}
-              today={today}
-              open={openPanel}
-              plan={resolution}
-              rest={resting}
-            />
-          )}
-          {!demo && (
-            <div className="homePair">
-              <button
-                className="pathway"
-                onClick={() => {
-                  stop();
-                  player.current?.pause();
-                  explore(true);
-                }}
-              >
-                <span className="pathBadge">
-                  <Route size={23} />
-                </span>
-                <span>
-                  <small>{ui("STORY WALK · 500 STEPS")}</small>
-                  <strong>{ui("Walk in her footsteps")}</strong>
-                  <em>{ui("Follow a memory, one landmark at a time.")}</em>
-                </span>
-                <ChevronRight />
-              </button>
-              <button
-                className="homeTogether"
-                onClick={() => navigate("together")}
-              >
-                <span className="pathBadge">
-                  <HeartHandshake />
-                </span>
-                <span>
-                  <small>{ui("TOGETHER")}</small>
-                  <strong>
-                    {family.partner
-                      ? ui("You & ") + family.partner.name
-                      : ui("Walk with family")}
-                  </strong>
-                  <em>
-                    {family.partner
-                      ? num(family.partner.steps[6] || 0) +
-                        ui(" steps on their side")
-                      : ui("Two phones, one shared path.")}
-                  </em>
-                </span>
-                <ChevronRight />
-              </button>
-            </div>
+            <details className="moreWalks">
+              <summary>
+                {orientation[language as keyof typeof orientation].more}
+              </summary>
+              {!!today && !w.active && (
+                <Seven
+                  key={language}
+                  days={days}
+                  today={today}
+                  partner={family.partner}
+                  goal={dailyGoal}
+                  resting={resting}
+                  start={showWorkout}
+                  record={begin}
+                />
+              )}
+              <PlanRow
+                days={days}
+                today={today}
+                open={openPanel}
+                plan={resolution}
+                rest={resting}
+              />
+              <div className="homePair">
+                <button
+                  className="pathway"
+                  onClick={() => {
+                    stop();
+                    player.current?.pause();
+                    explore(true);
+                  }}
+                >
+                  <span className="pathBadge">
+                    <Route size={23} />
+                  </span>
+                  <span>
+                    <small>{ui("STORY WALK · 500 STEPS")}</small>
+                    <strong>{ui("Walk in her footsteps")}</strong>
+                    <em>{ui("Follow a memory, one landmark at a time.")}</em>
+                  </span>
+                  <ChevronRight />
+                </button>
+                <button
+                  className="homeTogether"
+                  onClick={() => navigate("together")}
+                >
+                  <span className="pathBadge">
+                    <HeartHandshake />
+                  </span>
+                  <span>
+                    <small>{ui("TOGETHER")}</small>
+                    <strong>
+                      {family.partner
+                        ? ui("You & ") + family.partner.name
+                        : ui("Walk with family")}
+                    </strong>
+                    <em>
+                      {family.partner
+                        ? num(family.partner.steps[6] || 0) +
+                          ui(" steps on their side")
+                        : ui("Two phones, one shared path.")}
+                    </em>
+                  </span>
+                  <ChevronRight />
+                </button>
+              </div>
+            </details>
           )}
           {journey && (
             <Footsteps

@@ -1,4 +1,5 @@
 "use client";
+import { ParentFilm } from "./first-walk";
 import { isDemoStory } from "../lib/journey.mjs";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -317,6 +318,7 @@ export default function Parent({
             <Volume2 />
             {t.hear}
           </button>
+          <ParentFilm />
           {f.incomingQuestion && (
             <section>
               <strong>

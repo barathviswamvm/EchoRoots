@@ -1,0 +1,462 @@
+.firstBar,
+.firstBar button,
+.soloHint,
+.soloHint button,
+.firstTop,
+.clockRunning,
+.halfPreview button,
+.halfInfo > span,
+.firstStats > span {
+  display: flex;
+  align-items: center;
+}
+.firstBar,
+.soloHint,
+.firstTop,
+.clockRunning {
+  justify-content: space-between;
+  gap: 10px;
+}
+.firstBar {
+  padding-top: 12px;
+  color: #275943;
+}
+.firstBar button {
+  min-height: 40px;
+  font-size: 14px;
+  gap: 7px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.firstBar button:first-child {
+  max-width: 53%;
+}
+.firstBar button:first-child span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.firstBar button:first-child svg {
+  background: #e2ebd9;
+  box-sizing: content-box;
+  border-radius: 50%;
+  padding: 9px;
+}
+.firstBar button:last-child {
+  color: #93472e;
+  justify-content: flex-end;
+  text-align: right;
+}
+.firstBar button:hover,
+.soloHint button:hover,
+.firstDismiss:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.soloHint {
+  font-size: 13px;
+  color: #4a6459;
+  line-height: 1.45;
+  justify-content: flex-start;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 6px 0 4px;
+}
+.soloHint > span {
+  flex: 1 1 280px;
+}
+.soloHint button {
+  font-size: 13px;
+  min-height: 34px;
+  gap: 6px;
+  color: #984223;
+  margin-left: auto;
+}
+main .firstBar ~ .dayBoard {
+  margin-top: 10px;
+}
+.clockRunning {
+  border-radius: 16px;
+  background: #164f41;
+  color: white;
+  padding: 14px 17px;
+  margin: 10px 0;
+  width: 100%;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.clockRunning span {
+  margin-left: auto;
+  text-decoration: underline;
+}
+.firstPanel {
+  padding: 23px;
+  overscroll-behavior: contain;
+  width: min(460px, 94vw);
+  color: #1b463a;
+  background: #fffaf1;
+  max-height: 94dvh;
+}
+.firstPanel:has(video) {
+  width: min(660px, 94vw);
+}
+.firstTop {
+  margin-bottom: 16px;
+}
+.firstTop h2,
+.firstFilm h3 {
+  font:
+    500 26px/1.24 var(--serif),
+    var(--scripts);
+  margin: 0;
+}
+.firstTop button {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+}
+.firstPanel form {
+  display: grid;
+  gap: 16px;
+}
+.firstPanel form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.firstPanel form label > input,
+.firstPanel form label > select {
+  border: 1px solid #cdd4c4;
+  border-radius: 12px;
+  background: white;
+  padding: 10px 12px;
+  width: 100%;
+  min-height: 46px;
+  font-size: 16px;
+  color: #173a2e;
+  min-width: 0;
+  max-width: 100%;
+}
+.firstPanel form label.footLanguage {
+  grid-template-columns: 18px 1fr;
+  gap: 6px;
+}
+.firstPanel .footLanguage select {
+  grid-column: 1/-1;
+}
+.firstPanel .primary,
+.firstDismiss {
+  width: 100%;
+  min-height: 46px;
+  justify-content: center;
+}
+.firstDismiss {
+  margin-top: 8px;
+}
+.firstStats,
+.clockRead {
+  padding: 18px;
+  border-radius: 17px;
+  background: #144d40;
+  color: #fff5d7;
+}
+.firstStats > span {
+  gap: 6px;
+  font-size: 13px;
+}
+.firstStats > b,
+.clockRead strong {
+  display: block;
+  margin: 6px 0;
+  font:
+    500 28px/1.2 var(--serif),
+    var(--scripts);
+}
+.firstStats div {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  height: 32px;
+}
+.firstStats div span {
+  flex: 1;
+  background: #ffc572;
+  border-radius: 5px;
+}
+.clockRead {
+  text-align: center;
+  margin: 0 0 16px;
+}
+.clockRead strong {
+  font:
+    700 36px/1.25 "DM Sans",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.firstFilm {
+  display: grid;
+  grid-template-columns: minmax(180px, 44%) 1fr;
+  align-items: center;
+  gap: 25px;
+}
+.firstFilm video {
+  display: block;
+  width: 100%;
+  max-height: 68dvh;
+  aspect-ratio: 390/726;
+  object-fit: contain;
+  background: #183c32;
+  border-radius: 18px;
+  justify-self: center;
+}
+.firstFilm small {
+  color: #9e441e;
+  font-weight: 700;
+  display: block;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.firstFilm p {
+  font-size: 16px;
+  line-height: 1.56;
+}
+.moreWalks {
+  border-block: 1px solid #dadfd3;
+  margin-top: 18px;
+}
+.moreWalks summary {
+  padding: 17px 3px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #215246;
+}
+.moreWalks[open] {
+  padding-bottom: 18px;
+}
+.homeIntroCopy .halfPreview {
+  margin: 14px 0 12px;
+}
+.homeIntroCopy .halfPreview p {
+  margin: 0 0 12px;
+  line-height: 1.42;
+  font-size: 15px;
+}
+.halfPreview button {
+  width: 100%;
+  gap: 11px;
+  position: relative;
+  overflow: hidden;
+  padding: 11px 13px;
+  border-radius: 16px;
+  text-align: left;
+  background: #ffedce;
+  color: #783519;
+  border: 1px solid #eed7ac;
+}
+.halfPreview button:hover {
+  background: #fee4b9;
+}
+.halfPreview button i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: #ab4624;
+  transition: width 0.2s linear;
+}
+.halfPlay {
+  width: 39px;
+  height: 39px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #ad4928;
+}
+.halfInfo {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.halfInfo > span {
+  gap: 5px;
+  flex-wrap: wrap;
+  color: #734e33;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.halfBadge {
+  margin-left: auto;
+  font-size: 17px;
+}
+.halfPreview small {
+  display: block;
+  font-size: 12px;
+  color: #6b604c;
+  padding: 4px 2px 0;
+}
+.halfCaption {
+  font-size: 14px;
+  line-height: 1.48;
+  color: #204837;
+  padding: 7px 2px;
+}
+@media (max-width: 760px) {
+  .homeWelcome .homeIntroArt {
+    height: clamp(162px, 29svh, 300px);
+  }
+  .homeWelcome .homeIntroCopy {
+    padding-top: 16px;
+  }
+  .homeWelcome .homeChoices {
+    gap: 7px;
+  }
+  .homeWelcome .homeChoices button {
+    min-height: 47px;
+    padding-block: 10px;
+  }
+  .homeWelcome .homeChoices button:last-child {
+    min-height: 42px;
+  }
+  .homeWelcome .homeIntroLinks {
+    margin-top: 4px;
+    padding-top: 2px;
+  }
+  .homeIntroCopy .halfPreview {
+    margin: 10px 0;
+  }
+  .homeIntroCopy .halfPreview p {
+    font-size: 14px;
+  }
+  .firstBar {
+    padding-top: 6px;
+  }
+  .soloHint {
+    gap: 4px;
+    margin: 3px 0 0;
+  }
+  .soloHint button {
+    margin-left: 19px;
+  }
+  .soloHint > span {
+    flex-basis: 210px;
+  }
+}
+@media (max-width: 560px) {
+  .firstPanel {
+    padding: 15px 17px;
+    border-radius: 20px;
+  }
+  .firstTop {
+    margin-bottom: 10px;
+  }
+  .firstTop h2 {
+    font-size: 22px;
+  }
+  .firstFilm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  .firstFilm video {
+    height: clamp(196px, 46dvh, 450px);
+    width: auto;
+    max-width: 100%;
+    border-radius: 13px;
+  }
+  .firstFilm h3 {
+    font-size: 19px;
+  }
+  .firstFilm p {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 6px 0 12px;
+  }
+  .firstFilm small {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .firstFilm > div {
+    width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .halfBadge {
+    display: none;
+  }
+  .halfPreview button {
+    padding: 9px;
+    gap: 8px;
+  }
+  .halfPlay {
+    width: 32px;
+    height: 32px;
+  }
+  .homeWelcome .homeIntroArt {
+    height: 153px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .halfPreview button i {
+    transition: none;
+  }
+}
+.halfPreview .halfInfo strong {
+  font:
+    700 16px/1.35 "DM Sans",
+    var(--scripts);
+  letter-spacing: normal;
+}
+.firstPanel form label {
+  margin: 0;
+}
+.firstStats div.profileDays {
+  height: auto;
+  margin-top: 3px;
+}
+.firstStats .profileDays b {
+  flex: 1;
+  font:
+    500 12px "DM Sans",
+    sans-serif;
+  text-align: center;
+  color: #f2f5dc;
+}
+.firstStats > span,
+.clockRead small {
+  color: #fff4d7;
+}
+.firstPanel .firstFilm video {
+  height: auto;
+  width: min(100%, 29dvh);
+  max-height: 54dvh;
+}
+.parentView .firstPanel .round {
+  padding: 0;
+  min-height: 42px;
+}
+.parentView .firstPanel .firstFilm p {
+  font-size: 15px;
+}
+.parentView .firstPanel .firstFilm .primary {
+  font-size: 16px;
+}
+@media (min-width: 561px) {
+  .firstPanel .firstFilm video {
+    width: min(100%, 36dvh);
+    max-height: 68dvh;
+  }
+}
+@media (max-width: 380px) {
+  .halfPreview .halfInfo strong {
+    font-size: 14px;
+  }
+}

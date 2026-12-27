@@ -62,8 +62,6 @@ const copy = {
   brisk: "Brisk walk",
   cool: "Cool-down",
   you: "You",
-  family:
-    "Walk 500 steps each, even hours apart. Your family recording opens when both walks are done.",
   unlocked: "Story unlocked",
   listen: "Hear the story",
   voice: "Original Tamil",
@@ -736,7 +734,7 @@ export default function Minute({
           )}
           {scene === 1 && (
             <>
-              {!exploring && <p>{ui(copy.family)}</p>}
+
               <div className="mnLock" role="status">
                 {relay.unlocked ? (
                   <>
