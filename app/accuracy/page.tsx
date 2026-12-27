@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpRight, AudioLines } from "lucide-react";
 import { guides } from "../../lib/guides";
 import { storyFor } from "../../lib/family-stories";
-import mixed from "../../docs/answer-checks/mixed.json";
+import mixed from "../../docs/answer-checks/after.json";
 import absent from "../../docs/answer-checks/absent.json";
 import integrity from "../../docs/answer-checks/integrity.json";
 import Samples from "./samples";
@@ -67,13 +67,13 @@ export default function Accuracy() {
           <b>
             {rows.filter((r) => r.pass).length}/{rows.length}
           </b>
-          Exact answers
+          Exact answers after update
         </div>
         <div>
           <b>
             {rows.filter((r) => r.silent).length}/{rows.length}
           </b>
-          Missing details declined
+          Missing details declined before update
         </div>
         <div>
           <b>
@@ -86,9 +86,11 @@ export default function Accuracy() {
       <section className={s.method}>
         <h2>What we measured</h2>
         <p>
-          We ran these 22 text searches on the public app before the speed
-          update. Two answerable questions returned no clip. One request failed
-          before we received a response. All three count as misses.
+          The same 11 mixed-language questions improved from 8 exact answers to 11.
+          Median search time fell from 1.562 seconds to 0.850 seconds. The earlier
+          run had two unanswered questions and one network failure. The missing-detail
+          checks below each recording are from the earlier version. Each run used
+          fictional stories and a single attempt per question.
         </p>
         <p>
           Search times include the trip to the server and back. They exclude

@@ -2,6 +2,10 @@
 
 [Listen to the source recordings and inspect every result](https://walk-with-amma.vercel.app/accuracy) · [Mixed-language results](answer-checks/mixed.json) · [Missing details](answer-checks/absent.json) · [Audio integrity](answer-checks/integrity.json)
 
+## Public replay on December 27
+
+The [same eleven mixed-language prompts](answer-checks/after.json) returned 11 exact, Prism-verified answers on [release 726fd2c](https://github.com/barathviswamvm/EchoRoots/commit/726fd2c8abdc451533323459febdf14d8d1a4625). Median elapsed time was 850 ms and the slowest was 2,343 ms. A separate [English question about the Hindi bicycle clip](answer-checks/replay.json) returned the correct passage in 2,692 ms. These are single runs of text searches. They exclude microphone capture, transcription and playback. Traffic and network conditions can change between runs.
+
 ## Baseline on 27 December 2026
 
 We ran the [previous public release](https://github.com/barathviswamvm/EchoRoots/commit/3b69fc1a2566edfe11a5df4a1d00c7a3e74d0451) against two new, code-switched text questions per edition. Each request selected only the first fictional story in that edition. The search had no history. The English edition combines English with Hindi. The other ten combine their local language with English. The interface language for every test was English.

@@ -137,7 +137,7 @@ export default function Samples({ rows }: { rows: Result[] }) {
           {row.code !== "en" && <p>{row.caption}</p>}
         </div>
         <div className={s.results}>
-          <small>Question with an answer</small>
+          <small>Question with an answer · After update</small>
           <p lang={row.code}>{row.question}</p>
           <div className={row.pass ? s.good : s.miss}>
             {row.pass ? <Check size={18} /> : <CircleAlert size={18} />}
@@ -149,7 +149,7 @@ export default function Samples({ rows }: { rows: Result[] }) {
             · {seconds(row.elapsed)}
           </div>
           <hr />
-          <small>Detail missing from the story</small>
+          <small>Detail missing from the story · Earlier run</small>
           <p lang={row.code}>{row.missing}</p>
           <div className={row.silent ? s.good : s.miss}>
             {row.silent ? <Check size={18} /> : <CircleAlert size={18} />}
