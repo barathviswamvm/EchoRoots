@@ -4,7 +4,7 @@
   padding-bottom: 50px;
   color: #103c32;
 }
-.page header,
+.page > header,
 .page footer,
 .page a,
 .chapters button,
@@ -14,7 +14,7 @@
   align-items: center;
   gap: 9px;
 }
-.page header {
+.page > header {
   justify-content: space-between;
   border-bottom: 1px solid #cddbcf;
   padding: 22px 0;
@@ -26,7 +26,7 @@
   text-decoration: none;
   font-weight: 650;
 }
-.page header a {
+.page > header a {
   font: 550 24px var(--serif);
 }
 .page h1 {
@@ -100,7 +100,7 @@
   border-radius: 25px;
   margin-top: 10px;
 }
-.page section {
+.page section:not([data-after-note]) {
   margin: 30px 0;
   border-top: 1px solid #cddbcf;
   padding-top: 26px;
@@ -135,7 +135,7 @@
     grid-template-columns: 100%;
     gap: 15px;
   }
-  .page header {
+  .page > header {
     padding: 16px 0;
   }
   .page h1 {

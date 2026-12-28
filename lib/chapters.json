@@ -1,0 +1,3919 @@
+{
+  "home-hi": {
+    "seconds": 86.755,
+    "cues": [
+      {
+        "text": "जब तुमने कहा कि साइकिल की पिछली सीट कसकर पकड़ना, तो मुझे लखनऊ की एक इतवार की सुबह याद आ गई।",
+        "start": 0,
+        "end": 6.32
+      },
+      {
+        "text": "नाना ने मुझे मैदान में साइकिल सिखाई थी।",
+        "start": 6.665,
+        "end": 8.985
+      },
+      {
+        "text": "सुबह इतनी जल्दी निकले थे कि दूधवाले भैया भी अभी अपनी साइकिल पर कनस्तर बाँध रहे थे। मैंने रास्ते भर नाना से कसम ली थी कि मुझे अकेला नहीं छोड़ेंगे।",
+        "start": 9.33,
+        "end": 17.97
+      },
+      {
+        "text": "पैर पैडल तक मुश्किल से पहुँचते थे। ऊपर से मुझे लगता था कि मैदान में जो इकलौता पेड़ है, वो मेरी तरफ़ ही चला आ रहा है।",
+        "start": 18.315,
+        "end": 26.235
+      },
+      {
+        "text": "नाना दौड़ते हुए बोले, मोहतरमा, ज़रा बाएँ लीजिए। आगे हाथियों का जुलूस निकल रहा है। मैंने कहा, कहाँ है हाथी?",
+        "start": 26.58,
+        "end": 34.1
+      },
+      {
+        "text": "बोले, इतने छोटे हैं कि चश्मा लगाना पड़ेगा। देखो, एक तो तुम्हारी घंटी पर बैठा है।",
+        "start": 34.445,
+        "end": 40.445
+      },
+      {
+        "text": "जब मैं हँसी, उन्होंने हाथ छोड़ दिया।",
+        "start": 40.79,
+        "end": 43.35
+      },
+      {
+        "text": "मैंने पीछे से उनकी आवाज़ सुनी, अरे भई, सवारी तो लेती जाओ! पहली बार मैंने पीछे मुड़कर नहीं देखा। बस पैडल मारती गई।",
+        "start": 43.695,
+        "end": 51.295
+      },
+      {
+        "text": "पूरा चक्कर काटकर उनके पास पहुँची तो वो घुटनों पर हाथ रखे हाँफ रहे थे। मैंने घंटी बजाई और पूछा, बड़े मियाँ, चौक चलेंगे?",
+        "start": 51.64,
+        "end": 60.44
+      },
+      {
+        "text": "नाना ने आदाब किया। बोले, चलेंगे बिटिया, मगर हाथी का किराया अलग से तो नहीं लोगी?",
+        "start": 60.785,
+        "end": 66.705
+      },
+      {
+        "text": "उस शाम मैं उनके जूते उतारने बैठी तो देखा, एक जूते का तला आगे से खुल गया था। मेरे साथ दौड़ते दौड़ते उनके जूते का मुँह खुला रहा और उन्होंने मुझे भनक तक नहीं लगने दी।",
+        "start": 67.05,
+        "end": 78.89
+      },
+      {
+        "text": "आज तुम्हारी साइकिल के पीछे भागते हुए मेरी चप्पल छूट गई थी। तुमने पलटकर देखा तो मैंने क्या कहा था? आगे देखो, आगे!",
+        "start": 79.235,
+        "end": 86.755
+      }
+    ],
+    "answers": [
+      1,
+      6
+    ],
+    "english": "When you asked me to hold the back of your bicycle tight, I remembered a Sunday morning in Lucknow. My grandfather taught me to ride in a field. Even the milkman was still fastening his cans to his bike. All the way there I made Nana swear he wouldn’t leave me on my own. My feet barely reached the pedals and the only tree in the field seemed to be coming straight at me. Running alongside, he said, “A little to the left, madam. An elephant procession is passing.” Where were the elephants? “So tiny you’ll need glasses. Look, one’s sitting on your bell.” When I laughed, he let go. Behind me I heard him call, “What about your passenger?” For once I didn’t turn around. I kept pedalling until I’d gone all the way around. There he stood, hands on knees, out of breath. I rang my bell. “Going to Chowk, sir?” He bowed. “Yes, my dear. You won’t charge extra for the elephant, will you?” That evening when I helped him take his shoes off, I saw the sole of one shoe had come loose at the front. He’d run alongside me with his shoe flapping and never said a word. Today my sandal fell off as I ran behind you. Remember what I said when you turned? Keep looking ahead!",
+    "peaks": [
+      0.858,
+      0.822,
+      0.847,
+      0.791,
+      0.919,
+      0.546,
+      0.904,
+      0.864,
+      0.822,
+      0.856,
+      0.706,
+      0.821,
+      0.734,
+      0.749,
+      0.821,
+      0.821,
+      0.798,
+      0.816,
+      0.763,
+      0.792,
+      0.8,
+      0.753,
+      0.755,
+      0.857,
+      0.812,
+      0.869,
+      0.621,
+      0.814,
+      0.883,
+      0.783,
+      1,
+      0.785,
+      0.752,
+      0.771,
+      0.694,
+      0.776,
+      0.751,
+      0.803,
+      0.811,
+      0.787,
+      0.773,
+      0.775,
+      0.825,
+      0.743,
+      0.814,
+      0.727,
+      0.835,
+      0.942,
+      0.79,
+      0.801,
+      0.725,
+      0.859,
+      0.731,
+      0.801,
+      0.718,
+      0.857
+    ],
+    "audio": "/chapters/home-hi-dc300bb1bd.mp3"
+  },
+  "home-ta": {
+    "seconds": 82.65,
+    "cues": [
+      {
+        "text": "நேத்து ராத்திரி தூக்கமே வரல கண்ணா. முப்பத்தஞ்சு வருஷமா அலாரம் அடிச்சதும் பள்ளிக்கூடத்துக்குக் கிளம்பிப் பழக்கம். ஓய்வு பெற்ற முதல் நாள் காலையில எங்கே போறதுன்னு யோசிச்சேன்.",
+        "start": 0,
+        "end": 9.76
+      },
+      {
+        "text": "அப்பதான் லதா எழுதிக் கொடுத்த அந்தச் சீட்டு கண்ணுல பட்டது. நாளைக்கு ஆறு மணிக்கு, மெரினா, விவேகானந்தர் இல்லத்துக்கு எதிரே. கீழே ஒரு குட்டிப் பூ வரைஞ்சிருந்தா.",
+        "start": 10.105,
+        "end": 20.185
+      },
+      {
+        "text": "முதல் பேருந்தில் கடற்கரைக்குப் போனேன்.",
+        "start": 20.53,
+        "end": 22.85
+      },
+      {
+        "text": "பேருந்து ஜன்னலோரம் உட்கார்ந்து, அவகிட்ட மன்னிப்புக் கேட்க எத்தனை விதமா ஒத்திகை பார்த்தேன் தெரியுமா?",
+        "start": 23.195,
+        "end": 29.275
+      },
+      {
+        "text": "ஒரே பள்ளியில வேலை பார்த்தப்ப, அவ எழுதின நாடகத்தை நேரம் போதாதுன்னு கடைசி நிமிஷத்துல நிறுத்திட்டேன். அந்தக் குழந்தைகளுக்காக அவ எத்தனை சாயங்காலம் உழைச்சான்னு எனக்குத்தான் தெரியும்.",
+        "start": 29.62,
+        "end": 40.26
+      },
+      {
+        "text": "மணல்ல கால் வச்சதும் செருப்பைக் கையில் எடுத்துக்கிட்டேன். கொஞ்ச தூரத்துல ஒரு பச்சைப் புடவை. பக்கத்துல இன்னொருத்தர் உட்கார இடம் விட்டு, மணலைத் தட்டிச் சமப்படுத்திக்கிட்டு இருந்தா.",
+        "start": 40.605,
+        "end": 50.125
+      },
+      {
+        "text": "அங்கே என் பழைய தோழியைப் பார்த்தேன்.",
+        "start": 50.47,
+        "end": 52.47
+      },
+      {
+        "text": "லதா, அன்னிக்கு நான் செஞ்சது தப்புடின்னேன். அவ கொஞ்ச நேரம் கடலைப் பார்த்தா. எனக்கு ரொம்பக் கோபம் வந்தது தெரியுமாடின்னா. நான் தலையாட்டினேன்.",
+        "start": 52.815,
+        "end": 60.735
+      },
+      {
+        "text": "அப்புறம் பையிலிருந்து ஒரு கோடு போட்ட நோட்டை எடுத்தா. சரி, அந்த ராஜா அரண்மனையை விட்டு ஓடிட்டானே, அவன் எங்கே போயிருப்பான்னு கேட்டா.",
+        "start": 61.08,
+        "end": 69.4
+      },
+      {
+        "text": "நான் சொன்னேன், அவனும் என்னை மாதிரி முதல் பேருந்தைப் பிடிச்சு இங்கேதான் வந்திருப்பான்.",
+        "start": 69.745,
+        "end": 74.385
+      },
+      {
+        "text": "ரெண்டு பேரும் சிரிச்சோம். இத்தனை வருஷம் கழிச்சு, இன்னிக்கு அந்த நாடகத்துக்கு அடுத்த காட்சியை எழுதினோம். என் கையெழுத்து, அவ பேனா.",
+        "start": 74.73,
+        "end": 82.65
+      }
+    ],
+    "answers": [
+      2,
+      6
+    ],
+    "english": "I couldn’t sleep last night, love. For 35 years the alarm meant getting ready for school. Where would I go on my first morning of retirement? Then I saw Latha’s note. Six tomorrow, Marina, opposite Vivekananda House. She’d drawn a flower beneath it. I took the first bus to the beach. By the window I rehearsed so many apologies. When we taught together, I cancelled her play at the last minute for lack of time. I knew how many evenings she’d spent helping those children. I took off my sandals on the sand. Ahead, someone in a green sari was patting a space smooth beside her. There I saw my old friend. Latha, what I did was wrong, I said. She looked at the sea. Do you know how angry I was? I nodded. Then she opened a ruled notebook. Where do you think the king went after fleeing the palace? He must have taken the first bus here, just like me. We laughed. After all those years we wrote the next scene today. My handwriting, her pen.",
+    "peaks": [
+      0.945,
+      0.65,
+      0.95,
+      0.737,
+      0.802,
+      0.931,
+      0.5,
+      1,
+      0.747,
+      0.938,
+      0.768,
+      0.783,
+      0.778,
+      0.712,
+      0.987,
+      0.794,
+      0.751,
+      0.744,
+      0.651,
+      0.535,
+      0.943,
+      0.852,
+      0.811,
+      0.735,
+      0.612,
+      0.883,
+      0.716,
+      0.858,
+      0.77,
+      0.617,
+      0.71,
+      0.76,
+      0.729,
+      0.588,
+      0.864,
+      0.663,
+      0.705,
+      0.791,
+      0.774,
+      0.909,
+      0.76,
+      0.752,
+      0.93,
+      0.6,
+      0.941,
+      0.763,
+      0.717,
+      0.664,
+      0.867,
+      0.931,
+      0.696,
+      0.651,
+      0.676,
+      0.79,
+      0.712,
+      0.749
+    ],
+    "audio": "/chapters/home-ta-523f729af9.mp3"
+  },
+  "home-te": {
+    "seconds": 86.28,
+    "cues": [
+      {
+        "text": "హైదరాబాదులో మనం ఆ పాత ఇంట్లోకి మారింది సంక్రాంతికి రెండ్రోజుల ముందు. కింద వీధిలో రంగుల ముగ్గులు. పైన ఆకాశం నిండా పతంగులు. మధ్యలో ఏ ఇంటి పిల్లలు ఎవరో తెలియక నేను ఒంటరిగా మెట్ల మీద కూర్చున్నాను.",
+        "start": 0,
+        "end": 14.48
+      },
+      {
+        "text": "పెద్దమ్మ పిల్లలు నన్ను పిలిచి ఒక దారం చేతిలో పెట్టారు. మొదటిసారి వాళ్లతో కలిసి ఆడింది అప్పుడే.",
+        "start": 14.825,
+        "end": 22.185
+      },
+      {
+        "text": "మేడ మీద గాలిపటం ఎగరేశాం.",
+        "start": 22.53,
+        "end": 25.25
+      },
+      {
+        "text": "అది పసుపు రంగు గాలిపటం.",
+        "start": 25.595,
+        "end": 28.155
+      },
+      {
+        "text": "ఎదురింటి మేడ మీద ఒక చిన్న పాప కుర్చీలో కూర్చుని మమ్మల్నే చూస్తోంది. కాలు విరిగి కట్టు కట్టారు. తను మా ఆటలోకి ఎలా వస్తుంది అని అన్నయ్య అడిగాడు.",
+        "start": 28.5,
+        "end": 39.54
+      },
+      {
+        "text": "నాకు ఒక ఆలోచన వచ్చింది. పాత క్యాలెండరు వెనకాల పెద్ద అక్షరాలతో రాశాను. నువ్వు చెయ్యి ఊపితే మేము పతంగి పైకి పంపుతాం. చప్పట్లు కొడితే కిందికి దింపుతాం.",
+        "start": 39.885,
+        "end": 51.965
+      },
+      {
+        "text": "ఆ పాప చదివి రెండు చేతులూ ఊపింది. మేము దారం వదిలాం. పతంగి నీళ్ల ట్యాంకు దాటింది. చప్పట్లు కొట్టగానే అందరం కలిసి దారం లాగాం.",
+        "start": 52.31,
+        "end": 61.83
+      },
+      {
+        "text": "కాసేపటికి పాప చప్పట్లు ఆపనే లేదు. నేను అలసిపోయి మేడ మీద పడుకున్నాను. ఎదురుగా నవ్వులే నవ్వులు. అప్పటిదాకా నా గొంతు కూడా వినని మా అన్నయ్య నా పక్కన కూర్చున్నాడు.",
+        "start": 62.175,
+        "end": 74.015
+      },
+      {
+        "text": "రేపు కూడా నువ్వే ఆట చెప్పాలి అన్నాడు. నేను సరే అన్నాను. కిందకి దిగుతుంటే ఎదురింటి కిటికీలో కొత్త కాగితం కనిపించింది. దానిమీద, రేపు పది గంటలకి, అని ఉంది.",
+        "start": 74.36,
+        "end": 86.28
+      }
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "english": "We moved into that old Hyderabad house two days before Sankranti. Colourful designs filled the street, kites filled the sky, and in between I sat alone on the stairs, unsure which children belonged where. My aunt’s children called me over and handed me a string. It was our first game together. We flew a kite on the terrace. It was yellow. Across the lane a little girl watched from a chair, her broken leg in a cast. How could she play with us, my cousin wondered. I wrote in big letters on an old calendar. Wave and we’ll send the kite up. Clap and we’ll bring it down. She waved both hands. We let out the string until the kite rose above the water tank. She clapped and we all pulled. Soon she wouldn’t stop clapping. I lay down exhausted, laughter ringing out across the lane. My cousin, who’d hardly heard me speak until then, sat next to me. You choose tomorrow’s game too, he said. All right, I said. Going downstairs, I saw a fresh sign in the window opposite. Tomorrow at ten.",
+    "peaks": [
+      0.956,
+      0.83,
+      0.728,
+      0.858,
+      0.732,
+      0.658,
+      0.858,
+      0.788,
+      0.607,
+      0.677,
+      0.821,
+      0.848,
+      0.82,
+      0.745,
+      0.817,
+      0.784,
+      0.576,
+      0.761,
+      0.733,
+      0.728,
+      0.766,
+      0.67,
+      1,
+      0.883,
+      0.797,
+      0.689,
+      0.742,
+      0.77,
+      0.806,
+      0.626,
+      0.797,
+      0.697,
+      0.726,
+      0.584,
+      0.886,
+      0.748,
+      0.747,
+      0.715,
+      0.727,
+      0.803,
+      0.708,
+      0.844,
+      0.763,
+      0.785,
+      0.854,
+      0.78,
+      0.823,
+      0.606,
+      0.881,
+      0.669,
+      0.809,
+      0.891,
+      0.785,
+      0.605,
+      0.744,
+      0.557
+    ],
+    "audio": "/chapters/home-te-2e65767cf4.mp3"
+  },
+  "home-kn": {
+    "seconds": 96.865,
+    "cues": [
+      {
+        "text": "ಮೈಸೂರಿನ ನಮ್ಮ ಮನೆಯ ಹತ್ತಿರ ಒಂದು ಪುಟ್ಟ ಗ್ರಂಥಾಲಯ ಇತ್ತು. ಎದುರಿಗೆ ದೊಡ್ಡ ಸಂಪಿಗೆ ಮರ. ಶಾಲೆಯ ಗಂಟೆ ಬಾರಿಸಿದ ಕೂಡಲೇ ಪುಸ್ತಕದ ಚೀಲ ಬೆನ್ನಿಗೆ ಹಾಕಿಕೊಂಡು ನೇರ ಅಲ್ಲಿಗೇ ಓಡುತ್ತಿದ್ದೆ.",
+        "start": 0,
+        "end": 12.72
+      },
+      {
+        "text": "ನಾನು ದಿನವೂ ಗ್ರಂಥಾಲಯಕ್ಕೆ ಹೋಗುತ್ತಿದ್ದೆ.",
+        "start": 13.065,
+        "end": 15.865
+      },
+      {
+        "text": "ಆದರೆ ಮೊದಲ ತಿಂಗಳು ಒಂದೇ ಒಂದು ಪುಸ್ತಕವನ್ನೂ ಮನೆಗೆ ತಂದಿರಲಿಲ್ಲ. ದೊಡ್ಡ ಅಕ್ಷರಗಳನ್ನು ಕೂಡಿಸಿ ಓದುವ ಹೊತ್ತಿಗೆ ವಾಕ್ಯದ ಮೊದಲ ಪದವೇ ಮರೆತು ಹೋಗುತ್ತಿತ್ತು. ಯಾರಾದರೂ ಕೇಳಿಸಿಕೊಂಡರೆ ಎಷ್ಟು ನಾಚಿಕೆ!",
+        "start": 16.21,
+        "end": 29.97
+      },
+      {
+        "text": "ಒಂದು ದಿನ ನನ್ನ ಪಕ್ಕ ಒಂದು ಪುಟ್ಟ ಹುಡುಗ ಬಂದು ಕೂತ. ಅವನ ಕಾಲು ನೆಲಕ್ಕೆ ತಾಕುತ್ತಿರಲಿಲ್ಲ. ನನ್ನ ಕೈಗೆ ಒಂದು ಪುಸ್ತಕ ಕೊಟ್ಟು ಅಕ್ಕಾ, ಇದನ್ನು ಓದು ಅಂದ.",
+        "start": 30.315,
+        "end": 40.635
+      },
+      {
+        "text": "ಮೊದಲು ಓದಿದ್ದು ಕಾಡಿನ ಕಥೆ.",
+        "start": 40.98,
+        "end": 43.22
+      },
+      {
+        "text": "ಒಂದೊಂದು ಪದವನ್ನೂ ಬೆರಳಿಟ್ಟು ಓದಿದೆ. ಮಧ್ಯದಲ್ಲಿ ಹುಲಿ ಬಂತು. ಆ ಪುಟದಲ್ಲಿ ಬರೆದಿದ್ದದ್ದು ಒಂದೇ ಸಾಲು. ಹುಲಿ ಗರ್ಜಿಸಿತು. ನಾನು ಮೆಲ್ಲಗೆ ಗಂಟಲು ಸರಿಮಾಡಿಕೊಂಡು ಗುರ್ರ್ ಅಂದೆ.",
+        "start": 43.565,
+        "end": 55.725
+      },
+      {
+        "text": "ಅವನು ಪುಸ್ತಕವನ್ನು ಹಿಂದೆ ತಿರುಗಿಸಿದ. ಮತ್ತೆ ಓದು ಅಂದ. ನಾನೇನೋ ತಪ್ಪು ಓದಿರಬೇಕು ಅಂತ ಭಯ ಆಯಿತು. ಅಕ್ಕಾ, ಇನ್ನೂ ಜೋರಾಗಿ ಹುಲಿ ಕೂಗಲಿ ಅಂದಾಗಲೇ ನನಗೆ ಸಮಾಧಾನ.",
+        "start": 56.07,
+        "end": 68.15
+      },
+      {
+        "text": "ನಾವು ಆ ಸಂಜೆ ಏಳು ಸಲ ಹುಲಿಯನ್ನು ಎಬ್ಬಿಸಿದೆವು. ಎಂಟನೇ ಸಲ ಗ್ರಂಥಪಾಲಕರು ಕಣ್ಣಡಿಯನ್ನು ಕೆಳಗಿಳಿಸಿ ನಮ್ಮ ಕಡೆ ನೋಡಿದರು. ಇನ್ನು ಹೊರಗೆ ಕಳಿಸುತ್ತಾರೆ ಅಂದುಕೊಂಡೆ.",
+        "start": 68.495,
+        "end": 80.095
+      },
+      {
+        "text": "ಅವರು ಒಂದು ಕುರ್ಚಿ ಎಳೆದುಕೊಂಡು ಬಂದು ಪಕ್ಕದಲ್ಲಿ ಕುಳಿತರು. ಈ ಹುಲಿಗೆ ಹಸಿವಾಗಿರಬೇಕು, ಮುಂದಿನ ಪುಟದಲ್ಲಿ ಊಟ ಸಿಕ್ಕಿತಾ ಅಂತ ಕೇಳಿದರು.",
+        "start": 80.44,
+        "end": 89.08
+      },
+      {
+        "text": "ಅವತ್ತೇ ಮೊದಲ ಸಲ ಪುಸ್ತಕ ಮುಗಿಸಿದೆ. ಕೊನೆಯ ಪುಟ ತಿರುಗಿಸುವಾಗ ನನ್ನ ಬೆರಳು ಯಾವ ಸಾಲಿನ ಮೇಲೂ ಇರಲಿಲ್ಲ.",
+        "start": 89.425,
+        "end": 96.865
+      }
+    ],
+    "answers": [
+      1,
+      4
+    ],
+    "english": "A tiny library near our house in Mysuru had a big champaca tree out front. I’d sling on my bag when school let out and run straight there. I went to the library every day. But for a month I took no books home. By the time I sounded out the letters, I’d forgotten the sentence’s first word. What if anyone heard? One day a boy sat by me, his feet dangling above the floor. He handed me a book. Read this, Akka. My first book was a forest story. I traced each word with my finger. A tiger appeared. The page had a single line. The tiger roared. I cleared my throat and growled softly. He turned the page back. Again! I feared I’d got something wrong. Make the tiger louder, Akka, he said to my relief. We woke that tiger seven times. On the eighth the librarian peered over his spectacles. I thought he’d throw us out. He pulled up a chair. This tiger must be hungry. Does he find dinner on the next page? That was the first book I finished. When I turned the last page my finger wasn’t tracing any line.",
+    "peaks": [
+      0.858,
+      0.704,
+      0.639,
+      0.746,
+      0.717,
+      0.683,
+      0.833,
+      0.636,
+      0.736,
+      0.715,
+      0.787,
+      0.674,
+      0.789,
+      0.698,
+      0.913,
+      0.743,
+      0.755,
+      0.64,
+      0.617,
+      0.722,
+      0.724,
+      0.585,
+      0.701,
+      0.739,
+      0.713,
+      0.828,
+      0.87,
+      0.743,
+      0.758,
+      0.61,
+      0.72,
+      0.688,
+      0.633,
+      0.705,
+      0.741,
+      1,
+      0.758,
+      0.921,
+      0.764,
+      0.57,
+      0.817,
+      0.615,
+      0.818,
+      0.634,
+      0.645,
+      0.845,
+      0.632,
+      0.707,
+      0.659,
+      0.672,
+      0.663,
+      0.785,
+      0.846,
+      0.771,
+      0.806,
+      0.827
+    ],
+    "audio": "/chapters/home-kn-3e6a6d8786.mp3"
+  },
+  "home-ml": {
+    "seconds": 81.88,
+    "cues": [
+      {
+        "text": "നിന്റെ അമ്മാവനെ ഞാൻ വീട്ടിൽ വിളിക്കുന്ന പേര് എങ്ങനെയാ കിട്ടിയതെന്ന് അറിയാമോ? കൊച്ചിലേ അവന് ഒരു ചുവന്ന താറാവുണ്ടായിരുന്നു. കളിപ്പാട്ടം. എവിടെപ്പോയാലും കയ്യിൽ അതും കാണും. അങ്ങനെ വീട്ടിലെല്ലാവർക്കും അവൻ താറാവുകുട്ടിയായി.",
+        "start": 0,
+        "end": 12.56
+      },
+      {
+        "text": "ആദ്യമായി പട്ടണത്തിൽ ജോലിക്കു പോയിട്ട് ആറ് മാസം കഴിഞ്ഞാണ് അവൻ നാട്ടിലേക്ക് വന്നത്. ഓണത്തിന് തലേന്ന്. അമ്മ രാവിലെ മുതൽ അടുക്കളയിലായിരുന്നു. എന്നെ കുടയും കൊടുത്ത് പറഞ്ഞയച്ചു.",
+        "start": 12.905,
+        "end": 23.545
+      },
+      {
+        "text": "ഞാൻ കടവിൽ കാത്തിരുന്നു.",
+        "start": 23.89,
+        "end": 25.41
+      },
+      {
+        "text": "കായലിനക്കരെ ഒരു വെള്ള ഷർട്ട് കണ്ടു. പിന്നെ തുഴ വെള്ളത്തിൽ വീഴുന്ന ശബ്ദം അടുത്തടുത്തു വന്നു.",
+        "start": 25.755,
+        "end": 31.515
+      },
+      {
+        "text": "ചേട്ടൻ വള്ളത്തിൽ വന്നു.",
+        "start": 31.86,
+        "end": 33.06
+      },
+      {
+        "text": "കയ്യിലൊരു കറുത്ത പെട്ടി. തലമുടിയൊക്കെ ചീകി ഒതുക്കി ആള് ആകെ മാറിപ്പോയി. കരയ്ക്കിറങ്ങി വള്ളക്കാരനോട് വലിയ ഗൗരവത്തിൽ നന്ദി പറഞ്ഞു. വീട്ടിലേക്കുള്ള വഴിയൊക്കെ സുഖമാണല്ലോ എന്നു ചോദിച്ചുകൊണ്ട് എന്റെ നേരെ തിരിഞ്ഞു.",
+        "start": 33.405,
+        "end": 46.125
+      },
+      {
+        "text": "ആളില്ലാത്ത സമയത്ത് കണ്ണാടിക്കു മുന്നിൽ നിന്നു പഠിച്ച പോലെ ഒരു സംസാരം. എനിക്ക് ചിരി വരാൻ തുടങ്ങി. ഞാൻ കുട നിവർത്തി അവന്റെ മുഖത്തിന് നേരെ പിടിച്ചു. എന്നിട്ട് ചോദിച്ചു, താറാവുകുട്ടീ, നീന്താൻ മറന്നുപോയിട്ടാണോ വള്ളത്തിൽ വന്നത്?",
+        "start": 46.47,
+        "end": 59.83
+      },
+      {
+        "text": "പെട്ടി താഴെ വച്ച് അവനൊരു പൊട്ടിച്ചിരി. എടീ കാന്താരീ, നീ ഇത്തിരി പോലും വളർന്നില്ലല്ലോ എന്നു പറഞ്ഞ് എന്റെ തലയിൽ ഒരു കൊട്ടും തന്നു.",
+        "start": 60.175,
+        "end": 68.095
+      },
+      {
+        "text": "പിന്നെ വീട്ടിലെത്തും വരെ ആ പഴയ നാട്ടുഭാഷയിൽ നിർത്താതെ സംസാരമായിരുന്നു. രാത്രി പെട്ടി തുറന്നപ്പോൾ എനിക്കൊരു പുതിയ ഉടുപ്പ്. അതിന്റെ മടക്കിനുള്ളിൽ എന്തായിരുന്നെന്നോ? ഞെക്കിയാൽ ശബ്ദമുണ്ടാക്കുന്ന ഒരു കുഞ്ഞു ചുവന്ന താറാവ്.",
+        "start": 68.44,
+        "end": 81.88
+      }
+    ],
+    "answers": [
+      2,
+      4
+    ],
+    "english": "Do you know where your uncle got the name I call him at home? As a child he carried a toy red duck everywhere. Everyone called him Duckling. Six months after leaving for his first job in town, he came home on the eve of Onam. Mother, busy in the kitchen all morning, handed me an umbrella and sent me out. I waited at the landing. A white shirt appeared across the lake. The sound of an oar dipping into water drew closer. My elder brother came by boat. Black case, neatly combed hair, utterly changed. He thanked the boatman gravely and turned to ask me whether the road to our house was in good condition. He sounded as if he’d rehearsed in front of a mirror. I nearly laughed. I opened the umbrella in front of his face. Duckling, did you take the boat because you forgot how to swim? He put down the case and burst out laughing. You little chilli, you haven’t grown a bit! He tapped me on the head. All the way home he chattered in our old village accent. That night there was a new dress for me in the case. And in its folds? A little red duck that squeaked when squeezed.",
+    "peaks": [
+      1,
+      0.791,
+      0.751,
+      0.832,
+      0.59,
+      0.765,
+      0.728,
+      0.827,
+      0.692,
+      0.826,
+      0.869,
+      0.796,
+      0.745,
+      0.807,
+      0.647,
+      0.782,
+      0.682,
+      0.706,
+      0.734,
+      0.776,
+      0.617,
+      0.602,
+      0.646,
+      0.677,
+      0.753,
+      0.868,
+      0.735,
+      0.775,
+      0.792,
+      0.822,
+      0.71,
+      0.714,
+      0.748,
+      0.774,
+      0.654,
+      0.784,
+      0.76,
+      0.687,
+      0.731,
+      0.919,
+      0.672,
+      0.807,
+      0.689,
+      0.715,
+      0.793,
+      0.886,
+      0.666,
+      0.847,
+      0.693,
+      0.717,
+      0.758,
+      0.615,
+      0.754,
+      0.659,
+      0.658,
+      0.652
+    ],
+    "audio": "/chapters/home-ml-ad3138fa86.mp3"
+  },
+  "home-mr": {
+    "seconds": 87.585,
+    "cues": [
+      {
+        "text": "पुण्यात आमच्या वाड्यात पहिला पाऊस पडला की सगळ्यात आधी कोणाची धावपळ व्हायची माहितीये? वरच्या मजल्यावरच्या काकूंची. गच्चीत वाळत घातलेले पापड काढायला त्या सगळ्या पोरांना हाका मारायच्या.",
+        "start": 0,
+        "end": 12.64
+      },
+      {
+        "text": "त्या दिवशी दादाला क्रिकेट खेळायला जायचं होतं. तो मागच्या जिन्याने सटकला. पापडांच्या चळती मी एकटीने खाली आणल्या. मग काकू म्हणाल्या, आता जरा पायऱ्या पुसून घे गं.",
+        "start": 12.985,
+        "end": 23.465
+      },
+      {
+        "text": "मला इतका राग आला! पावसात भिजायला सगळ्यांना वेळ होता. माझ्याच हातात तेवढं फडकं. जिना पुसून झाल्यावर गणिताच्या वहीतलं मागचं पान फाडलं.",
+        "start": 23.81,
+        "end": 33.57
+      },
+      {
+        "text": "त्यावर मोठ्या अक्षरात लिहिलं, या वाड्यात मुलांना हात नाहीत का? खाली माझी सही करणार होते. तेवढ्यात पन्हाळीतून पाण्याचा लोंढा आला.",
+        "start": 33.915,
+        "end": 42.715
+      },
+      {
+        "text": "मी कागदाची होडी बनवली.",
+        "start": 43.06,
+        "end": 44.98
+      },
+      {
+        "text": "अंगणातल्या पाण्यात सोडली.",
+        "start": 45.325,
+        "end": 46.925
+      },
+      {
+        "text": "होडी सरळ काकूंच्या मोरीपाशी जाऊन अडकली. त्या चष्मा लावून कागद उलगडताना दिसल्या. मी आपली जिन्याखाली लपून बसले. आता काही खरं नाही.",
+        "start": 47.27,
+        "end": 56.31
+      },
+      {
+        "text": "पाच मिनिटांनी एक दुसरी होडी तरंगत आली. मी ती उघडली. आत आठवड्याचं वेळापत्रक! सोमवार, पापड दादा काढणार. मंगळवार, जिना बंडू पुसणार. बुधवार, अंगण काकू झाडणार.",
+        "start": 56.655,
+        "end": 69.135
+      },
+      {
+        "text": "माझं नाव कुठेच नव्हतं. कागद उलटला तर मागे लिहिलेलं, आज संध्याकाळपर्यंत बाईंनी भरपूर भिजून घ्यावं. उद्यापासून आपली आळीपाळी.",
+        "start": 69.48,
+        "end": 79.8
+      },
+      {
+        "text": "त्या पावसात मी आणि काकू एवढ्या भिजलो की शेवटी आमच्या दोघींच्या डोक्यावर टॉवेल टाकायला दादाला परत यावं लागलं.",
+        "start": 80.145,
+        "end": 87.585
+      }
+    ],
+    "answers": [
+      4,
+      5
+    ],
+    "english": "Do you know who was busiest when the first rain came to our wada in Pune? The auntie upstairs. She called all the children to bring in the papads drying on the terrace. My brother wanted to play cricket, so he slipped away down the back stairs. I carried all the stacks alone. Then Auntie asked me to wipe the stairs. I was furious. Everybody else could play in the rain while I held the rag. I tore a page from my maths book and wrote in big letters, “Don’t the boys in this house have hands?” I was about to sign it when water gushed out of the drainpipe. I made a paper boat and floated it in the courtyard puddle. It sailed straight to Auntie’s drain. As she put on her glasses and unfolded the paper, I hid under the stairs. Five minutes later another boat sailed over. Inside was a weekly rota. Monday, my brother would fetch the papads. Tuesday, Bandu would wipe the stairs. Wednesday, Auntie would sweep the courtyard. My name was missing. On the back it said, “Madam is to get thoroughly soaked this evening. Tomorrow we take turns.” Auntie and I got so wet that my brother had to return with towels for both our heads.",
+    "peaks": [
+      1,
+      0.712,
+      0.825,
+      0.93,
+      0.774,
+      0.921,
+      0.777,
+      0.833,
+      0.778,
+      0.7,
+      0.946,
+      0.816,
+      0.778,
+      0.904,
+      0.827,
+      0.854,
+      0.949,
+      0.831,
+      0.78,
+      0.844,
+      0.85,
+      0.803,
+      0.786,
+      0.987,
+      0.831,
+      0.838,
+      0.938,
+      0.67,
+      0.66,
+      0.849,
+      0.858,
+      0.823,
+      0.913,
+      0.83,
+      0.871,
+      0.737,
+      0.899,
+      0.76,
+      0.821,
+      0.772,
+      0.924,
+      0.831,
+      0.904,
+      0.853,
+      0.736,
+      0.812,
+      0.841,
+      0.817,
+      0.81,
+      0.944,
+      0.794,
+      0.687,
+      0.909,
+      0.768,
+      0.853,
+      0.831
+    ],
+    "audio": "/chapters/home-mr-58476e7e96.mp3"
+  },
+  "home-bn": {
+    "seconds": 86.225,
+    "cues": [
+      {
+        "text": "সেদিন এত ভোরে বেরিয়েছিলাম যে আমাদের গলির চায়ের দোকানটাতেও তখন উনুন ধরেনি। বাবা আমাকে জানলার ধারে বসিয়ে দিয়ে নেমে গেল।",
+        "start": 0,
+        "end": 8.96
+      },
+      {
+        "text": "ভোরের ট্রেনে মামাবাড়ি যাচ্ছিলাম।",
+        "start": 9.305,
+        "end": 11.785
+      },
+      {
+        "text": "ব্যাগে ছিল দুটো আম।",
+        "start": 12.13,
+        "end": 14.29
+      },
+      {
+        "text": "একটা আমার জন্য, একটা মামার ছেলে বাপির জন্য। মা বলেছিল, পৌঁছেই খবরদার ওকে ঘুম থেকে তুলবি না। ঘুম ভাঙালে সারাটা সকাল মুখ হাঁড়ি করে বসে থাকবে।",
+        "start": 14.635,
+        "end": 26.075
+      },
+      {
+        "text": "ট্রেন ছাড়তেই পাশের ভদ্রমহিলা নাক টেনে বললেন, হিমসাগর বুঝি? আমি ব্যাগ খুলে দেখাতেই উলটো দিকের কাকু খবরের কাগজটা নামিয়ে ফেললেন।",
+        "start": 26.42,
+        "end": 35.94
+      },
+      {
+        "text": "একজন বললেন হলুদটা আজই খেতে হবে। আর একজন বললেন, রং দেখে কিচ্ছু বোঝা যায় না, বোঁটার কাছে গন্ধ শুঁকে দেখো।",
+        "start": 36.285,
+        "end": 44.285
+      },
+      {
+        "text": "কোনটা আগে পাকবে সেই নিয়ে গোটা কামরায় তর্ক। শেষে একজন ফলওয়ালা উঠে বললেন, তোমরা মেয়েটাকে জিজ্ঞেস করেছ ও কাকে কোনটা দিতে চায়?",
+        "start": 44.63,
+        "end": 53.51
+      },
+      {
+        "text": "আমি ছোট আমটা বেছে নিলাম বাপির জন্য। সবাই অবাক। বললাম, ওর হাত দুটো যে বড্ড ছোট। বড়টা ধরতে গেলে ফসকে যাবে।",
+        "start": 53.855,
+        "end": 62.815
+      },
+      {
+        "text": "পৌঁছে দেখি বাপি ঘুমোচ্ছে। ওর বালিশের পাশে আমটা রেখে সবে পা টিপে বেরোচ্ছি। অমনি পেছন থেকে একটা গলা, দিদি, তোমারটা কই? একসঙ্গে খাব তো!",
+        "start": 63.16,
+        "end": 74.68
+      },
+      {
+        "text": "ও দুহাত দিয়ে ছোট আমটা জড়িয়ে ধরে বলল, এটা কিন্তু আমি কাউকে দেব না। তারপর খাটের ওপর একটু সরে বসে আমার জন্য জায়গা করে দিয়ে বলল, তোর বেলায় আলাদা ব্যাপার।",
+        "start": 75.025,
+        "end": 86.225
+      }
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "english": "We left before the tea stall in our lane had even lit its stove. Dad settled me by the window and stepped off. I was on the dawn train to my maternal uncle’s house with two mangoes in my bag. One was for me and one for my cousin Bapi. Mum had warned me against waking him because he’d sulk all morning. As the train moved, the lady next to me sniffed. “Himsagar?” I opened the bag and the gentleman opposite lowered his newspaper. One person said the yellow one had to be eaten today. Another said to ignore the colour and smell the stem. Soon the whole compartment was arguing about ripeness. A fruit seller finally asked if anyone had asked me who should get which mango. I chose the small one for Bapi. Everyone stared. I explained his hands were tiny. He’d drop the big one. I found him asleep and put the mango beside his pillow. As I tiptoed out a voice called, “Didi, where’s yours? We’re eating together, aren’t we?” He hugged the little mango with both hands. “I’m not sharing this with anyone.” Then he moved over to make room for me on the bed. “You’re an exception.”",
+    "peaks": [
+      0.948,
+      0.861,
+      0.912,
+      0.791,
+      1,
+      0.612,
+      0.954,
+      0.66,
+      0.775,
+      0.751,
+      0.863,
+      0.655,
+      0.959,
+      0.867,
+      0.772,
+      0.787,
+      0.681,
+      0.765,
+      0.808,
+      0.84,
+      0.826,
+      0.774,
+      0.898,
+      0.727,
+      0.956,
+      0.783,
+      0.832,
+      0.907,
+      0.691,
+      0.925,
+      0.892,
+      0.898,
+      0.824,
+      0.776,
+      0.766,
+      0.977,
+      0.706,
+      0.936,
+      0.799,
+      0.853,
+      0.6,
+      0.94,
+      0.815,
+      0.842,
+      0.863,
+      0.867,
+      0.907,
+      0.915,
+      0.831,
+      0.932,
+      0.867,
+      0.872,
+      0.782,
+      0.864,
+      0.968,
+      0.843
+    ],
+    "audio": "/chapters/home-bn-581c7fd14f.mp3"
+  },
+  "home-gu": {
+    "seconds": 93.665,
+    "cues": [
+      {
+        "text": "અમારી પોળમાં નવરાત્રી આવે એટલે સાંજ પડતાં જ બારણાં પાસેની બધી સાઇકલો ખસેડવાનું કામ મારું. વચ્ચે ચોકમાં માતાજીનો ગરબો મૂકાય અને ઓટલે બેસીને માસીઓ ગાવાનું શરૂ કરે.",
+        "start": 0,
+        "end": 12.32
+      },
+      {
+        "text": "હું શેરીમાં ગરબા રમતી હતી.",
+        "start": 12.665,
+        "end": 14.585
+      },
+      {
+        "text": "મારી નાની બહેન સાથે હતી.",
+        "start": 14.93,
+        "end": 16.93
+      },
+      {
+        "text": "એણે પહેલી વાર મારો જૂનો ચણિયો પહેર્યો હતો. કમરેથી બે ટાંકા લેવા પડેલા. છતાં દર બે મિનિટે એનો એક હાથ તો ચણિયો સંભાળવામાં જ રોકાયેલો હોય.",
+        "start": 17.275,
+        "end": 27.435
+      },
+      {
+        "text": "એને ઘરમાં તો સરસ ફાવે. પણ બહાર મોટા ગોળમાં આવે એટલે કઈ બાજુ ફરવાનું છે એ જ ભૂલી જાય. એક વાર બાજુવાળાં હંસામાસીના પગ પર એનો પગ પડ્યો. બસ, એ તો સીધી ઓટલે જઈને બેસી ગઈ.",
+        "start": 27.78,
+        "end": 41.54
+      },
+      {
+        "text": "હું એની બાજુમાં બેઠી. એ ધીમેથી બોલી, તું ફરે ત્યારે મને પણ કહી દે ને. મેં કહ્યું, આટલા અવાજમાં તને સંભળાશે? તો કહે, મારું કાંડું પકડી લે.",
+        "start": 41.885,
+        "end": 51.645
+      },
+      {
+        "text": "અમે પાછાં ગોળમાં ગયાં. બે તાળી પછી વળાંક આવે એની જરા પહેલાં હું એની કાચની બંગડી પર મારી બંગડી અડાડું. ટક. એટલે એ ફરે. કોઈને ખબર પણ ન પડે.",
+        "start": 51.99,
+        "end": 63.03
+      },
+      {
+        "text": "થોડી વારે એનો હાથ છૂટી ગયો. મેં પાછળ જોયું તો એ હંસામાસી સાથે એવી સરસ ઘૂમતી હતી કે મારું જ પગલું ચૂકી ગયું.",
+        "start": 63.375,
+        "end": 71.935
+      },
+      {
+        "text": "ઘરે આવીને કપડાં બદલતાં એણે પૂછ્યું, કાલે પણ પેલી ટક રાખીશું ને? મેં કહ્યું, હવે તો તને આવડી ગયું! એ બોલી, પણ આજે છેલ્લે તને જરૂર પડી હતી ને?",
+        "start": 72.28,
+        "end": 83
+      },
+      {
+        "text": "આજે પણ કોઈ ગરબામાં ભીડને લીધે અમે છૂટાં પડી જઈએ ત્યારે એકબીજાને શોધવાની અમારી રીત એ જ છે. બે તાળી અને એક નાનકડી ટક.",
+        "start": 83.345,
+        "end": 93.665
+      }
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "english": "When Navratri came to our pol, it was my job to move all the bicycles from the doorways at dusk. A garba pot for the goddess stood in the square, and the aunties began singing on their front steps. I danced garba in our lane with my little sister. She wore my old skirt for the first time. Even after we took in the waist she needed one hand to hold it up. At home she danced beautifully, but in the big circle she forgot which way to turn. She stepped on Hansa Masi’s foot and went straight to sit on the steps. I sat beside her. “Tell me when you turn,” she whispered. “Will you hear over the noise?” “Hold my wrist.” Back in the circle, after two claps and just before each turn, I tapped my glass bangle against hers. Click. She turned. Nobody noticed. Later her hand slipped away. I looked back to see her spinning so beautifully with Hansa Masi that I missed my own step. Changing at home she asked, “Can we keep the click tomorrow?” I told her she’d already learnt the steps. “But you needed it at the end, didn’t you?” Even now, if we lose each other in a crowded garba, that’s how we find each other. Two claps and a tiny click.",
+    "peaks": [
+      1,
+      0.893,
+      0.861,
+      0.81,
+      0.892,
+      0.735,
+      0.808,
+      0.741,
+      0.678,
+      0.851,
+      0.847,
+      0.7,
+      0.903,
+      0.736,
+      0.733,
+      0.778,
+      0.723,
+      0.783,
+      0.99,
+      0.746,
+      0.857,
+      0.86,
+      0.779,
+      0.67,
+      0.666,
+      0.924,
+      0.81,
+      0.851,
+      0.911,
+      0.786,
+      0.764,
+      0.948,
+      0.856,
+      0.807,
+      0.732,
+      0.771,
+      0.735,
+      0.677,
+      0.947,
+      0.732,
+      0.81,
+      0.669,
+      0.715,
+      0.882,
+      0.66,
+      0.73,
+      0.745,
+      0.832,
+      0.728,
+      0.765,
+      0.883,
+      0.829,
+      0.742,
+      0.748,
+      0.845,
+      0.68
+    ],
+    "audio": "/chapters/home-gu-11cf78e221.mp3"
+  },
+  "home-pa": {
+    "seconds": 81.74,
+    "cues": [
+      {
+        "text": "ਤੇਰੇ ਸਕੂਲ ਦੇ ਸਾਲਾਨਾ ਸਮਾਗਮ ਦਾ ਸੱਦਾ ਆਇਆ ਤਾਂ ਮੈਨੂੰ ਆਪਣੀ ਪਹਿਲੀ ਕਵਿਤਾ ਯਾਦ ਆ ਗਈ। ਸਾਡੀ ਭੈਣ ਜੀ ਨੇ ਸਾਰੀ ਜਮਾਤ ਵਿੱਚੋਂ ਮੈਨੂੰ ਚੁਣਿਆ ਸੀ। ਘਰ ਆ ਕੇ ਮੇਰੇ ਹੱਥ ਪੈਰ ਠੰਢੇ ਹੋ ਗਏ।",
+        "start": 0,
+        "end": 10.48
+      },
+      {
+        "text": "ਕਵਿਤਾ ਤਾਂ ਮੈਨੂੰ ਮੂੰਹ ਜ਼ਬਾਨੀ ਆਉਂਦੀ ਸੀ। ਪਰ ਜਦੋਂ ਕੋਈ ਮੈਨੂੰ ਧਿਆਨ ਨਾਲ ਵੇਖਦਾ, ਮੈਨੂੰ ਆਪਣਾ ਨਾਂ ਵੀ ਭੁੱਲ ਜਾਂਦਾ ਸੀ।",
+        "start": 10.99,
+        "end": 17.87
+      },
+      {
+        "text": "ਮੈਂ ਸਵੇਰੇ ਖੇਤਾਂ ਨੂੰ ਜਾਂਦੀ ਸੀ।",
+        "start": 18.38,
+        "end": 20.14
+      },
+      {
+        "text": "ਮੈਂ ਲੱਸੀ ਲੈ ਜਾਂਦੀ ਸੀ।",
+        "start": 20.65,
+        "end": 22.01
+      },
+      {
+        "text": "ਰਾਹ ਵਿੱਚ ਕਿੱਕਰ ਹੇਠਾਂ ਦੋ ਮੱਝਾਂ ਬੱਝੀਆਂ ਹੁੰਦੀਆਂ ਸਨ। ਇੱਕ ਦੇ ਮੱਥੇ ਉੱਤੇ ਚਿੱਟਾ ਨਿਸ਼ਾਨ ਸੀ। ਦੂਜੀ ਨੇ ਗਲ ਵਿੱਚ ਨਿੱਕੀ ਜਿਹੀ ਟੱਲੀ ਪਾਈ ਹੋਈ ਸੀ।",
+        "start": 22.52,
+        "end": 30.44
+      },
+      {
+        "text": "ਮੈਂ ਡੋਲੂ ਰੱਖ ਕੇ ਉਹਨਾਂ ਨੂੰ ਕਵਿਤਾ ਸੁਣਾਉਣ ਲੱਗ ਪਈ। ਟੱਲੀ ਵਾਲੀ ਮੱਝ ਸਿਰ ਹਿਲਾਉਂਦੀ ਤਾਂ ਮੈਨੂੰ ਲੱਗਦਾ ਬਈ ਵਾਹ, ਇਹਨੂੰ ਤਾਂ ਮੇਰੀ ਕਵਿਤਾ ਬੜੀ ਪਸੰਦ ਆਈ।",
+        "start": 30.95,
+        "end": 38.15
+      },
+      {
+        "text": "ਹਫ਼ਤਾ ਭਰ ਇਹੀ ਕੰਮ ਕੀਤਾ। ਅਖੀਰਲੀ ਸਤਰ ਬੋਲਣ ਵੇਲੇ ਤਾਂ ਮੈਂ ਬਾਹਾਂ ਵੀ ਅਸਮਾਨ ਵੱਲ ਚੁੱਕ ਲੈਂਦੀ ਸੀ। ਇੱਕ ਦਿਨ ਲੱਸੀ ਦੇਣ ਗਈ ਤਾਂ ਬਾਪੂ ਨੇ ਪੁੱਛਿਆ, ਅੱਜ ਚੰਨ ਕਿੱਥੇ ਰਹਿ ਗਿਆ?",
+        "start": 38.66,
+        "end": 48.02
+      },
+      {
+        "text": "ਮੈਂ ਹੈਰਾਨ ਹੋ ਕੇ ਪੁੱਛਿਆ, ਤੁਹਾਨੂੰ ਕਿਵੇਂ ਪਤਾ ਮੇਰੀ ਕਵਿਤਾ ਵਿੱਚ ਚੰਨ ਵੀ ਹੈ? ਕੋਲ ਬੈਠੇ ਸਾਰੇ ਜਣੇ ਹੱਸ ਪਏ। ਕਮਲੀਏ, ਸਾਨੂੰ ਤਾਂ ਸਾਰੀ ਕਵਿਤਾ ਯਾਦ ਹੋ ਗਈ।",
+        "start": 48.53,
+        "end": 56.85
+      },
+      {
+        "text": "ਸਮਾਗਮ ਵਾਲੇ ਦਿਨ ਮੂਹਰਲੀ ਕਤਾਰ ਵਿੱਚ ਖੇਤਾਂ ਵਾਲੇ ਸਾਰੇ ਬੈਠੇ ਸਨ। ਜਦੋਂ ਮੈਂ ਬਾਹਾਂ ਚੁੱਕੀਆਂ, ਅਖੀਰਲੀ ਸਤਰ ਉਹਨਾਂ ਨੇ ਮੇਰੇ ਨਾਲ ਬੋਲੀ।",
+        "start": 57.36,
+        "end": 64.88
+      },
+      {
+        "text": "ਤੇ ਬਾਪੂ ਨੇ ਆਪਣੀ ਜੇਬ ਵਿੱਚੋਂ ਕੀ ਕੱਢਿਆ? ਉਹੀ ਟੱਲੀ। ਸਾਰੇ ਹਾਲ ਵਿੱਚ ਮੇਰੇ ਲਈ ਸਭ ਤੋਂ ਪਹਿਲੀ ਤਾੜੀ ਉਹੀ ਸੀ।",
+        "start": 65.39,
+        "end": 72.43
+      },
+      {
+        "text": "ਹੁਣ ਤੇਰੇ ਸਮਾਗਮ ਵਿੱਚ ਉਹ ਟੱਲੀ ਤਾਂ ਮੈਂ ਲਿਆ ਨਹੀਂ ਸਕਦੀ। ਪਰ ਜੇ ਤੈਨੂੰ ਡਰ ਲੱਗੇ ਤਾਂ ਮੂਹਰੇ ਵੇਖ ਲਈਂ। ਮੈਂ ਚਿੱਟਾ ਦੁਪੱਟਾ ਲੈ ਕੇ ਬੈਠੀ ਹੋਵਾਂਗੀ। ਸਿਰ ਵੀ ਹਿਲਾਉਂਦੀ ਰਹਾਂਗੀ।",
+        "start": 72.94,
+        "end": 81.74
+      }
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "english": "Your school concert invitation brought back my first poem. Our teacher picked me out of the whole class. My hands and feet went cold when I got home. I knew the poem by heart, but when anyone looked at me closely I’d forget even my name. I went to the fields in the morning carrying lassi. Along the way there were two buffaloes tethered under an acacia. One had a white patch on her forehead. The other wore a tiny bell. I set down my pail and recited the poem to them. Each time the one with the bell nodded, I thought she must really like it. I practised for a week. By the final line I’d throw my arms towards the sky. One morning Dad asked where the moon had gone. How did he know my poem had a moon in it? Everyone sitting there laughed. They knew the entire poem. On concert day the people from the fields filled the front row. When I raised my arms they all spoke the final line with me. What did Dad pull out of his pocket? That very bell. It was the first applause I heard in the hall. I can’t bring that bell to your concert. But if you get nervous, look at the front row. I’ll be there in a white dupatta, nodding along.",
+    "peaks": [
+      0.846,
+      0.763,
+      0.739,
+      0.645,
+      0.752,
+      0.749,
+      0.729,
+      0.617,
+      0.874,
+      0.644,
+      0.851,
+      0.894,
+      0.709,
+      0.681,
+      0.88,
+      0.659,
+      0.891,
+      0.686,
+      0.723,
+      0.915,
+      0.749,
+      0.882,
+      0.791,
+      0.872,
+      0.818,
+      0.75,
+      0.625,
+      0.735,
+      0.942,
+      0.896,
+      0.895,
+      0.767,
+      0.781,
+      0.86,
+      0.931,
+      0.735,
+      0.855,
+      0.822,
+      0.683,
+      0.836,
+      0.768,
+      0.729,
+      0.805,
+      0.903,
+      0.527,
+      0.962,
+      0.908,
+      0.781,
+      0.869,
+      0.564,
+      1,
+      0.943,
+      0.769,
+      0.789,
+      0.609,
+      0.799
+    ],
+    "audio": "/chapters/home-pa-e8a0034949.mp3"
+  },
+  "home-or": {
+    "seconds": 81.019,
+    "cues": [
+      {
+        "text": "ଆମ ସ୍କୁଲରେ ଖେଳକୁଦ ଦିନ ସକାଳୁ ମୋର ଗୋଟିଏ ଚିନ୍ତା ଥିଲା। କଳାପଟାରେ ପ୍ରଥମ ସ୍ଥାନରେ ମୋ ନାଁ ଲେଖା ହେଲେ ତାକୁ ବୋଉକୁ କେମିତି ଦେଖେଇବି? ବୋଉ ତ ସନ୍ଧ୍ୟା ଯାଏ କାମରେ ଥିବ।",
+        "start": 0,
+        "end": 10.669875
+      },
+      {
+        "text": "ମୁଁ ସ୍କୁଲ ପଡ଼ିଆରେ ଦୌଡ଼ୁଥିଲି।",
+        "start": 11.014875,
+        "end": 12.9026875
+      },
+      {
+        "text": "ଶେଷ ଗାର ପାଖକୁ ଆସିଲା ବେଳକୁ ମୋ କଡ଼ ଦେଇ ଦୁଇଟା ନାଲି ଫିତା ଉଡ଼ିଗଲା। ମୀନାର ବେଣୀରେ ସେ ଫିତା ମୁଁ ନିଜେ ସକାଳେ ବାନ୍ଧି ଦେଇଥିଲି।",
+        "start": 13.2476875,
+        "end": 22.3054375
+      },
+      {
+        "text": "ମୋ ସାଙ୍ଗ ପ୍ରଥମ ହେଲା।",
+        "start": 22.6504375,
+        "end": 24.54725
+      },
+      {
+        "text": "ସମସ୍ତେ ତାକୁ ଘେରିଗଲେ। ମୁଁ ପାଣି ପିଇବା ବାହାନାରେ ନଳକୂଅ ପାଖରେ ଠିଆ ହୋଇଥିଲି। ମନେ ମନେ ଭାବୁଥିଲି, ଆଜି ଆଉ ମୀନା ସାଙ୍ଗରେ ଘରକୁ ଯିବିନି।",
+        "start": 24.89225,
+        "end": 33.0765
+      },
+      {
+        "text": "ସେତିକି ବେଳେ ଦିଦି ମୋତେ ଡାକି ଖଡ଼ି ଖଣ୍ଡେ ଧରେଇ ଦେଲେ। ତୋ ଅକ୍ଷର ସୁନ୍ଦର, ତୁ ଜିତିଥିବା ପିଲାଙ୍କ ନାଁ ଲେଖି ଦେ।",
+        "start": 33.4215,
+        "end": 39.7915625
+      },
+      {
+        "text": "ମୀନା ନାଁଟା ଏତେ ଛୋଟ କରି ଲେଖିଲି ଯେ ଶେଷ ବେଞ୍ଚରୁ ଦିଶିବନି। ସେ ଦୌଡ଼ି ଆସି ମୋତେ କହିଲା, ଟିକେ ବଡ଼ କରି ଲେଖିବୁ? ମୋ ବାପା ଫାଟକ ପାଖରୁ ଦେଖି ଚାଲିଯିବେ।",
+        "start": 40.1365625,
+        "end": 51.181375
+      },
+      {
+        "text": "ମୋର ବୋଉ କଥା ମନେ ପଡ଼ିଗଲା। ଲିଭେଇ ଦେଇ ଏଥର ବଡ଼ ବଡ଼ ଅକ୍ଷରରେ ଲେଖିଲି। ନାଁ ପାଖରେ ଦୁଇଟା ନାଲି ଫିତା ବି ଆଙ୍କିଦେଲି।",
+        "start": 51.526375,
+        "end": 60.33375
+      },
+      {
+        "text": "ଛୁଟି ଘଣ୍ଟି ବାଜିଲା ବେଳକୁ ମୋ ମନ ଅଳ୍ପ ଅଳ୍ପ ଦୁଃଖ ଥିଲା। ତଥାପି ଆମେ ହାତ ଧରାଧରି ହୋଇ ଘରକୁ ଫେରିଲୁ।",
+        "start": 60.67875,
+        "end": 67.7321875
+      },
+      {
+        "text": "ବାଟରେ ମୀନା ମୋ ହାତକୁ ଦେଖି ହସିଲା। ମୋ ଆଙ୍ଗୁଳିରେ ତ ସେତେବେଳେ ବି ଧଳା ଚକ ଲାଗିଥିଲା। ସେ ତା ରୁମାଲ କାଢ଼ି ମୋ ହାତ ପୋଛିଦେଲା। କହିଲା, କାଲି ସକାଳେ ମୋ ସାଙ୍ଗରେ ଦୌଡ଼ିବୁ ତ? ଏଥର ମୁଁ ଆଗ କରି ତା ହାତ ଧରିଲି।",
+        "start": 68.0771875,
+        "end": 81.019
+      }
+    ],
+    "answers": [
+      1,
+      3
+    ],
+    "english": "On sports day one thought kept me busy. How could I show Mother my name at the top of the winners’ board when she’d be at work until evening? I was running on the school field. As I approached the finish two red ribbons flew past me. I’d tied them in Meena’s braids that very morning. My friend came first. Everyone crowded around her. I stood by the hand pump pretending to drink. I wouldn’t walk home with Meena today, I decided. Just then the teacher handed me chalk. Your handwriting is lovely. Write the winners’ names. I wrote Meena so small no one could read it from the back bench. She ran up. Could you make it bigger? My father will only have a moment to look in from the gate. I thought of Mother. I rubbed it out and wrote in big letters. I drew two red ribbons beside her name too. When the bell rang I was still a little sad. We walked home hand in hand all the same. On the way Meena smiled at the white chalk still on my fingers. She wiped my hand with her handkerchief. Will you run with me tomorrow morning? This time I took her hand first.",
+    "peaks": [
+      0.882,
+      0.795,
+      0.77,
+      0.864,
+      0.834,
+      0.956,
+      0.896,
+      0.753,
+      0.739,
+      0.735,
+      0.816,
+      0.948,
+      0.778,
+      0.906,
+      0.77,
+      0.697,
+      0.739,
+      0.771,
+      0.824,
+      0.845,
+      0.824,
+      0.871,
+      0.851,
+      0.92,
+      0.825,
+      1,
+      0.8,
+      0.735,
+      0.798,
+      0.792,
+      0.842,
+      0.851,
+      0.857,
+      0.981,
+      0.854,
+      0.785,
+      0.842,
+      0.813,
+      0.978,
+      0.785,
+      0.712,
+      0.681,
+      0.982,
+      0.949,
+      0.761,
+      0.773,
+      0.805,
+      0.785,
+      0.905,
+      0.917,
+      0.813,
+      0.861,
+      0.73,
+      0.93,
+      0.827,
+      0.694
+    ],
+    "audio": "/chapters/home-or-10b35d27f7.mp3"
+  },
+  "home-en": {
+    "seconds": 80.14,
+    "cues": [
+      {
+        "text": "Remember the two ways home from your music class?",
+        "start": 0,
+        "end": 3.12
+      },
+      {
+        "text": "If we turned left, we could see our front gate.",
+        "start": 3.63,
+        "end": 7.23
+      },
+      {
+        "text": "If we turned right, we had to go all the way around the playground.",
+        "start": 7.74,
+        "end": 12.22
+      },
+      {
+        "text": "Every Thursday, there you were, waiting at the corner with your right hand out.",
+        "start": 12.73,
+        "end": 18.41
+      },
+      {
+        "text": "We walked the long way to see the bakery lights come on.",
+        "start": 18.92,
+        "end": 23.48
+      },
+      {
+        "text": "You’d press your nose against the glass and count backwards from ten.",
+        "start": 23.99,
+        "end": 28.31
+      },
+      {
+        "text": "Sometimes you’d get all the way down to one and have to start again.",
+        "start": 28.82,
+        "end": 33.06
+      },
+      {
+        "text": "Then one evening I caught the baker watching you.",
+        "start": 33.57,
+        "end": 36.77
+      },
+      {
+        "text": "He had his finger on the switch.",
+        "start": 37.28,
+        "end": 41.36
+      },
+      {
+        "text": "He was waiting for you to say zero.",
+        "start": 41.87,
+        "end": 44.27
+      },
+      {
+        "text": "That night, we bought a bun with a little red cherry on top.",
+        "start": 44.78,
+        "end": 50.06
+      },
+      {
+        "text": "We split one warm bun on the steps.",
+        "start": 50.57,
+        "end": 53.77
+      },
+      {
+        "text": "You broke it very carefully, gave me the bigger half, then quietly picked the cherry off mine.",
+        "start": 54.28,
+        "end": 61.08
+      },
+      {
+        "text": "I went past the bakery this evening.",
+        "start": 61.59,
+        "end": 64.39
+      },
+      {
+        "text": "There’s a little girl who does the countdown now.",
+        "start": 64.9,
+        "end": 68.42
+      },
+      {
+        "text": "Would you believe it?",
+        "start": 68.93,
+        "end": 70.13
+      },
+      {
+        "text": "He still waits for zero.",
+        "start": 70.64,
+        "end": 72.4
+      },
+      {
+        "text": "I took the long way home.",
+        "start": 72.91,
+        "end": 74.35
+      },
+      {
+        "text": "And just for a moment, at that corner, I could feel your little hand in mine.",
+        "start": 74.86,
+        "end": 80.14
+      }
+    ],
+    "answers": [
+      4,
+      11
+    ],
+    "english": "Remember the two ways home from your music class? If we turned left, we could see our front gate. If we turned right, we had to go all the way around the playground. Every Thursday, there you were, waiting at the corner with your right hand out. We walked the long way to see the bakery lights come on. You’d press your nose against the glass and count backwards from ten. Sometimes you’d get all the way down to one and have to start again. Then one evening I caught the baker watching you. He had his finger on the switch. He was waiting for you to say zero. That night, we bought a bun with a little red cherry on top. We split one warm bun on the steps. You broke it very carefully, gave me the bigger half, then quietly picked the cherry off mine. I went past the bakery this evening. There’s a little girl who does the countdown now. Would you believe it? He still waits for zero. I took the long way home. And just for a moment, at that corner, I could feel your little hand in mine.",
+    "peaks": [
+      0.92,
+      0.718,
+      0.567,
+      0.568,
+      0.686,
+      0.745,
+      0.693,
+      0.723,
+      0.417,
+      0.789,
+      0.718,
+      0.732,
+      0.479,
+      0.571,
+      0.786,
+      0.794,
+      0.602,
+      0.767,
+      0.617,
+      0.434,
+      0.572,
+      1,
+      0.64,
+      0.645,
+      0.692,
+      0.575,
+      0.584,
+      0.724,
+      0.65,
+      0.811,
+      0.796,
+      0.645,
+      0.833,
+      0.854,
+      0.652,
+      0.677,
+      0.709,
+      0.359,
+      0.82,
+      0.733,
+      0.676,
+      0.721,
+      0.505,
+      0.639,
+      0.676,
+      0.743,
+      0.741,
+      0.71,
+      0.775,
+      0.743,
+      0.501,
+      0.641,
+      0.707,
+      0.587,
+      0.764,
+      0.617
+    ],
+    "audio": "/chapters/home-en-3c0fbdab49.mp3"
+  },
+  "home-en-2": {
+    "seconds": 82.175,
+    "cues": [
+      {
+        "text": "That Tuesday in Bengaluru, the rain came down so hard I could barely hear the school bell. All the parents squeezed under the tea stall awning. Everyone except me.",
+        "start": 0,
+        "end": 13.84
+      },
+      {
+        "text": "I waited by the blue school gate with my umbrella.",
+        "start": 14.185,
+        "end": 18.105
+      },
+      {
+        "text": "There must have been two hundred children coming down the steps in identical brown uniforms. Your father used to ask how I always spotted you first.",
+        "start": 18.45,
+        "end": 30.45
+      },
+      {
+        "text": "I knew your yellow bag even in that crowd.",
+        "start": 30.795,
+        "end": 33.755
+      },
+      {
+        "text": "Only that day it kept disappearing. I’d see it near the bus, then back at the steps, then down by the puddle. I started to get cross. Hadn't I told you to come straight out?",
+        "start": 34.1,
+        "end": 46.98
+      },
+      {
+        "text": "Then I saw the pair of little white shoes beside yours. You were walking the smallest children to their buses under your umbrella. One at a time, all the way there and all the way back.",
+        "start": 47.325,
+        "end": 60.125
+      },
+      {
+        "text": "By the time you reached me my sari was soaked to the knees. I had a very long speech ready. You looked up, held your umbrella as high as your arm would go and said, “Your turn, Amma.”",
+        "start": 60.47,
+        "end": 73.75
+      },
+      {
+        "text": "I folded mine. We walked home shoulder to shoulder, with me bent almost double. I think I was smiling the whole way.",
+        "start": 74.095,
+        "end": 82.175
+      }
+    ],
+    "answers": [
+      1,
+      3
+    ],
+    "english": "That Tuesday in Bengaluru, the rain came down so hard I could barely hear the school bell. All the parents squeezed under the tea stall awning. Everyone except me. I waited by the blue school gate with my umbrella. There must have been two hundred children coming down the steps in identical brown uniforms. Your father used to ask how I always spotted you first. I knew your yellow bag even in that crowd. Only that day it kept disappearing. I’d see it near the bus, then back at the steps, then down by the puddle. I started to get cross. Hadn't I told you to come straight out? Then I saw the pair of little white shoes beside yours. You were walking the smallest children to their buses under your umbrella. One at a time, all the way there and all the way back. By the time you reached me my sari was soaked to the knees. I had a very long speech ready. You looked up, held your umbrella as high as your arm would go and said, “Your turn, Amma.” I folded mine. We walked home shoulder to shoulder, with me bent almost double. I think I was smiling the whole way.",
+    "peaks": [
+      0.699,
+      0.654,
+      0.669,
+      0.582,
+      0.575,
+      0.768,
+      0.643,
+      0.51,
+      0.505,
+      0.647,
+      0.736,
+      0.772,
+      0.531,
+      0.705,
+      0.573,
+      0.573,
+      0.543,
+      0.568,
+      0.55,
+      0.677,
+      0.445,
+      1,
+      0.768,
+      0.816,
+      0.7,
+      0.661,
+      0.699,
+      0.567,
+      0.593,
+      0.58,
+      0.709,
+      0.665,
+      0.657,
+      0.683,
+      0.676,
+      0.711,
+      0.666,
+      0.628,
+      0.589,
+      0.794,
+      0.74,
+      0.759,
+      0.735,
+      0.602,
+      0.656,
+      0.612,
+      0.626,
+      0.536,
+      0.564,
+      0.667,
+      0.559,
+      0.631,
+      0.708,
+      0.649,
+      0.501,
+      0.759
+    ],
+    "audio": "/chapters/home-en-2-6e31a1c98a.mp3"
+  },
+  "home-en-3": {
+    "seconds": 85.48,
+    "cues": [
+      {
+        "text": "You were five when I started working nights at the hospital. That Sunday I promised you a walk before I went to bed. I thought I'd get as far as the gate and turn around.",
+        "start": 0,
+        "end": 11.68
+      },
+      {
+        "text": "We counted the benches around the lake on our first lap.",
+        "start": 12.025,
+        "end": 15.785
+      },
+      {
+        "text": "There were seven of them, and by the second one you’d decided we were on a city bus. You were the conductor. My ticket was a leaf with a little hole you’d poked through the middle.",
+        "start": 16.13,
+        "end": 27.97
+      },
+      {
+        "text": "“Where to, madam?” you asked. I said the next stop would do. “But madam, you haven’t seen the babies yet.” Well, who could argue with a conductor who knew the passengers so well?",
+        "start": 28.315,
+        "end": 40.235
+      },
+      {
+        "text": "All right, I said. One ticket to the very end, please.",
+        "start": 40.58,
+        "end": 44.9
+      },
+      {
+        "text": "We stopped at the last one to watch the ducks.",
+        "start": 45.245,
+        "end": 48.765
+      },
+      {
+        "text": "I tried to pay you for the ride with two coins from my pocket. You looked quite offended. “You paid me already.” You held up that green leaf against the sun so I could see the hole.",
+        "start": 49.11,
+        "end": 61.91
+      },
+      {
+        "text": "Six little ones trailed behind their mother, paddling so hard they made the water fizz. I closed my eyes for a minute. When I opened them, you were still sitting there, your small hand on my elbow.",
+        "start": 62.255,
+        "end": 76.335
+      },
+      {
+        "text": "Isn't it time to go, I asked. You shook your head and took the leaf out of my hand. “This bus waits till everybody’s rested.”",
+        "start": 76.68,
+        "end": 85.48
+      }
+    ],
+    "answers": [
+      1,
+      5
+    ],
+    "english": "You were five when I started working nights at the hospital. That Sunday I promised you a walk before I went to bed. I thought I'd get as far as the gate and turn around. We counted the benches around the lake on our first lap. There were seven of them, and by the second one you’d decided we were on a city bus. You were the conductor. My ticket was a leaf with a little hole you’d poked through the middle. “Where to, madam?” you asked. I said the next stop would do. “But madam, you haven’t seen the babies yet.” Well, who could argue with a conductor who knew the passengers so well? All right, I said. One ticket to the very end, please. We stopped at the last one to watch the ducks. I tried to pay you for the ride with two coins from my pocket. You looked quite offended. “You paid me already.” You held up that green leaf against the sun so I could see the hole. Six little ones trailed behind their mother, paddling so hard they made the water fizz. I closed my eyes for a minute. When I opened them, you were still sitting there, your small hand on my elbow. Isn't it time to go, I asked. You shook your head and took the leaf out of my hand. “This bus waits till everybody’s rested.”",
+    "peaks": [
+      0.747,
+      0.757,
+      0.511,
+      0.821,
+      0.781,
+      0.576,
+      0.803,
+      0.726,
+      0.763,
+      0.909,
+      0.56,
+      0.673,
+      0.837,
+      0.775,
+      0.856,
+      0.748,
+      0.743,
+      0.955,
+      0.808,
+      0.569,
+      0.726,
+      0.76,
+      0.834,
+      0.715,
+      0.808,
+      1,
+      0.723,
+      0.651,
+      0.761,
+      0.718,
+      0.68,
+      0.573,
+      0.741,
+      0.865,
+      0.538,
+      0.876,
+      0.867,
+      0.757,
+      0.857,
+      0.665,
+      0.677,
+      0.882,
+      0.612,
+      0.769,
+      0.691,
+      0.907,
+      0.831,
+      0.725,
+      0.69,
+      0.63,
+      0.822,
+      0.694,
+      0.857,
+      0.644,
+      0.791,
+      0.821
+    ],
+    "audio": "/chapters/home-en-3-dcbb8e6628.mp3"
+  },
+  "home-hi-2": {
+    "seconds": 83.29,
+    "cues": [
+      {
+        "text": "दिल्ली में हमारी गली इतनी सँकरी थी कि स्कूटर आ जाए तो मैच रोकना पड़ता था। स्कूटर गुज़रते ही दोनों टीमें अपनी जगह वापस आ जाती थीं।",
+        "start": 0,
+        "end": 8.32
+      },
+      {
+        "text": "हमने तीन ईंटों से विकेट बनाए थे।",
+        "start": 8.665,
+        "end": 10.825
+      },
+      {
+        "text": "उस दिन एक गेंद पर दो रन चाहिए थे। मैंने बल्ला घुमाया। ऊपर छज्जे से दादी ने कुछ उठाया और नीचे से छपाक की आवाज़ आई।",
+        "start": 11.17,
+        "end": 19.09
+      },
+      {
+        "text": "आखिरी गेंद सीधे दादी की बाल्टी में गिरी थी।",
+        "start": 19.435,
+        "end": 22.075
+      },
+      {
+        "text": "बंटी बोला, कैच आउट। मैंने कहा, पहले बाल्टी से पूछो, किसकी टीम में है? झगड़ा इतना बढ़ा कि दादी चश्मा लगाकर नीचे उतर आईं।",
+        "start": 22.42,
+        "end": 30.58
+      },
+      {
+        "text": "उनके हाथ में एक पुरानी कॉपी थी। उसमें गली के सारे बच्चों के नाम थे। मगर हम में से एक भी नाम नहीं था।",
+        "start": 30.925,
+        "end": 37.965
+      },
+      {
+        "text": "बंटी ने एक नाम पर उँगली रखी। अरे, ये तो मेरे पापा हैं! दादी बोलीं, और ये देख, लगातार सात गेंदें नाली में डाली थीं तेरे पापा ने।",
+        "start": 38.31,
+        "end": 47.19
+      },
+      {
+        "text": "पापा लोग भी बाहर निकल आए। सबने माना कि गेंद डालना उन्हें दादी ने ही सिखाया था। फिर फ़ैसला भी उन्हीं का होना था।",
+        "start": 47.535,
+        "end": 54.255
+      },
+      {
+        "text": "दादी ने भीगी गेंद मेरी हथेली पर रख दी। बोलीं, आज से मेरी बाल्टी बाहर रहेगी। और कल से मैं खेलूँगी। किसे चाहिए गेंदबाज़?",
+        "start": 54.6,
+        "end": 63.4
+      },
+      {
+        "text": "बंटी और मैं एक साथ चिल्लाए, मेरी टीम में! दादी ने कहा, सिक्का उछालो। मेरे पास उस दिन बस का बचा हुआ एक रुपया था। वो भी नाली में जा गिरा।",
+        "start": 63.745,
+        "end": 73.665
+      },
+      {
+        "text": "उस कॉपी का आखिरी पन्ना कभी देखना। बंटी की लिखावट है। रविवार, शाम पाँच बजे। बारिश के कारण नहीं, सिक्का ढूँढ़ने के कारण खेल रद्द।",
+        "start": 74.01,
+        "end": 83.29
+      }
+    ],
+    "answers": [
+      1,
+      3
+    ],
+    "english": "Our lane in Delhi was so narrow that a scooter could stop a match. Once it passed, both teams took their places again. We made wickets from three bricks. We needed two runs off one ball. I swung, Grandma lifted something on the balcony and we heard a splash. The last ball had landed in her bucket. Bunty shouted, “Caught!” I said, “Ask the bucket whose team it’s on first.” We argued so loudly Grandma put on her glasses and came downstairs with a battered exercise book. It listed all the children in the lane, but none of our names appeared. Bunty pointed. “That’s my dad!” Grandma said, “Look, your dad bowled seven balls straight into the drain.” Our fathers came out too. They all agreed Grandma had taught them to bowl, so she would settle the dispute. She placed the wet ball on my palm. “From now on the bucket stays out of the game. Tomorrow I’m playing. Who needs a bowler?” Bunty and I both shouted, “My team!” Grandma called for a toss. All I had was a rupee left from my bus fare. That too fell into the drain. Look at the last page of the scorebook sometime. In Bunty’s writing it says, “Sunday, five in the evening. Match abandoned while looking for a coin. No rain.”",
+    "peaks": [
+      1,
+      0.726,
+      0.759,
+      0.712,
+      0.845,
+      0.519,
+      0.888,
+      0.641,
+      0.721,
+      0.773,
+      0.773,
+      0.746,
+      0.549,
+      0.907,
+      0.596,
+      0.86,
+      0.833,
+      0.654,
+      0.879,
+      0.791,
+      0.559,
+      0.767,
+      0.68,
+      0.687,
+      0.893,
+      0.784,
+      0.86,
+      0.801,
+      0.81,
+      0.786,
+      0.884,
+      0.451,
+      0.878,
+      0.825,
+      0.804,
+      0.799,
+      0.671,
+      0.896,
+      0.684,
+      0.884,
+      0.743,
+      0.768,
+      0.748,
+      0.822,
+      0.774,
+      0.68,
+      0.804,
+      0.837,
+      0.733,
+      0.625,
+      0.727,
+      0.727,
+      0.718,
+      0.702,
+      0.811,
+      0.719
+    ],
+    "audio": "/chapters/home-hi-2-2800bb58e0.mp3"
+  },
+  "home-hi-3": {
+    "seconds": 80.94,
+    "cues": [
+      {
+        "text": "तुम दोनों को लड़ते देखती हूँ तो बीच में पड़ने से पहले थोड़ा रुक जाती हूँ। एक बार तुम्हारे मामा से मेरी पूरे ढाई दिन तक बातचीत बंद थी।",
+        "start": 0,
+        "end": 7.76
+      },
+      {
+        "text": "उसने मेरी चित्रों वाली कॉपी का आखिरी पन्ना फाड़कर जहाज़ बना लिया था। मैंने बदले में उसकी सारी काँच की गोलियाँ आटे के डिब्बे में छिपा दी थीं।",
+        "start": 8.27,
+        "end": 16.75
+      },
+      {
+        "text": "जून की शाम थी। छत पर पानी छिड़ककर हम दोनों चारपाई के अलग अलग सिरों पर बैठे थे।",
+        "start": 17.26,
+        "end": 22.86
+      },
+      {
+        "text": "गली के मोड़ से कुल्फ़ी वाले की घंटी सुनाई देती थी।",
+        "start": 23.37,
+        "end": 26.41
+      },
+      {
+        "text": "उस दिन घंटी बजी तो उसने एक सिक्का निकाला। मैंने फ्रॉक की जेब टटोली। दोनों के पैसे मिलाकर बस एक कुल्फ़ी आ सकती थी।",
+        "start": 26.92,
+        "end": 35.08
+      },
+      {
+        "text": "हम बिना बोले नीचे उतरे। उसने भैया से कहा, मेरी बहन से पूछ लो, कौन सी चाहिए। मैंने कहा, इनसे पूछ लो, डंडी किसको मिलेगी।",
+        "start": 35.59,
+        "end": 43.19
+      },
+      {
+        "text": "हम दोनों ने एक केसर वाली कुल्फ़ी बाँटी थी।",
+        "start": 43.7,
+        "end": 46.42
+      },
+      {
+        "text": "डंडी मुझे मिली। घर लौटकर उसने उस पर मेरी लाल पेंसिल से लिखा, माफ़ करना। फिर बहुत धीरे से बोला, अब बता भी दो कंचे कहाँ हैं।",
+        "start": 46.93,
+        "end": 55.49
+      },
+      {
+        "text": "तभी रसोई से माँ चिल्लाईं, आज रोटी में नीले नीले मोती कौन डाल गया है? हम दोनों एक साथ भागे।",
+        "start": 56,
+        "end": 62.24
+      },
+      {
+        "text": "रात को माँ ने हमसे एक एक गोली निकलवाई। फिर मामा ने अपनी कॉपी से एक साफ़ पन्ना फाड़ा और मुझे दे दिया। उस पर मैंने दो बच्चे बनाए।",
+        "start": 62.75,
+        "end": 71.31
+      },
+      {
+        "text": "एक के हाथ में कुल्फ़ी थी, दूसरे के हाथ में डंडी। उसने चित्र देखा तो पूछा, और मेरी नाक कहाँ गई? सच बताऊँ, थोड़ी नाराज़गी तो बाकी थी।",
+        "start": 71.82,
+        "end": 80.94
+      }
+    ],
+    "answers": [
+      3,
+      6
+    ],
+    "english": "When I see you two fight, I wait a little before stepping in. Once your uncle and I didn’t speak for two and a half days. He had torn the last page from my drawing book to make a plane. I hid his marbles in the flour tin. One June evening we sprinkled water on the terrace and sat at opposite ends of a woven cot. We could hear the kulfi seller’s bell around the corner. When it rang, he produced a coin. I checked my dress pocket. Together we had enough for just one kulfi. We went downstairs in silence. He told the seller, “Ask my sister which flavour.” I said, “Ask him who gets the stick.” We shared a saffron kulfi. I got the stick. At home he wrote “Sorry” on it in my red pencil. Very softly he asked where his marbles were. Just then Mum yelled from the kitchen, “Who’s put blue pearls in today’s rotis?” We both took off running. That night Mum made us fish out every marble. Your uncle tore a fresh sheet from his notebook and handed it to me. I drew two children. One held a kulfi and the other a stick. He looked at the picture. “What happened to my nose?” Truth be told, I was still a little cross.",
+    "peaks": [
+      0.891,
+      0.698,
+      0.629,
+      0.812,
+      0.819,
+      0.558,
+      0.813,
+      0.689,
+      0.721,
+      0.733,
+      0.767,
+      0.413,
+      0.757,
+      0.657,
+      0.917,
+      0.431,
+      0.821,
+      0.784,
+      0.606,
+      0.748,
+      0.606,
+      0.702,
+      0.734,
+      0.672,
+      0.666,
+      0.805,
+      0.816,
+      0.693,
+      0.719,
+      0.748,
+      0.78,
+      0.699,
+      0.847,
+      0.846,
+      0.905,
+      0.701,
+      0.809,
+      0.746,
+      0.696,
+      0.703,
+      1,
+      0.809,
+      0.821,
+      0.741,
+      0.735,
+      0.743,
+      0.676,
+      0.679,
+      0.739,
+      0.622,
+      0.74,
+      0.757,
+      0.753,
+      0.903,
+      0.667,
+      0.812
+    ],
+    "audio": "/chapters/home-hi-3-1406009a4e.mp3"
+  },
+  "home-ta-2": {
+    "seconds": 81.31,
+    "cues": [
+      {
+        "text": "என் பள்ளிக்கூட விளையாட்டு விழாவுக்கு உன் கொள்ளுப்பாட்டி வந்த கதையைச் சொன்னேனா? அவங்க வந்தபோது மிச்சப் பசங்க எல்லாம் காலணியோட தொடக்கக் கோட்டுல நின்னாங்க. என் காலணி மட்டும் முதல் சுற்றுலயே அறுந்து போச்சு.",
+        "start": 0,
+        "end": 12.32
+      },
+      {
+        "text": "பள்ளி மைதானத்தில் வெறும் காலில் ஓடினேன்.",
+        "start": 12.83,
+        "end": 15.31
+      },
+      {
+        "text": "விசில் சத்தம் கேட்டதும் எல்லாரும் ஒரு புழுதி மேகம் மாதிரி பறந்துட்டாங்க. நான் பாதி தூரம் போறதுக்குள்ள முதல் பரிசும் ரெண்டாவது பரிசும் முடிவாயிடுச்சு.",
+        "start": 15.82,
+        "end": 23.98
+      },
+      {
+        "text": "பேசாம பக்கத்துல இருக்கிற வேப்ப மரத்துக்குப் பின்னால போய் ஒளிஞ்சுக்கலாம்னு நினைச்சேன். அப்போ ஒரு குரல் கேட்டது.",
+        "start": 24.49,
+        "end": 30.97
+      },
+      {
+        "text": "நேயர்களே, இப்போ தெற்குப் பக்கமிருந்து ஒரு புயல் கிளம்பியிருக்கு. ரெண்டு ஜடையும் காத்துல பறக்குது. யாராவது அந்தப் புயலை நிறுத்த முடியுமா?",
+        "start": 31.48,
+        "end": 40.28
+      },
+      {
+        "text": "வீட்டுல வானொலியில கிரிக்கெட் வர்ணனை கேட்டு கேட்டு, பாட்டிக்கும் அப்படியே பேச வந்துடுச்சு. கையில சுருட்டி வச்சிருந்த நிகழ்ச்சி நிரல்தான் ஒலிபெருக்கி.",
+        "start": 40.79,
+        "end": 49.03
+      },
+      {
+        "text": "நான் சிரிச்சுக்கிட்டே திரும்பிப் பார்த்தேன். புயலே, முன்னால பாரு, பின்னால போட்டி நடக்கலைன்னு கத்தினாங்க. உடற்பயிற்சி ஆசிரியரும் சிரிச்சுட்டார்.",
+        "start": 49.54,
+        "end": 58.58
+      },
+      {
+        "text": "கடைசியாக வந்த எனக்கு பாட்டிதான் கைதட்டினார்.",
+        "start": 59.09,
+        "end": 61.81
+      },
+      {
+        "text": "அவங்களைப் பார்த்து மொத்த வகுப்பும் எழுந்து கைதட்டிச்சு. பரிசா எனக்கு ஒண்ணும் கிடைக்கல. ஆனா வீட்டுக்குப் போற வழியெல்லாம் பாட்டி கையில அந்தக் காகிதம் இருந்தது.",
+        "start": 62.32,
+        "end": 71.36
+      },
+      {
+        "text": "நம்ம வீட்டுத் தெருவுல நுழைஞ்சதும் அதை வாங்கி, நேயர்களே, புயல் கரையைக் கடந்துவிட்டதுன்னு நான் அறிவிச்சேன். அன்னிக்கு அவங்க சிரிச்ச சிரிப்பு இருக்கே!",
+        "start": 71.87,
+        "end": 81.31
+      }
+    ],
+    "answers": [
+      1,
+      7
+    ],
+    "english": "Did I tell you about your great-grandmother at my school sports day? The other children had shoes at the starting line. Mine broke in the first heat. I ran barefoot on the school field. At the whistle everyone flew off in a cloud of dust. First and second place were decided before I’d gone halfway. I considered hiding behind the neem tree. Then a voice rang out. Listeners, a cyclone is approaching from the south. Both plaits are flying. Can anybody stop it? All those radio cricket matches had made Grandma a commentator. Her microphone was a rolled programme. I looked back laughing. Cyclone, eyes ahead! The race isn’t behind you! Even the PE teacher laughed. Grandma applauded me when I came last. The whole class stood up and joined in. I won no prize, but Grandma kept that paper all the way home. At the end of our street I took it and announced, Listeners, the cyclone has made landfall. You should have heard her laugh!",
+    "peaks": [
+      0.933,
+      0.863,
+      0.665,
+      0.935,
+      0.862,
+      0.765,
+      0.833,
+      0.786,
+      0.614,
+      0.947,
+      0.605,
+      1,
+      0.807,
+      0.879,
+      0.906,
+      0.818,
+      0.665,
+      0.946,
+      0.761,
+      0.664,
+      0.902,
+      0.682,
+      0.697,
+      0.887,
+      0.776,
+      0.706,
+      0.914,
+      0.515,
+      0.866,
+      0.632,
+      0.847,
+      0.729,
+      0.792,
+      0.667,
+      0.886,
+      0.781,
+      0.905,
+      0.748,
+      0.692,
+      0.859,
+      0.704,
+      0.865,
+      0.606,
+      0.978,
+      0.77,
+      0.858,
+      0.757,
+      0.947,
+      0.756,
+      0.73,
+      0.77,
+      0.848,
+      0.831,
+      0.881,
+      0.754,
+      0.763
+    ],
+    "audio": "/chapters/home-ta-2-844fe29690.mp3"
+  },
+  "home-ta-3": {
+    "seconds": 82.33,
+    "cues": [
+      {
+        "text": "நாம் இருவரும் நடந்து சந்தைக்குப் போனோம்.",
+        "start": 0,
+        "end": 2.24
+      },
+      {
+        "text": "மதுரையில மாட்டுத்தாவணி சந்தை காலையில எப்படி இருக்கும்னு உனக்கு ஞாபகம் இருக்கா? ஒரு பக்கம் தக்காளிப் பெட்டிகள் இறங்கும். இன்னொரு பக்கம் மல்லிகைப்பூ விலை பேசுற சத்தம். நீ என் கையை விட்டுட்டு தாத்தாகிட்ட ஓடினே.",
+        "start": 2.585,
+        "end": 15.385
+      },
+      {
+        "text": "முப்பது வருஷமா அந்தச் சந்தையில மூட்டை தூக்கினவர் உன் தாத்தா. அன்னிக்கு அவர் தலையில வழக்கமான துண்டு இல்ல. நல்ல வெள்ளைச் சட்டை போட்டிருந்தார்.",
+        "start": 15.73,
+        "end": 24.29
+      },
+      {
+        "text": "அது நம்ம கடையைத் திறந்த முதல் வாரம். நான் கல்லுல மாவு ஊத்தினதும் நீ அவர்கிட்ட, தாத்தா, எங்கம்மா தோசை நிலா மாதிரி இருக்கும்னு பெருமையா சொன்னே.",
+        "start": 24.635,
+        "end": 34.155
+      },
+      {
+        "text": "முதல் தோசை கொஞ்சம் கோணலா வந்துடுச்சு. இன்னிக்கு பிறை நிலா போலிருக்குன்னு அவர் சொன்னதும் நீ விழுந்து விழுந்து சிரிச்சே.",
+        "start": 34.5,
+        "end": 41.7
+      },
+      {
+        "text": "கடை வாசலில் நின்று மொறுமொறு தோசை சாப்பிட்டோம்.",
+        "start": 42.045,
+        "end": 45.325
+      },
+      {
+        "text": "சாப்பிட்டு முடிச்சதும் அவர் காசை நீட்டினார். அப்பா, நீங்க எதுக்குப்பா காசு தர்றீங்கன்னு கேட்டேன். என் பொண்ணு கடைக்கு நான் வாடிக்கையாளரா வரக்கூடாதான்னு கேட்டார்.",
+        "start": 45.67,
+        "end": 55.27
+      },
+      {
+        "text": "நான் வாங்கிக்கிட்டேன். சில்லறையை எண்ணிக் கொடுக்கும்போது என் கையெல்லாம் நடுங்கிச்சு. கடன் வாங்கி அந்தக் கல்லை வாங்கினப்ப இருந்த பயம் அப்பதான் போச்சு.",
+        "start": 55.615,
+        "end": 63.615
+      },
+      {
+        "text": "சாயங்காலம் கல்லாப்பெட்டியைக் காலி பண்ணும்போது அவர் தந்த ஒரு நாணயத்தை மட்டும் தனியா எடுத்து வச்சேன்.",
+        "start": 63.96,
+        "end": 69.72
+      },
+      {
+        "text": "நீ தூங்கின பிறகு அந்த நாணயத்தைக் கையில் வச்சுக்கிட்டே ரொம்ப நேரம் உட்கார்ந்திருந்தேன்.",
+        "start": 70.065,
+        "end": 75.185
+      },
+      {
+        "text": "இப்பவும் கடையைத் திறக்கும்போது முதல்ல அந்த நாணயத்தைத்தான் பெட்டியில போடுவேன். இன்னிக்கும் நம்ம முதல் வாடிக்கையாளர் தாத்தாதான்.",
+        "start": 75.53,
+        "end": 82.33
+      }
+    ],
+    "answers": [
+      0,
+      5
+    ],
+    "english": "The two of us walked to the market. Remember mornings at Mattuthavani market in Madurai? Tomato crates unloaded on one side, voices bargaining for jasmine on the other. You let go of my hand and ran to Grandpa. He’d carried sacks there for thirty years. That day he’d traded his usual head cloth for a clean white shirt. It was our stall’s first week. As I poured the batter, you told him my dosas were as round as the moon. The first came out crooked. Must be a crescent moon today, he said. You doubled over laughing. We ate crisp dosa standing outside the shop. He offered to pay. Why would you pay me, Appa? Can’t I be a customer at my daughter’s shop? I accepted. My hands shook counting his change. The fear I’d felt borrowing money for that griddle finally left me. That evening I set aside one of his coins. After you fell asleep, I sat for a long time holding that coin in my palm. It’s still the first coin I put in the till every morning. Grandpa is still our first customer.",
+    "peaks": [
+      0.854,
+      0.661,
+      0.852,
+      0.792,
+      0.718,
+      0.64,
+      0.68,
+      0.722,
+      0.598,
+      0.781,
+      0.765,
+      0.833,
+      0.756,
+      0.746,
+      0.853,
+      0.807,
+      0.548,
+      0.819,
+      0.782,
+      0.741,
+      0.742,
+      0.798,
+      0.706,
+      0.706,
+      0.771,
+      0.623,
+      0.688,
+      0.65,
+      0.722,
+      0.695,
+      0.614,
+      0.885,
+      0.75,
+      0.863,
+      0.855,
+      0.76,
+      1,
+      0.735,
+      0.861,
+      0.672,
+      0.716,
+      0.831,
+      0.829,
+      0.629,
+      0.805,
+      0.769,
+      0.71,
+      0.514,
+      0.78,
+      0.657,
+      0.767,
+      0.678,
+      0.764,
+      0.73,
+      0.738,
+      0.807
+    ],
+    "audio": "/chapters/home-ta-3-c0f330c397.mp3"
+  },
+  "home-mr-2": {
+    "seconds": 82.92,
+    "cues": [
+      {
+        "text": "निकालाच्या दिवशी शाळेच्या फाटकात मला आजी दिसली. बाकी सगळ्यांच्या आया हातात पेढ्यांचे पुडे घेऊन उभ्या होत्या. हिच्या हातात आपली नेहमीची फुलाफुलांची पिशवी.",
+        "start": 0,
+        "end": 10.4
+      },
+      {
+        "text": "मी प्रगतिपुस्तक दप्तरात अगदी तळाशी ठेवलं होतं. इतिहासात पैकीच्या पैकी मिळाले होते. पण गणितातला लाल आकडा डोळ्यासमोरून जाईना. घरापर्यंत चालत जायला वीस मिनिटं तरी लागणार होती.",
+        "start": 10.745,
+        "end": 23.625
+      },
+      {
+        "text": "आजीने माझं दप्तर घेतलं. मला वाटलं, आता लगेच उघडून बघणार. पण तिने ते दुसऱ्या खांद्यावर टाकलं आणि विचारलं, आज नेहमीच्या रस्त्याने जाऊ की देवळाकडून?",
+        "start": 23.97,
+        "end": 33.97
+      },
+      {
+        "text": "देवळाकडून गेलं की मध्ये एक मोठं झाड लागायचं. मी तिकडे बोट दाखवलं. पारावर बसल्याबरोबर आजीने पिशवीतून स्टीलचा गोल डबा काढला.",
+        "start": 34.315,
+        "end": 43.995
+      },
+      {
+        "text": "आजीने डब्यात गरम थालीपीठ ठेवलं होतं.",
+        "start": 44.34,
+        "end": 47.22
+      },
+      {
+        "text": "आम्ही वडाच्या सावलीत बसून खाल्लं.",
+        "start": 47.565,
+        "end": 49.805
+      },
+      {
+        "text": "झाकणात लोण्याचा गोळा होता. तो हळूहळू विरघळत होता. आजीने एकदाही निकाल कसा लागला ते विचारलं नाही. तिने पारंबीला लटकणारी दोन माकडं दाखवली. मग आम्ही दोघी गप्प.",
+        "start": 50.15,
+        "end": 61.43
+      },
+      {
+        "text": "शेवटचा तुकडा उरला तेव्हा मीच म्हणाले, आजी, मला भागाकार काही जमत नाही गं. ती म्हणाली, मला तरी कुठे जमतोय? हा एवढासा तुकडा दोघींना सारखा कसा वाटायचा, सांग बरं.",
+        "start": 61.775,
+        "end": 72.815
+      },
+      {
+        "text": "मी तो मोडला. थोडा मोठा तुकडा तिच्या हातावर ठेवला. आजी म्हणाली, उद्या पुन्हा करूया. भागाकार की थालीपीठ, असं मी विचारलं. ती म्हणाली, दोन्ही.",
+        "start": 73.16,
+        "end": 82.92
+      }
+    ],
+    "answers": [
+      4,
+      5
+    ],
+    "english": "On results day Grandma was at the school gate. The other mothers carried packets of sweets. She carried her usual flowered bag. I’d buried my report card at the bottom of my schoolbag. I’d earned full marks in history, but I couldn’t forget that red number in maths. Home was a twenty-minute walk away. Grandma took my bag. I was sure she’d open it. Instead she slung it over her other shoulder and asked whether we should go the usual way or past the temple. There was a big tree on the temple road. I pointed that way. As soon as we sat on the stone platform she took a round steel box from her bag. She’d packed warm thalipeeth. We ate in the shade of the banyan. A pat of butter melted slowly in the lid. She never once asked about my marks. She pointed out two monkeys swinging on the aerial roots. Then we were quiet. When one piece remained I said, “Aaji, I can’t do division.” She replied, “Neither can I. How do we share this tiny piece evenly?” I broke it and put the bigger piece in her hand. “We’ll do it again tomorrow,” she said. “Division or thalipeeth?” I asked. “Both.”",
+    "peaks": [
+      0.846,
+      0.837,
+      0.61,
+      0.684,
+      0.684,
+      0.902,
+      0.711,
+      0.78,
+      0.822,
+      0.725,
+      0.836,
+      0.869,
+      0.906,
+      0.848,
+      0.879,
+      0.7,
+      0.765,
+      0.679,
+      0.809,
+      0.806,
+      0.678,
+      0.832,
+      0.723,
+      0.779,
+      0.753,
+      0.711,
+      0.756,
+      0.742,
+      0.715,
+      0.636,
+      0.9,
+      0.605,
+      0.879,
+      0.63,
+      0.836,
+      0.819,
+      0.792,
+      0.801,
+      0.853,
+      0.883,
+      0.812,
+      0.595,
+      0.723,
+      0.766,
+      0.899,
+      0.747,
+      0.892,
+      0.854,
+      0.766,
+      0.748,
+      0.825,
+      0.821,
+      0.987,
+      0.85,
+      0.673,
+      1
+    ],
+    "audio": "/chapters/home-mr-2-57a3464673.mp3"
+  },
+  "home-mr-3": {
+    "seconds": 82.68,
+    "cues": [
+      {
+        "text": "आमच्या घरच्या सायकलीला दोन कुलपं होती. एक चाकाला आणि दुसरं ताईच्या तोंडाला. सायकल मागितली की तोंड घट्ट मिटून ती नुसती मान हलवायची. नाही म्हणजे नाही.",
+        "start": 0,
+        "end": 11.12
+      },
+      {
+        "text": "ती लाल सायकल माझ्या मोठ्या बहिणीची होती.",
+        "start": 11.465,
+        "end": 14.185
+      },
+      {
+        "text": "पहिल्या पगारातून तिने ती विकत घेतली होती. रोज सकाळी कामावर निघताना पदर खोचून ती एका पायावर ज्या ऐटीत सायकलवर चढायची, अगदी तसंच मला जमायला हवं होतं.",
+        "start": 14.53,
+        "end": 25.81
+      },
+      {
+        "text": "एका रविवारी ताईने स्वतःहून माझ्या हातात किल्ली दिली. म्हणाली, पाव आणायचाय. वळणावरच्या दुकानात जा. तिथे पोचले तर दुकान बंद. पुढचं दुकान नदीपलीकडे होतं.",
+        "start": 26.155,
+        "end": 37.035
+      },
+      {
+        "text": "मी पहिल्यांदा एकटीच पुलापर्यंत गेले.",
+        "start": 37.38,
+        "end": 39.94
+      },
+      {
+        "text": "वारा एवढा होता की वेणीची रिबीन सुटून उडून गेली. पुलावरून खाली पाण्यात बघताना हातातली सायकल कठड्याला घासली. लाल रंगाखालून एक बारीक चंदेरी रेघ दिसू लागली.",
+        "start": 40.285,
+        "end": 52.445
+      },
+      {
+        "text": "पाव घेऊन घरी येईपर्यंत मी मनातल्या मनात शंभर वेळा माफी मागितली असेल. ताईला सगळं सांगितलं. ती खाली वाकली आणि म्हणाली, ही रेघ की ही?",
+        "start": 52.79,
+        "end": 62.79
+      },
+      {
+        "text": "तिने मला एकेक ओरखडा दाखवला. हा भाजीच्या गाडीचा. हा पहिल्यांदा साडी नेसून पडले तेव्हाचा. हा बाबांना मागे बसवून आणलं तेव्हाचा.",
+        "start": 63.135,
+        "end": 72.335
+      },
+      {
+        "text": "माझ्या रेघेवरून बोट फिरवून तिने विचारलं, हिला काय नाव द्यायचं? मी म्हटलं, नदीचा पूल. तिने किल्ली परत माझ्या हातात ठेवली. चल, आता मला तो पूल दाखव.",
+        "start": 72.68,
+        "end": 82.68
+      }
+    ],
+    "answers": [
+      1,
+      4
+    ],
+    "english": "Our bicycle had two locks. One was on the wheel, the other on my sister’s lips. Whenever I asked for it she clamped her mouth shut and shook her head. The red bicycle belonged to my elder sister. She’d bought it with her first salary. I longed to swing onto it as gracefully as she did each morning, tucking in the end of her sari before work. One Sunday she handed me the key herself and sent me to the corner shop for bread. It was closed. The next shop was across the river. For the first time I rode alone as far as the bridge. The wind swept the ribbon right off my plait. As I peered down at the water the bike scraped the railing. A fine silver line appeared under the red paint. I rehearsed my apology a hundred times on the way back. When I confessed she bent down. “This line or this one?” She showed me every scratch. The vegetable cart. Her first fall in a sari. The day she brought Dad home on the back. Running a finger over my line, she asked what we should call it. “The river bridge.” She put the key back in my hand. “Come on, show me that bridge.”",
+    "peaks": [
+      0.818,
+      0.69,
+      0.719,
+      0.661,
+      0.781,
+      0.889,
+      0.798,
+      0.855,
+      0.782,
+      0.672,
+      0.913,
+      0.691,
+      0.894,
+      0.73,
+      0.79,
+      0.738,
+      0.813,
+      0.58,
+      0.855,
+      0.955,
+      0.888,
+      0.856,
+      0.692,
+      0.792,
+      0.746,
+      0.713,
+      0.742,
+      0.8,
+      0.756,
+      0.796,
+      0.853,
+      0.62,
+      0.679,
+      0.759,
+      0.831,
+      0.618,
+      0.839,
+      0.858,
+      1,
+      0.722,
+      0.79,
+      0.791,
+      0.855,
+      0.828,
+      0.8,
+      0.838,
+      0.891,
+      0.882,
+      0.741,
+      0.967,
+      0.873,
+      0.954,
+      0.865,
+      0.925,
+      0.7,
+      0.768
+    ],
+    "audio": "/chapters/home-mr-3-b745fc4f83.mp3"
+  },
+  "home-te-2": {
+    "seconds": 91.16,
+    "cues": [
+      {
+        "text": "వేసవిలో తాతయ్య మామిడి తోటకు వెళ్ళేవాళ్ళం.",
+        "start": 0,
+        "end": 3.28
+      },
+      {
+        "text": "ఊరి చివర కాలవ దాటగానే ఒక చిన్న ఇనుప గేటు ఉండేది. దాని శబ్దం వినగానే తాతయ్య చెట్ల మధ్య నుంచి, వచ్చేసిందా నా చిన్న యజమానురాలు, అని పలకరించేవాడు.",
+        "start": 3.625,
+        "end": 15.785
+      },
+      {
+        "text": "ఆ ఏడు నాకు ముందు రెండు పళ్ళు ఊడాయి. అన్నయ్యేమో ఇక నువ్వు మామిడికాయ ఎలా తింటావే అని ఒకటే ఆటపట్టించేవాడు. వాడికి చూపించాలని అన్నిటికన్నా పెద్ద కాయను ఎంచుకున్నాను.",
+        "start": 16.13,
+        "end": 28.21
+      },
+      {
+        "text": "తాతయ్య దాన్ని కడిగి సన్నగా పొడవుగా ముక్కలు కోశాడు. జేబులోంచి చిన్న పొట్లం తీశాడు. నాకు ఉప్పు అక్కర్లేదు, పులుపంటే నాకెంత ఇష్టమో తెలుసా, అన్నాను గొప్పగా.",
+        "start": 28.555,
+        "end": 41.035
+      },
+      {
+        "text": "మొదటి కొరుకుకే నా రెండు కళ్ళలో నీళ్ళు వచ్చాయి. అన్నయ్య చూస్తున్నాడని నవ్వడానికి ప్రయత్నించాను. నవ్వితే ఇంకా పుల్లగా అనిపించింది.",
+        "start": 41.38,
+        "end": 50.74
+      },
+      {
+        "text": "తాతయ్య నెమ్మదిగా తన ముక్క మీద ఉప్పు చల్లుకున్నాడు. అయ్యో, నాకు మరీ ఉప్పుగా అయిపోయిందే. నీ ముక్క నాకిస్తే నా ముక్క నీకిస్తాను, ఏమంటావు, అన్నాడు.",
+        "start": 51.085,
+        "end": 63.805
+      },
+      {
+        "text": "నేను చాలా సేపు ఆలోచించినట్టు మొహం పెట్టి మార్పిడి చేసుకున్నాను. రెండో ముక్కకి మాత్రం నేనే పొట్లం పట్టుకున్నాను.",
+        "start": 64.15,
+        "end": 71.67
+      },
+      {
+        "text": "పచ్చి మామిడి ముక్కల మీద ఉప్పు వేసుకుని తిన్నాం.",
+        "start": 72.015,
+        "end": 75.535
+      },
+      {
+        "text": "నిన్న నువ్వు కట్టిన ఇసుక గూడు కూలిపోతే నీకు సాయం వద్దన్నావు కదా. అందుకే నా గూడు కట్టి పెట్టమని నిన్ను అడిగాను. ఇద్దరం కలిసి మళ్ళీ మొదలు పెడితే ఎంత పెద్ద కోట తయారైందో చూశావా? ఆ చిట్కా నాకు మా తాతయ్య నేర్పాడు.",
+        "start": 75.88,
+        "end": 91.16
+      }
+    ],
+    "answers": [
+      0,
+      7
+    ],
+    "english": "In summer we’d visit Grandpa’s mango grove. As soon as he heard the iron gate beyond the canal creak, he’d call from the trees, Has my little landlady arrived? I’d lost my two front teeth that year. My brother teased me about how I’d ever eat a mango now. To show him, I chose the biggest fruit. Grandpa washed it and cut long thin slices. He took a little packet from his pocket. I don’t need salt, I boasted. I love sour things. My eyes watered at the first bite. I tried smiling because my brother was watching. That made it seem even more sour. Grandpa slowly sprinkled salt on his piece. Oh dear, mine’s too salty. Will you trade? I looked as if I was considering it carefully, then swapped. For the second slice I held the packet myself. We ate raw mango slices with salt. Yesterday, when your sand house collapsed, you said you didn’t need help. That’s why I asked you to build mine. Look at the huge fort we made when we started over together. Grandpa taught me that trick.",
+    "peaks": [
+      0.863,
+      0.747,
+      0.751,
+      0.769,
+      0.759,
+      0.858,
+      0.773,
+      0.737,
+      0.784,
+      0.721,
+      0.993,
+      0.894,
+      0.791,
+      0.826,
+      0.72,
+      0.859,
+      0.842,
+      0.78,
+      0.693,
+      0.711,
+      0.742,
+      0.675,
+      0.851,
+      0.846,
+      0.728,
+      0.713,
+      0.821,
+      0.718,
+      0.725,
+      0.77,
+      0.817,
+      0.955,
+      0.962,
+      1,
+      0.727,
+      0.882,
+      0.749,
+      0.714,
+      0.716,
+      0.814,
+      0.837,
+      0.673,
+      0.806,
+      0.708,
+      0.89,
+      0.876,
+      0.813,
+      0.91,
+      0.853,
+      0.866,
+      0.959,
+      0.799,
+      0.872,
+      0.84,
+      0.718,
+      0.803
+    ],
+    "audio": "/chapters/home-te-2-bc4def6590.mp3"
+  },
+  "home-te-3": {
+    "seconds": 86.68,
+    "cues": [
+      {
+        "text": "గాజులు అసలు శబ్దం చేయకుండా ఇంటికి తీసుకెళ్ళడం ఎంత కష్టమో నీకు తెలుసా? ఆ రోజు ఊరి జాతరలో పెద్ద రంగుల రాట్నం పక్కనే వరసగా గాజుల బళ్ళు పెట్టారు.",
+        "start": 0,
+        "end": 12.32
+      },
+      {
+        "text": "సంతలో నీలం రంగు గాజులు కొన్నాను.",
+        "start": 12.665,
+        "end": 15.305
+      },
+      {
+        "text": "చెల్లి పుట్టినరోజు కోసం వాటిని దాచాను.",
+        "start": 15.65,
+        "end": 19.01
+      },
+      {
+        "text": "ఆ నీలం ఎందుకంటే మా చెల్లి కొత్త లంగాలో చిన్న చిన్న నెమళ్ళు ఉండేవి. వాటి మెడ దగ్గర ఉన్న రంగు కోసం నేను మూడు బళ్ళ దగ్గర వెతికాను.",
+        "start": 19.355,
+        "end": 29.515
+      },
+      {
+        "text": "తిరుగు దారిలో సగం దూరం వచ్చాక వెనకాల నుంచి అక్కా ఆగు అని పిలుపు. చూస్తే అమ్మతో పాటు చెల్లి వస్తోంది. పరుగెత్తుకుంటూ వచ్చి నా చెయ్యి పట్టుకుంది.",
+        "start": 29.86,
+        "end": 41.14
+      },
+      {
+        "text": "నా సంచిలో గాజులు గలగలమన్నాయి. ఏంటక్కా ఆ చప్పుడు అంది. అదా, నా చెప్పులు కొత్తవి కదా, అన్నాను. అప్పటి నుంచి ఇంటిదాకా కాళ్ళు ఈడుస్తూ నడిచాను.",
+        "start": 41.485,
+        "end": 53.325
+      },
+      {
+        "text": "ఇంటికి వచ్చాక వాటిని పాత రుమాలులో చుట్టి బియ్యం డబ్బా వెనకాల పెట్టాను. మర్నాడు తెల్లారగానే తన కళ్ళు మూసి ఒక్కొక్క గాజూ తొడిగాను.",
+        "start": 53.67,
+        "end": 63.83
+      },
+      {
+        "text": "కళ్ళు తెరిచి, అబ్బా, నా నెమళ్ళ రంగే అని చెల్లి కేక వేసింది. రోజంతా ఏ పని చేసినా చేతులు గట్టిగా ఊపుతూ చేసింది.",
+        "start": 64.175,
+        "end": 72.895
+      },
+      {
+        "text": "రాత్రి పక్కలు వేస్తుంటే నా చెవిలో మెల్లగా అడిగింది. అక్కా, నీ చెప్పులు ఇప్పుడు చప్పుడు చేయడం మానేశాయా? నేను దిండుతో తన మొహం కప్పేశాను. ఆ దిండు కింద నుంచి ఎంత నవ్వో!",
+        "start": 73.24,
+        "end": 86.68
+      }
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "english": "Do you know how hard it is to get bangles home without a sound? At the village fair a row of bangle carts stood beside the big wheel. I bought blue bangles at the market. I hid them for my little sister’s birthday. Her new skirt had tiny peacocks, and it took three stalls to match the blue on their necks. Halfway home I heard someone yell, Wait for me, Akka! My sister was walking with Mother. She ran up and took my hand. The bangles rattled in my bag. What’s that noise? My sandals, I said. They’re new. I shuffled all the way home. I wrapped the bangles in an old handkerchief and hid them behind the rice tin. Next morning I covered her eyes and slipped them on one at a time. She opened her eyes and squealed, The colour of my peacocks! All day she swung her arms whatever she did. That night as we spread our bedding she whispered, Akka, have your sandals stopped making that noise? I covered her face with a pillow. The laughter that came from underneath it!",
+    "peaks": [
+      0.876,
+      0.793,
+      0.736,
+      0.873,
+      0.984,
+      0.989,
+      0.886,
+      0.821,
+      0.951,
+      0.753,
+      0.815,
+      0.812,
+      0.797,
+      0.762,
+      0.828,
+      0.832,
+      0.956,
+      0.786,
+      0.85,
+      0.931,
+      0.778,
+      0.747,
+      0.738,
+      0.821,
+      0.722,
+      0.743,
+      0.641,
+      0.927,
+      0.817,
+      0.574,
+      0.867,
+      0.694,
+      0.856,
+      0.874,
+      0.815,
+      0.93,
+      0.818,
+      1,
+      0.937,
+      0.799,
+      0.751,
+      0.71,
+      0.849,
+      0.755,
+      0.828,
+      0.845,
+      0.704,
+      0.867,
+      0.776,
+      0.583,
+      0.813,
+      0.777,
+      0.709,
+      0.668,
+      0.79,
+      0.732
+    ],
+    "audio": "/chapters/home-te-3-53b541fda3.mp3"
+  },
+  "home-kn-2": {
+    "seconds": 88.28,
+    "cues": [
+      {
+        "text": "ಅವತ್ತು ಭಾನುವಾರ. ಅಜ್ಜ ಒಂದು ಬಟ್ಟೆಯ ಚೀಲವನ್ನೂ ಚಿಲ್ಲರೆ ತುಂಬಿದ ಪುಟ್ಟ ಡಬ್ಬಿಯನ್ನೂ ನನ್ನ ಕೈಗೆ ಕೊಟ್ಟರು. ಇವತ್ತು ಲೆಕ್ಕ ನಿನ್ನದು, ನಾನು ಬರೀ ಹೊರುವ ಕೆಲಸ ಮಾಡುತ್ತೇನೆ ಅಂದರು.",
+        "start": 0,
+        "end": 12.64
+      },
+      {
+        "text": "ನಾನು ಅಜ್ಜನ ಜೊತೆ ಬೆಳಗಿನ ಸಂತೆಗೆ ಹೋದೆ.",
+        "start": 12.985,
+        "end": 15.865
+      },
+      {
+        "text": "ಒಳಗೆ ಕಾಲಿಟ್ಟ ತಕ್ಷಣ ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪಿನ ವಾಸನೆ. ಎಡಗಡೆ ಬದನೆಕಾಯಿಯ ರಾಶಿ. ಮೊದಲು ಬೆಲೆ ಕೇಳಬೇಕು, ಆಮೇಲೆ ಅರ್ಧಕ್ಕೆ ಕೇಳಬೇಕು ಅಂತ ಅಜ್ಜ ನನ್ನ ಕಿವಿಯಲ್ಲಿ ಪಾಠ ಮಾಡಿದರು.",
+        "start": 16.21,
+        "end": 28.13
+      },
+      {
+        "text": "ನಾನು ಎಷ್ಟು ಚೆನ್ನಾಗಿ ಪಾಠ ಕಲಿತಿದ್ದೆ ಅಂದರೆ ಹೂವಿನವರ ಹತ್ತಿರ ಎರಡು ರೂಪಾಯಿ ಉಳಿಸಿದೆ. ಅಜ್ಜ ನನಗೊಂದು ದೊಡ್ಡ ಸಲಾಮು ಹಾಕಿದರು.",
+        "start": 28.475,
+        "end": 36.875
+      },
+      {
+        "text": "ಕೊನೆಯಲ್ಲಿ ರಾಮಣ್ಣನ ಸೀಬೆಹಣ್ಣಿನ ಅಂಗಡಿ. ಬುಟ್ಟಿಯ ಕೆಳಗೆ ಸ್ವಲ್ಪ ಪೆಟ್ಟು ಬಿದ್ದ ಹಣ್ಣುಗಳನ್ನು ಬೇರೆ ಇಟ್ಟಿದ್ದರು. ಅಜ್ಜ ಅಷ್ಟನ್ನೂ ತೂಗಿಸಿ ಕೇಳಿದ್ದಷ್ಟು ದುಡ್ಡು ಕೊಟ್ಟರು.",
+        "start": 37.22,
+        "end": 47.3
+      },
+      {
+        "text": "ಅಜ್ಜಾ, ಇಲ್ಲಿ ಯಾಕೆ ಚೌಕಾಸಿ ಮಾಡಲಿಲ್ಲ ಅಂತ ದಾರಿಯಲ್ಲಿ ಕೇಳಿದೆ. ನಿನ್ನೆ ಗಾಳಿಗೆ ರಾಮಣ್ಣನ ಮರದ ಕೊಂಬೆ ಮುರಿದು ಹೋಯಿತಂತೆ. ಈ ಹಣ್ಣುಗಳನ್ನು ಮತ್ತೆ ಮನೆಗೆ ಹೊತ್ತುಕೊಂಡು ಹೋಗುವುದೇಕೆ ಅಂದರು.",
+        "start": 47.645,
+        "end": 59.965
+      },
+      {
+        "text": "ನಿನ್ನಗಾಗಿ ಒಂದು ಬುಟ್ಟಿ ಸೀಬೆಹಣ್ಣು ತಂದೆ.",
+        "start": 60.31,
+        "end": 63.35
+      },
+      {
+        "text": "ನೀನು ಆಗ ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಕುಳಿತಿದ್ದೆ. ಒಂದೊಂದು ಹಣ್ಣಿನ ಪೆಟ್ಟಿಗೂ ಒಂದೊಂದು ಕಥೆ ಕಟ್ಟಿದೆವು. ಇದಕ್ಕೆ ಕಾಗೆ ಕುಟ್ಟಿದೆ, ಇದು ಕೊಂಬೆಯಿಂದ ಜಾರಿ ಇನ್ನೊಂದು ಹಣ್ಣಿನ ತಲೆ ಮೇಲೆ ಬಿದ್ದಿದೆ.",
+        "start": 63.695,
+        "end": 75.535
+      },
+      {
+        "text": "ಚಿಕ್ಕ ಹಣ್ಣೊಂದನ್ನು ನೀನು ಅಜ್ಜನಿಗೆ ಕೊಟ್ಟೆ. ಇದರ ಕಥೆ ಏನು ಅಂತ ಅವರು ಕೇಳಿದರು. ಇದು ನಿಮ್ಮ ಹಾಗೇ, ಅಜ್ಜಾ. ಹೊರಗೆ ಗಟ್ಟಿ, ಒಳಗೆ ಸಿಹಿ ಅಂದೆ. ಅವತ್ತು ಲೆಕ್ಕದ ಡಬ್ಬಿಯೇ ನಮ್ಮಿಬ್ಬರಿಗೂ ಮರೆತು ಹೋಯಿತು.",
+        "start": 75.88,
+        "end": 88.28
+      }
+    ],
+    "answers": [
+      1,
+      6
+    ],
+    "english": "That Sunday Grandpa handed me a cloth bag and a little tin full of change. You keep the accounts. I’ll carry the shopping. I went to the morning market with Grandpa. At the entrance I smelled coriander. Eggplants were piled high on the left. Ask the price, then offer half, he whispered. Such a good student was I that I saved two rupees on flowers. Grandpa saluted me. Last was Ramanna’s guava stall. Under the basket he’d separated the bruised fruit. Grandpa had it all weighed and paid the asking price. Why didn’t you bargain there? I asked on our way back. Yesterday’s wind broke a branch on Ramanna’s tree, he said. Why should he carry that fruit home again? I brought a basket of guavas for you. You were perched on the kitchen counter. We made up stories for each bruise. A crow pecked this one. That one slipped and landed on another fruit’s head. You handed Grandpa a small one. What’s its story? he asked. Just like you, Grandpa. Firm outside, sweet inside. We both forgot all about the money tin.",
+    "peaks": [
+      0.797,
+      0.865,
+      0.881,
+      0.71,
+      0.611,
+      0.796,
+      0.776,
+      0.642,
+      0.767,
+      0.726,
+      0.815,
+      0.722,
+      0.878,
+      0.815,
+      0.731,
+      0.844,
+      0.623,
+      0.618,
+      0.817,
+      0.721,
+      0.884,
+      0.659,
+      0.768,
+      0.639,
+      0.726,
+      0.703,
+      0.667,
+      0.677,
+      0.619,
+      0.592,
+      0.88,
+      0.89,
+      0.667,
+      1,
+      0.774,
+      0.71,
+      0.829,
+      0.76,
+      0.716,
+      0.7,
+      0.837,
+      0.754,
+      0.716,
+      0.753,
+      0.655,
+      0.699,
+      0.844,
+      0.647,
+      0.647,
+      0.584,
+      0.795,
+      0.773,
+      0.829,
+      0.619,
+      0.807,
+      0.551
+    ],
+    "audio": "/chapters/home-kn-2-985c718b58.mp3"
+  },
+  "home-kn-3": {
+    "seconds": 88.04,
+    "cues": [
+      {
+        "text": "ನಮ್ಮ ಹೊಸ ಬಾಡಿಗೆ ಮನೆಯಲ್ಲಿ ಮೊದಲ ದೀಪಾವಳಿ. ಬಾಗಿಲಿಗೆ ಮಾವಿನ ತೋರಣ ಕಟ್ಟಿದ್ದೆವು. ನೀನು ಚುಕ್ಕಿ ಇಟ್ಟು ರಂಗೋಲಿ ಬಿಡಿಸಿದ್ದೆ. ನಿನ್ನ ಕೈಗೆ ಅಂಟಿದ್ದ ಹಳದಿ ಬಣ್ಣ ನನ್ನ ಸೀರೆಯ ಮೇಲೂ ಇತ್ತು.",
+        "start": 0,
+        "end": 11.52
+      },
+      {
+        "text": "ಮನೆಯ ಮೆಟ್ಟಿಲ ಮೇಲೆ ಮಣ್ಣಿನ ದೀಪ ಇಟ್ಟೆ.",
+        "start": 11.865,
+        "end": 14.665
+      },
+      {
+        "text": "ಅದು ನೀನೇ ಆರಿಸಿದ ದೀಪ. ಅಂಚಿನಲ್ಲಿ ಪುಟ್ಟ ನವಿಲು ಇತ್ತು. ನೀನು ಹತ್ತಿಯಿಂದ ಬತ್ತಿ ಹೊಸೆದು ಎಣ್ಣೆಯಲ್ಲಿ ನೆನೆಸಿದ್ದೆ. ಇನ್ನೇನು ಬೆಳಕು ಬಂತು ಅನ್ನುವಷ್ಟರಲ್ಲಿ ಬೀದಿಯ ತಿರುವಿನಿಂದ ಗಾಳಿ ಬೀಸಿತು.",
+        "start": 15.01,
+        "end": 27.73
+      },
+      {
+        "text": "ನನ್ನ ಎರಡೂ ಕೈಗಳಿಂದ ಬೆಳಕನ್ನು ಕಾಪಾಡಿದೆ.",
+        "start": 28.075,
+        "end": 31.195
+      },
+      {
+        "text": "ನೀನು ನನ್ನ ಪಕ್ಕದಲ್ಲಿ ಕುಳಿತು ಕೈ ಚಾಚಿದೆ. ಅಮ್ಮಾ, ನೀನು ಒಳಗೆ ಹೋಗು, ನಮ್ಮ ಮನೆಗೆ ನಾನೇ ದೀಪ ಹಚ್ಚಬೇಕು ಅಂದೆ. ನಾನು ಬಾಗಿಲ ಮರೆಯಲ್ಲೇ ನಿಂತೆ.",
+        "start": 31.54,
+        "end": 41.78
+      },
+      {
+        "text": "ಒಮ್ಮೆ ಆರಿತು. ಮತ್ತೊಮ್ಮೆ ಆರಿತು. ನೀನು ಅಳುವ ಹಾಗೆ ಮುಖ ಮಾಡಿದೆ. ಅಷ್ಟರಲ್ಲಿ ಎದುರು ಮನೆಯ ಶಾಂತಕ್ಕ ಬಂದು ತಮ್ಮ ಸೀರೆಯ ಸೆರಗನ್ನು ಗಾಳಿಗೆ ಅಡ್ಡವಾಗಿ ಹಿಡಿದರು.",
+        "start": 42.125,
+        "end": 52.765
+      },
+      {
+        "text": "ಪಕ್ಕದ ಮನೆಯ ಇಬ್ಬರು ಹುಡುಗರು ಕೈಯಲ್ಲಿ ರಟ್ಟಿನ ಪೆಟ್ಟಿಗೆ ಹಿಡಿದು ನಿಂತರು. ಮೇಲಿನ ಮನೆಯ ತಾತ ಜೋರಾಗಿ, ಈಗ ಹಚ್ಚು ಪುಟ್ಟೀ, ಗಾಳಿಗೆ ರಜೆ ಕೊಟ್ಟಿದ್ದೇವೆ ಅಂದರು.",
+        "start": 53.11,
+        "end": 63.99
+      },
+      {
+        "text": "ನಿನ್ನ ದೀಪ ಹೊತ್ತಿಕೊಂಡಿತು. ಈ ಸಲ ಎಲ್ಲರೂ ಮೆಲ್ಲಗೆ ಹಿಂದೆ ಸರಿದರು. ನೀನು ಬೆಳಕಿನ ಮುಂದೆ ಕೈಯಾಡಿಸಿ ಗೋಡೆಯ ಮೇಲೆ ಮೊಲದ ನೆರಳು ಮಾಡಿದೆ.",
+        "start": 64.335,
+        "end": 73.935
+      },
+      {
+        "text": "ಮನೆ ಬದಲಾಯಿಸಿ ಮೂರು ವಾರ ಆಗಿತ್ತು. ಯಾರ ಹೆಸರೂ ನಮಗೆ ಸರಿಯಾಗಿ ಗೊತ್ತಿರಲಿಲ್ಲ. ಆ ರಾತ್ರಿ ನೀನೇ ಒಂದೊಂದು ಮನೆಗೂ ನನ್ನನ್ನು ಕರೆದುಕೊಂಡು ಹೋದೆ. ಇವರೇ ಅಮ್ಮಾ, ನಮ್ಮ ದೀಪದವರು ಅಂತ ಪರಿಚಯ ಮಾಡಿಸಿದೆ.",
+        "start": 74.28,
+        "end": 88.04
+      }
+    ],
+    "answers": [
+      1,
+      3
+    ],
+    "english": "Our first Deepavali at the new rented house. Mango leaves above the door, a rangoli of dots by you, and the yellow powder on your hand transferred to my sari. I placed a clay lamp on the doorstep. You’d chosen it for the tiny peacock on its rim. You twisted the cotton wick and soaked it in oil. Just as it caught, wind rushed around the corner. I protected the flame with both hands. You reached out beside me. Amma, go inside. I want to light our house myself. I stayed behind the door. It went out once, then again. You looked ready to cry. Shanthakka from across the street held out the end of her sari to shield us. Two boys from next door stood with a cardboard box. The old man upstairs called out, Go on, little one. We’ve given the wind a holiday! Your lamp caught. Everyone slowly backed away. You made a rabbit’s shadow on the wall. We’d moved three weeks ago and barely knew anyone’s name. That night you took me from door to door to introduce everyone. Amma, these are our lamp people.",
+    "peaks": [
+      0.903,
+      0.75,
+      0.665,
+      0.627,
+      0.678,
+      0.818,
+      0.728,
+      0.595,
+      0.686,
+      0.61,
+      0.702,
+      0.648,
+      0.676,
+      0.842,
+      0.669,
+      0.782,
+      0.773,
+      0.559,
+      0.89,
+      0.696,
+      0.822,
+      0.631,
+      0.966,
+      0.602,
+      0.775,
+      0.853,
+      0.724,
+      0.72,
+      0.924,
+      0.723,
+      0.785,
+      0.707,
+      0.839,
+      0.748,
+      0.759,
+      0.672,
+      0.759,
+      1,
+      0.82,
+      0.941,
+      0.898,
+      0.828,
+      0.809,
+      0.72,
+      0.941,
+      1,
+      0.748,
+      0.803,
+      0.861,
+      0.811,
+      0.593,
+      0.921,
+      0.752,
+      0.856,
+      0.779,
+      0.679
+    ],
+    "audio": "/chapters/home-kn-3-c5223868fe.mp3"
+  },
+  "home-ml-2": {
+    "seconds": 82.92,
+    "cues": [
+      {
+        "text": "നിന്റെ വല്യമ്മയ്ക്ക് കഥ പറയാൻ ഒരു പ്രത്യേക കഴിവായിരുന്നു. ഉച്ചയ്ക്ക് മണിയടിച്ചാൽ ചോറ്റുപാത്രം തുറക്കുന്നതിനുമുമ്പേ കുട്ടികളെല്ലാം അവളുടെ ചുറ്റും കൂടും. ഞാൻ വീട്ടിൽ വന്ന് അതേ കഥ പറയുമ്പോൾ കേൾക്കാൻ പൂച്ച മാത്രമേ ഉണ്ടാവൂ.",
+        "start": 0,
+        "end": 12.24
+      },
+      {
+        "text": "ഞാൻ ചേച്ചിയുടെ കൂടെയാണ് സ്കൂളിലേക്ക് നടന്നത്.",
+        "start": 12.585,
+        "end": 15.305
+      },
+      {
+        "text": "ഇടവഴി കഴിഞ്ഞ് കുന്ന് കയറാൻ തുടങ്ങുമ്പോൾ എനിക്ക് ചെരുപ്പിന്റെ വാറ് പൊട്ടി. അതു നേരെയാക്കാൻ വഴിയരികിൽ ഇരുന്നപ്പോഴാണ് പുല്ലിനിടയിൽ ഒരു കണ്ണ് തിളങ്ങുന്ന കാഴ്ച കണ്ടത്.",
+        "start": 15.65,
+        "end": 25.09
+      },
+      {
+        "text": "വഴിയിൽ ഒരു നീല മയിൽപ്പീലി കിട്ടി.",
+        "start": 25.435,
+        "end": 27.995
+      },
+      {
+        "text": "ഞങ്ങൾ രണ്ടുപേരും ഒരുമിച്ചാണ് അതെടുത്തത്. ആർക്കു കിട്ടണം എന്ന കാര്യത്തിൽ തർക്കമായി. അവസാനം ചേച്ചി ഒരു നിയമം ഉണ്ടാക്കി. ആരുടെ പുസ്തകത്തിലാണോ പീലി ഇരിക്കുന്നത്, അന്ന് മടക്കയാത്രയിൽ കഥ പറയേണ്ടത് അവരാണ്.",
+        "start": 28.34,
+        "end": 41.06
+      },
+      {
+        "text": "ആദ്യ ദിവസം എന്റെ കണക്കുപുസ്തകത്തിലായിരുന്നു പീലി. എനിക്കാണെങ്കിൽ ഒരു കഥയും ഓർമ്മ വന്നില്ല. ചെരുപ്പിന്റെ വാറ് പിന്നെയും പൊട്ടി. ഞാൻ പറഞ്ഞു, പണ്ട് ഒരു ചെരുപ്പിന് എന്നും ഒരേ വഴിയിലൂടെ നടന്ന് മടുത്തു.",
+        "start": 41.405,
+        "end": 53.565
+      },
+      {
+        "text": "എന്നിട്ട് എന്നു ചേച്ചി ചോദിച്ചു. അവൾ എന്റെ കഥയുടെ ബാക്കി ചോദിക്കുന്നത് ആദ്യമായിട്ടാണ്. അന്ന് ആ ചെരുപ്പിനെ ഞാൻ തീവണ്ടിയിൽ കയറ്റി കോഴിക്കോട്ടു വരെ കൊണ്ടുപോയി.",
+        "start": 53.91,
+        "end": 63.35
+      },
+      {
+        "text": "പിന്നെ പരീക്ഷ വരെ പീലി ഞങ്ങളുടെ പുസ്തകങ്ങളിൽ മാറിമാറി താമസിച്ചു. അവധി തുടങ്ങുന്ന ദിവസം ചേച്ചി ഒരു പഴയ നോട്ടുപുസ്തകം എന്റെ കയ്യിൽ തന്നു. തുറന്നുനോക്കിയപ്പോൾ അകത്ത് എന്റെ കഥകളെല്ലാം അവളുടെ വടിവുള്ള കൈപ്പടയിൽ എഴുതിവച്ചിരുന്നു.",
+        "start": 63.695,
+        "end": 77.615
+      },
+      {
+        "text": "ആദ്യത്തെ പേജിൽ ഒരു ചെരുപ്പിന്റെ പടം. ജനാലയ്ക്കരികിൽ ഇരുന്ന് പുറത്തേക്കു നോക്കുന്നു.",
+        "start": 77.96,
+        "end": 82.92
+      }
+    ],
+    "answers": [
+      1,
+      3
+    ],
+    "english": "Your aunt had a gift for storytelling. At the lunch bell, before she could open her tiffin, all the children gathered around. When I told the same story at home my only listener was the cat. I walked to school with my older sister. Beyond the lane, as we climbed the hill, my sandal strap broke. Sitting down to mend it, I saw an eye glinting in the grass. I found a blue peacock feather on the way. We picked it up together and argued over whose it was. My sister made a rule. Whoever had it in her book would tell the story on our walk home. On day one it was in my maths book. I couldn’t remember a single story. My strap broke again. Once upon a time, I said, a sandal got tired of walking the same road. And then? she asked. She’d never asked me for the rest of a story before. I took that sandal all the way to Kozhikode by train. Until the exams the feather lived in our books by turns. When the holidays began, she gave me an old exercise book. All my stories were inside in her neat handwriting. On the first page was a drawing of a sandal sitting by the window looking out.",
+    "peaks": [
+      0.928,
+      0.785,
+      0.774,
+      0.844,
+      0.783,
+      0.761,
+      0.784,
+      0.829,
+      0.64,
+      0.914,
+      0.791,
+      0.786,
+      0.806,
+      0.78,
+      0.825,
+      0.757,
+      0.618,
+      0.846,
+      0.781,
+      1,
+      0.75,
+      0.816,
+      0.646,
+      0.83,
+      0.855,
+      0.748,
+      0.848,
+      0.616,
+      0.984,
+      0.752,
+      0.885,
+      0.816,
+      0.846,
+      0.7,
+      0.893,
+      0.918,
+      0.727,
+      0.716,
+      0.871,
+      0.784,
+      0.886,
+      0.805,
+      0.63,
+      0.935,
+      0.961,
+      0.769,
+      0.8,
+      0.872,
+      0.755,
+      0.772,
+      0.874,
+      0.821,
+      0.706,
+      0.845,
+      0.855,
+      0.902
+    ],
+    "audio": "/chapters/home-ml-2-90c3741235.mp3"
+  },
+  "home-ml-3": {
+    "seconds": 80.16,
+    "cues": [
+      {
+        "text": "ഈ മഴക്കാലത്ത് എപ്പോഴെങ്കിലും നമുക്കൊന്ന് പഴയ അങ്ങാടിവരെ നടക്കണം. നീ ആദ്യമായി റേഡിയോയിൽ വാർത്ത വായിച്ച സ്ഥലം അവിടെയല്ലേ? അയ്യോ, ശരിക്കുള്ള റേഡിയോയിൽ അല്ല കുട്ടാ. നിനക്ക് അന്ന് അഞ്ചു വയസ്സേ ആയിരുന്നുള്ളൂ.",
+        "start": 0,
+        "end": 13.04
+      },
+      {
+        "text": "സ്കൂൾ വിട്ട് വീട്ടിലേക്കു നടക്കുമ്പോൾ പെട്ടെന്നൊരു കാറ്റ്. നിന്റെ കുഞ്ഞിക്കുട മലക്കം മറിഞ്ഞു. എന്റെ കുടയ്ക്കുള്ളിൽ കയറാൻ പോലും സമയം കിട്ടിയില്ല. അതിനു മുമ്പേ മഴ തകർത്തു പെയ്തു.",
+        "start": 13.66,
+        "end": 23.26
+      },
+      {
+        "text": "ഞങ്ങൾ ഒരു ചെറിയ ചായക്കടയുടെ മുന്നിൽ നിന്നു.",
+        "start": 23.88,
+        "end": 26.36
+      },
+      {
+        "text": "കടക്കാരൻ ഇക്ക ഒരു സ്റ്റൂൾ നീക്കിയിട്ടു തന്നു. നിന്റെ കാലിൽ നിന്ന് വെള്ളം ഇങ്ങനെ ഇറ്റിറ്റു വീണുകൊണ്ടിരുന്നു. ചില്ലലമാരയുടെ അകത്തേക്കു നോക്കിയിട്ട് നീയൊരു വിരൽ പൊക്കി കാണിച്ചു.",
+        "start": 26.98,
+        "end": 36.58
+      },
+      {
+        "text": "ചൂടുള്ള പഴംപൊരി രണ്ടായി പങ്കിട്ടു.",
+        "start": 37.2,
+        "end": 39.36
+      },
+      {
+        "text": "കടയിലെ റേഡിയോയിൽ അപ്പോൾ കാലാവസ്ഥാ അറിയിപ്പ്. അതു കഴിഞ്ഞപ്പോൾ നീ ചുരുട്ടിയ കടലാസ് കയ്യിൽ പിടിച്ച് തൊണ്ട ശരിയാക്കി. ആകാശവാണി. നമ്മുടെ നാട്ടിൽ അതിശക്തമായ മഴയ്ക്ക് സാധ്യത. എന്റെ ഇടത്തേ ഷൂവിൽ വെള്ളപ്പൊക്കം.",
+        "start": 39.98,
+        "end": 53.42
+      },
+      {
+        "text": "വലത്തേ ഷൂവിലെ സ്ഥിതി എങ്ങനെയുണ്ട് എന്ന് ഞാൻ ചോദിച്ചു. അവിടത്തെ തവളകളെ സുരക്ഷിതമായ സ്ഥലത്തേക്ക് മാറ്റിക്കഴിഞ്ഞു എന്നു നീ പറഞ്ഞു. ചായ കുടിച്ചുകൊണ്ടിരുന്ന ഒരാൾ ചിരിച്ച് ചായ നെറുകയിൽ കയറി.",
+        "start": 54.04,
+        "end": 64.68
+      },
+      {
+        "text": "മഴ തോർന്നപ്പോൾ നീ അവസാനത്തെ അറിയിപ്പ് വായിച്ചു. ഇനി ഇവിടെ നല്ല വെയിലായിരിക്കും. അമ്മയുടെ കയ്യിൽ ഇനിയും ചില്ലറയുണ്ടെങ്കിൽ ഒരു പഴംപൊരിക്കു കൂടി സാധ്യതയുണ്ട്.",
+        "start": 65.3,
+        "end": 74.9
+      },
+      {
+        "text": "ഇക്ക കടലാസിൽ ഒരെണ്ണം പൊതിഞ്ഞു തന്നു. വാർത്ത വായിച്ച ആൾക്കുള്ള കൂലിയാണെന്ന് പറഞ്ഞിട്ട്.",
+        "start": 75.52,
+        "end": 80.16
+      }
+    ],
+    "answers": [
+      2,
+      4
+    ],
+    "english": "Let’s walk to the old market this monsoon. That’s where you first read the news on the radio, remember? Not a real radio, love. You were only five. Walking home from school, a gust turned your little umbrella inside out. Before you could duck under mine the rain came pouring down. We stood in front of a little tea shop. Ikka pulled a stool over for us. Water dripped from your feet. You looked into the glass case and held up one finger. We split a hot banana fritter. The radio was broadcasting the weather. When it finished you held up a roll of paper and cleared your throat. All India Radio. Very heavy rain likely in our area. Flooding in my left shoe. What about the right shoe, I asked. All frogs there have been evacuated to safety, you answered. A man laughed so hard he choked on his tea. As the rain cleared you read your final bulletin. We can now expect sunshine. If Amma has any loose change left, there is a chance of another banana fritter. Ikka wrapped one up in paper. The newsreader’s wages, he said.",
+    "peaks": [
+      0.883,
+      0.741,
+      0.832,
+      0.858,
+      0.798,
+      0.782,
+      0.806,
+      0.739,
+      0.818,
+      0.592,
+      0.794,
+      0.813,
+      0.777,
+      0.82,
+      0.743,
+      0.823,
+      0.564,
+      0.838,
+      0.492,
+      0.781,
+      0.848,
+      0.921,
+      0.725,
+      1,
+      0.817,
+      0.411,
+      0.961,
+      0.487,
+      0.898,
+      0.81,
+      0.73,
+      0.748,
+      0.667,
+      0.686,
+      0.791,
+      0.663,
+      0.832,
+      0.465,
+      0.879,
+      0.739,
+      0.834,
+      0.813,
+      0.75,
+      0.766,
+      0.841,
+      0.602,
+      0.799,
+      0.621,
+      0.937,
+      0.8,
+      0.703,
+      0.751,
+      0.45,
+      0.798,
+      0.843,
+      0.692
+    ],
+    "audio": "/chapters/home-ml-3-f0d964e341.mp3"
+  },
+  "home-bn-2": {
+    "seconds": 82.04,
+    "cues": [
+      {
+        "text": "বিশ্বকর্মা পুজোর দিন আমাদের বাড়িতে ভাত খাওয়ার ডাক পড়ত অন্তত পাঁচবার। শেষবার মা নিজে সিঁড়ি দিয়ে উঠে না এলে কেউ নীচে নামত না।",
+        "start": 0,
+        "end": 9.36
+      },
+      {
+        "text": "বিকেলে বাড়ির ছাদে ঘুড়ি ওড়াতাম।",
+        "start": 9.705,
+        "end": 12.505
+      },
+      {
+        "text": "আমার ছোট ভাই লাটাই ধরে থাকত।",
+        "start": 12.85,
+        "end": 15.57
+      },
+      {
+        "text": "ওর কাজ ছিল আমি ঢিল বললেই সুতো ছাড়া। আমার ধারণা ছিল ওর ওতেই খুব আনন্দ। সেবার দেখি লাটাইটা জলের ট্যাঙ্কের পাশে রেখে ও একলা বসে আছে।",
+        "start": 15.915,
+        "end": 26.715
+      },
+      {
+        "text": "কী রে, হাত ব্যথা করছে? ও বলল, দিদি, আকাশটা কি তোর একার? কথাটা শুনে ভারী লজ্জা করল। ওর হাতে সুতোটা দিয়ে আমি লাটাই তুলে নিলাম।",
+        "start": 27.06,
+        "end": 37.46
+      },
+      {
+        "text": "তারপরেই শুরু হল আমার বকবক। বাঁয়ে নে, ডাইনে নে, ওই নীলটাকে পাশ কাটিয়ে যা। ভাই সটান আমার দিকে তাকিয়ে বলল, এবার মুখটাকেও একটু ঢিল দে।",
+        "start": 37.805,
+        "end": 47.485
+      },
+      {
+        "text": "আমি চুপ করে গেলাম। ঘুড়িটা দুবার মুখ থুবড়ে পড়তে পড়তে কোন ফাঁকে হাওয়া পেয়ে সোজা উঠে গেল। ও হাসছে। আমার দিকে তাকাচ্ছেও না।",
+        "start": 47.83,
+        "end": 57.43
+      },
+      {
+        "text": "সেদিন মা যখন ছাদে উঠল, ভাইয়ের চেয়ে আমারই নামতে বেশি দেরি হয়েছিল। এতদিন পরে টের পেলাম, লাটাই থেকে সুতো ছাড়ার সময় অন্য হাতটার টান ঠিক কেমন লাগে।",
+        "start": 57.775,
+        "end": 69.855
+      },
+      {
+        "text": "নামার সময় ভাই বলল, কালও কি তুই লাটাই ধরবি? আমি বললাম, ধরব, তবে একটা শর্ত আছে। কাল ঘুড়ির রং আমি পছন্দ করব। ভাই বলল, ঠিক আছে, নীলটা বাদে যেকোনোটা।",
+        "start": 70.2,
+        "end": 82.04
+      }
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "english": "On Vishwakarma Puja we were called to lunch at least five times. Nobody came down until Mum climbed the stairs herself. In the afternoons I flew kites on the roof. My little brother held the spool. His job was to let out line whenever I called for slack. I assumed he loved it until I found him sitting alone, the spool abandoned by the water tank. “Do your hands hurt?” He said, “Didi, is the sky all yours?” Ashamed, I handed him the line and picked up the spool. Right away I started giving orders. Left, right, dodge the blue kite. He looked straight at me. “Give your mouth a bit of slack too.” I stopped talking. The kite nearly nosedived twice, caught the wind and soared. He was laughing, no longer looking to me. When Mum came up that day, I took longer to come downstairs than he did. After all those years I’d finally felt the tug of someone else’s hand through the spool. On our way down he asked if I’d hold the spool again tomorrow. I agreed on condition I could pick the kite’s colour. “Fine,” he said. “Anything except blue.”",
+    "peaks": [
+      0.804,
+      0.843,
+      0.725,
+      0.687,
+      0.897,
+      0.823,
+      0.642,
+      0.652,
+      0.668,
+      0.607,
+      0.552,
+      1,
+      0.722,
+      0.812,
+      0.7,
+      0.835,
+      0.848,
+      0.751,
+      0.692,
+      0.699,
+      0.822,
+      0.846,
+      0.722,
+      0.659,
+      0.794,
+      0.632,
+      0.874,
+      0.716,
+      0.765,
+      0.782,
+      0.872,
+      0.761,
+      0.577,
+      0.736,
+      0.737,
+      0.705,
+      0.858,
+      0.668,
+      0.763,
+      0.659,
+      0.547,
+      0.779,
+      0.531,
+      0.826,
+      0.612,
+      0.864,
+      0.763,
+      0.539,
+      0.744,
+      0.896,
+      0.661,
+      0.809,
+      0.732,
+      0.667,
+      0.647,
+      0.888
+    ],
+    "audio": "/chapters/home-bn-2-12914d297d.mp3"
+  },
+  "home-bn-3": {
+    "seconds": 81.32,
+    "cues": [
+      {
+        "text": "তোর সেই মাটির পাখিটার ল্যাজটা ভাঙা কেন জানিস? তুই ওটা কেনার আগেই ভেঙে ফেলেছিলি। দোকানদার দাদু হেসে বলেছিলেন, যাক, এবার পাখিটা আর উড়ে পালাবে না।",
+        "start": 0,
+        "end": 10.64
+      },
+      {
+        "text": "শীতকালে নদীর ধারে মেলা বসত।",
+        "start": 10.985,
+        "end": 13.545
+      },
+      {
+        "text": "খেজুর গুড়ের হাঁড়ির পাশেই একটা চাদরের ওপর সার দিয়ে পাখি সাজানো থাকত। সব কটার পিঠে একটা করে ফুটো। জল ভরে ফুঁ দিলেই পাখির ডাক।",
+        "start": 13.89,
+        "end": 24.69
+      },
+      {
+        "text": "তোমার জন্য একটা মাটির বাঁশি কিনেছিলাম।",
+        "start": 25.035,
+        "end": 27.995
+      },
+      {
+        "text": "তুই কিন্তু ওই ল্যাজভাঙাটাই নিবি। অন্যগুলো দিব্যি মিষ্টি সুরে ডাকে। এটার গলা দিয়ে প্রথমে একটু জল বেরোয়, তারপর শব্দ হয় ঠিক যেন কারও হেঁচকি উঠছে।",
+        "start": 28.34,
+        "end": 39.38
+      },
+      {
+        "text": "ফিরতি পথে আমাকে দুহাতে জিলিপির ঠোঙা আর তোর জুতো সামলাতে হচ্ছে। তুই তোর বাবার কাঁধে। হঠাৎ নাগরদোলার সামনে দেখি তোরা দুজনে আর নেই।",
+        "start": 39.725,
+        "end": 50.285
+      },
+      {
+        "text": "একটু ভয়ও পেয়ে গিয়েছিলাম। এমন সময় এত ঢাকঢোলের মধ্যেও শুনতে পেলাম সেই চেনা হেঁচকি। একবার, দুবার, তারপর একটানা তিনবার।",
+        "start": 50.63,
+        "end": 60.07
+      },
+      {
+        "text": "সুরটা ধরে এগোতেই দেখি তুই বাবার মাথার ওপর থেকে হাত নাড়ছিস। আমাকে দেখেই কী ধমক! মা, হারিয়ে গেলে এক জায়গায় দাঁড়িয়ে থাকবে। কতবার বলেছি তোমায়!",
+        "start": 60.415,
+        "end": 70.735
+      },
+      {
+        "text": "বাবা তো হেসেই খুন। আমি তোর জুতো জোড়া পরিয়ে দিলাম। তুই আমার আঁচলটা শক্ত করে ধরে বললি, বাড়ি পর্যন্ত কিন্তু ছাড়ছি না। এবারে তুই আমাকে নিয়ে বাড়ি ফিরলি।",
+        "start": 71.08,
+        "end": 81.32
+      }
+    ],
+    "answers": [
+      1,
+      3
+    ],
+    "english": "Do you know why that clay bird of yours has a broken tail? You broke it before we’d paid for it. The old shopkeeper laughed. “At least it won’t fly away now.” In winter there was a fair beside the river. Near the jars of date palm jaggery, clay birds stood in rows on a cloth. Fill the hole on a bird’s back with water and blow to hear birdsong. I bought you a clay whistle. You insisted on the one with the broken tail. The others sang beautifully. This one spat a little water and hiccupped. On the way home my hands were full of jalebis and your shoes. You were on Dad’s shoulders. Near the Ferris wheel I suddenly lost sight of you both. I was getting scared when a familiar hiccup cut through the drums. Once, twice, three quick calls. I followed the sound and found you waving above Dad’s head. You gave me such a scolding. “Mum, if you get lost you have to stay in one place. How many times have I told you?” Dad couldn’t stop laughing. I put your shoes on. You grabbed the end of my sari. “I’m holding on until we get home.” This time you were the one taking me home.",
+    "peaks": [
+      1,
+      0.763,
+      0.904,
+      0.814,
+      0.972,
+      0.662,
+      0.95,
+      0.691,
+      0.928,
+      0.679,
+      0.708,
+      0.943,
+      0.594,
+      0.702,
+      0.622,
+      0.898,
+      0.54,
+      0.875,
+      0.712,
+      0.866,
+      0.805,
+      0.914,
+      0.766,
+      0.857,
+      0.947,
+      0.818,
+      0.709,
+      0.702,
+      0.765,
+      0.801,
+      0.827,
+      0.905,
+      0.954,
+      0.872,
+      0.624,
+      0.975,
+      0.751,
+      0.831,
+      0.763,
+      0.832,
+      0.818,
+      0.745,
+      0.862,
+      0.802,
+      0.702,
+      0.859,
+      0.959,
+      0.83,
+      0.76,
+      0.817,
+      0.953,
+      0.829,
+      0.888,
+      0.816,
+      0.854,
+      0.728
+    ],
+    "audio": "/chapters/home-bn-3-7c3b0f3f5e.mp3"
+  },
+  "home-gu-2": {
+    "seconds": 89.88,
+    "cues": [
+      {
+        "text": "ઉત્તરાયણની આગલી રાતે આખા ઘરમાં ઊંઘતું હોય તો એક બિલાડું. બાકીના બધા દોરીની ફિરકી ભરવામાં ને પતંગની કિન્ના બાંધવામાં પડેલા. મારે એક ખાસ પતંગ તૈયાર કરવાની હતી.",
+        "start": 0,
+        "end": 12.48
+      },
+      {
+        "text": "મારા મામા દરજી હતા. એમની દુકાનમાં એક લાકડાનું ખોખું હતું. એમાં વધેલા કાપડના ટુકડા નાખે. મારે ઢીંગલીનાં કપડાં સીવવાં હોય ત્યારે આખું ખોખું મારી આગળ ઠાલવી દે.",
+        "start": 12.825,
+        "end": 24.345
+      },
+      {
+        "text": "એ વખતે મામાને તહેવારના દિવસે પણ એક જાનનાં કપડાં પૂરાં કરવાનાં હતાં. એમણે મને કહ્યું, આ વખતે તારી પતંગ હું કેવી રીતે જોઈશ? આખું આકાશ તો પતંગોથી ભરાઈ જશે.",
+        "start": 24.69,
+        "end": 36.61
+      },
+      {
+        "text": "મેં કહ્યું, તમે બપોરે જમવા ઊઠો ત્યારે દુકાનની ઉપરના ધાબે આવજો. બાકીનું કામ મારું. રાતે ખોખામાંથી લાલ કપડાની એક લાંબી પટ્ટી લઈ આવી.",
+        "start": 36.955,
+        "end": 47.115
+      },
+      {
+        "text": "અમે મામાના ધાબા પર પતંગ ચગાવી હતી.",
+        "start": 47.46,
+        "end": 50.66
+      },
+      {
+        "text": "મારી પતંગ પીળી હતી અને પૂંછડી લાલ હતી.",
+        "start": 51.005,
+        "end": 53.885
+      },
+      {
+        "text": "પહેલી વાર પતંગે સીધું નાક ઘસ્યું. પટ્ટી ભારે પડતી હતી. મામીએ ઝીણી ઝીણી લીરો કાપી આપી. મેં એના ધનુષ જેવા આકાર બનાવીને દોરી પર ગાંઠો વાળી દીધી.",
+        "start": 54.23,
+        "end": 66.15
+      },
+      {
+        "text": "બપોરે બાજુની શેરીમાં દુકાનના ધાબે એક નાનકડું સફેદ ટપકું દેખાયું. પછી સફેદ રૂમાલ જોરજોરથી ફરવા લાગ્યો. મામાએ મારી પતંગ ઓળખી લીધી હતી!",
+        "start": 66.495,
+        "end": 77.375
+      },
+      {
+        "text": "સાંજે મામા આવ્યા ત્યારે મેં પૂછ્યું, લાલ પૂંછડી જોઈને ખબર પડી ને? કહે, ના રે, તારી એ ઊંધી ગાંઠો મારાથી ઓળખાઈ જાય. ઢીંગલીના ફ્રોકમાં રોજ મારે જ છોડવી પડે છે ને!",
+        "start": 77.72,
+        "end": 89.88
+      }
+    ],
+    "answers": [
+      4,
+      5
+    ],
+    "english": "On Uttarayan eve only the cat slept. Everyone else was winding spools and tying kite bridles. I had a special kite to make. My uncle was a tailor. He kept scraps in a wooden box which he’d empty in front of me when I wanted to sew dresses for my doll. That year he had wedding outfits to finish even on the holiday. “How will I spot your kite in a sky full of them?” he asked. I told him to go up to his shop roof at lunchtime and leave the rest to me. I took a long strip of red cloth from his box. We flew kites on the roof of his house. Mine was yellow with a red tail. It nosedived the first time. The strip was too heavy. My aunt cut narrow ribbons and I tied them in bows along a string. At noon a white speck appeared above his shop in the next lane. A white handkerchief began waving wildly. He’d found my kite! That evening I asked if the red tail had given it away. “No, I’d know those back-to-front knots anywhere. Who has to undo them on your doll’s frocks every day?”",
+    "peaks": [
+      0.904,
+      0.848,
+      0.761,
+      0.872,
+      0.876,
+      0.817,
+      0.899,
+      0.523,
+      0.893,
+      0.88,
+      0.793,
+      0.854,
+      0.87,
+      0.908,
+      0.833,
+      0.836,
+      0.855,
+      0.761,
+      0.769,
+      0.875,
+      0.727,
+      0.727,
+      0.704,
+      0.871,
+      0.92,
+      0.795,
+      0.763,
+      0.861,
+      0.723,
+      0.827,
+      0.92,
+      0.726,
+      0.787,
+      0.768,
+      0.875,
+      0.81,
+      0.759,
+      0.878,
+      0.799,
+      0.933,
+      0.8,
+      0.754,
+      0.916,
+      0.878,
+      0.64,
+      0.923,
+      0.931,
+      0.892,
+      0.898,
+      0.81,
+      0.79,
+      0.937,
+      0.914,
+      0.73,
+      1,
+      0.764
+    ],
+    "audio": "/chapters/home-gu-2-ac5b1c9efd.mp3"
+  },
+  "home-gu-3": {
+    "seconds": 90.36,
+    "cues": [
+      {
+        "text": "શાળામાં રિસેસની ઘંટડી વાગે એટલે બધા મેદાનમાં દોડે. હું અને મીના બારી પાસેની છેલ્લી પાટલી પર અમારી હોટલ ખોલીએ. હોટલનું નામ હતું બે ચમચી. ચમચી અમે એકેય દિવસ લઈ જતાં નહીં.",
+        "start": 0,
+        "end": 13.36
+      },
+      {
+        "text": "આ હોટલ શરૂ કેમ થઈ એની વાત તને કરું. એક સોમવારે બાએ વહેલી સવારે ઊઠીને તાજી મેથી સમારી હતી. હું નાહીને બહાર આવી ત્યાં તો આખા ઘરમાં સુગંધ આવતી હતી.",
+        "start": 13.705,
+        "end": 24.905
+      },
+      {
+        "text": "ટિફિનમાં ગરમ ઢેબરાં અને અથાણું હતું.",
+        "start": 25.25,
+        "end": 27.97
+      },
+      {
+        "text": "મેં મારી બહેનપણી સાથે બેસીને ખાધું.",
+        "start": 28.315,
+        "end": 30.715
+      },
+      {
+        "text": "મીના એક ઢેબરું ખાઈને કહે, બસ, મારું પેટ ભરાઈ ગયું. પણ એનો હાથ વારેવારે ડબ્બાના ઢાંકણા પર પડેલા ઝીણા ભૂકા વીણ્યા કરે. બીજું માગતાં એને સંકોચ થતો હતો.",
+        "start": 31.06,
+        "end": 43.06
+      },
+      {
+        "text": "બીજે દિવસે મેં ચોપડીના પૂંઠામાંથી બે સરખાં પાનાં કાપ્યાં. એક ઉપર લખ્યું, આજની વાનગી, બે ઢેબરાં. બીજાની ઉપર મીનાએ લખ્યું, બટાકાનું શાક અને ત્રણ પૂરી. નીચે લીટી દોરીને મેં લખ્યું, અથાણું લેવું ફરજિયાત.",
+        "start": 43.405,
+        "end": 59.325
+      },
+      {
+        "text": "હવે અમે એકબીજાને ગ્રાહક કહીને બોલાવીએ. મીના પૂછે, બહેન, આજે બીજું ઢેબરું કેમ નાનું છે? હું કહું, તમે માલિકને ફરિયાદ લખી આપો.",
+        "start": 59.67,
+        "end": 68.79
+      },
+      {
+        "text": "એક દિવસ મારી બા ડબ્બો ધોવા ગઈ ત્યારે અંદરથી એક ચિઠ્ઠી નીકળી. એમાં લખેલું, માલિકને વિનંતી કે કાલે મારી નાની બહેન પણ આવવાની છે. ત્રણ ઢેબરાં મોકલશો.",
+        "start": 69.135,
+        "end": 80.655
+      },
+      {
+        "text": "સવારે ડબ્બો ખોલ્યો તો અંદર છ ઢેબરાં હતાં. સાથે બાની ચિઠ્ઠી હતી. આજે બે ચમચીમાં મારી પણ જગ્યા રાખજો. અથાણું હું લાવું છું.",
+        "start": 81,
+        "end": 90.36
+      }
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "english": "When the school recess bell rang everyone raced to the playground. Meena and I opened our restaurant on the last bench by the window. We called it Two Spoons. We never brought a spoon. Let me tell you how it started. One Monday Mum got up early and chopped fresh fenugreek. By the time I finished my bath the whole house smelled wonderful. My tiffin held warm dhebras and pickle. I shared it with my friend. Meena ate one and said she was full, yet kept picking up tiny crumbs from the lid. She was too shy to ask for another. Next day I cut two equal cards from a notebook cover. On mine I wrote, “Today’s special, two dhebras.” Meena wrote, “Potato curry and three puris.” I drew a line underneath and added, “Pickle compulsory.” Now we addressed each other as customers. Meena would ask why the second dhebra was so small. I’d invite her to complain to the owner in writing. One day Mum found a note while washing the tiffin. “Dear owner, my little sister is coming tomorrow. Please send three dhebras.” When we opened the box the next morning there were six and a note from Mum. “Save me a seat at Two Spoons today. I’ll bring the pickle.”",
+    "peaks": [
+      0.939,
+      0.923,
+      0.837,
+      0.824,
+      0.788,
+      0.801,
+      0.797,
+      0.86,
+      0.77,
+      0.801,
+      0.846,
+      0.779,
+      0.833,
+      0.908,
+      0.834,
+      0.749,
+      0.934,
+      0.793,
+      0.704,
+      0.807,
+      0.632,
+      0.899,
+      1,
+      0.903,
+      0.79,
+      0.809,
+      0.617,
+      0.891,
+      0.79,
+      0.76,
+      0.855,
+      0.639,
+      0.818,
+      0.826,
+      0.763,
+      0.842,
+      0.659,
+      0.838,
+      0.73,
+      0.759,
+      0.733,
+      0.775,
+      0.686,
+      0.836,
+      0.789,
+      0.62,
+      0.848,
+      0.821,
+      0.783,
+      0.755,
+      0.853,
+      0.878,
+      0.77,
+      0.755,
+      0.838,
+      0.772
+    ],
+    "audio": "/chapters/home-gu-3-275712b070.mp3"
+  },
+  "home-pa-2": {
+    "seconds": 83.21,
+    "cues": [
+      {
+        "text": "ਮੇਰੀ ਛੋਟੀ ਭੈਣ ਮੈਨੂੰ ਅੱਜ ਵੀ ਛੇੜਦੀ ਏ। ਕਹਿੰਦੀ ਏ, ਭੈਣੇ, ਤੂੰ ਤਾਂ ਬੜੀ ਦਲੇਰ ਸੀ। ਬੱਸ ਉੱਚੀਆਂ ਚੀਜ਼ਾਂ ਤੋਂ ਥੋੜ੍ਹਾ ਜਿਹਾ ਡਰ ਲੱਗਦਾ ਸੀ ਤੈਨੂੰ। ਉਹ ਥੋੜ੍ਹਾ ਜਿਹਾ ਵੀ ਬੜਾ ਖਿੱਚ ਕੇ ਬੋਲਦੀ ਏ।",
+        "start": 0,
+        "end": 9.76
+      },
+      {
+        "text": "ਮੇਲਾ ਸਾਡੇ ਪਿੰਡ ਦੇ ਸਕੂਲ ਕੋਲ ਲੱਗਿਆ ਸੀ।",
+        "start": 10.105,
+        "end": 12.505
+      },
+      {
+        "text": "ਅਸੀਂ ਦੋਵਾਂ ਨੇ ਸੋਚਿਆ ਸੀ ਕਿ ਪਹਿਲਾਂ ਚੂੜੀਆਂ ਲਵਾਂਗੀਆਂ, ਫੇਰ ਗੋਲਗੱਪੇ ਖਾਵਾਂਗੀਆਂ। ਪਰ ਉਹਨੂੰ ਸਕੂਲ ਦੀ ਕੰਧ ਦੇ ਉੱਪਰੋਂ ਝੂਲਾ ਦਿਸ ਪਿਆ। ਅਖੇ, ਪਹਿਲਾਂ ਇਹਦੇ ਉੱਤੇ ਬੈਠਣਾ ਏ।",
+        "start": 12.85,
+        "end": 22.53
+      },
+      {
+        "text": "ਮਾਂ ਨੇ ਆਖਿਆ ਸੀ, ਨਿੱਕੀ ਦਾ ਹੱਥ ਨਾ ਛੱਡੀਂ। ਮੈਂ ਸੋਚਿਆ, ਚਲੋ ਜੀ, ਇਹਨੂੰ ਤਾਂ ਇਕੱਲੀ ਬਿਠਾ ਨਹੀਂ ਸਕਦੀ। ਦੋ ਪਰਚੀਆਂ ਲੈ ਲਈਆਂ।",
+        "start": 22.875,
+        "end": 29.915
+      },
+      {
+        "text": "ਮੈਂ ਤੇ ਮੇਰੀ ਭੈਣ ਇਕੱਠੀਆਂ ਝੂਲੇ ਉੱਤੇ ਬੈਠੀਆਂ ਸੀ।",
+        "start": 30.26,
+        "end": 33.06
+      },
+      {
+        "text": "ਪਹਿਲੇ ਗੇੜੇ ਵਿੱਚ ਮੈਨੂੰ ਆਪਣੇ ਘਰ ਦਾ ਬਨੇਰਾ ਦਿਸਿਆ। ਦੂਜੇ ਵਿੱਚ ਮੈਂ ਅੱਖਾਂ ਮੀਟ ਲਈਆਂ। ਤੀਜੇ ਵਿੱਚ ਮੇਰਾ ਜੀ ਕਰੇ ਕਿਸੇ ਤਰ੍ਹਾਂ ਇਹਨੂੰ ਰੋਕ ਲਵਾਂ।",
+        "start": 33.405,
+        "end": 41.245
+      },
+      {
+        "text": "ਨਿੱਕੀ ਨੇ ਮੇਰੀ ਤਲੀ ਘੁੱਟੀ। ਕੰਨ ਕੋਲ ਮੂੰਹ ਕਰਕੇ ਕਹਿੰਦੀ, ਆਪਾਂ ਥੱਲੇ ਜਾ ਕੇ ਗੋਲਗੱਪੇ ਗਿਣਨੇ ਨੇ। ਤੂੰ ਹੁਣ ਤੋਂ ਹੀ ਗਿਣਨੇ ਸ਼ੁਰੂ ਕਰ ਦੇ।",
+        "start": 41.59,
+        "end": 49.19
+      },
+      {
+        "text": "ਮੈਂ ਗਿਣਦੀ ਗਈ ਤੇ ਉਹ ਮੇਰੀ ਹਰ ਗਿਣਤੀ ਪਿੱਛੇ ਕਹਿੰਦੀ, ਇੱਕ ਹੋਰ। ਜਦੋਂ ਪੈਰ ਧਰਤੀ ਉੱਤੇ ਲੱਗੇ ਤਾਂ ਅਸੀਂ ਛੱਬੀ ਤੱਕ ਪਹੁੰਚ ਗਈਆਂ ਸਾਂ।",
+        "start": 49.535,
+        "end": 57.775
+      },
+      {
+        "text": "ਮੇਰੀਆਂ ਸਹੇਲੀਆਂ ਨੇ ਪੁੱਛਿਆ, ਨਿੱਕੀਏ, ਡਰ ਤਾਂ ਨਹੀਂ ਲੱਗਿਆ? ਉਹ ਬੋਲੀ, ਲੱਗਦਾ ਕਿਵੇਂ? ਮੇਰੀ ਵੱਡੀ ਭੈਣ ਨੇ ਮੇਰਾ ਹੱਥ ਜੋ ਫੜਿਆ ਹੋਇਆ ਸੀ।",
+        "start": 58.12,
+        "end": 65.64
+      },
+      {
+        "text": "ਉਸ ਦਿਨ ਚੂੜੀਆਂ ਰਹਿ ਗਈਆਂ। ਸਾਰੇ ਪੈਸੇ ਗੋਲਗੱਪਿਆਂ ਉੱਤੇ ਲੱਗ ਗਏ। ਤੇ ਨਿੱਕੀ ਦੇ ਹਿੱਸੇ ਇੱਕ ਵੱਧ ਆਇਆ।",
+        "start": 65.985,
+        "end": 71.585
+      },
+      {
+        "text": "ਪੈਦਲ ਘਰ ਮੁੜਦਿਆਂ ਉਹਨੇ ਮੇਰਾ ਹੱਥ ਫੇਰ ਫੜ ਲਿਆ। ਮੈਂ ਕਿਹਾ, ਹੁਣ ਤਾਂ ਝੂਲਾ ਵੀ ਨਹੀਂ ਏ। ਹੱਸ ਕੇ ਕਹਿੰਦੀ, ਪਰ ਰਾਹ ਵਿੱਚ ਉਹ ਉੱਚੀ ਜਿਹੀ ਪੁਲੀ ਵੀ ਤਾਂ ਆਉਣੀ ਏ। ਹੁਣ ਸਮਝੀ ਤੂੰ ਉਹ ਮੈਨੂੰ ਦਲੇਰ ਕਿਉਂ ਆਖਦੀ ਏ?",
+        "start": 71.93,
+        "end": 83.21
+      }
+    ],
+    "answers": [
+      1,
+      4
+    ],
+    "english": "My little sister still teases me. “You were so brave, you were only a little bit scared of heights.” She stretches that “little bit” out for ages. The fair was beside our village school. We planned to buy bangles and eat golgappas, but she spotted the big wheel over the school wall and wanted to ride first. Mum had told me to keep hold of her hand, so I couldn’t send her alone. I bought two tickets. We sat together. On the first turn I saw the parapet of our house. On the second I shut my eyes. By the third I’d have given anything to stop. She squeezed my palm and whispered that we’d have to count our golgappas later, so I might as well start now. I counted and after each number she said, “One more.” We reached twenty-six before our feet touched the ground. My friends asked if she’d been scared. “How could I be? My big sister held my hand.” We skipped the bangles and spent all our money on golgappas. My little sister got one extra. On the walk home she took my hand again. “The ride’s over,” I said. She laughed. “We’ve still got that high little bridge to cross.” Now you know why she calls me brave.",
+    "peaks": [
+      0.948,
+      0.828,
+      0.732,
+      0.633,
+      0.653,
+      0.565,
+      0.684,
+      0.797,
+      0.574,
+      0.718,
+      0.8,
+      0.697,
+      0.695,
+      0.674,
+      0.804,
+      0.726,
+      0.729,
+      0.571,
+      0.767,
+      0.573,
+      0.85,
+      0.845,
+      0.692,
+      0.743,
+      0.754,
+      0.823,
+      0.796,
+      0.639,
+      0.894,
+      0.813,
+      0.674,
+      0.689,
+      1,
+      0.852,
+      0.792,
+      0.596,
+      0.839,
+      0.651,
+      0.607,
+      0.832,
+      0.659,
+      0.756,
+      0.792,
+      0.762,
+      0.753,
+      0.712,
+      0.572,
+      0.773,
+      0.706,
+      0.735,
+      0.705,
+      0.753,
+      0.746,
+      0.807,
+      0.802,
+      0.839
+    ],
+    "audio": "/chapters/home-pa-2-286d3944ce.mp3"
+  },
+  "home-pa-3": {
+    "seconds": 81.185,
+    "cues": [
+      {
+        "text": "ਜਦੋਂ ਵੀ ਤੇਰੀ ਨਾਨੀ ਅਲਮਾਰੀ ਵਿੱਚੋਂ ਉਹ ਪੁਰਾਣਾ ਸੰਦੂਕ ਕੱਢਦੀ ਏ, ਮੈਂ ਉੱਪਰ ਪਏ ਸਾਰੇ ਕੱਪੜੇ ਪਾਸੇ ਕਰਕੇ ਸਭ ਤੋਂ ਥੱਲੇ ਹੱਥ ਮਾਰਦੀ ਹਾਂ। ਉੱਥੇ ਲਾਲ ਖੱਦਰ ਦਾ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਟੋਟਾ ਪਿਆ ਏ।",
+        "start": 0,
+        "end": 10.88
+      },
+      {
+        "text": "ਮੈਨੂੰ ਨਾਨੀ ਨੇ ਫੁਲਕਾਰੀ ਕੱਢਣੀ ਸਿਖਾਈ ਸੀ।",
+        "start": 11.225,
+        "end": 14.025
+      },
+      {
+        "text": "ਦੁਪਹਿਰ ਵੇਲੇ ਵਿਹੜੇ ਵਿੱਚ ਮੰਜਾ ਡਾਹ ਕੇ ਅਸੀਂ ਦੋਵੇਂ ਬੈਠ ਜਾਂਦੀਆਂ। ਉਹ ਐਨਕ ਨੱਕ ਉੱਤੇ ਟਿਕਾ ਕੇ ਕੱਪੜੇ ਦੇ ਧਾਗੇ ਗਿਣਦੀ ਤੇ ਮੈਂ ਉਹਦੀ ਡੱਬੀ ਵਿੱਚੋਂ ਰੰਗ ਚੁਣਦੀ।",
+        "start": 14.37,
+        "end": 23.17
+      },
+      {
+        "text": "ਮੈਂ ਪਹਿਲਾ ਫੁੱਲ ਸੰਤਰੀ ਧਾਗੇ ਨਾਲ ਬਣਾਇਆ ਸੀ।",
+        "start": 23.515,
+        "end": 26.315
+      },
+      {
+        "text": "ਉਲਟੇ ਪਾਸੇ ਤੋਂ ਤੋਪੇ ਪਾਉਂਦੀ ਰਹੀ। ਜਦੋਂ ਕੱਪੜਾ ਸਿੱਧਾ ਕੀਤਾ ਤਾਂ ਤਿੰਨ ਪੱਤੀਆਂ ਇੱਕੋ ਜਿਹੀਆਂ, ਚੌਥੀ ਵਿਚਾਰੀ ਬਾਹਰ ਨੂੰ ਨਿਕਲੀ ਹੋਈ। ਮੇਰਾ ਰੋਣ ਨਿਕਲ ਗਿਆ।",
+        "start": 26.66,
+        "end": 34.9
+      },
+      {
+        "text": "ਮੈਂ ਨਾਨੀ ਕੋਲੋਂ ਕੈਂਚੀ ਮੰਗੀ। ਉਹ ਕਹਿੰਦੀ, ਪਹਿਲਾਂ ਇੱਕ ਗੱਲ ਦੱਸ, ਅਗਲੀ ਕਤਾਰ ਵਿੱਚ ਫੁੱਲ ਕਿੱਧਰ ਨੂੰ ਮੂੰਹ ਕਰਨਗੇ? ਮੈਂ ਆਖਿਆ, ਜਿੱਧਰ ਨੂੰ ਤੁਸੀਂ ਕਹੋਗੇ।",
+        "start": 35.245,
+        "end": 43.405
+      },
+      {
+        "text": "ਉਹਨੇ ਆਪਣੀ ਐਨਕ ਲਾਹ ਕੇ ਮੇਰੇ ਨੱਕ ਉੱਤੇ ਰੱਖ ਦਿੱਤੀ। ਕਹਿੰਦੀ, ਅੱਜ ਉਸਤਾਦ ਤੂੰ ਏਂ। ਹੁਣ ਮੈਂ ਕੀ ਕਰਾਂ, ਮੈਨੂੰ ਦੱਸ।",
+        "start": 43.75,
+        "end": 50.79
+      },
+      {
+        "text": "ਐਨਕ ਲਾ ਕੇ ਮੈਨੂੰ ਤਾਂ ਕੱਪੜਾ ਵੀ ਧੁੰਦਲਾ ਦਿਸ ਰਿਹਾ ਸੀ। ਪਰ ਮੈਂ ਨਾਨੀ ਵਾਂਗ ਨੱਕ ਉੱਤੋਂ ਦੀ ਝਾਕ ਕੇ ਵੇਖਿਆ। ਉਹ ਹੱਥ ਵਿੱਚ ਸੂਈ ਫੜੀ ਸੱਚੀ ਮੁੱਚੀ ਮੇਰੇ ਹੁਕਮ ਦੀ ਉਡੀਕ ਕਰ ਰਹੀ ਸੀ। ਪਹਿਲੀ ਵਾਰ ਕਿਸੇ ਨੇ ਮੈਨੂੰ ਉਸਤਾਦ ਆਖਿਆ ਸੀ।",
+        "start": 51.135,
+        "end": 63.935
+      },
+      {
+        "text": "ਮੈਂ ਕਿਹਾ, ਅਗਲਾ ਫੁੱਲ ਵੀ ਥੋੜ੍ਹਾ ਜਿਹਾ ਟੇਢਾ ਬਣਾ ਦਿਓ। ਪਰ ਦੂਜੇ ਪਾਸੇ ਨੂੰ। ਉਹਨੇ ਉਵੇਂ ਹੀ ਕੀਤਾ। ਦੋਵੇਂ ਫੁੱਲ ਇਉਂ ਲੱਗਣ ਜਿਵੇਂ ਇੱਕ ਦੂਜੇ ਦੇ ਕੰਨ ਵਿੱਚ ਕੋਈ ਗੱਲ ਕਰ ਰਹੇ ਹੋਣ।",
+        "start": 64.28,
+        "end": 74.12
+      },
+      {
+        "text": "ਉਸ ਟੋਟੇ ਉੱਤੇ ਬੱਸ ਦੋ ਹੀ ਫੁੱਲ ਨੇ। ਇੱਕ ਨਾਨੀ ਦਾ ਤੇ ਇੱਕ ਮੇਰਾ। ਹਾਲੇ ਤੱਕ ਉਹਨਾਂ ਦੀ ਗੱਲ ਮੁੱਕੀ ਨਹੀਂ।",
+        "start": 74.465,
+        "end": 81.185
+      }
+    ],
+    "answers": [
+      1,
+      3
+    ],
+    "english": "Whenever your grandmother takes the old trunk out of the cupboard I push the clothes aside and reach right to the bottom for a little scrap of red khaddar. My grandmother taught me phulkari embroidery. In the afternoon we’d set out a charpoy in the courtyard. With her glasses resting on her nose, she counted the threads of the cloth while I chose colours from her box. I stitched my first flower in orange. I worked from the back. When I turned the cloth over three petals matched and the fourth stuck out. I burst into tears and asked for scissors. Grandma asked which way the flowers in the next row should face. I said, “Whichever way you tell me.” She put her glasses on my nose. “Today you’re the teacher. Tell me what to do.” Her glasses made even the cloth look blurry. I peered over the rims as she did. She was really waiting, needle in hand, for my instructions. Nobody had ever called me teacher before. I asked her to make the next flower crooked too, leaning the other way. She did. They looked like they were whispering to each other. There are only two flowers on that scrap. One is hers and the other is mine. Their conversation still hasn’t ended.",
+    "peaks": [
+      0.933,
+      0.746,
+      0.663,
+      0.652,
+      0.609,
+      0.718,
+      0.67,
+      0.731,
+      0.85,
+      0.496,
+      0.898,
+      0.722,
+      0.639,
+      0.652,
+      0.637,
+      0.61,
+      0.797,
+      0.675,
+      0.647,
+      0.733,
+      0.779,
+      0.729,
+      0.805,
+      0.901,
+      0.882,
+      0.714,
+      0.692,
+      0.815,
+      0.69,
+      0.666,
+      1,
+      0.807,
+      0.663,
+      0.856,
+      0.718,
+      0.911,
+      0.958,
+      0.732,
+      0.803,
+      0.646,
+      0.741,
+      0.825,
+      0.657,
+      0.6,
+      0.701,
+      0.884,
+      0.673,
+      0.861,
+      0.756,
+      0.625,
+      0.679,
+      0.741,
+      0.801,
+      0.77,
+      0.725,
+      0.73
+    ],
+    "audio": "/chapters/home-pa-3-4efefba720.mp3"
+  },
+  "home-or-2": {
+    "seconds": 81.2374375,
+    "cues": [
+      {
+        "text": "ତୋ ଅଜାଙ୍କୁ ଯଦି କେବେ ନଦୀର ଚିତ୍ର ଆଙ୍କିବାକୁ କହିବୁ, ସେ ଆଗେ ପାଣିରେ ତିନି ଚାରିଟା ଛୋଟ ଛୋଟ ଗାର ଟାଣିବେ। ପଚାରିଲେ କହିବେ, ସୁଅ କେଉଁ ଆଡ଼କୁ ଯାଉଛି ନ ଜାଣିଲେ ଡଙ୍ଗା କେମିତି ଆଙ୍କିବୁ?",
+        "start": 0,
+        "end": 11.9939375
+      },
+      {
+        "text": "ମୁଁ ବାପାଙ୍କ ସହ ନଦୀକୂଳକୁ ଯାଇଥିଲି।",
+        "start": 12.3389375,
+        "end": 15.25925
+      },
+      {
+        "text": "ସେଦିନ କଟକରେ ଖରା ନରମ ହୋଇ ଆସୁଥିଲା। ମହାନଦୀ ବାଲିରେ ବସି ମୁଁ ମୁଠାଏ ଗୋଡ଼ି ବାଛୁଥିଲି। ହଠାତ୍ ବାପା ମୋ କାନ୍ଧରେ ହାତ ରଖି କହିଲେ, ହେଇ ଦେଖ।",
+        "start": 15.60425,
+        "end": 25.437
+      },
+      {
+        "text": "ପାଣିରେ ଗୋଟିଏ ନୀଳ ଡଙ୍ଗା ଦେଖିଲି।",
+        "start": 25.782,
+        "end": 28.0418125
+      },
+      {
+        "text": "ଡଙ୍ଗାଟା ସୁଅ କାଟି କେମିତି ତେରଛା ହୋଇ ଆରପଟକୁ ଯାଉଥିଲା ସେ ମୋତେ ବୁଝେଇଲେ। ଡଙ୍ଗା ଆଖିରୁ ଉଭେଇ ଗଲା ପରେ ମୁଁ ଖାତା ଖୋଲି ମନରୁ ତାର ଚିତ୍ର କଲି।",
+        "start": 28.3868125,
+        "end": 38.4866875
+      },
+      {
+        "text": "ଏପଟେ ନାଲି ଛାତ ଥିବା ଆମ ଘରଟା ଆଙ୍କିଲି। ବାପା କହିଲେ, ଘର ତ ଆରପଟେ। ମୁଁ କହିଲି, ଆମେ କଣ ପାଣି ପାର ହୋଇ ଆସିଛେ? ଆମ ଘର ଏଇପଟେ।",
+        "start": 38.8316875,
+        "end": 48.85675
+      },
+      {
+        "text": "ବାପା ବାଲିରେ ଆଙ୍ଗୁଠି ବୁଲାଉ ବୁଲାଉ କହିଲେ, ମୁଁ ପିଲାଦିନେ ସେପଟେ ରହୁଥିଲି ମାଆ। ସେ ତାଳଗଛ ପଛରେ ଥିଲା ଆମ ଘର।",
+        "start": 49.20175,
+        "end": 56.6123125
+      },
+      {
+        "text": "ସେଦିନ ପ୍ରଥମ କରି ଭାବିଲି, ମୋ ବାପା ବି ଦିନେ ମୋ ଭଳି ଛୋଟ ଥିଲେ। ଖାତାର ଆର ପୃଷ୍ଠା ଖୋଲି ଦେଇ ତାଙ୍କ ହାତରେ ପେନସିଲ ଦେଲି। ଏଥର ତୁମ ଘର ତୁମେ ଆଙ୍କ।",
+        "start": 56.9573125,
+        "end": 67.500625
+      },
+      {
+        "text": "ବାପା ଘର ଆଙ୍କିବା ଆଗରୁ ଗୋଟିଏ ବଡ଼ ଗଛ ଆଙ୍କିଲେ। ଗଛ ଡାଳରେ ଗୋଟେ ଦୋଳି, ତା ଉପରେ ଛୋଟ ପିଲାଟିଏ। ମୁଁ ପଚାରିଲି, ଇଏ କିଏ? ସେ ମୋ କାନ ପାଖରେ ଧୀରେ କହିଲେ, ମୁଁ ପରା। ତୁ ମୋତେ ଚିହ୍ନି ପାରୁନୁ କି?",
+        "start": 67.845625,
+        "end": 81.2374375
+      }
+    ],
+    "answers": [
+      1,
+      3
+    ],
+    "english": "Ask your grandfather to draw a river and he’ll begin with three or four tiny lines on the water. How can you draw a boat without knowing where the current goes? he’ll say. I went to the riverbank with Dad. The sunlight was softening over Cuttack. I was sorting little stones in the sand by the Mahanadi when he touched my shoulder. Look. I saw a blue boat on the water. He explained how it cut diagonally across the current towards the opposite shore. After it disappeared I opened my notebook and drew it from memory. I added our red-roofed house on the near bank. Home is on the other side, Dad said. Did we cross the river to get here? I asked. Our home is on this side. He traced the sand with a finger. When I was little I lived over there, love. Our home was behind those palm trees. For the first time I pictured my father as small as me. I opened the facing page and handed him the pencil. Now you draw your home. Before the house Dad drew a big tree, a swing on its branch and a child on the swing. Who’s this? I asked. He whispered in my ear, It’s me of course. Don’t you recognise me?",
+    "peaks": [
+      1,
+      0.867,
+      0.851,
+      0.808,
+      0.767,
+      0.929,
+      0.982,
+      0.866,
+      0.838,
+      0.797,
+      0.731,
+      0.83,
+      0.769,
+      0.843,
+      0.891,
+      0.797,
+      0.815,
+      0.883,
+      0.99,
+      0.653,
+      0.883,
+      0.833,
+      0.796,
+      0.818,
+      0.88,
+      0.944,
+      0.712,
+      0.78,
+      0.866,
+      0.718,
+      0.914,
+      0.875,
+      0.873,
+      0.904,
+      0.876,
+      0.957,
+      0.89,
+      0.856,
+      0.867,
+      0.781,
+      0.943,
+      0.828,
+      0.856,
+      0.783,
+      0.853,
+      0.87,
+      0.798,
+      0.952,
+      0.894,
+      0.744,
+      0.933,
+      0.781,
+      0.892,
+      0.934,
+      0.887,
+      0.976
+    ],
+    "audio": "/chapters/home-or-2-2559dfaf54.mp3"
+  },
+  "home-or-3": {
+    "seconds": 80.1859375,
+    "cues": [
+      {
+        "text": "ମାର୍ଗଶିର ମାସର ଗୁରୁବାର। ସକାଳୁ ଉଠି ଦେଖିଲି ଦୁଆର ମୁହଁରୁ ଘର ଭିତର ଯାଏ ଧଳା ଧଳା ପାଦଚିହ୍ନ। ମାଣବସା ପାଇଁ ଜେଜେମା ଚାଉଳ ବଟାରେ ଲକ୍ଷ୍ମୀଙ୍କ ପାଦ ଆଙ୍କିଥିଲେ। ସେଇ ଝୋଟି ଡେଇଁ ଡେଇଁ ମୁଁ ରୋଷେଇଘରେ ପହଞ୍ଚିଲି।",
+        "start": 0,
+        "end": 13.4523125
+      },
+      {
+        "text": "ଜେଜେମା ମୋ ପାଇଁ ମଣ୍ଡା ପିଠା କରିଥିଲେ।",
+        "start": 13.7973125,
+        "end": 16.41825
+      },
+      {
+        "text": "ପିଠା ଭିତରେ ନଡ଼ିଆ ଆଉ ଗୁଡ଼ ଥିଲା।",
+        "start": 16.76325,
+        "end": 19.8616875
+      },
+      {
+        "text": "ମୁଁ କହିଲି, ଆଜି ତୁମ ପାଇଁ ମୁଁ ଗୋଟିଏ କରିବି। ସେ ହାତରେ ଟିକେ ପାଣି ଲଗେଇ ମୋ ପାପୁଲିରେ ଜନ୍ତଣିରୁ ଗୋଟିଏ ଛୋଟ ଗୁଳା ରଖିଦେଲେ।",
+        "start": 20.2066875,
+        "end": 27.9510625
+      },
+      {
+        "text": "ଆଙ୍ଗୁଠିରେ ମଝିରୁ ଚାପି ଚାପି ଗିନା ଭଳି କଲି। ଗୋଟିଏ ଚାମଚ ପୁର ଦେଲି। ଜେଜେମା ମୁହଁ ବୁଲେଇଲା ବେଳକୁ ଆଉ ଅଧା ଚାମଚ ଦେଇଦେଲି।",
+        "start": 28.2960625,
+        "end": 36.646375
+      },
+      {
+        "text": "ଏବେ ଯେତେ ଚେଷ୍ଟା କଲେ ବି ମୁହଁ ବନ୍ଦ ହେଉନି। ଏପଟ ଯୋଡ଼ିଲେ ସେପଟ ଫାଟୁଛି। ଶେଷରେ ଖଣ୍ଡେ ଜନ୍ତଣି ଆଣି ଉପରେ ଲଗେଇ ଦେଲି। ଠିକ୍ ଗୋଟିଏ ଠେକୁଆର କାନ ଭଳି ଦିଶିଲା।",
+        "start": 36.991375,
+        "end": 47.5451875
+      },
+      {
+        "text": "ମୁଁ ତାକୁ ଗୋଲ କରିବାକୁ ଯାଉଥିଲି। ଜେଜେମା ମୋ ହାତ ଧରିଲେ। ରହ, ସିଝିଗଲେ ତୋ ହାତର ପିଠାଟା ମୁଁ ଚିହ୍ନିବି କେମିତି?",
+        "start": 47.8901875,
+        "end": 55.363375
+      },
+      {
+        "text": "ସବୁ ପିଠା ଥାଳିକୁ ଆସିଲା ବେଳେ ସେ ଆଖି ବନ୍ଦ କରି ଖାଲି ଆଙ୍ଗୁଠିରେ ଛୁଇଁ ଛୁଇଁ ମୋ ପିଠାଟା ବାଛିନେଲେ। ପ୍ରଥମେ କାନଟା ଖାଇଲେ।",
+        "start": 55.708375,
+        "end": 63.7015625
+      },
+      {
+        "text": "ଏବେ ତୁ ଯେତେବେଳେ ମୋ ସାଙ୍ଗରେ ମଣ୍ଡା ଗଢ଼ୁ, ମୁଁ ତୋ ପାଖରେ ଟିକିଏ ଅଧିକ ପୁର ରଖିଦିଏ। ଦେଖିଛୁ କି? ଥରେ ତୁ ମୋତେ କହିଥିଲୁ, ମାଆ, ମୋ ପିଠାଟା ତୋ ପିଠା ଭଳି ଗୋଲ ହେଉନି। ସେଦିନ ମୁଁ ଆଖି ବୁଜି ତୋ ପିଠାଟା ଖୋଜି ବାହାର କରିଥିଲି। ତୋ ହସ ଶୁଣି ମୋର ସେଇ ଗୁରୁବାର କଥା ମନେ ପଡ଼ିଗଲା।",
+        "start": 64.0465625,
+        "end": 80.1859375
+      }
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "english": "It was a Thursday in Margasira. Little white footprints led from the threshold into the house. For Manabasa, Grandmother had painted Lakshmi’s feet with rice paste. I hopped over the designs into the kitchen. Grandmother had made manda pitha for me. Inside the dumpling were coconut and jaggery. Today I’ll make you one, I declared. She dampened her hand and put a small ball of cooked rice dough in my palm. I pressed from the middle to make a tiny bowl. One spoon of filling went in. While she looked away I added another half. Now it wouldn’t close. Pinch one side and the other split. At last I patched it with more dough. It looked exactly like a rabbit’s ear. I was about to roll it smooth when Grandmother took my hand. Wait. Once they’re steamed how will I know which one you made? When all the dumplings came out on the plate she closed her eyes and found mine just by touching them with her fingers. She ate the ear first. Now when you make manda with me, I leave a little extra filling beside you. Have you noticed? One time you said, Ma, mine isn’t round like yours. I closed my eyes and found yours. Your laugh took me right back to that Thursday.",
+    "peaks": [
+      0.928,
+      0.748,
+      0.878,
+      0.966,
+      0.831,
+      0.935,
+      0.878,
+      0.845,
+      0.968,
+      0.709,
+      0.816,
+      0.699,
+      0.826,
+      0.715,
+      0.717,
+      0.718,
+      0.86,
+      0.833,
+      0.814,
+      0.731,
+      0.846,
+      0.907,
+      1,
+      0.988,
+      0.926,
+      0.73,
+      0.797,
+      0.796,
+      0.895,
+      0.746,
+      0.815,
+      0.845,
+      0.896,
+      0.696,
+      0.76,
+      0.805,
+      0.923,
+      0.759,
+      0.709,
+      0.933,
+      0.782,
+      0.865,
+      0.805,
+      0.813,
+      0.823,
+      0.878,
+      0.821,
+      0.863,
+      0.752,
+      0.842,
+      0.694,
+      0.825,
+      0.7,
+      0.721,
+      0.74,
+      0.849
+    ],
+    "audio": "/chapters/home-or-3-d32143e91e.mp3"
+  }
+}

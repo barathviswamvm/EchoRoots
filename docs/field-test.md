@@ -95,3 +95,11 @@ On 28 December we repeated the same next-day question with three sets of goals i
 For each row, follow the next-day test above. On the recording day, take five steps beyond halfway and check that tomorrow's reply stays locked. Move the two clocks forward one day and opt into automatic playback. Stop one step below the threshold, then take the last step. Compare the received audio with the recorded preview and check the playback step. Enable the playback status, sync, withdraw it and sync again. Finally pass the daily goal and check for the finish notice.
 
 The three-pair **Preview** in the app is a separate example that deliberately includes a late playback, a missed goal and a missing manual count. It exercises the summary calculations. It cannot populate the worksheet or download a volunteer report. Phone results are still pending.
+
+### Day 5 completion checklist
+
+The field worksheet counts accepted file pairs from 0 to 3. Select the two exports for each walk together. Replace a mismatched pair before you proceed. Closing the worksheet clears the browser’s temporary selections. The demonstration stays separate and cannot be exported as real phone evidence.
+
+For each consented walk, write down the step at which the family note became available, the step when the listener actually heard it, and the daily count at the end. Compare the last two numbers with the finish card. Repeat once with playback delayed and once with no audio. A replay should leave the first playback step unchanged. Ask each walker privately whether they wanted to keep walking, then record the response separately from the counts. Do not infer motivation from distance alone.
+
+Physical paired results are still pending.

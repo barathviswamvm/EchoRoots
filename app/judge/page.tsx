@@ -10,7 +10,7 @@ export const metadata = {
   openGraph: {
     title: "Meet Me Halfway · Walk with Amma",
     description:
-      "Try the halfway unlock in 11 languages. Hear a family note, set a voice goal and compare completed walks.",
+      "Try the halfway unlock in 11 languages. Hear a family note, count the steps that follow and plan tomorrow’s reply.",
     url: "https://walk-with-amma.vercel.app/judge",
     images: [
       {
@@ -42,9 +42,9 @@ export default function Judge() {
         <Experience />
         <section id="film" className={s.reel} aria-labelledby="feature-film">
           <small>60 SECONDS · ENGLISH CAPTIONS</small>
-          <h2 id="feature-film">Would I walk farther?</h2>
+          <h2 id="feature-film">After Amma spoke</h2>
           <video
-            aria-label="Halfway, a walking story in English, Hindi and Tamil"
+            aria-label="After Amma spoke, a guided walk with a fictional English voice"
             poster="/farther.jpg"
             width="1920"
             height="1080"
@@ -62,9 +62,9 @@ export default function Judge() {
             />
           </video>
           <p>
-            Hear the Hindi note, try a Tamil workout and compare seven days of
-            walks. The demo uses simulated motion and fictional voices. The week
-            and the three-pair worksheet show examples. Field results are
+            Follow Anu from step 749 to 990. Hear an excerpt, see how the app
+            counts steps after playback and leave a question for tomorrow.
+            Simulated motion and fictional voices. Real phone-pair results are
             pending.
           </p>
           <a href="/#personal">

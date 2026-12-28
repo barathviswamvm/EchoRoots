@@ -38,6 +38,9 @@ import {
   workoutCue,
 } from "../lib/workout.mjs";
 import "./workout.css";
+import { AfterNote } from "./after-note";
+import { afterNote } from "../lib/walking-impact.mjs";
+import futureLabels from "../lib/future-copy.json";
 import { Recap } from "./pace-guide";
 import VoiceGoal from "./voice-goal";
 import goalLabels from "../lib/impact-copy.json";
@@ -325,6 +328,8 @@ export default function Workout({
   const { unlock, stop, speak, source, proof } = useVoice();
   const familyWords = useWorkoutWords();
   const appLanguage = useLanguage().language;
+  const finishLang = lang as keyof typeof futureLabels;
+  const after = afterNote(walk.days[walk.today], dailyGoal, restDay);
   const outside = outdoorCopy(appLanguage);
   const [outdoor, switchMode] = useState(false);
   const [buzz, vibrate] = useState(false);
@@ -1118,9 +1123,26 @@ export default function Workout({
                     ? ui("Step totals could not be saved on this device.")
                     : ui("Your workout steps count towards today’s goal.")}
               </p>
+              {!preview && (
+                <AfterNote
+                  language={finishLang}
+                  days={walk.days}
+                  today={walk.today}
+                  goal={dailyGoal}
+                  rest={restDay}
+                />
+              )}
               {!preview && walk.day.steps > 0 && (
                 <Recap
+                  key={[
+                    walk.today,
+                    lang,
+                    walk.day.steps,
+                    dailyGoal,
+                    after,
+                  ].join(":")}
                   stats={{
+                    after: after ?? undefined,
                     language:
                       lang as keyof typeof import("../lib/pace-copy.json"),
                     steps: walk.day.steps,
@@ -1136,11 +1158,16 @@ export default function Workout({
                   className="fwPartner"
                   onClick={() => {
                     close();
-                    openTomorrow();
+                    if (family.partner) openTomorrow();
+                    else location.hash = "future";
                   }}
                 >
                   <HeartHandshake size={20} />
-                  <span>{tomorrowCopy(appLanguage).title}</span>
+                  <span>
+                    {family.partner
+                      ? tomorrowCopy(appLanguage).title
+                      : futureLabels[finishLang].title}
+                  </span>
                   <ChevronRight size={17} />
                 </button>
               )}

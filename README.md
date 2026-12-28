@@ -4,15 +4,24 @@
 
 Amma walks at sunrise. I walk after work. She pauses at step 175 of 350 to leave a voice note. I hear her at step 750 of 1,500. **Halfway is the same place for both of us.**
 
-[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Try the interactive walkthrough](https://walk-with-amma.vercel.app/judge#minute) · [Would I walk farther? · 60 seconds](https://walk-with-amma.vercel.app/farther.mp4) · [Full walk in 4K](https://walk-with-amma.vercel.app/judge#full-film)
+[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Try the interactive walkthrough](https://walk-with-amma.vercel.app/judge#minute) · [After Amma spoke · 60 seconds](https://walk-with-amma.vercel.app/farther.mp4) · [Full walk in 4K](https://walk-with-amma.vercel.app/judge#full-film)
 
-[![Would I walk farther? A voice from home, halfway through my walk.](public/farther.jpg)](https://walk-with-amma.vercel.app/judge#film)
+[![After Amma spoke A voice from home, halfway through my walk.](public/farther.jpg)](https://walk-with-amma.vercel.app/judge#film)
 
-## Try it in a minute
+## One walk in 60 seconds
 
-1. Open [the start screen](https://walk-with-amma.vercel.app/#welcome), pick a language and turn on sound. Tap **Hear the halfway note**. Watch 749 become 750 and hear the recording. The sample uses fictional voices and simulated steps.
-2. Walking alone? Under **Explore**, open [Walk With Your Future Self](https://walk-with-amma.vercel.app/#future) and try the last step of a 100-step example. No microphone or account needed.
-3. Preview the [Tamil outdoor workout](https://walk-with-amma.vercel.app/?lang=ta#workout) or open [a family’s Sunday report](https://walk-with-amma.vercel.app/#family-report-demo). Demo activity stays separate from daily totals.
+1. [Open the walkthrough](https://walk-with-amma.vercel.app/judge#minute), choose your language and turn on sound. Amma has walked 175 steps. Anu has walked 749.
+2. Tap **+1**. At 750, listen to the fictional note. In English, follow the bakery lights to [The long way home](https://walk-with-amma.vercel.app/?lang=en#stories).
+3. Select **After Amma spoke**. Anu stopped at 990. Open **How we count** to see why the answer is 240. If playback had started at 760, the answer would be 230.
+4. Ask **What made you smile today?** [Try tomorrow’s reply](https://walk-with-amma.vercel.app/#tomorrow) or [leave yourself a note](https://walk-with-amma.vercel.app/#future).
+
+The walkthrough simulates movement and leaves your history unchanged. Real workouts use the first incoming playback recorded that day. Pausing and replaying do not move that starting point. The count includes later walks the same day. It cannot tell you what motivated those steps. The optional Bulbul recap uses a fixed template with numbers. Your family audio stays in its original voice.
+
+### A different memory in each language
+
+Explore [33 complete fictional stories](https://walk-with-amma.vercel.app/#stories). The English bakery countdown, a [Bengali train ride](https://walk-with-amma.vercel.app/?lang=bn#stories), a [Tamil school race](https://walk-with-amma.vercel.app/?lang=ta#stories) and a [Punjabi embroidery lesson](https://walk-with-amma.vercel.app/?lang=pa#stories) each have their own cast and setting. Select a question to jump to the exact passage, or tap a caption to listen from there.
+
+The [audio inventory](docs/chapter-audit.md) lists durations and answer times. Full recordings run 80–97 seconds. Short samples remain in the walkthrough and practice routes. Independent native-speaker review and physical two-phone trials are pending.
 
 ## Where to find things
 

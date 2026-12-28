@@ -11,6 +11,15 @@ flowchart TB
     E[Home language] --> F[Three story cards]
     D --> G[Story player]
     F --> G
+    G --> AA[Load one MP3 on demand]
+    AA --> AB[Timed captions and two answer ranges]
+    AC[Incoming audio playing event] --> AD[First playback step for local day]
+    C --> AE[Daily total minus first playback step]
+    AD --> AE
+    AE --> AF[Workout summary and optional calculation]
+    AF --> AG{Read aloud with consent?}
+    AG -->|Yes| AH[Validated numbers and locale to Bulbul]
+    AG -->|No| AI[Local text only]
     H[Consented recording] --> I[(Local story archive)]
     I --> G
     J[Pin a challenge] --> K[500 new steps]

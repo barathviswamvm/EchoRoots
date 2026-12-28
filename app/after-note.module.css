@@ -1,0 +1,86 @@
+.note {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #093935, #11564c);
+  padding: clamp(15px, 4vw, 22px);
+  color: #fff9e8;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.note header,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.note header {
+  color: #ffcf82;
+  font-weight: 700;
+}
+.num {
+  font-size: clamp(21px, 5vw, 26px);
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+.meter {
+  height: 9px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #ffffff35;
+  margin: 15px 0 9px;
+}
+.meter i {
+  background: #9dd3bd;
+}
+.meter em {
+  background: #ffbe68;
+  border-left: 2px solid #144138;
+}
+.row {
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+  margin: 7px 0;
+}
+.row b,
+.row strong {
+  white-space: nowrap;
+  color: #ffcf82;
+}
+.note details {
+  border-top: 1px solid #ffffff36;
+  margin-top: 14px;
+  padding-top: 4px;
+}
+.note summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 1.5;
+  padding: 11px 0;
+  box-sizing: border-box;
+  font-weight: bold;
+}
+.note details p {
+  color: #f2f5e8;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.note[data-after-note] .row strong,
+.note[data-after-note] details strong {
+  font: 700 17px/1.5 var(--scripts, sans-serif);
+  color: #ffcf82;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+.note[data-after-note] details strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 19px;
+}

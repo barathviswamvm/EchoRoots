@@ -328,7 +328,103 @@ dialog.ws .wsResult strong {
     min-width: 64px;
   }
 }
-.wsResult .serviceProof summary {white-space:normal;line-height:1.45}
-.ws .wsResult .serviceProof b {display:block}
-.wsResult {scroll-margin-top:78px}
-.wsHead span {min-width:0;overflow-wrap:anywhere}
+.wsResult .serviceProof summary {
+  white-space: normal;
+  line-height: 1.45;
+}
+.ws .wsResult .serviceProof b {
+  display: block;
+}
+.wsResult {
+  scroll-margin-top: 78px;
+}
+.wsHead span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wsListen,
+.wsPlayer > div {
+  min-width: 0;
+}
+.ws .wsPlayer b {
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 5px;
+}
+.wsRail {
+  position: relative;
+  height: 44px;
+  display: grid;
+  align-items: center;
+}
+.wsRail input[type="range"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+}
+.wsRail:focus-within {
+  outline: 3px solid #ae451d;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+.wsCaption {
+  margin: 10px 0 14px;
+  border-left: 3px solid #cf622d;
+  padding: 4px 0 4px 15px;
+}
+.wsCaption small {
+  font-variant-numeric: tabular-nums;
+  color: #84401b;
+}
+.wsCaption p {
+  font-size: 17px;
+  margin: 4px 0 0;
+  line-height: 1.65;
+}
+.wsScript summary {
+  display: list-item;
+  cursor: pointer;
+  padding: 12px 2px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.wsScript details {
+  margin-left: 12px;
+}
+.wsScript details p {
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+.ws .wsScript button {
+  align-items: baseline;
+  padding: 12px 7px;
+  border-top: 1px solid #d5ded5;
+  line-height: 1.65;
+}
+.ws .wsScript button[aria-current] {
+  color: #803008;
+  background: #ffefda;
+}
+.ws .wsScript button small {
+  font-variant-numeric: tabular-nums;
+}
+.ws button:focus-visible,
+.ws summary:focus-visible {
+  outline: 3px solid #b24b1e;
+  outline-offset: 2px;
+}
+.wsGrid {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+@media (max-width: 700px) {
+  .wsGrid {
+    grid-template-columns: 100%;
+  }
+}

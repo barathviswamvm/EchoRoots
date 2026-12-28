@@ -80,7 +80,17 @@ export default function FieldStudy() {
       }}
     >
       <summary>{t[0]}</summary>
-      {!example && <p>{t[6]}</p>}
+      {!example && (
+        <>
+          <p>{t[6]}</p>
+          <div className="fieldCount" role="status">
+            <span>
+              {t[0]} · {rows.length} / 3
+            </span>
+            <progress value={rows.length} max={3} aria-label={t[0]} />
+          </div>
+        </>
+      )}
       {!pending && !rows.length && (
         <button
           type="button"

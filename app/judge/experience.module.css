@@ -170,3 +170,19 @@
   background: #104b3d;
   color: #fff9e9;
 }
+.box summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 12px 0;
+}
+.box a.hear {
+  color: #fff9e9;
+  justify-content: center;
+  border-radius: 26px;
+  padding: 9px 12px;
+  box-sizing: border-box;
+}
+.box [data-after-note] p {
+  color: #fff9e9;
+}

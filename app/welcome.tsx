@@ -2,6 +2,7 @@
 
 import { useRef, useLayoutEffect, useState } from "react";
 import {
+  ChartNoAxesColumn,
   ArrowRight,
   SlidersHorizontal,
   ArrowUpRight,
@@ -146,6 +147,11 @@ export function Welcome({
                     <ArrowRight />
                   </button>
                 ))}
+                <button data-start="progress" onClick={() => begin("insights")}>
+                  <ChartNoAxesColumn />
+                  {copy("Insights")}
+                  <ArrowRight />
+                </button>
               </div>
               <Halfway key={language} language={language} copy={copy} />
               <div className="homeOptional">

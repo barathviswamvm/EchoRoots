@@ -1,15 +1,12 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useEffect, useState, useRef } from "react";
 import {
-  AudioLines,
   Check,
   ChevronRight,
   Footprints,
-  Headphones,
   LoaderCircle,
   Mic,
-  Pause,
-  Play,
   Sparkles,
   X,
 } from "lucide-react";
@@ -21,6 +18,7 @@ import { useFamilyName } from "./family-name";
 import { useLanguage } from "./ui";
 import "./walk-stories.css";
 
+const ChapterPlayer = dynamic(() => import("./chapter-player"));
 type Options = {
   close: () => void;
   total: number;
@@ -77,72 +75,21 @@ function StoryBook({ total, record, onPin, preview }: Options) {
     [card, show] = useState<Card | null>(null);
   const [proof, setProof] = useState<ProofItem[]>([]);
   const [pinned, setPinned] = useState(false);
-  const [part, select] = useState<number | null>(null),
-    [playing, play] = useState(false);
-  const [progress, tick] = useState(0);
   const audio = useRef<HTMLAudioElement>(null),
-    until = useRef(0),
     ctrl = useRef<AbortController | null>(null);
   const anchor = useRef<HTMLDivElement>(null);
-  const current = items[index],
-    words = current.words;
-  const ranges = [
-    [0, current.seconds],
-    [0, words[current.firstEnd].end],
-    [words[current.firstEnd + 1].start, current.seconds],
-  ];
+  const current = items[index];
   useEffect(() => {
-    const a = audio.current!;
     try {
       setPinned(!!localStorage.getItem("amma:challenge:v1"));
     } catch {}
-    const quiet = () => {
-      if (document.hidden) a.pause();
-    };
-    document.addEventListener("visibilitychange", quiet);
     return () => {
-      document.removeEventListener("visibilitychange", quiet);
-      a.pause();
       ctrl.current?.abort();
     };
   }, []);
-  useEffect(() => {
-    if (!playing) return;
-    let frame: number;
-    const step = () => {
-      const a = audio.current;
-      if (!a) return;
-      tick(a.currentTime);
-      if (a.currentTime >= until.current) {
-        a.pause();
-        return;
-      }
-      frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [playing]);
-  function listen(which: number) {
-    const a = audio.current!;
-    a.pause();
-    error("");
-    if (part === which && playing) return;
-    const [from, end] = ranges[which];
-    until.current = Math.min(current.seconds, end + 0.09);
-    select(which);
-    tick(from);
-    a.currentTime = Math.max(0, from - 0.06);
-    void a.play().catch((e) => {
-      if (e.name !== "AbortError")
-        error(ui("Some audio is unavailable. Captions are on."));
-    });
-  }
   function changeStory(i: number) {
     if (i === index) return;
     audio.current?.pause();
-    play(false);
-    select(null);
-    tick(0);
     choose(i);
     error("");
   }
@@ -217,83 +164,7 @@ function StoryBook({ total, record, onPin, preview }: Options) {
       </div>
       <div className="wsGrid">
         <div className="wsListen">
-          <audio
-            ref={audio}
-            src={current.audio}
-            preload="auto"
-            onPlaying={() => play(true)}
-            onPause={() => play(false)}
-            onEnded={() => {
-              play(false);
-              tick(current.seconds);
-            }}
-          />
-          <div className="wsPlayer">
-            <button
-              title={labels.listen}
-              aria-label={labels.listen}
-              onClick={() => listen(0)}
-            >
-              {playing && part === 0 ? <Pause /> : <Play fill="currentColor" />}
-            </button>
-            <div>
-              <b>
-                <Headphones size={15} />
-                {ui("Fictional voice")} · {Math.ceil(current.seconds)} s
-              </b>
-              <span className="wsWave" aria-hidden>
-                {current.peaks
-                  .filter((_, i) => i % 2 === 0)
-                  .map((h, i) => (
-                    <i
-                      key={i}
-                      style={{
-                        height: 10 + h * 89 + "%",
-                        backgroundColor:
-                          i / 56 < progress / current.seconds
-                            ? "#af4d22"
-                            : "#407d69",
-                      }}
-                    />
-                  ))}
-              </span>
-            </div>
-          </div>
-          <p className="wsWords" translate="no">
-            {words.map((w, i) => (
-              <span
-                key={i}
-                data-on={playing && w.start <= progress && progress < w.end}
-                data-in={
-                  part === 1
-                    ? i <= current.firstEnd
-                    : part === 2
-                      ? i > current.firstEnd
-                      : false
-                }
-              >
-                {w.text}{" "}
-              </span>
-            ))}
-          </p>
-          {[current.q1, current.q2].map((q, i) => (
-            <button
-              key={q}
-              className="wsAsk"
-              aria-pressed={part === i + 1}
-              onClick={() => listen(i + 1)}
-            >
-              {part === i + 1 && playing ? (
-                <Pause size={18} />
-              ) : (
-                <AudioLines size={18} />
-              )}
-              <span>{q}</span>
-              <small>
-                {ranges[i + 1][0].toFixed(1)}–{ranges[i + 1][1].toFixed(1)}s
-              </small>
-            </button>
-          ))}
+          <ChapterPlayer key={current.id} audio={audio} current={current} />
           <button
             className="wsReflect"
             onClick={() => record(current.question)}

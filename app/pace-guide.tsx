@@ -35,6 +35,7 @@ type Stats = {
   goal: number;
   together: boolean;
   next: number | null;
+  after?: number | undefined;
 };
 type Effort = keyof typeof paceNames;
 type Reason = "start" | "usual" | "resume" | "grow";

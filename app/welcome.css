@@ -588,3 +588,7 @@
   .homeWelcome[data-personal=true] .homeIntro .homeIntroCopy{padding-top:17px}
   .homeWelcome[data-personal=true] .homePostmark{display:none}
 }
+.homeIntroCopy .homeChoices button[data-start="progress"]{background:#f8f4ea;color:#174c40;border:1px solid #dad8c7}
+.homeIntroCopy .homeChoices button[data-start="progress"]:hover{background:#f0ebd9}
+.homeChoices button:focus-visible{outline:3px solid #af401e;outline-offset:2px}
+@media(max-height:800px){.homeIntroCopy .homeChoices{gap:6px}.homeWelcome .homeIntroCopy .homeChoices button{min-height:46px;padding-block:8px}.homeIntroCopy .homeLead{margin-block:7px 10px}}

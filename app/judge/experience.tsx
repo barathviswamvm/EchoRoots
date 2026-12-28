@@ -17,11 +17,12 @@ import { guides } from "../../lib/guides";
 import { storyFor } from "../../lib/family-stories";
 import { welcomeCopy } from "../../lib/welcome-copy";
 import { threshold } from "../../lib/beside.mjs";
-import routine from "../../lib/routine-copy.json";
+
 import week from "../../lib/motivation-copy.json";
 import { motivationExample } from "../../lib/walking-impact.mjs";
 import future from "../../lib/future-copy.json";
-import voice from "../../lib/voice-goal-copy.json";
+import finish from "../../lib/after-note.json";
+import { AfterNote } from "../after-note";
 import words from "../../lib/impact-copy.json";
 import walk from "../../lib/beside-copy.json";
 import first from "../../lib/first-twenty.json";
@@ -42,12 +43,11 @@ export default function Experience() {
   const intro = welcomeCopy(language),
     family = walk[language],
     t = words[language],
-    v = voice[language],
     q = tomorrow[language],
     story = storyFor(language)!,
     demo = first[language];
-  const label = [intro.accent, demo.unlocked, t.voice, t.title];
-  const stages = [HeartHandshake, Headphones, Mic, HeartPulse],
+  const label = [intro.accent, demo.unlocked, finish[language][0], q.title];
+  const stages = [HeartHandshake, Headphones, HeartPulse, Mic],
     Icon = stages[page];
   const data = motivationExample("2026-12-24")!.result;
   const target = threshold({ count: 175, goal: 350 }, 1500);
@@ -179,60 +179,62 @@ export default function Experience() {
       )}
       {page === 2 && (
         <>
-          <p>{intro.sample}</p>
-          <blockquote>“{v.phrase}”</blockquote>
-          <div className={s.walk}>
-            <span>
-              Saaras <ArrowRight size={17} /> Bulbul
-            </span>
-            <b>{v.voice.replace("{goal}", "1,000").replace("{half}", "500")}</b>
-            <small>{v.check}</small>
-          </div>
-          <a href={href + "#voice-goal"}>
-            {v.record}
-            <ArrowRight size={17} />
+          <p>
+            {demo.simulated} · {intro.sample}
+          </p>
+          <AfterNote
+            language={language}
+            sample
+            today="2026-12-29"
+            goal={1500}
+            days={{
+              "2026-12-29": {
+                steps: 990,
+                walkMark: { target: 1500, playedAt: 750 },
+              },
+            }}
+          />
+          <a href={href + "#stories"}>
+            {story.title} <Headphones size={18} />
           </a>
         </>
       )}
       {page === 3 && (
         <>
-          <p>
-            {t.sample} · {week[language].name}
-          </p>
-          <div className={s.walk}>
-            {[data.heard, data.quiet].map((r, i) => (
-              <div className={s.rate} key={i}>
-                <span>
-                  {i ? t.quiet : t.heard}
-                  <b>
-                    {r.finished} / {r.count}
-                  </b>
-                </span>
-                <div>
-                  <i style={{ width: r.rate + "%" }} />
+          <p>{q.intro}</p>
+          <blockquote>“{q.joy}”</blockquote>
+          <a className={s.hear} href={href + "#tomorrow"}>
+            {q.reply}
+            <ArrowRight size={18} />
+          </a>
+          <details>
+            <summary>{t.title}</summary>
+            <p>
+              {t.sample} · {week[language].name}
+            </p>
+            <div className={s.walk}>
+              {[data.heard, data.quiet].map((r, i) => (
+                <div className={s.rate} key={i}>
+                  <span>
+                    {i ? t.quiet : t.heard}
+                    <b>
+                      {r.finished} / {r.count}
+                    </b>
+                  </span>
+                  <div>
+                    <i style={{ width: r.rate + "%" }} />
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-          <p>{t.caution}</p>
-          <a href={href + "&experiment=example#impact"}>
-            {week[language].name}
-            <ArrowRight size={17} />
-          </a>
-          <a href={href + "#routine"}>
-            {routine[language].title}
-            <ArrowRight size={17} />
-          </a>
-          <a href={href + "#impact"}>
-            {t.mine}
-            <ArrowRight size={17} />
-          </a>
+              ))}
+            </div>
+            <p>{t.caution}</p>
+            <a href={href + "&experiment=example#impact"}>
+              {week[language].name}
+              <ArrowRight size={17} />
+            </a>
+          </details>
           <a href={href + "#future"}>
             {future[language].title}
-            <ArrowRight size={17} />
-          </a>
-          <a href={href + "#tomorrow"}>
-            {q.title}
             <ArrowRight size={17} />
           </a>
         </>
