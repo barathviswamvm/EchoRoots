@@ -14,6 +14,16 @@ Amma walks at sunrise. I walk after work. She pauses at step 175 of 350 to leave
 2. Walking alone? Under **Explore**, open [Walk With Your Future Self](https://walk-with-amma.vercel.app/#future) and try the last step of a 100-step example. No microphone or account needed.
 3. Preview the [Tamil outdoor workout](https://walk-with-amma.vercel.app/?lang=ta#workout) or open [a family’s Sunday report](https://walk-with-amma.vercel.app/#family-report-demo). Demo activity stays separate from daily totals.
 
+## Where to find things
+
+The five main destinations stay in place. Three now have a second row of tabs in all 11 interface languages. Each link opens one task and supports browser Back and Forward.
+
+| Main tab | What to open |
+| --- | --- |
+| Together | [Pair](https://walk-with-amma.vercel.app/#together) for a two-person walk, [Group](https://walk-with-amma.vercel.app/#generations) for a family challenge or [Files](https://walk-with-amma.vercel.app/#relay) for a story relay |
+| Memories | [Stories](https://walk-with-amma.vercel.app/#journal) to record, [Ask](https://walk-with-amma.vercel.app/#ask) to search a recording, [Translate](https://walk-with-amma.vercel.app/#conversation) to reply in another language or [Studio](https://walk-with-amma.vercel.app/#studio) for letters and reels |
+| Insights | [Week](https://walk-with-amma.vercel.app/#insights) for daily totals, [Goals](https://walk-with-amma.vercel.app/#goals) to edit your target or rest, [Compare](https://walk-with-amma.vercel.app/#impact) for the walking experiment or [Import](https://walk-with-amma.vercel.app/#pocket) to review a phone step file |
+
 ## One walk, from start to finish
 
 - **Choose how to start.** [Make it mine](https://walk-with-amma.vercel.app/#personal) lets you choose a family name, hear a sample and put your usual way of walking first. The preference stays on this device. Only a deliberate tap starts tracking or opens pairing.
@@ -52,7 +62,7 @@ For your own route, choose a saved recording with word timings. A passage opens 
 
 [Try the three-person walk](https://walk-with-amma.vercel.app/#generations) in any of 11 languages. Grandma has a 350-step goal, Amma has 700 and you have 1,500. Finish the simulated Friday walk to light the lighthouse. Nothing from the example is saved.
 
-For a real walk, open Together and invite family to a private marathon. Joining the weekly challenge is a separate choice. Each day, the group averages the fraction each participant has walked toward their own goal. Rest days sit out and each contribution stops at 100%. Five full days of progress by Sunday light the beacon. Open Together to sync. A weekly recap can be read aloud using a voice installed on the device.
+For a real walk, open **Together → Group** and invite family to a private marathon. Joining the weekly challenge is a separate choice. Each day, the group averages the fraction each participant has walked toward their own goal. Rest days sit out and each contribution stops at 100%. Five full days of progress by Sunday light the beacon. Open Together to sync. A weekly recap can be read aloud using a voice installed on the device.
 
 [Read the goal checks](docs/goal-checks.md) for the halfway calculation and repeatable speech tests. One English request was transcribed as “seven hundred and fifty” but interpreted as 575. We now parse standard English step counts locally. All three synthetic requests combining fatigue and a goal returned 500 on the repeat run.
 

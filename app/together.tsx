@@ -55,7 +55,6 @@ type Props = {
   today: string;
   days: Days;
   onGoal: (n: number) => void;
-  total: number;
   active: boolean;
   onWalk: () => void;
   notice?: string;
@@ -623,7 +622,16 @@ export function Cheers({
   );
 }
 
-function Race({ total, today, days, settings }: Pick<Props,"total"|"today"|"days"> & {settings:ReturnType<typeof useTraining>}) {
+export function GroupWalk({ total, today, days, onGoal }: Pick<Props, "today" | "days" | "onGoal"> & { total: number }) {
+  const settings = useTraining(today, onGoal);
+  return (
+    <div className="ttTogether">
+      <Race total={total} today={today} days={days} settings={settings} />
+    </div>
+  );
+}
+
+function Race({ total, today, days, settings }: Pick<Props, "today" | "days"> & { total: number; settings: ReturnType<typeof useTraining> }) {
   const [trails,setTrails]=useState<Trail[]>([]);
   const [mine,own]=useState(-1);
   const ui = useCopy();
@@ -666,7 +674,7 @@ function Race({ total, today, days, settings }: Pick<Props,"total"|"today"|"days
       allow(false);
       label("");
       if (!data) tell("Check the invite or ask for another.");
-      history.replaceState(null, "", location.pathname);
+      history.replaceState(history.state, "", "#generations");
       requestAnimationFrame(() =>
         document.getElementById("marathon")?.scrollIntoView({ block: "start" }),
       );
@@ -1105,7 +1113,6 @@ export default function Together({
   today,
   days,
   onGoal,
-  total,
   active,
   onWalk,
   notice,
@@ -1381,7 +1388,6 @@ export default function Together({
         )}
         {partner && <PairCard f={f} />}
       </section>
-      <Race total={total} today={today} days={days} settings={settings} />
     </div>
   );
 }

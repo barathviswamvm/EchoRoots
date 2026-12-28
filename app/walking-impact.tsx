@@ -187,18 +187,8 @@ export default function WalkingImpact({
         historyOnly(false);
       }
     };
-    const open = () => {
-      if (location.hash === "#impact")
-        document
-          .getElementById("impact")
-          ?.scrollIntoView({ block: "start", behavior: "instant" });
-    };
-    const id = requestAnimationFrame(open);
-    window.addEventListener("hashchange", open);
     window.addEventListener("storage", update);
     return () => {
-      cancelAnimationFrame(id);
-      window.removeEventListener("hashchange", open);
       window.removeEventListener("storage", update);
     };
   }, []);

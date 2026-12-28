@@ -1,5 +1,7 @@
 "use client";
 import { useCopy } from "./ui";
+import SectionLinks from "./section-links";
+import { screenFor, sectionOf } from "../lib/sections.mjs";
 
 import {WalkTools} from "./first-walk";
 import Proof, { operations, type ProofItem } from "./proof";
@@ -38,10 +40,9 @@ import {
   Flower2,
   UsersRound,
   Headphones,
-  Sparkles,
 } from "lucide-react";
 import { useSharedDays } from "./growth";
-import Together from "./together";
+import Together, { GroupWalk } from "./together";
 import Field from "./field";
 import FamilyWeek from "./family-week";
 import { readPlan, planKey } from "../lib/fitness.mjs";
@@ -53,7 +54,7 @@ import DeviceCheck from "./device-check";
 import FutureSelf from "./future-self";
 import Childhood, { trailWords } from "./childhood";
 import FirstTwenty from "./first-twenty";
-import Conversation,{conversationTitle} from "./conversation";
+import Conversation from "./conversation";
 import { LanguageProvider, useLanguage, LanguageControl } from "./ui";
 import { FamilySheet, PairCard, useFamily } from "./family";
 import Relay, { ready } from "./relay";
@@ -264,29 +265,12 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         try { sessionStorage.setItem("amma:open-tomorrow","1"); }catch{}
         history.replaceState(null,"",location.pathname+location.search+"#beside");
         window.dispatchEvent(new Event("amma:tomorrow"));
-      } else if(["#walk","#beside","#conversation","#childhood","#future","#together"].includes(location.hash)) {
-        window.scrollTo({top:0,behavior:"instant"});
       }
-      setTab(
-        location.hash.startsWith("#pocket=") || location.hash === "#pocket" || location.hash === "#impact" ? "insights" :
-        location.hash.startsWith("#circle=") || location.hash === "#generations" || location.hash === "#beside"
-          ? "together"
-          : [
-                "#ask",
-                "#relay",
-                "#journal",
-                "#conversation",
-                "#childhood",
-                "#future",
-                "#together",
-                "#insights",
-                "#garden",
-                "#studio",
-                "#amma",
-              ].includes(location.hash)
-            ? location.hash.slice(1)
-            : "walk",
-      );
+      const next = screenFor(location.hash);
+      if (next !== "walk" || location.hash === "#walk")
+        window.scrollTo({top: 0, behavior: "instant"});
+      setFocus("");
+      setTab(next);
     };
     sync();
     window.addEventListener("hashchange", sync);
@@ -656,24 +640,13 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         exit={() => navigate("walk")}
       />
     );
-  const area =
-    tab === "future" ? "walk" :
-    tab === "ask" || tab === "studio" || tab === "conversation" || tab === "childhood"
-      ? "journal"
-      : tab === "relay"
-        ? "together"
-        : tab;
+  const area = sectionOf(tab);
   const navItems = [
     ["walk", "Today", Footprints],
     ["together", "Together", UsersRound],
     ["journal", "Memories", BookOpen],
     ["garden", "Garden", Flower2],
     ["insights", "Insights", ChartNoAxesColumn],
-  ] as const;
-  const memoryItems = [
-    ["journal", "Stories", BookOpen],
-    ["ask", "Ask", MessagesSquare],
-    ["studio", "Studio", Sparkles],
   ] as const;
   return (
     <>
@@ -713,7 +686,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         </div>
       </header>
       <main className="wrap">
-        <WalkTools tab={tab} goal={dailyGoal} walk={walk} onGoal={setDailyGoal} />
+        <WalkTools tab={area === "insights" || tab === "generations" ? area : tab} goal={dailyGoal} walk={walk} onGoal={setDailyGoal} />
         {tab !== "walk" && (tab !== "childhood" || walk.demo) &&
           (tab !== "together" || walk.demo || !family.partner) &&
           (walk.active || walk.demo) && (
@@ -739,20 +712,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             )}
           </p>
         )}
-        {area === "journal" && tab !== "childhood" && (
-          <div className="memoryNav" aria-label={ui("Memory tools")}>
-            {memoryItems.map(([id, label, Icon]) => (
-              <button
-                key={id}
-                aria-pressed={id === tab}
-                onClick={() => navigate(id)}
-              >
-                <Icon size={17} />
-                {ui(label)}
-              </button>
-            ))}
-          </div>
-        )}
+        <SectionLinks screen={tab} />
         {family.incomingQuestion && (area === "walk" || tab === "together") && (
           <div className="askRibbon">
             <MessagesSquare />
@@ -786,6 +746,8 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             back={()=>navigate("walk")} />
         ) : tab === "conversation" ? (
           <Conversation key={guideCode} language={guideCode}/>
+        ) : tab === "generations" ? (
+          <GroupWalk total={walk.total} today={walk.today} days={walk.days} onGoal={setDailyGoal} />
         ) : tab === "together" ? (
           <>
             {family.session?.outgoing && (
@@ -804,7 +766,6 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
               today={walk.today} days={walk.days} onGoal={setDailyGoal}
               notice={walk.notice}
               family={family}
-              total={walk.total}
               active={walk.active}
               onWalk={() => {
                 if (walk.demo) walk.toggleDemo();
@@ -812,13 +773,8 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
                 else void walk.start();
               }}
             />
-            <button className="linkrow" onClick={() => navigate("relay")}>
-              <HeartHandshake />
-              {ui("Relay · Send or receive a file")}
-              <ArrowRight />
-            </button>
           </>
-        ) : ["walk", "garden", "insights", "studio"].includes(tab) ? (
+        ) : area === "insights" || ["walk", "garden", "studio"].includes(tab) ? (
           <Trail
             workoutPlan={workoutPlan} onWorkoutHandled={()=>planWorkout(null)}
             screen={tab}
@@ -907,7 +863,6 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             </div>
             <h1>{ui("Family stories")}</h1>
             <button className="journeyLink" onClick={()=>navigate("childhood")}><Footprints size={20}/>{trailWords(guideCode).title}<ArrowRight size={17}/></button>
-            <button className="journeyLink" onClick={()=>navigate("conversation")}><Languages size={20}/>{conversationTitle(guideCode)}<ArrowRight size={17}/></button>
             <p>
               {ui(
                 "Record a voice note to put it first on your next walk. Save separate replies after a family call.",

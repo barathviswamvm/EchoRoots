@@ -16,13 +16,11 @@ export default function ImportSteps({
   const t = trailWords(language);
   const [raw, load] = useState("");
   const [msg, info] = useState("");
-  const panel = useRef<HTMLDetailsElement>(null);
   const revision = useRef(0);
   const picker = useRef<HTMLInputElement>(null);
   const today = w.today;
   useEffect(() => {
     if (!today) return;
-    let frame = 0;
     function receive() {
       const hash = location.hash;
       if (hash !== "#pocket" && !hash.startsWith("#pocket=")) return;
@@ -38,15 +36,10 @@ export default function ImportSteps({
           info((error as Error).message);
         }
       }
-      if (panel.current) panel.current.open = true;
-      frame = requestAnimationFrame(() =>
-        panel.current?.scrollIntoView({ block: "center" }),
-      );
     }
     receive();
     window.addEventListener("hashchange", receive);
     return () => {
-      cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", receive);
     };
   }, [today]);
@@ -64,23 +57,9 @@ export default function ImportSteps({
   const number = new Intl.NumberFormat(language + "-IN");
   const higher = candidate > w.day.steps;
   return (
-    <details className="stepImport" id="pocket" ref={panel}>
-      <summary>{ui("Pocket walk")} · Android / iPhone</summary>
-      {!candidate && (
-        <p>
-          {t.file}{" "}
-          <a href="https://github.com/barathviswamvm/EchoRoots/tree/walk-with-amma/ios">
-            {t.ios} ↗
-          </a>
-        </p>
-      )}
-      <p>
-        {candidate > 0
-          ? ui("Review today’s steps")
-          : ui(
-              "Start in the Android app and lock the screen. Stop and review here before midnight. Paired walks will see your new total.",
-            )}
-      </p>
+    <section className="stepImport" id="pocket">
+      <h1>{ui("Pocket walk")} · Android / iPhone</h1>
+      {candidate > 0 && <p>{ui("Review today’s steps")}</p>}
       {candidate > 0 && !w.demo && (
         <div
           style={{
@@ -165,19 +144,10 @@ export default function ImportSteps({
           </button>
         </div>
       )}
-      <p>
-        <a href="/walk-pocket.apk" download>
-          {ui("Download")} · {ui("Android 14+ test build")}
-        </a>
-        <br />
-        <a href="https://github.com/barathviswamvm/EchoRoots/tree/walk-with-amma/android">
-          {ui("Android 14 companion")}
-        </a>
-      </p>
       <button
         type="button"
         disabled={w.demo}
-        style={{ minHeight: 44 }}
+        className={candidate ? "stepFileButton" : "ink stepFileButton"}
         onClick={() => picker.current?.click()}
       >
         {ui("Step file")} · JSON ↑
@@ -207,6 +177,32 @@ export default function ImportSteps({
           }
         }}
       />
-    </details>
+      {!candidate && (
+        <div className="phoneNotes">
+          <details name="pocket-device">
+            <summary>iPhone</summary>
+            <p>{t.file}</p>
+            <a href="https://github.com/barathviswamvm/EchoRoots/tree/walk-with-amma/ios">
+              {t.ios} ↗
+            </a>
+          </details>
+          <details name="pocket-device">
+            <summary>Android</summary>
+            <p>
+              {ui(
+                "Start in the Android app and lock the screen. Stop and review here before midnight. Paired walks will see your new total.",
+              )}
+            </p>
+            <a href="/walk-pocket.apk" download>
+              {ui("Download")} · {ui("Android 14+ test build")}
+            </a>
+            <br />
+            <a href="https://github.com/barathviswamvm/EchoRoots/tree/walk-with-amma/android">
+              {ui("Android 14 companion")}
+            </a>
+          </details>
+        </div>
+      )}
+    </section>
   );
 }

@@ -1,6 +1,6 @@
 .pace {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-top: 26px;
   scroll-margin-top: 20px;
@@ -151,9 +151,16 @@
   border-radius: 2px;
 }
 .paceSettings {
-  border-top: 1px solid var(--line);
-  margin-top: 16px;
-  padding-top: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  justify-content: flex-start;
+}
+.paceSettings > div {
+  width: 100%;
+}
+.paceSettings button {
+  min-height: 44px;
 }
 .paceSettings > div {
   display: flex;
@@ -338,7 +345,6 @@
 }
 .moveSummary,
 .moveTrial {
-  grid-column: 1/-1;
   background: #fffdf8;
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -381,19 +387,18 @@
 }
 .moveStats > div {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 12px;
-  align-items: center;
-  padding-left: clamp(12px, 4vw, 55px);
-}
-.moveStats > div:first-child {
-  padding-left: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 5px;
+  text-align: center;
+  justify-items: center;
+  padding-inline: 4px;
+  overflow-wrap: anywhere;
 }
 .moveStats > div + div {
   border-left: 1px solid #d8d4c2;
 }
 .moveStats svg {
-  grid-row: span 2;
   color: #ac481e;
 }
 .moveStats span {
@@ -450,15 +455,7 @@
   border-radius: 20px;
 }
 @media (max-width: 700px) {
-  .moveStats > div {
-    grid-template-columns: 1fr;
-    text-align: center;
-    justify-items: center;
-    padding: 0 3px;
-    align-content: start;
-  }
   .moveStats svg {
-    grid-row: auto;
     width: 18px;
     height: 18px;
   }

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { z } from "zod";
 import { Heart, Users, Check, Leaf, Play } from "lucide-react";
 import { useLanguage } from "./ui";
@@ -113,25 +113,6 @@ export default function Generations({
     [finish, complete] = useState(false),
     [pause, sit] = useState(false),
     [heart, send] = useState(false);
-  useEffect(() => {
-    if (!today) return;
-    let frame = 0;
-    const reveal = () => {
-      cancelAnimationFrame(frame);
-      if (location.hash !== "#generations") return;
-      frame = requestAnimationFrame(() => {
-        document
-          .getElementById("generations")
-          ?.scrollIntoView({ block: "start", behavior: "instant" });
-      });
-    };
-    reveal();
-    window.addEventListener("hashchange", reveal);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", reveal);
-    };
-  }, [today]);
   if (!today) return null;
   const sample = sampleDay(today, finish, pause, heart);
   const day = demo ? sample.friday : today;

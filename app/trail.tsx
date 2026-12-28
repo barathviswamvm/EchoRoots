@@ -416,36 +416,34 @@ export default function Trail({
       )}
       {today && panel === "resolution" && <Resolution {...planProps} />}
       {today && panel === "report" && <WeeklyReport {...planProps} />}
-      <div hidden={screen !== "insights"}>
-        <div className="sectionLedger">
-          <div className="kicker">
-            <Footprints /> {ui("Insights")}
-          </div>
-          <h1>{ui("Your walking rhythm")}</h1>
-          <p>{ui("Build a pace that feels like yours.")}</p>
-        </div>
-        {screen === "insights" && (
-          <PlanRow
+      {(screen === "insights" || screen === "goals") && (
+        <>
+          <Fitness
+            goals={screen === "goals"}
             days={days}
             today={today}
-            open={openPanel}
-            plan={resolution}
-            rest={resting}
+            partner={family.partner}
+            settings={settings}
+            language={language}
+            active={w.active}
           />
-        )}
-        {screen === "insights" && today && (
-          <WalkingImpact days={days} today={today} language={language} />
-        )}
-        <Fitness
-          days={days}
-          today={today}
-          partner={family.partner}
-          settings={settings}
-          language={language}
-          active={w.active}
-        />
+          {screen === "goals" && (
+            <PlanRow
+              days={days}
+              today={today}
+              open={openPanel}
+              plan={resolution}
+              rest={resting}
+            />
+          )}
+        </>
+      )}
+      {screen === "impact" && today && (
+        <WalkingImpact days={days} today={today} language={language} />
+      )}
+      {screen === "pocket" && (
         <ImportSteps w={w} onListen={() => navigate("childhood")} />
-      </div>
+      )}
       {screen === "garden" && (
         <Garden w={w} stories={allowed} partner={family.partner} ask={ask} />
       )}

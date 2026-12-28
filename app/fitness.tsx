@@ -34,6 +34,7 @@ import "./fitness.css";
 import VoiceGoal from "./voice-goal";
 
 type Props = {
+  goals: boolean;
   days: Record<string, { steps: number }>;
   today: string;
   language?: string;
@@ -136,6 +137,7 @@ export function useTraining(today: string, onGoal: (value: number) => void) {
   };
 }
 export default function Fitness({
+  goals,
   days,
   today,
   partner,
@@ -170,20 +172,26 @@ export default function Fitness({
     ? "Collect a flower each day you both reach 500 steps."
     : "Walk 500 steps to grow a flower. Pair up to grow them together.";
   function challengeMessage() {
-    if (achieved) return "Weekly challenge complete. You did it!";
-    if (resting) return "Rest today. Your goal returns tomorrow.";
-    if (active.earned) return "Today’s jasmine has opened.";
-    if (!partner) return num(left) + " more steps for today’s flower.";
-    if (left) return num(left) + " more steps for your half of today’s walk.";
+    if (achieved) return ui("Weekly challenge complete. You did it!");
+    if (resting) return ui("Rest today. Your goal returns tomorrow.");
+    if (active.earned) return ui("Today’s jasmine has opened.");
+    if (!partner) return num(left) + ui(" more steps for today’s flower.");
+    if (left)
+      return num(left) + ui(" more steps for your half of today’s walk.");
     return (
-      "You’re there. " + partner.name + " has " + num(missed) + " steps to go."
+      ui("You’re there.") +
+      " " +
+      partner.name +
+      " · " +
+      num(missed) +
+      ui(" steps to go.")
     );
   }
   const currentGoal = resting
-    ? "Rest day"
+    ? ui("Rest day")
     : active.steps >= goal
-      ? "Goal reached"
-      : num(goal - active.steps) + " to goal";
+      ? ui("Goal reached")
+      : num(goal - active.steps) + ui(" steps to go");
 
   const { seconds, cadence, metres } = movement(days[detail.key], cm);
   const trial = challengeTarget(days, today, goal, resting);
@@ -205,260 +213,269 @@ export default function Fitness({
       id="pace"
       aria-label={ui("Walking goals and weekly activity")}
     >
-      <div className="moveSummary">
-        <div className="moveHeading">
-          <div>
-            <span className="kicker">
-              <Activity />{" "}
-              {detail.key === today
-                ? ui("Today’s walk")
-                : dateLabel(detail.key)}
-            </span>
-            <h2>
-              {num(detail.steps)} {ui("steps")}
-            </h2>
-          </div>
-          {detail.steps > 0 && !recording && (
-            <SummaryVoice
-              key={detail.key}
-              language={language}
-              steps={detail.steps}
-              metres={metres}
-            />
-          )}
-        </div>
-        <div className="moveStats">
-          <div>
-            <Clock3 />
-            <span>{ui("Moving time")}</span>
-            <b>{time}</b>
-          </div>
-          <div>
-            <Route />
-            <span>{ui("Est. distance")}</span>
-            <b>{distance}</b>
-          </div>
-          <div>
-            <Activity />
-            <span>{ui("Steps / min")}</span>
-            <b>{cadence ?? "—"}</b>
-          </div>
-        </div>
-        <details>
-          <summary>
-            {ui("How we measure ·")} {cm} {ui("cm per step")}
-          </summary>
-          <p>
-            {ui(
-              "Steps × your step length gives an estimate without GPS. Set your average by dividing the distance in centimetres by the steps you counted. The default is 70 cm. Changing it updates previous estimates too.",
-            )}
-          </p>
-          <label>
-            {ui("Step length ·")} {cm} cm
-            <input
-              type="range"
-              min="25"
-              max="120"
-              value={cm}
-              onChange={(e) => {
-                const length = stepLength(e.target.value);
-                setCm(length);
-                try {
-                  localStorage.setItem(stepLengthKey, String(length));
-                } catch {
-                  warn(true);
-                }
-              }}
-            />
-          </label>
-          <p>
-            {ui(
-              "Moving time starts after three regular footfalls. Gaps pause the timer automatically. Steps per minute are averaged over measured intervals. Earlier walks without timing show a dash. Keep this page visible. Locking the screen or switching tabs stops tracking until you resume.",
-            )}
-          </p>
-          <p>
-            {ui(
-              "Spoken summaries use an installed voice in the guide language or English.",
-            )}
-          </p>
-        </details>
-      </div>
-      <div className="paceChart">
-        <div className="paceTop">
-          <div>
-            <span className="kicker">
-              <CalendarDays /> {ui("Last 7 days")}
-            </span>
-            <h2>
-              {num(total)} {ui("steps")}
-            </h2>
-          </div>
-          <button className="paceEdit" onClick={() => settings.edit(true)}>
-            <Pencil size={15} /> {ui("Edit goal")}
-          </button>
-        </div>
-        <small>
-          {previous
-            ? total === previous
-              ? ui("Level with the previous 7 days")
-              : num(Math.abs(total - previous)) +
-                " " +
-                (total > previous ? ui("more") : "fewer") +
-                ui(" than the previous 7 days")
-            : total
-              ? ui("Tap a day for step counts")
-              : ui("Your first walk will appear here")}{" "}
-          {ui("· Demo steps excluded")}
-        </small>
-
-        <div
-          className="paceWeek"
-          role="group"
-          aria-label={ui("Select a day to read step counts")}
-        >
-          {walk.map((d) => (
-            <button
-              key={d.key}
-              aria-pressed={detail.key === d.key}
-              onClick={() => select(d.key === today ? "" : d.key)}
-              aria-label={
-                dateLabel(d.key) +
-                ui(", you walked ") +
-                num(d.steps) +
-                ui(" steps") +
-                (partner
-                  ? ", " +
-                    partner.name +
-                    " walked " +
-                    num(d.other) +
-                    ui(" steps")
-                  : "") +
-                (d.earned ? ui(", flower earned") : "")
-              }
-            >
-              <span className="paceBars" aria-hidden>
-                <i style={{ height: height(d.steps) }} />
-                {partner && <i style={{ height: height(d.other) }} />}
-              </span>
-              <span>{d.key === today ? ui("Today") : weekday(d.key)}</span>
-            </button>
-          ))}
-        </div>
-        <div className="paceLegend">
-          <b>{dateLabel(detail.key)}</b>
-          <span>
-            {ui("You ·")} {num(detail.steps)}
-            {partner && detail.key === today ? " / " + num(goal) : ""}
-          </span>
-          {partner && (
-            <span>
-              {partner.name} · {num(detail.other)}
-              {detail.key === today && validGoal(partner.goal)
-                ? " / " + num(partner.goal)
-                : ""}
-            </span>
-          )}
-        </div>
-        <div className="paceSettings">
-          <div>
-            <Target size={18} />{" "}
-            <span>
-              {num(goal)} daily<small>{currentGoal}</small>
-            </span>
-          </div>
-          <button
-            aria-pressed={resting}
-            onClick={() => save({ ...plan, rest: resting ? "" : today })}
-          >
-            <Leaf size={16} />
-            {resting ? ui("End rest day") : ui("Rest today")}
-          </button>
-        </div>
-        {saveError && (
-          <small role="alert">
-            {ui(
-              "This device could not save preferences. Changes apply here until you leave.",
-            )}
-          </small>
-        )}
-      </div>
-
-      <div className="paceChallenge">
-        <div className="kicker">
-          {partner ? ui("Family challenge") : ui("7-day challenge")}
-        </div>
-        <h2>{ui("Five walks in seven days")}</h2>
-        <p>
-          {ui(intro)} {ui("Two days are yours to rest.")}
-        </p>
-        <div className="paceChain" aria-hidden="true">
-          {walk.map((d) => (
-            <span
-              key={d.key}
-              title={
-                dateLabel(d.key) + (d.earned ? ui(" · Flower earned") : "")
-              }
-              className={d.earned ? "grown" : ""}
-            >
-              <Jasmine filled={d.earned} />
-              {d.key === today ? ui("Today") : weekday(d.key)}
-            </span>
-          ))}
-        </div>
-        <div className="paceSummary" aria-live="polite" aria-atomic="true">
-          <b>
-            {achieved ? <Check size={16} /> : null}
-            {flowerCount} {partner ? ui("shared ") : ""}flower
-            {flowerCount === 1 ? "" : "s"}
-          </b>
-          <span>
-            {run === 7 ? "7+" : run} {ui("day")}
-            {run === 1 ? "" : "s"}{" "}
-            {partner ? ui("in a row together") : ui("in a row")}
-          </span>
-        </div>
-        <small>{ui(challengeMessage())}</small>
-      </div>
-
-      <div className="moveTrial">
-        <div className="moveHeading">
-          <div>
-            <span className="kicker">
-              <Sparkles /> {ui("Today’s personal challenge")}
-            </span>
-            <h2>
-              {!trial
-                ? ui("A day to rest")
-                : active.steps >= trial.steps
-                  ? ui("Challenge complete")
-                  : num(trial.steps - active.steps) + ui(" steps to go")}
-            </h2>
-          </div>
-          {trial && (
-            <b>
-              {num(Math.min(active.steps, trial.steps))} / {num(trial.steps)}
-            </b>
-          )}
-        </div>
-        {trial && (
-          <progress
-            value={Math.min(active.steps, trial.steps)}
-            max={trial.steps}
-            aria-label={ui("Personal challenge")}
-          />
-        )}
-        <small>
-          {!trial
-            ? ui("Come back tomorrow for a fresh challenge.")
-            : trial.usual
-              ? ui("Your recent median of ") +
-                num(trial.usual) +
-                ui(" steps plus 50, capped at your daily goal.")
-              : ui(
-                  "Start with 500 steps or your daily goal, whichever is lower. After three active days in a week, this adapts to your walks.",
+      {goals ? (
+        <>
+          <div className="moveTrial">
+            <div className="paceSettings">
+              <div>
+                <Target size={18} />{" "}
+                <span>
+                  {ui("Goal ·")} {num(goal)} {ui("steps")}
+                  <small>{currentGoal}</small>
+                </span>
+              </div>
+              <button className="paceEdit" onClick={() => settings.edit(true)}>
+                <Pencil size={15} /> {ui("Edit goal")}
+              </button>
+              <button
+                aria-pressed={resting}
+                onClick={() => save({ ...plan, rest: resting ? "" : today })}
+              >
+                <Leaf size={16} />
+                {resting ? ui("End rest day") : ui("Rest today")}
+              </button>
+            </div>
+            {saveError && (
+              <small role="alert">
+                {ui(
+                  "This device could not save preferences. Changes apply here until you leave.",
                 )}
-        </small>
-      </div>
+              </small>
+            )}
+
+            <div className="moveHeading">
+              <div>
+                <span className="kicker">
+                  <Sparkles /> {ui("Today’s personal challenge")}
+                </span>
+                <h2>
+                  {!trial
+                    ? ui("A day to rest")
+                    : active.steps >= trial.steps
+                      ? ui("Challenge complete")
+                      : num(trial.steps - active.steps) + ui(" steps to go")}
+                </h2>
+              </div>
+              {trial && (
+                <b>
+                  {num(Math.min(active.steps, trial.steps))} /{" "}
+                  {num(trial.steps)}
+                </b>
+              )}
+            </div>
+            {trial && (
+              <progress
+                value={Math.min(active.steps, trial.steps)}
+                max={trial.steps}
+                aria-label={ui("Personal challenge")}
+              />
+            )}
+            <small>
+              {!trial
+                ? ui("Come back tomorrow for a fresh challenge.")
+                : trial.usual
+                  ? ui("Your recent median of ") +
+                    num(trial.usual) +
+                    ui(" steps plus 50, capped at your daily goal.")
+                  : ui(
+                      "Start with 500 steps or your daily goal, whichever is lower. After three active days in a week, this adapts to your walks.",
+                    )}
+            </small>
+          </div>
+          <div className="paceChallenge">
+            <div className="kicker">
+              {partner ? ui("Family challenge") : ui("7-day challenge")}
+            </div>
+            <h2>{ui("Five walks in seven days")}</h2>
+            <p>
+              {ui(intro)} {ui("Two days are yours to rest.")}
+            </p>
+            <div className="paceChain" aria-hidden="true">
+              {walk.map((d) => (
+                <span
+                  key={d.key}
+                  title={
+                    dateLabel(d.key) + (d.earned ? ui(" · Flower earned") : "")
+                  }
+                  className={d.earned ? "grown" : ""}
+                >
+                  <Jasmine filled={d.earned} />
+                  {d.key === today ? ui("Today") : weekday(d.key)}
+                </span>
+              ))}
+            </div>
+            <div className="paceSummary" aria-live="polite" aria-atomic="true">
+              <b>
+                {achieved ? <Check size={16} /> : null}
+                {flowerCount} {ui("of 7 flowers")}
+              </b>
+              <span>
+                {run === 7 ? "7+" : run} {run === 1 ? ui("day") : ui("days")}{" "}
+                {partner ? ui("in a row together") : ui("in a row")}
+              </span>
+            </div>
+            <small>{challengeMessage()}</small>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="moveSummary">
+            <div className="moveHeading">
+              <div>
+                <span className="kicker">
+                  <Activity />{" "}
+                  {detail.key === today
+                    ? ui("Today’s walk")
+                    : dateLabel(detail.key)}
+                </span>
+                <h2>
+                  {num(detail.steps)} {ui("steps")}
+                </h2>
+              </div>
+              {detail.steps > 0 && !recording && (
+                <SummaryVoice
+                  key={detail.key}
+                  language={language}
+                  steps={detail.steps}
+                  metres={metres}
+                />
+              )}
+            </div>
+            <div className="moveStats">
+              <div>
+                <Clock3 />
+                <span>{ui("Moving time")}</span>
+                <b>{time}</b>
+              </div>
+              <div>
+                <Route />
+                <span>{ui("Est. distance")}</span>
+                <b>{distance}</b>
+              </div>
+              <div>
+                <Activity />
+                <span>{ui("Steps / min")}</span>
+                <b>{cadence ?? "—"}</b>
+              </div>
+            </div>
+            <details>
+              <summary>
+                {ui("How we measure ·")} {cm} {ui("cm per step")}
+              </summary>
+              <p>
+                {ui(
+                  "Steps × your step length gives an estimate without GPS. Set your average by dividing the distance in centimetres by the steps you counted. The default is 70 cm. Changing it updates previous estimates too.",
+                )}
+              </p>
+              <label>
+                {ui("Step length ·")} {cm} cm
+                <input
+                  type="range"
+                  min="25"
+                  max="120"
+                  value={cm}
+                  onChange={(e) => {
+                    const length = stepLength(e.target.value);
+                    setCm(length);
+                    try {
+                      localStorage.setItem(stepLengthKey, String(length));
+                    } catch {
+                      warn(true);
+                    }
+                  }}
+                />
+              </label>
+              <p>
+                {ui(
+                  "Moving time starts after three regular footfalls. Gaps pause the timer automatically. Steps per minute are averaged over measured intervals. Earlier walks without timing show a dash. Keep this page visible. Locking the screen or switching tabs stops tracking until you resume.",
+                )}
+              </p>
+              <p>
+                {ui(
+                  "Spoken summaries use an installed voice in the guide language or English.",
+                )}
+              </p>
+            </details>
+          </div>
+          <div className="paceChart">
+            <div className="paceTop">
+              <div>
+                <span className="kicker">
+                  <CalendarDays /> {ui("Last 7 days")}
+                </span>
+                <h2>
+                  {num(total)} {ui("steps")}
+                </h2>
+              </div>
+              <button className="paceEdit" onClick={() => settings.edit(true)}>
+                <Pencil size={15} /> {ui("Edit goal")}
+              </button>
+            </div>
+            <small>
+              {previous
+                ? total === previous
+                  ? ui("Level with the previous 7 days")
+                  : num(Math.abs(total - previous)) +
+                    " " +
+                    (total > previous ? ui("more") : ui("fewer")) +
+                    ui(" than the previous 7 days")
+                : total
+                  ? ui("Tap a day for step counts")
+                  : ui("Your first walk will appear here")}{" "}
+              {ui("· Demo steps excluded")}
+            </small>
+
+            <div
+              className="paceWeek"
+              role="group"
+              aria-label={ui("Select a day to read step counts")}
+            >
+              {walk.map((d) => (
+                <button
+                  key={d.key}
+                  aria-pressed={detail.key === d.key}
+                  onClick={() => select(d.key === today ? "" : d.key)}
+                  aria-label={
+                    dateLabel(d.key) +
+                    ui(", you walked ") +
+                    num(d.steps) +
+                    ui(" steps") +
+                    (partner
+                      ? ", " +
+                        partner.name +
+                        ui(" walked ") +
+                        num(d.other) +
+                        ui(" steps")
+                      : "") +
+                    (d.earned ? ui(", flower earned") : "")
+                  }
+                >
+                  <span className="paceBars" aria-hidden>
+                    <i style={{ height: height(d.steps) }} />
+                    {partner && <i style={{ height: height(d.other) }} />}
+                  </span>
+                  <span>{d.key === today ? ui("Today") : weekday(d.key)}</span>
+                </button>
+              ))}
+            </div>
+            <div className="paceLegend">
+              <b>{dateLabel(detail.key)}</b>
+              <span>
+                {ui("You ·")} {num(detail.steps)}
+                {partner && detail.key === today ? " / " + num(goal) : ""}
+              </span>
+              {partner && (
+                <span>
+                  {partner.name} · {num(detail.other)}
+                  {detail.key === today && validGoal(partner.goal)
+                    ? " / " + num(partner.goal)
+                    : ""}
+                </span>
+              )}
+            </div>
+          </div>
+        </>
+      )}
     </section>
   );
 }
@@ -486,7 +503,6 @@ export function GoalSheet({
   const candidate = Number(draft);
   useEffect(() => {
     dialog.current?.showModal();
-
   }, []);
   return (
     <dialog
