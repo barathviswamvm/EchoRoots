@@ -573,3 +573,18 @@
   .homeWelcome .halfPreview button {padding-inline:8px;gap:6px}
   .homeWelcome .halfPreview .halfBadge {padding:4px 6px;font-size:13px}
 }
+
+.homeOptional{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:start;margin:6px 0 0;gap:10px}
+.homeOptional .homeExplore{margin:0}
+.homeOptional .homeTune{justify-self:start;min-height:44px;padding:6px 1px;font-size:14px;gap:6px;color:#366255;background:transparent;line-height:1.4;white-space:normal}
+.homeTune small{padding:2px 6px;border-radius:10px;background:#f1ebd9;font-size:12px}
+.homeOptional:has(details[open]){display:block}
+.homeOptional:has(details[open]) .homeTune{display:none}
+.homeIntroHeader strong{min-width:0;overflow-wrap:anywhere}
+.homeIntroHeader label{flex-shrink:0}
+@media(max-width:760px){
+  .homeWelcome[data-personal=true] .homeIntro .homeIntroArt,
+  .homeWelcome[data-personal=true]:not([lang=en]) .homeIntro .homeIntroArt{height:clamp(132px,24svh,232px)}
+  .homeWelcome[data-personal=true] .homeIntro .homeIntroCopy{padding-top:17px}
+  .homeWelcome[data-personal=true] .homePostmark{display:none}
+}

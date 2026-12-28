@@ -72,7 +72,7 @@ import {isDemoStory as isSample} from "../lib/journey.mjs";
 import {guides} from "../lib/guides";
 import WalkStories from "./walk-stories";
 import {queueFor} from "../lib/family-stories";
-import {FamilyNames, useFamilyName} from "./family-name";
+import {useFamilyName} from "./family-name";
 const empty: Memory = {
   id: "",
   speaker: "",
@@ -182,7 +182,7 @@ async function request(route: string, body: Blob | string) {
 export default function Journal(props: { live: boolean; voice: boolean }) {
   return (
     <LanguageProvider>
-      <FamilyNames><JournalBody {...props} /></FamilyNames>
+      <JournalBody {...props} />
     </LanguageProvider>
   );
 }

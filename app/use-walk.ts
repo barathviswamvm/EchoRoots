@@ -4,6 +4,7 @@ import { advance, dayKey, pedometer, interval, goal } from "../lib/walk.mjs";
 import { mergeSteps } from "../lib/step-file.mjs";
 import { observeMotion, noteStarted } from "../lib/walking-impact.mjs";
 import { readPlan, planKey } from "../lib/fitness.mjs";
+import { logRoutine } from "../lib/routine.mjs";
 import { recordMotion } from "../lib/fitness.mjs";
 type Day = {
   steps: number;
@@ -18,7 +19,7 @@ const storage = "amma:steps:v1";
 type Motion = typeof DeviceMotionEvent & {
   requestPermission?: () => Promise<string>;
 };
-export default function useWalk(ids: string[],demoIds:string[]=[]) {
+export default function useWalk(ids: string[], demoIds: string[] = []) {
   const [days, setDays] = useState<Days>({}),
     [today, setToday] = useState(""),
     [demo, setDemo] = useState<Day | null>(null);
@@ -130,9 +131,13 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
         moved = seen;
         still(false);
         let plan;
-        try { plan = readPlan(localStorage.getItem(planKey)); } catch {}
+        try {
+          plan = readPlan(localStorage.getItem(planKey));
+        } catch {}
         const next = {
-          walkMark: plan ? observeMotion(old, plan.goal, plan.rest === key) : null,
+          walkMark: plan
+            ? observeMotion(old, plan.goal, plan.rest === key)
+            : null,
           ...advance(old, delta, pool.current),
           ...recordMotion(
             old,
@@ -141,6 +146,8 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
             delta,
           ),
         };
+        if (next.walkMark && key !== lastDay)
+          logRoutine({ hour: new Date().getHours() }, key);
         prior = e.timeStamp;
         lastDay = key;
         const saved = { ...data.current, [key]: next };
@@ -157,14 +164,18 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
       };
       const heard = () => {
         if (document.hidden || token !== version.current) return;
-        const key = dayKey(), old = data.current[key];
+        const key = dayKey(),
+          old = data.current[key];
         const next = noteStarted(old);
         if (!next || old === next) return;
         const saved = { ...data.current, [key]: next };
         data.current = saved;
         setDays(saved);
-        try { localStorage.setItem(storage, JSON.stringify(saved)); }
-        catch { setStorageError(true); }
+        try {
+          localStorage.setItem(storage, JSON.stringify(saved));
+        } catch {
+          setStorageError(true);
+        }
       };
       window.addEventListener("beside:heard", heard);
       window.addEventListener("devicemotion", sensor);
@@ -194,7 +205,13 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
         .catch(() => {});
     } catch (e) {
       if (token === version.current)
-        setNotice(e instanceof Error ? e.message : unavailable);
+        setNotice(
+          e instanceof Error &&
+            (e.name === "NotAllowedError" ||
+              e.message.startsWith("Motion access"))
+            ? "Motion access is off. Enable it in browser settings or try the demo."
+            : unavailable,
+        );
     } finally {
       if (token === version.current) setLoading(false);
     }
@@ -205,7 +222,9 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
     setDemo((d) => (d ? null : advance(fresh(), interval, [])));
   }
   // Demo steps follow the current language. Earned IDs always stay on their original day.
-  const day = demo ? advance(fresh(),demo.steps,demoIds) : days[today] || fresh();
+  const day = demo
+    ? advance(fresh(), demo.steps, demoIds)
+    : days[today] || fresh();
   return {
     days,
     today,
@@ -218,7 +237,10 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
       const prior = data.current[date] || fresh();
       const saved = {
         ...data.current,
-        [date]: { ...mergeSteps(prior, raw, date, pool.current), walkMark: null },
+        [date]: {
+          ...mergeSteps(prior, raw, date, pool.current),
+          walkMark: null,
+        },
       };
       localStorage.setItem(storage, JSON.stringify(saved));
       window.dispatchEvent(new Event("amma:step-import"));
@@ -230,6 +252,12 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
     pause,
     start,
     notice,
+    motionIssue: notice.startsWith("Motion access")
+      ? ("denied" as const)
+      : notice.startsWith("No motion readings")
+        ? ("signal" as const)
+        : null,
+    dismissNotice: () => setNotice(""),
     loading,
     storageError,
     demo: !!demo,

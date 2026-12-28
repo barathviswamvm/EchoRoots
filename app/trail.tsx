@@ -2,15 +2,15 @@
 import { FutureReminder, futureTitle } from "./future-self";
 import { MailOpen } from "lucide-react";
 import { trailWords } from "./childhood";
-import {firstTwentyTitle} from "./first-twenty";
-import {walkWords} from "../lib/return-copy";
+import { firstTwentyTitle } from "./first-twenty";
+import { walkWords } from "../lib/return-copy";
 import Comeback from "./comeback";
-import {openTomorrow} from "./return-link";
-import {tomorrowCopy} from "./tomorrow";
+import { openTomorrow } from "./return-link";
+import { tomorrowCopy } from "./tomorrow";
 import { useCopy } from "./ui";
-import {FamilyStory} from "./family-name";
-import {isDemoStory} from "../lib/journey.mjs";
-import {storyById,queueFor,familyStories} from "../lib/family-stories";
+import { FamilyStory } from "./family-name";
+import { isDemoStory } from "../lib/journey.mjs";
+import { storyById, queueFor, familyStories } from "../lib/family-stories";
 
 import { useEffect, useState, useRef } from "react";
 import {
@@ -90,31 +90,46 @@ export const questions = [
 ];
 const num = (x: number) => x.toLocaleString("en-IN");
 type Walk = ReturnType<typeof useWalk>;
-export function useSamples(language:string,earned:string[]) {
-  const current=queueFor(language);
-  const extra=familyStories.filter(s=>s.code!==language&&earned.includes(s.id));
-  const list:Memory[]=[...current,...extra].map(s=>({
-    id:s.id,locale:s.code+"-IN",title:s.title,created:0,speaker:s.mom,question:s.question,translated:s.translated,
-    words:s.words,transcript:s.words.map(w=>w.text).join(" "),
+export function useSamples(language: string, earned: string[]) {
+  const current = queueFor(language);
+  const extra = familyStories.filter(
+    (s) => s.code !== language && earned.includes(s.id),
+  );
+  const list: Memory[] = [...current, ...extra].map((s) => ({
+    id: s.id,
+    locale: s.code + "-IN",
+    title: s.title,
+    created: 0,
+    speaker: s.mom,
+    question: s.question,
+    translated: s.translated,
+    words: s.words,
+    transcript: s.words.map((w) => w.text).join(" "),
   }));
-  const all=[...list,...samples];
-  const [clips,set]=useState<Record<string,Blob>>({});
-  const ids=all.map(m=>m.id).join(",");
-  useEffect(()=>{
-    const ctrl=new AbortController();
-    for(const id of ids.split(",")){
-      if(clips[id])continue;
-      void fetch(storyById(id)?.audio||"/"+id+".wav",{signal:ctrl.signal}).then(async res=>{
-        if(!res.ok)return;
-        const clip=await res.blob();
-        if(!ctrl.signal.aborted)set(old=>({...old,[id]:clip}));
-      }).catch(()=>{});
+  const all = [...list, ...samples];
+  const [clips, set] = useState<Record<string, Blob>>({});
+  const ids = all.map((m) => m.id).join(",");
+  useEffect(() => {
+    const ctrl = new AbortController();
+    for (const id of ids.split(",")) {
+      if (clips[id]) continue;
+      void fetch(storyById(id)?.audio || "/" + id + ".wav", {
+        signal: ctrl.signal,
+      })
+        .then(async (res) => {
+          if (!res.ok) return;
+          const clip = await res.blob();
+          if (!ctrl.signal.aborted) set((old) => ({ ...old, [id]: clip }));
+        })
+        .catch(() => {});
     }
-    return ()=>ctrl.abort();
-  },[ids]);
-  return all.map(m=>({...m,clip:clips[m.id]}));
+    return () => ctrl.abort();
+  }, [ids]);
+  return all.map((m) => ({ ...m, clip: clips[m.id] }));
 }
-export default function Trail({workoutPlan,onWorkoutHandled,
+export default function Trail({
+  workoutPlan,
+  onWorkoutHandled,
   screen,
   navigate,
   language,
@@ -134,7 +149,8 @@ export default function Trail({workoutPlan,onWorkoutHandled,
   relay,
   begin,
 }: {
-  workoutPlan:{minutes:number;voice:string}|null;onWorkoutHandled:()=>void;
+  workoutPlan: { minutes: number; voice: string } | null;
+  onWorkoutHandled: () => void;
   screen: string;
   navigate: (dest: string) => void;
   language: string;
@@ -163,8 +179,18 @@ export default function Trail({workoutPlan,onWorkoutHandled,
   const { resting, cm, saveGoal } = settings;
   useEffect(() => {
     function openGoal() {
-      if (location.hash !== "#voice-goal" || screen !== "walk" || !w.today || !settings.plan) return;
-      history.replaceState(null, "", location.pathname + location.search + "#walk");
+      if (
+        location.hash !== "#voice-goal" ||
+        screen !== "walk" ||
+        !w.today ||
+        !settings.plan
+      )
+        return;
+      history.replaceState(
+        null,
+        "",
+        location.pathname + location.search + "#walk",
+      );
       settings.edit(true);
     }
     openGoal();
@@ -177,13 +203,13 @@ export default function Trail({workoutPlan,onWorkoutHandled,
     setDuration(minutes);
     showPanel("workout");
   }
-  const [workoutVoice,setWorkoutVoice]=useState("");
-  useEffect(()=>{
-    if(!workoutPlan)return;
+  const [workoutVoice, setWorkoutVoice] = useState("");
+  useEffect(() => {
+    if (!workoutPlan) return;
     setWorkoutVoice(workoutPlan.voice);
     showWorkout(workoutPlan.minutes);
     onWorkoutHandled();
-  },[workoutPlan]);
+  }, [workoutPlan]);
   function closePanel() {
     setWorkoutVoice("");
     showPanel(null);
@@ -258,7 +284,10 @@ export default function Trail({workoutPlan,onWorkoutHandled,
       void speak("goal");
     before.current = steps;
   }, [steps, demo, paused, target, w.active, speak, enabled]);
-  const path = route(demo ? ids.filter(id=>isDemoStory({id})) : ids, unlocked);
+  const path = route(
+    demo ? ids.filter((id) => isDemoStory({ id })) : ids,
+    unlocked,
+  );
   const latest = Math.max(0, unlocked.length - 1);
   const start = Math.max(0, Math.floor(latest / 3) * 3);
   const current = pick !== null && pick < unlocked.length ? pick : latest;
@@ -358,6 +387,9 @@ export default function Trail({workoutPlan,onWorkoutHandled,
       )}
       {today && panel === "workout" && (
         <Workout
+          dailyGoal={dailyGoal}
+          cm={cm}
+          restDay={resting}
           saveGoal={saveGoal}
           saveError={settings.saveError}
           family={family}
@@ -366,7 +398,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
           agent={voice}
           record={begin}
           walk={w}
-          language={workoutVoice||language}
+          language={workoutVoice || language}
           duration={duration}
           onClose={closePanel}
         />
@@ -401,7 +433,9 @@ export default function Trail({workoutPlan,onWorkoutHandled,
             rest={resting}
           />
         )}
-        {screen === "insights" && today && <WalkingImpact days={days} today={today} language={language} />}
+        {screen === "insights" && today && (
+          <WalkingImpact days={days} today={today} language={language} />
+        )}
         <Fitness
           days={days}
           today={today}
@@ -417,7 +451,9 @@ export default function Trail({workoutPlan,onWorkoutHandled,
       )}
       {screen === "walk" && (
         <>
-          {!demo && !paused && <Comeback key={today} w={w} goal={dailyGoal} library={library}/>}
+          {!demo && !paused && !w.active && !w.motionIssue && (
+            <Comeback key={today} w={w} goal={dailyGoal} library={library} />
+          )}
           <Dashboard
             w={w}
             language={language}
@@ -428,26 +464,94 @@ export default function Trail({workoutPlan,onWorkoutHandled,
             open={openPanel}
             edit={() => settings.edit(true)}
             tour={tour}
+            finish={() => {
+              stop();
+              player.current?.pause();
+              w.pause();
+              location.hash = "walk-recap";
+            }}
+            hear={
+              chosen
+                ? () => {
+                    storyBox.current?.scrollIntoView({ block: "center" });
+                    if (player.current?.paused)
+                      void player.current.play().catch(() => {});
+                  }
+                : undefined
+            }
           />
-          {!demo && today && <FutureReminder walk={w} open={()=>navigate("future")} />}
-          {!demo && !w.active && !w.loading && today && <PaceGuide days={days} today={today} language={language} partner={family.partner} settings={settings} />}
-          {!demo && !w.active && !w.loading && <>
-            {steps>0 && <button className="journeyLink" onClick={openTomorrow}>
-              <HeartHandshake size={19}/>{tomorrowCopy(language).title}<ArrowRight size={17}/>
-            </button>}
-            <button className="journeyLink futureJump" data-open-future="" onClick={()=>navigate("future")}><MailOpen size={19}/>{futureTitle(language)}<ArrowRight size={17}/></button>
-            <button data-open-childhood="" className="journeyLink" onClick={()=>navigate("childhood")}><Footprints size={19}/>{trailWords(language).title}<ArrowRight size={17}/></button>
-            <div className="homeJourney">
-              <button className="journeyLink" onClick={()=>{location.hash="beside"}}><HeartHandshake size={19}/>{ui("Walk with my family")}<ArrowRight size={17}/></button>
-              <button className="journeyLink" onClick={()=>{location.hash="stories"}}><Headphones size={19}/>{walkWords(language).hear}<ArrowRight size={17}/></button>
-            </div>
-          </>}
+          {!demo && today && (
+            <FutureReminder walk={w} open={() => navigate("future")} />
+          )}
+          {!demo && !w.active && !w.loading && today && (
+            <PaceGuide
+              days={days}
+              today={today}
+              language={language}
+              partner={family.partner}
+              settings={settings}
+            />
+          )}
+          {!demo && !w.active && !w.loading && (
+            <>
+              {steps > 0 && (
+                <button className="journeyLink" onClick={openTomorrow}>
+                  <HeartHandshake size={19} />
+                  {tomorrowCopy(language).title}
+                  <ArrowRight size={17} />
+                </button>
+              )}
+              <button
+                className="journeyLink futureJump"
+                data-open-future=""
+                onClick={() => navigate("future")}
+              >
+                <MailOpen size={19} />
+                {futureTitle(language)}
+                <ArrowRight size={17} />
+              </button>
+              <button
+                data-open-childhood=""
+                className="journeyLink"
+                onClick={() => navigate("childhood")}
+              >
+                <Footprints size={19} />
+                {trailWords(language).title}
+                <ArrowRight size={17} />
+              </button>
+              <div className="homeJourney">
+                <button
+                  className="journeyLink"
+                  onClick={() => {
+                    location.hash = "beside";
+                  }}
+                >
+                  <HeartHandshake size={19} />
+                  {ui("Walk with my family")}
+                  <ArrowRight size={17} />
+                </button>
+                <button
+                  className="journeyLink"
+                  onClick={() => {
+                    location.hash = "stories";
+                  }}
+                >
+                  <Headphones size={19} />
+                  {walkWords(language).hear}
+                  <ArrowRight size={17} />
+                </button>
+              </div>
+            </>
+          )}
           {settings.saveError && (
             <p role="alert">
               {ui("Preferences couldn’t be saved on this device.")}
             </p>
           )}
-          {(demo || w.notice || w.active || w.storageError) && (
+          {(demo ||
+            (w.notice && !w.motionIssue) ||
+            w.active ||
+            w.storageError) && (
             <div className="walkstatus" role="status">
               {w.storageError
                 ? ui("Device storage unavailable. Progress may be lost. ")
@@ -464,7 +568,9 @@ export default function Trail({workoutPlan,onWorkoutHandled,
                     : ui(
                         "Counting motion on this phone. Keep this page visible and the screen on. Tracking pauses in the background.",
                       )
-                  : ui(w.notice)}
+                  : w.motionIssue
+                    ? null
+                    : ui(w.notice)}
             </div>
           )}
           {w.active && (
@@ -479,23 +585,44 @@ export default function Trail({workoutPlan,onWorkoutHandled,
               )}
             </label>
           )}
-          {!demo && (
+          {!demo && !w.active && (
             <details className="moreWalks">
               <summary>
                 {orientation[language as keyof typeof orientation].more}
               </summary>
-              {!w.active && <>
-                <button className="journeyLink" onClick={()=>{location.hash="twenty"}}><Footprints size={20}/>{firstTwentyTitle(language)}<ArrowRight size={17}/></button>
-                <button className="linkrow" onClick={w.toggleDemo}><Play size={17}/> {guide.demo}</button>
-              </>}
-          {!demo && !w.active && (
-            <><FamilyStory preview={()=>{location.hash="stories"}}/><div className="verifyMotion">
-              <button onClick={check}>
-                <Footprints size={16} />
-                {ui("Check your phone in 20 steps")} <ChevronRight size={15} />
-              </button>
-            </div></>
-          )}
+              {!w.active && (
+                <>
+                  <button
+                    className="journeyLink"
+                    onClick={() => {
+                      location.hash = "twenty";
+                    }}
+                  >
+                    <Footprints size={20} />
+                    {firstTwentyTitle(language)}
+                    <ArrowRight size={17} />
+                  </button>
+                  <button className="linkrow" onClick={w.toggleDemo}>
+                    <Play size={17} /> {guide.demo}
+                  </button>
+                </>
+              )}
+              {!demo && !w.active && (
+                <>
+                  <FamilyStory
+                    preview={() => {
+                      location.hash = "stories";
+                    }}
+                  />
+                  <div className="verifyMotion">
+                    <button onClick={check}>
+                      <Footprints size={16} />
+                      {ui("Check your phone in 20 steps")}{" "}
+                      <ChevronRight size={15} />
+                    </button>
+                  </div>
+                </>
+              )}
               {!!today && !w.active && (
                 <Seven
                   key={language}
@@ -588,107 +715,115 @@ export default function Trail({workoutPlan,onWorkoutHandled,
               <ArrowRight />
             </button>
           )}
-          <section className="today">
-            <div className="trailhead" aria-live="polite">
-              <h2 lang={language}>{guide.stories}</h2>
-              <span>
-                <Headphones />
-                {unlocked.length} {ui("unlocked")}
-              </span>
-            </div>
-            {chosen && (
-              <div ref={storyBox}>
-                <Listen
-                  story={chosen}
-                  language={language}
-                  key={chosen.id + current}
-                  player={player}
-                  ask={ask}
-                />
+          {(!w.active || !!chosen) && (
+            <section className="today">
+              <div className="trailhead" aria-live="polite">
+                <h2 lang={language}>{guide.stories}</h2>
+                <span>
+                  <Headphones />
+                  {unlocked.length} {ui("unlocked")}
+                </span>
               </div>
-            )}
-            <div className="chapters">
-              {path.slice(start, start + 3).map((id, i) => {
-                const index = i + start,
-                  m = library.find((x) => x.id === id),
-                  locked = index >= unlocked.length;
-                const Symbol =
-                  (
-                    {
-                      amma0: Waves,
-                      amma1: Flower2,
-                      amma2: TreeDeciduous,
-                    } as Record<string, typeof Waves>
-                  )[id] || AudioLines;
-                return (
-                  <button
-                    key={index}
-                    disabled={locked || !m}
-                    aria-pressed={!locked && current === index}
-                    className={
-                      "chapter " + (id.startsWith("amma") ? id : "personal")
-                    }
-                    onClick={() => {
-                      if (index === current && player.current) {
-                        storyBox.current?.scrollIntoView({ block: "nearest" });
-                        void player.current.play().catch(() => {});
-                      } else {
-                        playNow.current = true;
-                        select(index);
-                      }
-                    }}
+              {chosen && (
+                <div ref={storyBox}>
+                  <Listen
+                    story={chosen}
+                    language={language}
+                    key={chosen.id + current}
+                    player={player}
+                    ask={ask}
+                  />
+                </div>
+              )}
+              {!w.active && (
+                <div className="chapters">
+                  {path.slice(start, start + 3).map((id, i) => {
+                    const index = i + start,
+                      m = library.find((x) => x.id === id),
+                      locked = index >= unlocked.length;
+                    const Symbol =
+                      (
+                        {
+                          amma0: Waves,
+                          amma1: Flower2,
+                          amma2: TreeDeciduous,
+                        } as Record<string, typeof Waves>
+                      )[id] || AudioLines;
+                    return (
+                      <button
+                        key={index}
+                        disabled={locked || !m}
+                        aria-pressed={!locked && current === index}
+                        className={
+                          "chapter " + (id.startsWith("amma") ? id : "personal")
+                        }
+                        onClick={() => {
+                          if (index === current && player.current) {
+                            storyBox.current?.scrollIntoView({
+                              block: "nearest",
+                            });
+                            void player.current.play().catch(() => {});
+                          } else {
+                            playNow.current = true;
+                            select(index);
+                          }
+                        }}
+                      >
+                        <span className="tile">
+                          <Symbol size={29} strokeWidth={1.6} />
+                        </span>
+                        <span>
+                          <small>
+                            {num((index + 1) * interval)} {ui("steps")}
+                          </small>
+                          <strong>{m?.title || ui("Story removed")}</strong>
+                          <small>
+                            {m?.speaker}
+                            {isDemoStory({ id }) ? ui(" · AI sample") : ""}
+                          </small>
+                        </span>
+                        {locked ? (
+                          <LockKeyhole size={17} />
+                        ) : (
+                          <Play size={19} fill="currentColor" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {!w.active && unlocked.length > 3 && (
+                <label>
+                  {ui("Revisit a milestone")}
+                  <select
+                    value={current}
+                    onChange={(e) => select(+e.target.value)}
                   >
-                    <span className="tile">
-                      <Symbol size={29} strokeWidth={1.6} />
-                    </span>
-                    <span>
-                      <small>
-                        {num((index + 1) * interval)} {ui("steps")}
-                      </small>
-                      <strong>{m?.title || ui("Story removed")}</strong>
-                      <small>
-                        {m?.speaker}
-                        {isDemoStory({id}) ? ui(" · AI sample") : ""}
-                      </small>
-                    </span>
-                    {locked ? (
-                      <LockKeyhole size={17} />
-                    ) : (
-                      <Play size={19} fill="currentColor" />
-                    )}
-                  </button>
-                );
-              })}
+                    {unlocked.map((id, n) => (
+                      <option key={n} value={n}>
+                        {num((n + 1) * interval)} steps ·{" "}
+                        {library.find((m) => m.id === id)?.title ||
+                          "Story removed"}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </section>
+          )}
+          {!w.active && (
+            <div className="quickFoot">
+              <button onClick={() => navigate("ask")}>
+                <Radio size={18} /> {ui("Ask a story")}
+              </button>
+              <button onClick={() => navigate("studio")}>
+                <BookOpen size={18} /> {ui("Memory studio")}
+              </button>
+              <button onClick={relay}>
+                {ui("Try the relay")} <ArrowRight size={16} />
+              </button>
             </div>
-            {unlocked.length > 3 && (
-              <label>
-                {ui("Revisit a milestone")}
-                <select
-                  value={current}
-                  onChange={(e) => select(+e.target.value)}
-                >
-                  {unlocked.map((id, n) => (
-                    <option key={n} value={n}>
-                      {num((n + 1) * interval)} steps ·{" "}
-                      {library.find((m) => m.id === id)?.title ||
-                        "Story removed"}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </section>
-          <div className="quickFoot">
-            <button onClick={() => navigate("ask")}>
-              <Radio size={18} /> {ui("Ask a story")}
-            </button>
-            <button onClick={() => navigate("studio")}>
-              <BookOpen size={18} /> {ui("Memory studio")}
-            </button>
-            <button onClick={relay}>
-              {ui("Try the relay")} <ArrowRight size={16} />
-            </button>
-          </div>
+          )}
         </>
       )}
       {screen === "studio" && (
@@ -705,7 +840,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
           </p>
         </div>
       )}
-      {(screen === "studio" || screen === "walk") && (
+      {(screen === "studio" || (screen === "walk" && !w.active)) && (
         <>
           <Companion
             compact={screen === "walk"}
@@ -769,7 +904,7 @@ export default function Trail({workoutPlan,onWorkoutHandled,
           )}
         </>
       )}
-      {screen === "walk" && (
+      {screen === "walk" && !w.active && (
         <details className="rules">
           <summary>{ui("How walking and story unlocks work")}</summary>
           <p>
@@ -800,8 +935,8 @@ function Listen({
 }) {
   const ui = useCopy();
 
-  const bundled=storyById(m.id)?.audio;
-  const recording=bundled?undefined:m.clip;
+  const bundled = storyById(m.id)?.audio;
+  const recording = bundled ? undefined : m.clip;
   useEffect(() => {
     const a = player.current;
     if (!a || m.id.startsWith("amma")) return;
@@ -851,7 +986,8 @@ function Listen({
         ) : (
           <>
             <b>
-              {m.speaker} {isDemoStory(m) ? ui(" · AI sample") : ui("· Original recording")}
+              {m.speaker}{" "}
+              {isDemoStory(m) ? ui(" · AI sample") : ui("· Original recording")}
             </b>
             <p lang={m.locale === "mixed" ? "ta" : m.locale.split("-")[0]}>
               {m.transcript}

@@ -680,3 +680,74 @@ dialog.wo > .woRest[data-mixed-review] b {
 dialog.wo > .woRest[data-motion-help] p {
   margin: 6px 0 0;
 }
+
+.woVoiceSetup {
+  margin: 14px 0;
+  background: #f5f6e9;
+  border: 1px solid #ccd8c7;
+  border-radius: 17px;
+  color: #184638;
+  overflow-wrap: anywhere;
+}
+.woVoiceSetup summary {
+  cursor: pointer;
+  padding: 13px 15px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.woVoiceSetup[open] {
+  padding: 0 12px 12px;
+}
+.woVoiceSetup[open] summary {
+  padding-inline: 3px;
+}
+.woVoiceSetup > button {
+  background: #174c40;
+  color: white;
+  line-height: 1.5;
+  padding: 12px 15px;
+  white-space: normal;
+  width: 100%;
+  border-radius: 16px;
+  min-height: 48px;
+}
+.woVoiceSetup > p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0;
+}
+.woSessionGoal {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  background: #ecf4e1;
+  color: #164834;
+  border-radius: 14px;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+.woOutdoor .woSessionGoal {
+  color: white;
+  background: #145e50;
+}
+.woVoiceSetup .woSpokenEdit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 650;
+  margin: 10px 0;
+}
+.woSpokenEdit input {
+  width: 7.5em;
+  min-width: 0;
+  border-radius: 12px;
+  background: #fffdf3;
+  color: #173f36;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid #a9baaa;
+  padding: 11px 9px;
+}

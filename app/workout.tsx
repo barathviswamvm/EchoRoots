@@ -38,7 +38,12 @@ import {
   workoutCue,
 } from "../lib/workout.mjs";
 import "./workout.css";
-import { walkCopy } from "../lib/walk-talk.mjs";
+import { Recap } from "./pace-guide";
+import VoiceGoal from "./voice-goal";
+import goalLabels from "../lib/impact-copy.json";
+import { movement, validGoal } from "../lib/fitness.mjs";
+import { logRoutine } from "../lib/routine.mjs";
+import { walkCopy, intent } from "../lib/walk-talk.mjs";
 import type { Memory } from "../lib/archive";
 import WalkTalk from "./walk-talk";
 import EncourageRest from "./encourage-rest";
@@ -53,6 +58,9 @@ import FamilyWorkout, { useWorkoutWords } from "./family-workout";
 import { HeartHandshake, ChevronRight } from "lucide-react";
 
 type Props = {
+  dailyGoal: number;
+  cm: number;
+  restDay: boolean;
   family: Family;
   walk: ReturnType<typeof useWalk>;
   language: string;
@@ -255,6 +263,9 @@ function Dial({
 }
 
 export default function Workout({
+  dailyGoal,
+  cm,
+  restDay,
   family,
   walk,
   language,
@@ -279,6 +290,13 @@ export default function Workout({
   useEffect(() => {
     if (Object.hasOwn(cues, language)) setLang(language);
   }, [language]);
+  const [spoken, setSpoken] = useState("");
+  const [request, setRequest] = useState<{
+    sample: boolean;
+    easy: boolean;
+  } | null>(null);
+  const [voiceOpen, exposeVoice] = useState(walk.active);
+  const [sessionGoal, goalForSession] = useState<number | null>(null);
   const [voice, enable] = useState(true);
   const [screen, setScreen] = useState<Screen>("setup");
   const [talk, chat] = useState(false);
@@ -513,14 +531,23 @@ export default function Workout({
     offerRest(true);
     pause();
   }
-  function begin(demo: boolean) {
+  function begin(demo: boolean, confirmed?: number, slow = false) {
+    if (!paused) {
+      goalForSession(confirmed ?? null);
+      if (confirmed && !demo && saveGoal) {
+        saveGoal(confirmed);
+        if (slow) logRoutine({ effort: "easy" });
+      }
+      setRequest(null);
+      setSpoken("");
+    }
     propose(null);
     offerRest(false);
     stop();
     if (voice) unlock();
     if (!paused) {
       tick(0);
-      ease(null);
+      ease(slow ? 0 : null);
       choose("");
       measured.current = sessionStats(null, null);
       warm.current = sessionStats(null, null);
@@ -672,6 +699,90 @@ export default function Workout({
             </h2>
             <p>{ui("Find your rhythm.")}</p>
           </div>
+          <details
+            className="woVoiceSetup"
+            data-setup-voice=""
+            open={voiceOpen}
+            onToggle={(e) => exposeVoice(e.currentTarget.open)}
+          >
+            <summary>
+              {
+                (goalLabels[lang as keyof typeof goalLabels] || goalLabels.en)
+                  .voice
+              }{" "}
+              · {guides[lang].native}
+            </summary>
+            {voiceOpen && (
+              <>
+                <VoiceGoal
+                  locale={lang}
+                  draft={spoken}
+                  example={outdoorCopy(lang).example}
+                  reset={() => setRequest(null)}
+                  onReview={(text, sample) =>
+                    setRequest({
+                      sample,
+                      easy: sample || intent(text, lang) === "rest",
+                    })
+                  }
+                  onDraft={setSpoken}
+                />
+                {!request?.sample && (
+                  <label className="woSpokenEdit">
+                    {ui("Daily step goal")}
+                    <input
+                      inputMode="numeric"
+                      type="text"
+                      maxLength={5}
+                      placeholder="50–50000"
+                      value={spoken}
+                      onChange={(e) => {
+                        setSpoken(e.target.value.replace(/[^0-9]/g, ""));
+                        setRequest({
+                          sample: false,
+                          easy: request?.easy ?? false,
+                        });
+                      }}
+                    />
+                  </label>
+                )}
+                {request && validGoal(Number(spoken)) && (
+                  <>
+                    {request.easy && (
+                      <p>
+                        <Leaf size={16} /> {ui("Easy")}
+                      </p>
+                    )}
+                    {request.sample ? (
+                      <button
+                        type="button"
+                        data-voice-preview=""
+                        onClick={() =>
+                          begin(true, Number(spoken), request.easy)
+                        }
+                      >
+                        {ui("Preview in 30s")} · {spoken} {ui("steps")}
+                      </button>
+                    ) : restDay ? (
+                      <p>{ui("Keep my rest day")}</p>
+                    ) : (
+                      saveGoal && (
+                        <button
+                          type="button"
+                          data-voice-confirm=""
+                          onClick={() =>
+                            begin(false, Number(spoken), request.easy)
+                          }
+                        >
+                          {outside.save} · {ui("Start walking")}
+                        </button>
+                      )
+                    )}
+                  </>
+                )}
+              </>
+            )}
+          </details>
           <div
             className="woTimes"
             role="group"
@@ -700,7 +811,14 @@ export default function Workout({
           <div className="woOptions">
             <label>
               <span>{ui("Coach language")}</span>
-              <select value={lang} onChange={(e) => setLang(e.target.value)}>
+              <select
+                value={lang}
+                onChange={(e) => {
+                  setLang(e.target.value);
+                  setRequest(null);
+                  setSpoken("");
+                }}
+              >
                 {Object.keys(cues).map((key) => (
                   <option key={key} value={key} lang={key}>
                     {guides[key].native}
@@ -761,6 +879,11 @@ export default function Workout({
         </div>
       ) : (
         <>
+          {sessionGoal !== null && (
+            <div className="woSessionGoal" data-session-goal={sessionGoal}>
+              {goalSpeech(lang, sessionGoal)}
+            </div>
+          )}
           <div className={"woLive" + (summary ? " woFinished" : "")}>
             <h2 id="wo-title" tabIndex={-1}>
               {ui(title)}
@@ -867,7 +990,13 @@ export default function Workout({
               </small>
               {!proposal.saved && !preview && (
                 <small>
-                  {ui("Voice goal")} · {proposal.goal}?
+                  {
+                    (
+                      goalLabels[lang as keyof typeof goalLabels] ||
+                      goalLabels.en
+                    ).voice
+                  }{" "}
+                  · {proposal.goal}?
                 </small>
               )}
               <b>{goalSpeech(appLanguage, proposal.goal)}</b>
@@ -922,6 +1051,7 @@ export default function Workout({
           )}
           {!summary && (
             <FamilyWorkout
+              previewGoal={preview ? sessionGoal : null}
               family={family}
               today={walk.today}
               steps={stats.steps}
@@ -988,6 +1118,19 @@ export default function Workout({
                     ? ui("Step totals could not be saved on this device.")
                     : ui("Your workout steps count towards today’s goal.")}
               </p>
+              {!preview && walk.day.steps > 0 && (
+                <Recap
+                  stats={{
+                    language:
+                      lang as keyof typeof import("../lib/pace-copy.json"),
+                    steps: walk.day.steps,
+                    metres: movement(walk.days[walk.today], cm).metres,
+                    goal: dailyGoal,
+                    together: !!family.partner?.steps?.[6],
+                    next: null,
+                  }}
+                />
+              )}
               {!preview && (
                 <button
                   className="fwPartner"

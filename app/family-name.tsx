@@ -13,16 +13,15 @@ import { storyFor } from "../lib/family-stories";
 import "./family-name.css";
 import { storyCopy } from "../lib/story-copy";
 
+import { cleanFamilyName as clean, familyBrand } from "../lib/first-choice.mjs";
+
 const FamilyName = createContext({
+  save: (_name: string):boolean => true,
   brand: "Walk with Amma",
   mom: "Amma",
   edit: () => {},
 });
 export const useFamilyName = () => useContext(FamilyName);
-const clean = (s: string) =>
-  Array.from(s.replace(/[\p{Cc}\u202a-\u202e\u2066-\u2069]/gu, "").trim())
-    .slice(0, 28)
-    .join("");
 export function FamilyNames({ children }: { children: ReactNode }) {
   const { language, copy: ui } = useLanguage();
   const story = storyFor(language);
@@ -39,14 +38,7 @@ export function FamilyNames({ children }: { children: ReactNode }) {
   const words = storyCopy(language);
   const base = story?.mom || "Amma",
     mom = names[key] || base;
-  const label = (n: string) => {
-    const value = n || base;
-    if (!story || value === base) return story?.brand || "Walk with Amma";
-    if (language === "bn") return value + "র সঙ্গে হাঁটি";
-    if (language === "ta") return value + " உடன் நடப்போம்";
-    if (language === "ml") return value + " ഒപ്പം നടക്കാം";
-    return story.brand.replace(base, () => value);
-  };
+  const label = (n: string) => familyBrand(language, story, n);
   const brand = label(mom);
   useEffect(() => {
     document.title = brand;
@@ -56,16 +48,20 @@ export function FamilyNames({ children }: { children: ReactNode }) {
     dialog.current?.showModal();
   }
   function save(value: string) {
+    let persisted = true;
     const name = clean(value);
     update((n) => ({ ...n, [key]: name }));
     try {
       if (name && name !== base) localStorage.setItem(key, name);
       else localStorage.removeItem(key);
-    } catch {}
+    } catch {
+      persisted = false;
+    }
     dialog.current?.close();
+    return persisted;
   }
   return (
-    <FamilyName.Provider value={{ brand, mom, edit }}>
+    <FamilyName.Provider value={{ brand, mom, edit, save }}>
       {children}
       <dialog
         ref={dialog}

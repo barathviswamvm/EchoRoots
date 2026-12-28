@@ -1,6 +1,7 @@
 "use client";
 import { impactWords } from "./walking-impact";
-import { Mic } from "lucide-react";
+import { Mic, Flag } from "lucide-react";
+import { MotionRecovery, NextStory } from "./walk-focus";
 import { useCopy } from "./ui";
 import { HomeLandscape } from "./home-landscape";
 
@@ -117,6 +118,8 @@ export function Dashboard({
   open,
   edit,
   tour,
+  hear,
+  finish,
 }: {
   w: Walk;
   language: string;
@@ -127,6 +130,8 @@ export function Dashboard({
   open: (panel: Panel) => void;
   edit: () => void;
   tour: () => void;
+  hear?: () => void;
+  finish: () => void;
 }) {
   const ui = useCopy();
 
@@ -134,7 +139,7 @@ export function Dashboard({
   const { steps, unlocked } = day;
   const guide = guides[language];
   const impact = impactWords(language);
-  const half=Math.ceil(goal/2);
+  const half = Math.ceil(goal / 2);
   const { metres, seconds, cadence } = movement(day, cm);
   const gap = interval - (steps % interval);
   const done = steps >= goal;
@@ -148,8 +153,14 @@ export function Dashboard({
         },
       )
     : "Today";
+  if (!demo && w.motionIssue)
+    return <MotionRecovery w={w} language={language} />;
   return (
-    <section className="dayBoard" aria-label={ui("Today’s fitness")}>
+    <section
+      className="dayBoard"
+      aria-label={ui("Today’s fitness")}
+      data-walk-focus={active || undefined}
+    >
       <div className="dayHead">
         <h1>
           {demo
@@ -218,18 +229,40 @@ export function Dashboard({
             : done
               ? guide.goal
               : !demo
-                ? (steps < half ? impact.half+" · "+num(half) : impact.left+" · "+num(goal - steps))+" "+ui("steps")
-              : steps === 0
-                ? guide.intro
-                : steps % interval === 0
-                  ? guide.unlocked
-                  : gap +
-                    " " +
-                    (language === "en" && !unlocked.length
-                      ? ui("steps to your first story")
-                      : guide.more)}
+                ? (steps < half
+                    ? impact.half + " · " + num(half)
+                    : impact.left + " · " + num(goal - steps)) +
+                  " " +
+                  ui("steps")
+                : steps === 0
+                  ? guide.intro
+                  : steps % interval === 0
+                    ? guide.unlocked
+                    : gap +
+                      " " +
+                      (language === "en" && !unlocked.length
+                        ? ui("steps to your first story")
+                        : guide.more)}
         </div>
-        {!demo && !resting && !active && <button className="voiceShortcut" type="button" data-voice-shortcut="" onClick={edit}><Mic size={17}/>{impact.voice}</button>}
+        {!demo && !resting && !active && (
+          <button
+            className="voiceShortcut"
+            type="button"
+            data-voice-shortcut=""
+            onClick={edit}
+          >
+            <Mic size={17} />
+            {impact.voice}
+          </button>
+        )}
+        {active && (
+          <NextStory
+            language={language}
+            gap={gap}
+            hear={hear}
+            voice={() => open("workout")}
+          />
+        )}
         <div className="walkbuttons">
           {demo ? (
             <>
@@ -247,6 +280,7 @@ export function Dashboard({
                 className="primary"
                 lang={language}
                 disabled={w.loading || !today}
+                data-walk-action={active ? "pause" : "start"}
                 onClick={active ? w.pause : w.start}
               >
                 {active ? <Pause fill="currentColor" /> : <Footprints />}
@@ -258,6 +292,17 @@ export function Dashboard({
                       ? guide.resume
                       : guide.start}
               </button>
+              {active && (
+                <button
+                  type="button"
+                  className="freeWalk"
+                  data-walk-action="finish"
+                  onClick={finish}
+                >
+                  <Flag size={17} />
+                  {ui("Finish")}
+                </button>
+              )}
               {!active && !w.loading && (
                 <button
                   className="freeWalk"

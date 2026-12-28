@@ -13,18 +13,33 @@ import { useLanguage } from "./ui";
 import { operations, type ProofItem } from "./proof";
 import s from "./voice-goal.module.css";
 
-type Props = { draft: string; onDraft: (value: string) => void };
+type Props = {
+  draft: string;
+  onDraft: (value: string) => void;
+  locale?: string;
+  example?: string;
+  onReview?: (text: string, sample: boolean) => void;
+  reset?: () => void;
+};
 type Stage = "idle" | "open" | "mic" | "decode" | "read";
 
 export default function VoiceGoal(props: Props) {
   const { language } = useLanguage();
-  return <GoalCommand key={language} {...props} />;
+  return <GoalCommand key={props.locale || language} {...props} />;
 }
 
 // The parent form owns the only save action. Speech can replace the visible
 // draft, never the saved goal, the step counter or the current workout.
-function GoalCommand({ draft, onDraft }: Props) {
-  const { language, copy: ui } = useLanguage();
+function GoalCommand({
+  draft,
+  onDraft,
+  locale,
+  example,
+  onReview,
+  reset,
+}: Props) {
+  const { language: current, copy: ui } = useLanguage();
+  const language = locale || current;
   const w = labels[language as keyof typeof labels] || labels.en;
   const [stage, set] = useState<Stage>("idle");
   const [error, warn] = useState("");
@@ -71,7 +86,10 @@ function GoalCommand({ draft, onDraft }: Props) {
     draftAtStart.current = draft;
     warn("");
     mark([]);
-    if (action !== "listen") show(null);
+    if (action !== "listen") {
+      show(null);
+      reset?.();
+    }
     let fallback = action === "record" ? w.noMic : w.silent;
     let context: AudioContext | undefined;
     let before: ProofItem[] = [];
@@ -108,9 +126,11 @@ function GoalCommand({ draft, onDraft }: Props) {
         if (!validGoal(goal) || typeof data.transcript !== "string")
           throw Error();
         show({ text: data.transcript, sample: false });
+        onReview?.(data.transcript, false);
       } else if (action === "sample") {
-        goal = 1000;
-        show({ text: w.phrase, sample: true });
+        goal = example ? 500 : 1000;
+        show({ text: example || w.phrase, sample: true });
+        onReview?.(example || w.phrase, true);
       }
       if (!validGoal(goal)) return;
       if (action !== "listen") {
@@ -232,11 +252,15 @@ function GoalCommand({ draft, onDraft }: Props) {
             {review.sample ? w.sample + " · " : ""}“{review.text}”
           </span>
           <strong>{goalSpeech(language, Number(draft))}</strong>
-          <small>{w.check}</small>
+          <small>
+            {example && review.sample
+              ? ui("Simulated steps · Nothing saved")
+              : w.check}
+          </small>
         </div>
       ) : (
         <>
-          <div className={s.example}>“{w.phrase}”</div>
+          <div className={s.example}>“{example || w.phrase}”</div>
           <small>{w.notice}</small>
         </>
       )}

@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { Download, Files, Check } from "lucide-react";
 import words from "../lib/field-study-copy.json";
-import { fieldStudy } from "../lib/pilot.mjs";
+import { fieldStudy, rehearsal } from "../lib/pilot.mjs";
 import { useLanguage } from "./ui";
 
 export const studyWords = (code: string) =>
@@ -13,12 +13,14 @@ export default function FieldStudy() {
   const [groups, put] = useState<Record<number, unknown[]>>({}),
     [failed, warn] = useState(false),
     [physical, confirm] = useState(false);
+  const [example, simulate] = useState(false);
   const rev = useRef(0),
     [pending, busy] = useState(false);
   const rows = Object.values(groups),
-    stats = rows.length ? fieldStudy(rows) : null;
+    stats = rows.length ? fieldStudy(rows) : example ? rehearsal() : null;
   function clear() {
     ++rev.current;
+    simulate(false);
     put({});
     warn(false);
     busy(false);
@@ -47,7 +49,7 @@ export default function FieldStudy() {
     }
   }
   function download() {
-    if (!physical || !stats || stats.pairs !== 3) return;
+    if (example || !physical || !stats || stats.pairs !== 3) return;
     const a = document.createElement("a");
     a.href = URL.createObjectURL(
       new Blob(
@@ -78,29 +80,51 @@ export default function FieldStudy() {
       }}
     >
       <summary>{t[0]}</summary>
-      <p>{t[6]}</p>
-      <div className="studyChoices">
-        {[0, 1, 2].map((i) => (
-          <label key={i} className="fieldFile" data-ok={!!groups[i]}>
-            {groups[i] ? <Check size={17} /> : <Files size={17} />} {t[5]}{" "}
-            {i + 1}
-            <input
-              type="file"
-              multiple
-              aria-label={t[5] + " " + (i + 1)}
-              disabled={pending}
-              accept=".json,application/json"
-              onChange={(e) => {
-                const files = Array.from(e.target.files || []);
-                e.target.value = "";
-                void load(i, files);
-              }}
-            />
-          </label>
-        ))}
-      </div>
+      {!example && <p>{t[6]}</p>}
+      {!pending && !rows.length && (
+        <button
+          type="button"
+          className="fieldErase"
+          data-study-example=""
+          aria-pressed={example}
+          onClick={() => {
+            warn(false);
+            simulate(!example);
+          }}
+        >
+          {example
+            ? copy("Close")
+            : copy("Preview") + " · " + copy("Simulated steps · Nothing saved")}
+        </button>
+      )}
+      {!example && (
+        <div className="studyChoices">
+          {[0, 1, 2].map((i) => (
+            <label key={i} className="fieldFile" data-ok={!!groups[i]}>
+              {groups[i] ? <Check size={17} /> : <Files size={17} />} {t[5]}{" "}
+              {i + 1}
+              <input
+                type="file"
+                multiple
+                aria-label={t[5] + " " + (i + 1)}
+                disabled={pending}
+                accept=".json,application/json"
+                onChange={(e) => {
+                  const files = Array.from(e.target.files || []);
+                  e.target.value = "";
+                  void load(i, files);
+                }}
+              />
+            </label>
+          ))}
+        </div>
+      )}
       {failed && <p role="alert">{t[11]}</p>}
-      <div aria-live="polite">
+      <div
+        aria-live="polite"
+        data-study-source={example ? "simulation" : "phones"}
+      >
+        {example && <strong>{copy("Simulated steps · Nothing saved")}</strong>}
         {!stats ? (
           <p>{t[13]}</p>
         ) : (
@@ -126,7 +150,7 @@ export default function FieldStudy() {
           </dl>
         )}
       </div>
-      {stats?.pairs === 3 && (
+      {!example && stats?.pairs === 3 && (
         <>
           <label>
             <input
@@ -147,7 +171,7 @@ export default function FieldStudy() {
           </button>
         </>
       )}
-      {stats && (
+      {!example && stats && (
         <button type="button" className="fieldErase" onClick={clear}>
           {copy("Cancel")}
         </button>

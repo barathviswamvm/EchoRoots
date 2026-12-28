@@ -198,3 +198,13 @@
   opacity: 0.57;
   cursor: not-allowed;
 }
+.fieldStudy [data-study-source="simulation"] strong {
+  display: block;
+  font: 650 16px/1.5 var(--sans, sans-serif);
+  color: #92421f;
+  margin-top: 8px;
+}
+.fieldStudy [data-study-example] {
+  margin: 4px 0 12px;
+  min-height: 44px;
+}

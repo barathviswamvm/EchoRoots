@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { showFirstWalk } from "../lib/welcome.mjs";
+import { FamilyNames } from "./family-name";
 import { Welcome } from "./welcome";
 import { AudioLines, Languages } from "lucide-react";
 import { guides } from "../lib/guides";
@@ -87,7 +88,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     showWelcome(
       showFirstWalk(location.hash, (key: string) => localStorage.getItem(key)),
     );
-    const visit = () => showWelcome(location.hash === "#welcome");
+    const visit = () =>
+      showWelcome(["#welcome", "#personal"].includes(location.hash));
     window.addEventListener("hashchange", visit);
     return () => {
       version.current++;
@@ -95,7 +97,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     };
   }, [change]);
   const finish = () => {
-    if (location.hash === "#welcome")
+    if (["#welcome", "#personal"].includes(location.hash))
       history.replaceState(
         history.state,
         "",
@@ -118,8 +120,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     );
   return (
     <Language.Provider value={value}>
-      {children}
-      {welcome && <Welcome {...value} close={finish} pending={pending} />}
+      <FamilyNames>
+        {children}
+        {welcome && <Welcome {...value} close={finish} pending={pending} />}
+      </FamilyNames>
     </Language.Provider>
   );
 }

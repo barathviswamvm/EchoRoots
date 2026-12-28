@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useLayoutEffect } from "react";
+import { useRef, useLayoutEffect, useState } from "react";
 import {
   ArrowRight,
+  SlidersHorizontal,
   ArrowUpRight,
   AudioLines,
   ChevronDown,
@@ -14,7 +15,9 @@ import {
 } from "lucide-react";
 import { welcomeCopy } from "../lib/welcome-copy";
 import { guides } from "../lib/guides";
-import { storyFor } from "../lib/family-stories";
+import { useFamilyName } from "./family-name";
+import { FirstChoice, choiceWords } from "./first-choice";
+import { preference, preferenceKey } from "../lib/first-choice.mjs";
 import { HomeLandscape, place } from "./home-landscape";
 import { homeActions } from "../lib/home-options";
 import { Halfway } from "./first-walk";
@@ -36,6 +39,17 @@ export function Welcome({
 }) {
   const words = welcomeCopy(language);
   const actions = homeActions(language);
+  const { brand } = useFamilyName();
+  const [custom, customize] = useState(
+    () => typeof location !== "undefined" && location.hash === "#personal",
+  );
+  const [route, setRoute] = useState(() => {
+    try {
+      return preference(localStorage.getItem(preferenceKey));
+    } catch {
+      return "walk";
+    }
+  });
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
     const dialog = ref.current!;
@@ -43,6 +57,13 @@ export function Welcome({
     dialog.focus({ preventScroll: true });
     return () => dialog.close();
   }, []);
+  useLayoutEffect(() => {
+    const d = ref.current;
+    if (d) {
+      d.scrollTop = 0;
+      d.focus({ preventScroll: true });
+    }
+  }, [custom]);
   const begin = (to: string) => {
     close();
     // Request iOS motion permission in this tap, before the browser navigates.
@@ -59,6 +80,7 @@ export function Welcome({
     <dialog
       ref={ref}
       className="homeWelcome"
+      data-personal={custom}
       onCancel={close}
       aria-labelledby="welcome-heading"
       lang={language}
@@ -69,7 +91,7 @@ export function Welcome({
           <div className="homeIntroHeader">
             <strong translate="no">
               <AudioLines size={24} />
-              {storyFor(language)?.brand || "Walk with Amma"}
+              {brand}
             </strong>
             <label aria-busy={pending}>
               <Languages size={17} />
@@ -92,67 +114,96 @@ export function Welcome({
           <div className="homePostmark">{copy(place(language))}</div>
         </div>
         <div className="homeIntroCopy">
-          <h1 id="welcome-heading">
-            <span>{words.title}</span>
-            <em>{words.accent}</em>
-          </h1>
-          <p className="homeLead">{words.why}</p>
-          <div className="homeChoices">
-            <button data-start="solo" onClick={() => begin("walk")}>
-              <Footprints />
-              {actions.start}
-              <ArrowRight />
-            </button>
-            <button data-start="beside" onClick={() => begin("beside")}>
-              <HeartHandshake />
-              {actions.together}
-              <ArrowRight />
-            </button>
-          </div>
-          <Halfway key={language} language={language} copy={copy} />
-          <details
-            className="homeExplore"
-            data-explore=""
-            onToggle={(event) => {
-              const panel = event.currentTarget;
-              if (panel.open)
-                requestAnimationFrame(() =>
-                  panel.scrollIntoView({ block: "nearest" }),
-                );
-            }}
-          >
-            <summary>
-              <span>{actions.explore}</span>
-              <ChevronDown size={17} />
-            </summary>
-            <button
-              className="homePractice"
-              data-start="future"
-              onClick={() => begin("future")}
-            >
-              <MailOpen size={21} />
-              {actions.forLater}
-              <ArrowRight size={17} />
-            </button>
-            <button
-              className="homePractice"
-              data-start="twenty"
-              onClick={() => begin("twenty")}
-            >
-              <CirclePlay size={21} />
-              {firstTwentyTitle(language)}
-              <ArrowRight size={17} />
-            </button>
-            <div className="homeIntroLinks">
-              <button onClick={() => begin("minute")}>
-                {copy("Try a walk in 60 seconds")}
-              </button>
-              <a href={"/judge?lang=" + language + "#film"}>
-                {copy("Watch the film")}
-                <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </details>
+          {custom ? (
+            <FirstChoice
+              key={language}
+              language={language}
+              route={route}
+              changeRoute={setRoute}
+              back={() => customize(false)}
+              start={begin}
+              pending={pending}
+            />
+          ) : (
+            <>
+              <h1 id="welcome-heading">
+                <span>{words.title}</span>
+                <em>{words.accent}</em>
+              </h1>
+              <p className="homeLead">{words.why}</p>
+              <div className="homeChoices">
+                {(route === "beside"
+                  ? ["beside", "walk"]
+                  : ["walk", "beside"]
+                ).map((to) => (
+                  <button
+                    key={to}
+                    data-start={to === "walk" ? "solo" : "beside"}
+                    onClick={() => begin(to)}
+                  >
+                    {to === "walk" ? <Footprints /> : <HeartHandshake />}
+                    {to === "walk" ? actions.start : actions.together}
+                    <ArrowRight />
+                  </button>
+                ))}
+              </div>
+              <Halfway key={language} language={language} copy={copy} />
+              <div className="homeOptional">
+                <button
+                  type="button"
+                  className="homeTune"
+                  data-start="personal"
+                  onClick={() => customize(true)}
+                >
+                  <SlidersHorizontal size={16} />
+                  {choiceWords(language)[0]} <small>15s</small>
+                </button>
+                <details
+                  className="homeExplore"
+                  data-explore=""
+                  onToggle={(event) => {
+                    const panel = event.currentTarget;
+                    if (panel.open)
+                      requestAnimationFrame(() =>
+                        panel.scrollIntoView({ block: "nearest" }),
+                      );
+                  }}
+                >
+                  <summary>
+                    <span>{actions.explore}</span>
+                    <ChevronDown size={17} />
+                  </summary>
+                  <button
+                    className="homePractice"
+                    data-start="future"
+                    onClick={() => begin("future")}
+                  >
+                    <MailOpen size={21} />
+                    {actions.forLater}
+                    <ArrowRight size={17} />
+                  </button>
+                  <button
+                    className="homePractice"
+                    data-start="twenty"
+                    onClick={() => begin("twenty")}
+                  >
+                    <CirclePlay size={21} />
+                    {firstTwentyTitle(language)}
+                    <ArrowRight size={17} />
+                  </button>
+                  <div className="homeIntroLinks">
+                    <button onClick={() => begin("minute")}>
+                      {copy("Try a walk in 60 seconds")}
+                    </button>
+                    <a href={"/judge?lang=" + language + "#film"}>
+                      {copy("Watch the film")}
+                      <ArrowUpRight size={16} />
+                    </a>
+                  </div>
+                </details>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </dialog>

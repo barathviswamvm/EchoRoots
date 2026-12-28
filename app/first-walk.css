@@ -462,3 +462,41 @@ main .firstBar ~ .dayBoard {
 }
 .firstBar button:only-child {color:#275943;text-align:left;justify-content:flex-start}
 .firstBar button:first-child span:lang(ta),.firstBar button:first-child span:lang(ml){white-space:normal;text-align:left}
+
+/* Keep a single walking control surface within thumb reach. */
+.dayBoard[data-walk-focus] .storyMark {
+  margin-bottom: 7px;
+}
+.dayBoard[data-walk-focus] .walkbuttons button {
+  min-height: 49px;
+}
+.dayBoard[data-walk-focus] .walkbuttons button svg {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  main .dayBoard[data-walk-focus] {
+    margin-top: 10px;
+  }
+  .dayBoard[data-walk-focus] .dayLandscape,
+  .dayBoard[data-walk-focus] .dayLandscape:has(> svg) {
+    height: clamp(56px, 11dvh, 95px);
+  }
+  .dayBoard[data-walk-focus] .dayLandscape > svg {
+    object-fit: cover;
+    height: 195%;
+    top: -46%;
+  }
+  .dayBoard[data-walk-focus] .dayLandscape:after {
+    background: linear-gradient(transparent 46%, var(--sand));
+  }
+  .dayBoard[data-walk-focus] .dayHead {
+    padding-top: 2px;
+  }
+  .dayBoard[data-walk-focus] .dayBody {
+    padding-bottom: 16px;
+  }
+  .dayBoard[data-walk-focus] .walkbuttons button {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+}

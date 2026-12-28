@@ -8,6 +8,8 @@ import {
   Leaf,
   Volume2,
 } from "lucide-react";
+import { Routine, routineCopy } from "./routine";
+import { logRoutine } from "../lib/routine.mjs";
 import { pacePlan } from "../lib/pace-guide.mjs";
 import { paceNames } from "../lib/coach.mjs";
 import { movement } from "../lib/fitness.mjs";
@@ -37,7 +39,7 @@ type Stats = {
 type Effort = keyof typeof paceNames;
 type Reason = "start" | "usual" | "resume" | "grow";
 
-function Recap({ stats }: { stats: Stats }) {
+export function Recap({ stats }: { stats: Stats }) {
   const ui = useCopy();
   const words = labels[stats.language];
   const preview = recapText(stats);
@@ -170,6 +172,34 @@ export default function PaceGuide({
   const ui = useCopy();
   const [effort, choose] = useState<Effort>("steady");
   const [open, show] = useState(false);
+  const panel = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const visit = () => {
+      if (
+        !settings.plan ||
+        !panel.current ||
+        !["#routine", "#walk-recap"].includes(location.hash)
+      )
+        return;
+      const target =
+        location.hash === "#routine" ? "[data-routine]" : "[data-pace-recap]";
+      history.replaceState(
+        null,
+        "",
+        location.pathname + location.search + "#walk",
+      );
+      panel.current.open = true;
+      show(true);
+      requestAnimationFrame(() =>
+        (panel.current?.querySelector(target) || panel.current)?.scrollIntoView(
+          { block: "center", behavior: "instant" },
+        ),
+      );
+    };
+    visit();
+    window.addEventListener("hashchange", visit);
+    return () => window.removeEventListener("hashchange", visit);
+  }, [today, settings.plan]);
   const [raw, store] = useState<string | null>(null);
   useEffect(() => {
     const refresh = () => {
@@ -230,6 +260,7 @@ export default function PaceGuide({
         : ui("Walking coach");
   return (
     <details
+      ref={panel}
       data-pace-guide=""
       className={styles.guide}
       onToggle={(e) => show(e.currentTarget.open)}
@@ -250,12 +281,13 @@ export default function PaceGuide({
           <small>
             {walk.resting
               ? ui("Keep my rest day")
-              : steps === 0 && !open ? ui("Today’s effort")
-              : ui("Next walk") +
-                " · " +
-                format(walk.target) +
-                " " +
-                ui("steps")}
+              : steps === 0 && !open
+                ? routineCopy(locale).title
+                : ui("Next walk") +
+                  " · " +
+                  format(walk.target) +
+                  " " +
+                  ui("steps")}
           </small>
         </span>
         <ChevronDown size={17} />
@@ -263,6 +295,13 @@ export default function PaceGuide({
       {open && (
         <div className={styles.inside}>
           {!!steps && <Recap stats={stats} key={JSON.stringify(stats)} />}
+          <Routine
+            language={locale}
+            days={days}
+            today={today}
+            plan={plan}
+            apply={settings.saveGoal}
+          />
           {walk.resting && !steps && (
             <p>{ui("Rest today. Your goal returns tomorrow.")}</p>
           )}
@@ -280,6 +319,7 @@ export default function PaceGuide({
                     aria-pressed={k === effort}
                     onClick={() => {
                       choose(k);
+                      logRoutine({ effort: k }, today);
                     }}
                   >
                     {ui(paceNames[k])}

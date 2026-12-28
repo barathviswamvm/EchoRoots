@@ -51,3 +51,9 @@ test("step comparison uses manual count as denominator and avoids invalid or mis
   for (const bad of [0, -1, undefined, null, NaN])
     assert.equal(compareCounts(7, bad), null);
 });
+test("a spoken preview uses its own goal and leaves daily totals alone", () => {
+  const demo = { ...p, preview: true, previewGoal: 500, steps: 249 };
+  assert.equal(lanes(demo).me.percent, 49);
+  assert.equal(lanes({ ...demo, steps: 250 }).me.percent, 50);
+  assert.equal(lanes({ ...demo, preview: false }).me.goal, 1500);
+});

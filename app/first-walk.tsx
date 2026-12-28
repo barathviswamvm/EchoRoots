@@ -117,7 +117,9 @@ export function Halfway({
             {sample.mom} 175/350 <Heart size={12} fill="currentColor" />{" "}
             {copy("You")} {heard ? 750 : 749}/1,500
           </span>
-          <span>{label.sample} · {Math.ceil(sample.seconds)}s</span>
+          <span>
+            {label.sample} · {Math.ceil(sample.seconds)}s
+          </span>
         </span>
         <span className="halfBadge">{heard ? "50%" : "+1"}</span>
         <i style={{ width: progress + "%" }} />
@@ -126,7 +128,10 @@ export function Halfway({
         ref={audio}
         preload="none"
         src={sample.audio}
-        onPlaying={() => {mark(true);setPlaying(true);}}
+        onPlaying={() => {
+          mark(true);
+          setPlaying(true);
+        }}
         onPause={() => setPlaying(false)}
         onEnded={() => setProgress(0)}
         onTimeUpdate={(e) => {
@@ -135,7 +140,11 @@ export function Halfway({
             setProgress((100 * a.currentTime) / a.duration);
         }}
       />
-      {error && <small role="alert">{copy("Sample unavailable. Check your connection.")}</small>}
+      {error && (
+        <small role="alert">
+          {copy("Sample unavailable. Check your connection.")}
+        </small>
+      )}
       {heard && (
         <div className="halfCaption" role="status">
           {sample.words.map((w) => w.text).join(" ")}
@@ -371,6 +380,11 @@ export function WalkTools({
     };
   }, [active]);
   useEffect(() => open(null), [tab]);
+  useEffect(() => {
+    const openTimer = () => open("time");
+    window.addEventListener("amma:solo-timer", openTimer);
+    return () => window.removeEventListener("amma:solo-timer", openTimer);
+  }, []);
   function save(n: string, g: number) {
     const plan = readPlan(localStorage.getItem(planKey));
     if (n) localStorage.setItem(profileKey, n);
@@ -397,31 +411,41 @@ export function WalkTools({
     : "walk";
   return (
     <>
-      <div className="firstBar">
-        <button aria-label={text.profile} onClick={() => open("profile")}>
-          <UserRound size={16} />
-          <span dir="auto">{name || text.profile}</span>
-        </button>
-        {tab!=="conversation" && tab!=="future" && tab!=="childhood" && <button onClick={() => open("film")}>
-          <CirclePlay size={17} />
-          {text.guide}
-        </button>}
-      </div>
+      {!(tab === "walk" && (walk.active || walk.motionIssue)) && (
+        <div className="firstBar">
+          <button aria-label={text.profile} onClick={() => open("profile")}>
+            <UserRound size={16} />
+            <span dir="auto">{name || text.profile}</span>
+          </button>
+          {tab !== "conversation" &&
+            tab !== "future" &&
+            tab !== "childhood" && (
+              <button onClick={() => open("film")}>
+                <CirclePlay size={17} />
+                {text.guide}
+              </button>
+            )}
+        </div>
+      )}
       {active && (
         <button className="clockRunning" onClick={() => open("time")}>
           <Clock3 size={17} />
           {text.timer} · {elapsed(timer, now)} <span>{ui("Finish")}</span>
         </button>
       )}
-      {tab === "walk" && !walk.demo && !walk.active && !active && (
-        <div className="soloHint">
-          <Smartphone size={15} />
-          <span>{text.hint}</span>
-          <button onClick={() => open("time")}>
-            <Clock3 size={15} /> {text.timer}
-          </button>
-        </div>
-      )}
+      {tab === "walk" &&
+        !walk.demo &&
+        !walk.active &&
+        !walk.motionIssue &&
+        !active && (
+          <div className="soloHint">
+            <Smartphone size={15} />
+            <span>{text.hint}</span>
+            <button onClick={() => open("time")}>
+              <Clock3 size={15} /> {text.timer}
+            </button>
+          </div>
+        )}
       {panel === "profile" && (
         <WalkProfile
           walk={walk}

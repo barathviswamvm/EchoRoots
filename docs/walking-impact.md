@@ -32,3 +32,13 @@ Practice, the standalone walkthrough, timer-only sessions, imported days and old
 - [Motion and playback tests](../tests/walking-impact.test.mjs), [coach](../tests/pace-guide.test.mjs), [voice goals](../tests/voice-goal.test.mjs) and the [two-profile test](../build-tools/tomorrow-pair.cjs).
 - The Tamil production check used a synthetic microphone. Saaras returned 1,000 steps, Bulbul confirmed halfway at 500, and browser storage changed only after Save. In Hindi, Bulbul spoke a sample recap of 375 steps, a 500-step goal, about 263 metres and an easier 280-step suggestion. These are examples of successful requests.
 - [Counting code](../lib/walking-impact.mjs) · [Goal interpretation](../lib/voice-goal-server.mjs) · [Coaching rules](../lib/pace-guide.mjs) · [Field protocol](field-test.md#physical-pilot-protocol)
+
+## An optional seven-day comparison
+
+The start control saves a local start date. If today already has steps, the comparison starts tomorrow. Each date closes at local midnight. A request for a note counts only if incoming audio actually starts before the goal. A day with no eligible motion or a walk below halfway contributes to neither group. Coaching prompts can suggest a solo day or a family day. They never disable incoming audio.
+
+The seven days use the same grouping rules as the longer history. The comparison needs at least three days in each group. The last day has no next-day observation in this window. Stopping the comparison clears the start date and leaves the walking log in place. The example uses an independent in-memory history.
+
+## Routine preferences
+
+Remembering a routine is off by default. Its local index holds coarse time-of-day buckets and effort choices for up to 14 calendar dates. It references the existing step history. A time suggestion requires at least two observations and a strict majority of eligible completed days. Goal suggestions require confirmation. The example makes no changes to the plan.

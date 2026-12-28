@@ -33,41 +33,42 @@ export default function Judge() {
         </a>
         <span>Hit the Gym · Sarvam Year-End Hackathon</span>
       </header>
-      <h1>Meet Me Halfway</h1>
+      <h1>Would I walk farther for a voice from home?</h1>
       <p>
-        Amma walks at sunrise. Anu walks after work. A voice note left at step
-        175 of 350 reaches Anu at step 750 of 1,500.
+        Amma leaves a note at 175 of 350 steps. Anu hears it at 750 of 1,500.
+        Turn on sound and take the last step to halfway.
       </p>
       <div className={s.spotlight}>
         <Experience />
         <section id="film" className={s.reel} aria-labelledby="feature-film">
           <small>60 SECONDS · ENGLISH CAPTIONS</small>
-          <h2 id="feature-film">One walk, two clocks</h2>
+          <h2 id="feature-film">Would I walk farther?</h2>
           <video
             aria-label="Halfway, a walking story in English, Hindi and Tamil"
-            poster="/two-clocks.jpg"
+            poster="/farther.jpg"
             width="1920"
             height="1080"
             controls
             playsInline
             preload="none"
-            src="/two-clocks.mp4"
+            src="/farther.mp4"
           >
             <track
               default
               label="English"
               kind="captions"
               srcLang="en"
-              src="/two-clocks.vtt"
+              src="/farther.vtt"
             />
           </video>
           <p>
-            Follow one family from 175 to 750. Listen for the Hindi note and the
-            Tamil coach. Two browsers, simulated motion and fictional voices.
-            The weekly report uses example days.
+            Hear the Hindi note, try a Tamil workout and compare seven days of
+            walks. The demo uses simulated motion and fictional voices. The week
+            and the three-pair worksheet show examples. Field results are
+            pending.
           </p>
-          <a href="/#future">
-            Leave a note for a future walk <ArrowUpRight size={16} />
+          <a href="/#personal">
+            Pick a name and hear a note <ArrowUpRight size={16} />
           </a>
           <a href="#proof">
             Check the continuous paired walk <ArrowUpRight size={16} />
@@ -78,6 +79,18 @@ export default function Judge() {
         </section>
       </div>
       <div className={s.paths}>
+        <a href="/#routine">
+          Preview a routine <ArrowUpRight size={16} />
+        </a>
+        <a href="/?experiment=example#impact">
+          Compare seven days <ArrowUpRight size={16} />
+        </a>
+        <a href="/#field">
+          Try three simulated pairs <ArrowUpRight size={16} />
+        </a>
+        <a href="/#future">
+          Record a future note <ArrowUpRight size={16} />
+        </a>
         <a href="/?lang=ta#workout">
           Try the Tamil workout <ArrowUpRight size={16} />
         </a>

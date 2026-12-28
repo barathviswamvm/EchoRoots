@@ -18,6 +18,7 @@ type Props = {
   family: Family;
   today: string;
   preview: boolean;
+  previewGoal: number | null;
   minutes: number;
   steps: number;
   running: boolean;
@@ -30,6 +31,7 @@ export default function FamilyWorkout({
   family,
   today,
   preview,
+  previewGoal,
   minutes,
   steps,
   running,
@@ -43,6 +45,7 @@ export default function FamilyWorkout({
     words = useWorkoutWords();
   const pair = lanes({
     preview,
+    previewGoal,
     minutes,
     steps,
     daily: family.daily,

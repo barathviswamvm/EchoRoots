@@ -17,7 +17,9 @@ import { guides } from "../../lib/guides";
 import { storyFor } from "../../lib/family-stories";
 import { welcomeCopy } from "../../lib/welcome-copy";
 import { threshold } from "../../lib/beside.mjs";
-import { impactExample } from "../../lib/walking-impact.mjs";
+import routine from "../../lib/routine-copy.json";
+import week from "../../lib/motivation-copy.json";
+import { motivationExample } from "../../lib/walking-impact.mjs";
 import future from "../../lib/future-copy.json";
 import voice from "../../lib/voice-goal-copy.json";
 import words from "../../lib/impact-copy.json";
@@ -47,7 +49,7 @@ export default function Experience() {
   const label = [intro.accent, demo.unlocked, t.voice, t.title];
   const stages = [HeartHandshake, Headphones, Mic, HeartPulse],
     Icon = stages[page];
-  const data = impactExample("2026-12-24");
+  const data = motivationExample("2026-12-24")!.result;
   const target = threshold({ count: 175, goal: 350 }, 1500);
   const href = "/?lang=" + language;
   function change(n: number) {
@@ -195,7 +197,7 @@ export default function Experience() {
       {page === 3 && (
         <>
           <p>
-            {t.sample} · {t.window}
+            {t.sample} · {week[language].name}
           </p>
           <div className={s.walk}>
             {[data.heard, data.quiet].map((r, i) => (
@@ -213,6 +215,14 @@ export default function Experience() {
             ))}
           </div>
           <p>{t.caution}</p>
+          <a href={href + "&experiment=example#impact"}>
+            {week[language].name}
+            <ArrowRight size={17} />
+          </a>
+          <a href={href + "#routine"}>
+            {routine[language].title}
+            <ArrowRight size={17} />
+          </a>
           <a href={href + "#impact"}>
             {t.mine}
             <ArrowRight size={17} />

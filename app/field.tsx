@@ -54,6 +54,7 @@ export default function Field({
     } catch {}
     function open() {
       if (location.hash === "#field") ref.current?.showModal();
+      else if (ref.current?.open) close();
     }
     open();
     window.addEventListener("hashchange", open);

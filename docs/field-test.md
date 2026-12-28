@@ -81,3 +81,17 @@ Open [Check two phones](https://walk-with-amma.vercel.app/#field) and expand **T
 After all three pairs are loaded, confirm that participants consented and walked on physical devices before downloading the aggregate JSON. Closing the worksheet clears the loaded exports. The original phone checks remain on their own devices until removed.
 
 Two simulated browser profiles also verified that milestone notices start off, playback status is shared only on request and a later sync removes it after withdrawal. These checks and the synthetic worksheet fixtures do not populate the volunteer table.
+
+## Three simulated pairs
+
+On 28 December we repeated the same next-day question with three sets of goals in isolated Chromium profiles. Each run used a fresh pair, a simulated clock, scripted motion and a fictional Hindi WAV through a simulated microphone. No human walking measurements were collected.
+
+| Listener goal | Sender goal | Still locked | First playback | Audio matched preview |
+| ---: | ---: | ---: | ---: | :---: |
+| 100 | 200 | 49 | 50 | Yes |
+| 150 | 300 | 74 | 75 | Yes |
+| 200 | 400 | 99 | 100 | Yes |
+
+For each row, follow the next-day test above. On the recording day, take five steps beyond halfway and check that tomorrow's reply stays locked. Move the two clocks forward one day and opt into automatic playback. Stop one step below the threshold, then take the last step. Compare the received audio with the recorded preview and check the playback step. Enable the playback status, sync, withdraw it and sync again. Finally pass the daily goal and check for the finish notice.
+
+The three-pair **Preview** in the app is a separate example that deliberately includes a late playback, a missed goal and a missing manual count. It exercises the summary calculations. It cannot populate the worksheet or download a volunteer report. Phone results are still pending.

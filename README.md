@@ -4,15 +4,23 @@
 
 Amma walks at sunrise. I walk after work. She pauses at step 175 of 350 to leave a voice note. I hear her at step 750 of 1,500. **Halfway is the same place for both of us.**
 
-[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Try the interactive walkthrough](https://walk-with-amma.vercel.app/judge#minute) · [One walk, two clocks · 60 seconds](https://walk-with-amma.vercel.app/two-clocks.mp4) · [Full walk in 4K](https://walk-with-amma.vercel.app/judge#full-film)
+[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Try the interactive walkthrough](https://walk-with-amma.vercel.app/judge#minute) · [Would I walk farther? · 60 seconds](https://walk-with-amma.vercel.app/farther.mp4) · [Full walk in 4K](https://walk-with-amma.vercel.app/judge#full-film)
 
-[![One walk, two clocks. Amma at sunrise. Anu after work.](public/two-clocks.jpg)](https://walk-with-amma.vercel.app/judge#film)
+[![Would I walk farther? A voice from home, halfway through my walk.](public/farther.jpg)](https://walk-with-amma.vercel.app/judge#film)
 
 ## Try it in a minute
 
 1. Open [the start screen](https://walk-with-amma.vercel.app/#welcome), pick a language and turn on sound. Tap **Hear the halfway note**. Watch 749 become 750 and hear the recording. The sample uses fictional voices and simulated steps.
 2. Walking alone? Under **Explore**, open [Walk With Your Future Self](https://walk-with-amma.vercel.app/#future) and try the last step of a 100-step example. No microphone or account needed.
 3. Preview the [Tamil outdoor workout](https://walk-with-amma.vercel.app/?lang=ta#workout) or open [a family’s Sunday report](https://walk-with-amma.vercel.app/#family-report-demo). Demo activity stays separate from daily totals.
+
+## One walk, from start to finish
+
+- **Choose how to start.** [Make it mine](https://walk-with-amma.vercel.app/#personal) lets you choose a family name, hear a sample and put your usual way of walking first. The preference stays on this device. Only a deliberate tap starts tracking or opens pairing.
+- **Keep walking when motion is blocked.** Try again after granting access, walk with a timer or practise 20 steps. Browser tracking needs a visible page. The timer can track elapsed time with the screen locked. It never adds steps.
+- **Set a goal in your own words.** In [the Tamil workout](https://walk-with-amma.vercel.app/?lang=ta#workout), try the example or speak a short goal. Listen for 500 steps and step 250. Check the number or type a correction before starting. The example opens a separate 30-second preview.
+- **See what matters on the move.** The active walk brings pause, finish, the voice coach and the next story within reach. A family note follows your percentage. A story in the step library unlocks every 500 steps.
+- **Plan the next walk.** [Amma Knows My Routine](https://walk-with-amma.vercel.app/?lang=hi#routine) can remember the time of day and effort in this browser for 14 days. Try the example first. Enabling this is optional. Clearing the routine keeps your step log.
 
 ## Leave a message for yourself
 
@@ -52,6 +60,8 @@ For a real walk, open Together and invite family to a private marathon. Joining 
 
 [Try the last step](https://walk-with-amma.vercel.app/judge#minute) in any of 11 languages. Advance to the locked note and tap **+1**. At 750, the original sample plays. No account, microphone or motion access needed. The walkthrough uses fictional voices and simulated counts.
 
+[See a seven-day example](https://walk-with-amma.vercel.app/?experiment=example#impact). In this fictional week, the walker finished on three of three days with a family note and one of three without. The seventh day had no eligible walk. Start your own week to see your numbers. The app waits for seven complete days and at least three in each group before drawing a comparison.
+
 [Compare your walks](https://walk-with-amma.vercel.app/#impact) groups the last 28 complete local days that reached halfway by whether an incoming family note played before the finish. See goals met, steps after playback and next-day walks. It waits for three days in each group. The example is separate from your activity. This comparison can show a pattern but cannot tell you what caused it. [Counting rules and limitations](docs/walking-impact.md)
 
 ## Try it now
@@ -78,8 +88,8 @@ Live translation is a separate, optional activity on one device. Use a fictional
 
 ## Verify the build
 
-- [Watch a paired unlock](https://walk-with-amma.vercel.app/judge#proof) or [repeat the next-day test](docs/field-test.md#a-next-day-reply-across-two-languages). Two isolated browser profiles used simulated motion, date and microphone input. The reply stayed locked at 49/100 and played at 50/100 with autoplay enabled.
-- [Compare two phone reports locally](https://walk-with-amma.vercel.app/#field). Compare the expected step with the first step when playback actually began. A [three-pair worksheet](docs/field-test.md#three-pair-summary) combines six completed reports locally. Physical accuracy and next-day participation still need volunteer tests.
+- [Watch a paired unlock](https://walk-with-amma.vercel.app/judge#proof) or [repeat the next-day test](docs/field-test.md#a-next-day-reply-across-two-languages). Two isolated browser profiles used simulated motion, date and microphone input. In three [browser runs](docs/field-test.md#three-simulated-pairs), the reply stayed locked one step before halfway and played at 50/100, 75/150 and 100/200 with autoplay enabled. Each recording matched its original preview.
+- [Compare two phone reports locally](https://walk-with-amma.vercel.app/#field). Compare the expected step with the first step when playback actually began. A [three-pair worksheet](docs/field-test.md#three-pair-summary) combines six completed reports locally. Choose **Preview** to see an illustrative report with a delayed note. The example cannot be exported. Physical accuracy and next-day participation still need volunteer tests.
 - [Import today’s steps](https://walk-with-amma.vercel.app/#pocket) from the [Android companion](android/) or the [iPhone development project](ios/README.md). Review the count and keep the higher total. The iPhone version needs Xcode and device testing. It is not distributed through the App Store or TestFlight.
 - [One More Step · earlier film](https://walk-with-amma.vercel.app/one-more-step.mp4) · [Architecture](docs/walking-architecture.md) · [Next-day demo](https://walk-with-amma.vercel.app/judge#tomorrow) · [Inspect the answer benchmark](docs/answer-benchmark.md), [trace all eleven Sarvam integrations](docs/feature-guide.md#how-the-eleven-sarvam-products-work) or [review the Cowork runs](https://walk-with-amma.vercel.app/cowork).
 
