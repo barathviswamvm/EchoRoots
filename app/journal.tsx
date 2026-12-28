@@ -50,6 +50,7 @@ import "./shell.css";
 import Tour from "./tour";
 import Minute from "./minute";
 import DeviceCheck from "./device-check";
+import FutureSelf from "./future-self";
 import Childhood, { trailWords } from "./childhood";
 import FirstTwenty from "./first-twenty";
 import Conversation,{conversationTitle} from "./conversation";
@@ -263,7 +264,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
         try { sessionStorage.setItem("amma:open-tomorrow","1"); }catch{}
         history.replaceState(null,"",location.pathname+location.search+"#beside");
         window.dispatchEvent(new Event("amma:tomorrow"));
-      } else if(["#walk","#beside","#conversation","#childhood","#together"].includes(location.hash)) {
+      } else if(["#walk","#beside","#conversation","#childhood","#future","#together"].includes(location.hash)) {
         window.scrollTo({top:0,behavior:"instant"});
       }
       setTab(
@@ -276,6 +277,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
                 "#journal",
                 "#conversation",
                 "#childhood",
+                "#future",
                 "#together",
                 "#insights",
                 "#garden",
@@ -655,6 +657,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
       />
     );
   const area =
+    tab === "future" ? "walk" :
     tab === "ask" || tab === "studio" || tab === "conversation" || tab === "childhood"
       ? "journal"
       : tab === "relay"
@@ -736,7 +739,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             )}
           </p>
         )}
-        {area === "journal" && (
+        {area === "journal" && tab !== "childhood" && (
           <div className="memoryNav" aria-label={ui("Memory tools")}>
             {memoryItems.map(([id, label, Icon]) => (
               <button
@@ -773,7 +776,10 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             </button>
           </div>
         )}
-        {tab === "childhood" ? (
+        {tab === "future" ? (
+          <FutureSelf walk={walk} goal={dailyGoal} back={()=>navigate("walk")}
+            covered={!!view || tour || !!special || family.visible}/>
+        ) : tab === "childhood" ? (
           <Childhood walk={walk} goal={dailyGoal} mine={mine} live={live}
             covered={!!view || tour || !!special || family.visible}
             record={()=>begin(undefined,guideCode)}
@@ -946,7 +952,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
             <Play size={16} /> {ui("Watch the film")}
           </a>
           <FamilyWeek family={family} days={walk.days} today={walk.today} goal={dailyGoal} />
-          <Field day={walk.today} paired={!!family.partner} walking={walk.active && !walk.demo} steps={walk.days[walk.today]?.steps??0} go={()=>{if(walk.demo)walk.toggleDemo();navigate("together")}}/>
+          <Field goal={dailyGoal} day={walk.today} paired={!!family.partner} walking={walk.active && !walk.demo} steps={walk.days[walk.today]?.steps??0} go={()=>{if(walk.demo)walk.toggleDemo();navigate("together")}}/>
           <button onClick={() => setView("privacy")}>
             <ShieldCheck /> {ui("Privacy & storage")}
           </button>

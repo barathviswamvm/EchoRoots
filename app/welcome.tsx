@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Footprints,
   CirclePlay,
+  MailOpen,
   HeartHandshake,
   Languages,
 } from "lucide-react";
@@ -15,6 +16,7 @@ import { welcomeCopy } from "../lib/welcome-copy";
 import { guides } from "../lib/guides";
 import { storyFor } from "../lib/family-stories";
 import { HomeLandscape, place } from "./home-landscape";
+import { homeActions } from "../lib/home-options";
 import { Halfway } from "./first-walk";
 import "./welcome.css";
 import { firstTwentyTitle } from "./first-twenty";
@@ -33,6 +35,7 @@ export function Welcome({
   pending: boolean;
 }) {
   const words = welcomeCopy(language);
+  const actions = homeActions(language);
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
     const dialog = ref.current!;
@@ -97,34 +100,59 @@ export function Welcome({
           <div className="homeChoices">
             <button data-start="solo" onClick={() => begin("walk")}>
               <Footprints />
-              {words.solo}
+              {actions.start}
               <ArrowRight />
             </button>
             <button data-start="beside" onClick={() => begin("beside")}>
               <HeartHandshake />
-              {words.together}
+              {actions.together}
               <ArrowRight />
             </button>
           </div>
           <Halfway key={language} language={language} copy={copy} />
-          <button
-            className="homePractice"
-            data-start="twenty"
-            onClick={() => begin("twenty")}
+          <details
+            className="homeExplore"
+            data-explore=""
+            onToggle={(event) => {
+              const panel = event.currentTarget;
+              if (panel.open)
+                requestAnimationFrame(() =>
+                  panel.scrollIntoView({ block: "nearest" }),
+                );
+            }}
           >
-            <CirclePlay size={21} />
-            {firstTwentyTitle(language)}
-            <ArrowRight size={17} />
-          </button>
-          <div className="homeIntroLinks">
-            <button onClick={() => begin("minute")}>
-              {copy("Try a walk in 60 seconds")}
+            <summary>
+              <span>{actions.explore}</span>
+              <ChevronDown size={17} />
+            </summary>
+            <button
+              className="homePractice"
+              data-start="future"
+              onClick={() => begin("future")}
+            >
+              <MailOpen size={21} />
+              {actions.forLater}
+              <ArrowRight size={17} />
             </button>
-            <a href="/judge">
-              {copy("Watch the film")}
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
+            <button
+              className="homePractice"
+              data-start="twenty"
+              onClick={() => begin("twenty")}
+            >
+              <CirclePlay size={21} />
+              {firstTwentyTitle(language)}
+              <ArrowRight size={17} />
+            </button>
+            <div className="homeIntroLinks">
+              <button onClick={() => begin("minute")}>
+                {copy("Try a walk in 60 seconds")}
+              </button>
+              <a href={"/judge?lang=" + language + "#film"}>
+                {copy("Watch the film")}
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </details>
         </div>
       </div>
     </dialog>

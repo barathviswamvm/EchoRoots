@@ -221,6 +221,7 @@ export default function useWalk(ids: string[],demoIds:string[]=[]) {
         [date]: { ...mergeSteps(prior, raw, date, pool.current), walkMark: null },
       };
       localStorage.setItem(storage, JSON.stringify(saved));
+      window.dispatchEvent(new Event("amma:step-import"));
       data.current = saved;
       setDays(saved);
       setToday(date);

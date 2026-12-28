@@ -65,3 +65,19 @@ No volunteer results have been collected here. The automated exercise does not e
 | 1 | — | — | — | — | — |
 | 2 | — | — | — | — | — |
 | 3 | — | — | — | — | — |
+
+## Three-pair summary
+
+Each participant starts an individual check on their own phone before pairing. Choose daily goals first. After the walk, optionally record whether pairing required help. Each participant finishes the check and exports the file privately. Repeat the export after the next day's walk to include that observation.
+
+Open [Check two phones](https://walk-with-amma.vercel.app/#field) and expand **Three-pair field check**. Select two finished reports from the same walk for each pair. Use the latest export per phone. Files are read locally. The sheet rejects identical reports, unexpected fields and checks marked as including imports. It cannot authenticate the devices or identify two different exports of the same walk. The observer needs to verify the pairing and provenance.
+
+- Unaided pairing requires a recorded response on both devices and an observed pairing. Leave the question blank if it was already paired.
+- Goal completion uses the daily goal at the start of the check. It needs observed tracking and a goal that had yet to be reached. Missing information is excluded.
+- On-time playback counts first plays at the expected step among reports with both step numbers. Each phone contributes at most one observation. A delayed manual tap can affect the result.
+- Mean absolute step error is the average absolute difference from the walker's manual count. The worksheet shows how many phones had that reference.
+- Next-day counts record observations only. A report exported early cannot establish a missed walk.
+
+After all three pairs are loaded, confirm that participants consented and walked on physical devices before downloading the aggregate JSON. Closing the worksheet clears the loaded exports. The original phone checks remain on their own devices until removed.
+
+Two simulated browser profiles also verified that milestone notices start off, playback status is shared only on request and a later sync removes it after withdrawal. These checks and the synthetic worksheet fixtures do not populate the volunteer table.

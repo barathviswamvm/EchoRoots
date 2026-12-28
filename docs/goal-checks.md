@@ -17,3 +17,11 @@ The [second live run](spoken-goals-repeat.json) got the 350-step phrase right. I
 The [third live run](spoken-goals-verified.json) on [the updated interpreter](https://github.com/barathviswamvm/EchoRoots/commit/5a96839a51c2f386476d566df897a5c8560c1f26) returned all nine intended goals. These are repeat checks on known phrases. They do not estimate accuracy on new speakers, dialects or street noise.
 
 Run `node --test tests/voice-goal.test.mjs` offline. For a fresh speech run on macOS with Aman, Lekha and Vani installed and ffmpeg available, set `WALK_TEST_ORIGIN` to a deployment you own and run `node build-tools/spoken-goals.mjs`. This makes nine metered requests. The temporary audio is deleted after the run.
+
+## Combining languages
+
+The [initial synthetic run](mixed-before.json) on the previous release used an English control, a Hindi-English request and a Tamil-English request. All three asked to pause for fatigue and proposed 500 steps. The transcripts contained the number, but the old voice-goal endpoint returned no candidate in all three cases.
+
+The [command interpreter](../lib/mixed-walk.mjs) now matches the whole request, including common spellings of “let’s do” in different scripts. [Regression tests](../tests/outdoor.test.mjs) replay the observed transcripts, vary the count and include ambiguous or negated commands. The preview can pause without storing a change. A valid goal on a real walk requires confirmation.
+
+To repeat the three metered requests on the same macOS setup, set `WALK_TEST_ORIGIN` to your own deployment and run `node build-tools/spoken-goals.mjs --mixed`. This checks transcription and extraction of the proposed number. Pause, microphone state and manual confirmation are tested separately in browser simulations. Recognition of unfamiliar phrasing or outdoor speech can vary.

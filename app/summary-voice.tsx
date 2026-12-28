@@ -119,8 +119,14 @@ export default function SummaryVoice({
         </button>
       ) : (
         <small role="status">
-          {ui("Spoken summary needs an installed")}{" "}
-          {guides[language]?.name || ui("English")} {ui("or English voice.")}
+          {language === "en" || !Object.hasOwn(guides, language) ? (
+            "Install an English voice to hear the summary."
+          ) : (
+            <>
+              {ui("Spoken summary needs an installed")}{" "}
+              {guides[language].native} {ui("or English voice.")}
+            </>
+          )}
         </small>
       )}
     </div>

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-28T02:30:39.481Z",
+  "metric": "Fatigue and a proposed goal, synthetic speech in a quiet digital channel",
+  "correct": 0,
+  "total": 3,
+  "samples": [
+    {
+      "language": "en",
+      "voice": "Aman",
+      "phrase": "I’m tired today. Let’s do five hundred steps.",
+      "expected": 500,
+      "status": 200,
+      "ms": 4096,
+      "transcript": "I am tired today. Let's do 500 steps.",
+      "goal": null,
+      "correct": false
+    },
+    {
+      "language": "hi",
+      "voice": "Lekha",
+      "phrase": "माँ, आज थोड़ा टायर्ड हूँ। Let's do five hundred steps.",
+      "expected": 500,
+      "status": 200,
+      "ms": 2108,
+      "transcript": "माँ, आज थोड़ा टायर्ड हूँ। लेट अस डू 500 स्टेप्स।",
+      "goal": null,
+      "correct": false
+    },
+    {
+      "language": "ta",
+      "voice": "Vani (Tamil (India))",
+      "phrase": "அம்மா, இன்னிக்கு கொஞ்சம் டயர்டா இருக்கேன். Let's do five hundred steps.",
+      "expected": 500,
+      "status": 200,
+      "ms": 2329,
+      "transcript": "அம்மா, இன்னைக்கு கொஞ்சம் டயர்ட்டா இருக்கேன். லெட்ஸ் டூ 500 ஸ்டெப்ஸ்.",
+      "goal": null,
+      "correct": false
+    }
+  ]
+}

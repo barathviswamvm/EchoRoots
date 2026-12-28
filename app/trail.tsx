@@ -1,4 +1,6 @@
 "use client";
+import { FutureReminder, futureTitle } from "./future-self";
+import { MailOpen } from "lucide-react";
 import { trailWords } from "./childhood";
 import {firstTwentyTitle} from "./first-twenty";
 import {walkWords} from "../lib/return-copy";
@@ -356,6 +358,8 @@ export default function Trail({workoutPlan,onWorkoutHandled,
       )}
       {today && panel === "workout" && (
         <Workout
+          saveGoal={saveGoal}
+          saveError={settings.saveError}
           family={family}
           stories={allowed.filter((m) => eligible(m))}
           liveVoice={live}
@@ -425,11 +429,13 @@ export default function Trail({workoutPlan,onWorkoutHandled,
             edit={() => settings.edit(true)}
             tour={tour}
           />
+          {!demo && today && <FutureReminder walk={w} open={()=>navigate("future")} />}
           {!demo && !w.active && !w.loading && today && <PaceGuide days={days} today={today} language={language} partner={family.partner} settings={settings} />}
           {!demo && !w.active && !w.loading && <>
             {steps>0 && <button className="journeyLink" onClick={openTomorrow}>
               <HeartHandshake size={19}/>{tomorrowCopy(language).title}<ArrowRight size={17}/>
             </button>}
+            <button className="journeyLink futureJump" data-open-future="" onClick={()=>navigate("future")}><MailOpen size={19}/>{futureTitle(language)}<ArrowRight size={17}/></button>
             <button data-open-childhood="" className="journeyLink" onClick={()=>navigate("childhood")}><Footprints size={19}/>{trailWords(language).title}<ArrowRight size={17}/></button>
             <div className="homeJourney">
               <button className="journeyLink" onClick={()=>{location.hash="beside"}}><HeartHandshake size={19}/>{ui("Walk with my family")}<ArrowRight size={17}/></button>

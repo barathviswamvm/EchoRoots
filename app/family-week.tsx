@@ -24,10 +24,11 @@ import {
   weekReport,
 } from "../lib/family-week.mjs";
 import "./family-week.css";
+import FamilyReport from "./family-report";
 
 const labels = (code: string) => words[code as keyof typeof words] ?? words.en;
 export const familyWeekTitle = (language: string) => labels(language).title;
-const routes = ["#family-week", "#family-week-demo"];
+const routes = ["#family-week", "#family-week-demo", "#family-report", "#family-report-demo"];
 
 type Props = { family: Family; days: Days; today: string; goal: number };
 export default function FamilyWeek({ family, days, today, goal }: Props) {
@@ -39,10 +40,12 @@ export default function FamilyWeek({ family, days, today, goal }: Props) {
   const [error, warn] = useState(false),
     [selected, select] = useState(""),
     [choice, choose] = useState(0);
+  const [report, read] = useState(false);
   const [showing, show] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
 
-  function open(example = false) {
+  function open(example = false, summary = false) {
+    read(summary);
     select("");
     confirm(false);
     warn(false);
@@ -58,7 +61,7 @@ export default function FamilyWeek({ family, days, today, goal }: Props) {
   }
   useEffect(() => {
     function visit() {
-      if (routes.includes(location.hash)) open(location.hash === routes[1]);
+      if (routes.includes(location.hash)) open(location.hash.endsWith("-demo"), location.hash.startsWith("#family-report"));
       else {
         sheet.current?.close();
         show(false);
@@ -113,6 +116,7 @@ export default function FamilyWeek({ family, days, today, goal }: Props) {
     select("");
   }
   function toggleSample() {
+    read(false);
     preview(!demo);
     select("");
     confirm(false);
@@ -145,8 +149,8 @@ export default function FamilyWeek({ family, days, today, goal }: Props) {
           </button>
         </div>
         <div className="fwBody">
-          <h2 id="fw-title">{t.title}</h2>
-          <p>{t.intro}</p>
+          <h2 id="fw-title">{started && report ? ui("Weekly report") : t.title}</h2>
+          {(!started || !report) && <p>{t.intro}</p>}
           <div className="fwDates">
             <span>
               {fmt(plan.start)} – {fmt(weekDate(plan.start, 6))}
@@ -155,6 +159,13 @@ export default function FamilyWeek({ family, days, today, goal }: Props) {
               {demo ? ui("Back") : t.demo}
             </button>
           </div>
+          {started && !report && <button className="fwMain" data-toggle-report="" onClick={() => read(true)}><CalendarHeart size={18}/>{ui("Weekly report")}</button>}
+          {started && report ? (
+            <>
+              <FamilyReport view={view} days={days} demo={demo} key={plan.start+String(demo)} />
+              <button className="fwMain" data-toggle-report="" onClick={() => read(false)}><CalendarHeart size={18}/>{t.title}</button>
+            </>
+          ) : <>
           <div className="fwPanel">
             {started ? (
               <div className="fwTotal" role="status">
@@ -304,6 +315,7 @@ export default function FamilyWeek({ family, days, today, goal }: Props) {
               <small>{t.compareNote}</small>
             </section>
           )}
+          </>}
           {!demo && (
             <>
               {!started && (

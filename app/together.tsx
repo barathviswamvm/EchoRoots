@@ -36,6 +36,7 @@ import Generations, { type Trail, type Action } from "./generations";
 import { journey, recordDay } from "../lib/generations.mjs";
 import { GoalSheet, useTraining } from "./fitness";
 import type { Days } from "./use-walk";
+import { Presence, usePartnerMotion } from "./presence";
 import { useBeside, VoicePath } from "./beside";
 import Tomorrow, { tomorrowCopy } from "./tomorrow";
 import { tomorrowPoint } from "../lib/tomorrow.mjs";
@@ -111,11 +112,13 @@ function Landscape({
   steps,
   other,
   active,
+  moving,
   refArt,
 }: {
   steps: number;
   other: number;
   active: boolean;
+  moving: boolean;
   refArt: RefObject<SVGSVGElement | null>;
 }) {
   const ui = useCopy();
@@ -269,7 +272,7 @@ function Landscape({
           }
         >
           <ellipse rx="21" ry="4" fill="#654023" opacity=".27" />
-          <Walker reverse={!!i} moving={active && p < 1} />
+          <Walker reverse={!!i} moving={(i ? moving : active) && p < 1} />
         </g>
       ))}
       <path
@@ -1132,6 +1135,7 @@ export default function Together({
     b = progress(right, otherTarget);
   const met = a === 1 && b === 1;
   const person = partner?.name || (demo ? sample.mom : ui("Your partner"));
+  const pulse = usePartnerMotion(partner?.id, today, other, partner?.goal);
   const sync = useRef(f.sync);
   sync.current = f.sync;
   useEffect(() => {
@@ -1208,6 +1212,7 @@ export default function Together({
             steps={500 * a}
             other={500 * b}
             active={active}
+            moving={!classic && pulse.moving}
             refArt={art}
           />
           {!classic && (
@@ -1246,6 +1251,9 @@ export default function Together({
             )}
           </div>
         </div>
+        {partner && !classic && (
+          <Presence key={partner.id + today} family={f} today={today} pulse={pulse} />
+        )}
         {demo && (
           <div className="bmDemo">
             <strong>

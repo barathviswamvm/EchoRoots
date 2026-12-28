@@ -97,3 +97,59 @@ test("reports unlock and observed play separately, even after replay", () => {
     undefined,
   );
 });
+
+import { fieldStudy } from "../lib/pilot.mjs";
+test("three field pairs use observed denominators and exclude unknown counts", () => {
+  const rows = Array.from({ length: 6 }, (_, i) =>
+    exportTrial(
+      observe(
+        { ...run, startGoal: 132, aided: i === 1 },
+        {
+          day: date,
+          paired: true,
+          walking: true,
+          steps: 132 + i,
+          heard: i === 0,
+          unlockedAt: 132,
+          stop: true,
+          manual: i ? 100 : null,
+          now: 3000 + i * 1000,
+        },
+      ),
+      "ta",
+    ),
+  );
+  const pairs = [rows.slice(0, 2), rows.slice(2, 4), rows.slice(4)];
+  const s = fieldStudy(pairs);
+  assert.deepEqual(s.unaided, [2, 3]);
+  assert.deepEqual(s.finished, [3, 3]);
+  assert.deepEqual(s.onStep, [1, 1]);
+  assert.equal(s.meanAbsoluteError, 3);
+  assert.equal(s.counted, 5);
+  assert.throws(() => fieldStudy([pairs[0], pairs[0]]));
+  assert.throws(() =>
+    fieldStudy([[{ ...rows[0], includedImport: true }, rows[1]]]),
+  );
+  assert.throws(() => fieldStudy([[{ ...rows[0], name: "private" }, rows[1]]]));
+  assert.throws(() => fieldStudy([pairs[0], pairs[1], pairs[2], pairs[2]]));
+});
+test("older completed checks leave assistance, goal and playback metrics unknown", () => {
+  const rows = [0, 1].map((i) =>
+    exportTrial(
+      observe(run, {
+        day: date,
+        paired: true,
+        steps: 80 + i,
+        stop: true,
+        manual: null,
+        now: 7000,
+      }),
+      "hi",
+    ),
+  );
+  const s = fieldStudy([rows]);
+  assert.deepEqual(s.finished, [0, 0]);
+  assert.deepEqual(s.unaided, [0, 0]);
+  assert.deepEqual(s.onStep, [0, 0]);
+  assert.equal(s.meanAbsoluteError, null);
+});

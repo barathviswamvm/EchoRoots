@@ -4,11 +4,35 @@
 
 Amma walks at sunrise. I walk after work. She pauses at step 175 of 350 to leave a voice note. I hear her at step 750 of 1,500. **Halfway is the same place for both of us.**
 
-[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Try the interactive walkthrough](https://walk-with-amma.vercel.app/judge#minute) · [Watch Walk Through My Childhood · 60 seconds](https://walk-with-amma.vercel.app/childhood.mp4) · [Full walk in 4K](https://walk-with-amma.vercel.app/judge#full-film)
+[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Try the interactive walkthrough](https://walk-with-amma.vercel.app/judge#minute) · [One walk, two clocks · 60 seconds](https://walk-with-amma.vercel.app/two-clocks.mp4) · [Full walk in 4K](https://walk-with-amma.vercel.app/judge#full-film)
 
-[![Walk Through My Childhood. Listen at the start, halfway and finish.](public/childhood.jpg)](https://walk-with-amma.vercel.app/judge#film)
+[![One walk, two clocks. Amma at sunrise. Anu after work.](public/two-clocks.jpg)](https://walk-with-amma.vercel.app/judge#film)
+
+## Try it in a minute
+
+1. Open [the start screen](https://walk-with-amma.vercel.app/#welcome), pick a language and turn on sound. Tap **Hear the halfway note**. Watch 749 become 750 and hear the recording. The sample uses fictional voices and simulated steps.
+2. Walking alone? Under **Explore**, open [Walk With Your Future Self](https://walk-with-amma.vercel.app/#future) and try the last step of a 100-step example. No microphone or account needed.
+3. Preview the [Tamil outdoor workout](https://walk-with-amma.vercel.app/?lang=ta#workout) or open [a family’s Sunday report](https://walk-with-amma.vercel.app/#family-report-demo). Demo activity stays separate from daily totals.
+
+## Leave a message for yourself
+
+Record up to 20 seconds, listen back and choose tomorrow, a week from now or another date within a year. Set a step goal for this note. On or after that date, walking halfway in a single day makes the recording available. A goal of 351 unlocks at 176. Use phone motion and keep the browser visible. Rest days, step-file imports and previews cannot unlock a real note.
+
+One recording stays in this browser. You can delete it. Clearing site data removes it too. If you opt into a spoken goal, Sarvam processes a **separate** recording. Review the number before saving. Your personal message stays on your device.
+
+## Walk at different times
+
+[Walk with someone](https://walk-with-amma.vercel.app/#beside) and compare pairing codes privately. The companion moves as the other walker's progress syncs. Enable in-app alerts for halfway and finish milestones. After playback, the listener can choose to tell their partner that a note played today and can withdraw that status on the next sync. No automatic read receipt.
+
+[Your weekly report](https://walk-with-amma.vercel.app/#family-report) shows shared goal days and a daily chart for a paired family week. When observed, it also counts steps after the first incoming playback. An installed voice can read the summary. Choose a question about next week to discuss together. Save a PNG containing goal counts. It omits names, recordings and the step history.
+
+## A workout that can pause
+
+Turn on **Outdoor mode** in a [guided workout](https://walk-with-amma.vercel.app/#workout). Large controls, high contrast and optional phase vibrations on supported devices keep the timer easy to follow. With Talk as you walk, try “Amma, inniku konjam tired ah irukken. Let’s do 500 steps.” A recognized fatigue request pauses the session. Review the proposed 500-step goal and the halfway mark at 250. A preview never saves it. [Speech checks and limits](docs/goal-checks.md#combining-languages)
 
 ## Walk Through My Childhood
+
+[Watch the three-stop film](https://walk-with-amma.vercel.app/childhood.mp4)
 
 [Try the three stops](https://walk-with-amma.vercel.app/#childhood) with sound on. Walk past a bakery in [English](https://walk-with-amma.vercel.app/?lang=en#childhood), play street cricket in [Hindi](https://walk-with-amma.vercel.app/?lang=hi#childhood) or visit a market in [Tamil](https://walk-with-amma.vercel.app/?lang=ta#childhood). Each of the 11 languages has its own illustrated stories. The preview uses fictional recordings and leaves your steps unchanged.
 
@@ -55,7 +79,7 @@ Live translation is a separate, optional activity on one device. Use a fictional
 ## Verify the build
 
 - [Watch a paired unlock](https://walk-with-amma.vercel.app/judge#proof) or [repeat the next-day test](docs/field-test.md#a-next-day-reply-across-two-languages). Two isolated browser profiles used simulated motion, date and microphone input. The reply stayed locked at 49/100 and played at 50/100 with autoplay enabled.
-- [Compare two phone reports locally](https://walk-with-amma.vercel.app/#field). Compare the expected step with the first step when playback actually began. Physical accuracy and next-day participation still need volunteer tests.
+- [Compare two phone reports locally](https://walk-with-amma.vercel.app/#field). Compare the expected step with the first step when playback actually began. A [three-pair worksheet](docs/field-test.md#three-pair-summary) combines six completed reports locally. Physical accuracy and next-day participation still need volunteer tests.
 - [Import today’s steps](https://walk-with-amma.vercel.app/#pocket) from the [Android companion](android/) or the [iPhone development project](ios/README.md). Review the count and keep the higher total. The iPhone version needs Xcode and device testing. It is not distributed through the App Store or TestFlight.
 - [One More Step · earlier film](https://walk-with-amma.vercel.app/one-more-step.mp4) · [Architecture](docs/walking-architecture.md) · [Next-day demo](https://walk-with-amma.vercel.app/judge#tomorrow) · [Inspect the answer benchmark](docs/answer-benchmark.md), [trace all eleven Sarvam integrations](docs/feature-guide.md#how-the-eleven-sarvam-products-work) or [review the Cowork runs](https://walk-with-amma.vercel.app/cowork).
 

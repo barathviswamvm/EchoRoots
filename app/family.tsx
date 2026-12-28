@@ -27,6 +27,7 @@ import {
   parseLink,
 } from "../lib/pair-client.mjs";
 import { questionOpen } from "../lib/tomorrow.mjs";
+import { sharedPlayback } from "../lib/family-report.mjs";
 import { recentWeek, dayKey } from "../lib/walk.mjs";
 import { startWeek, weekMessage } from "../lib/family-week.mjs";
 import { pack, unpack } from "../lib/relay.mjs";
@@ -202,6 +203,7 @@ export function useFamily(
           question: d.outgoing,
           tomorrow: questionOpen(d.tomorrow, w.today) ? d.tomorrow : undefined,
           week: weekMessage(d.week, w.days, w.today),
+          playbackDay: sharedPlayback(d.playbackDay, w.today),
           days: recentWeek(w.today)
             .filter((k: string) => k >= d.since)
             .map((k: string) => [k, w.days[k]?.steps || 0]),
@@ -308,6 +310,7 @@ export function useFamily(
           name: peer.name,
           goal: peer.goal,
           week: peer.week,
+          playback: !!sharedPlayback(peer.playbackDay, today),
           id: session.room,
           steps: recentWeek(today).map(
             (date: string) => peer.days.find(([d]) => d === date)?.[1] || 0,
@@ -369,6 +372,30 @@ export function useFamily(
       return false;
     }
   }
+  const [played, recordPlay] = useState("");
+  useEffect(() => {
+    const receive = (event: Event) => {
+      const value = (event as CustomEvent).detail;
+      if (session && value?.room === session.room && value.date === today)
+        recordPlay(session.room + today);
+    };
+    window.addEventListener("beside:played", receive);
+    return () => window.removeEventListener("beside:played", receive);
+  }, [session, today]);
+  const canReport = !!session && played === session.room + today;
+  function sharePlayback(enabled: boolean) {
+    if (!session || !today || status?.status !== "active" || (enabled && !canReport)) return false;
+    try {
+      const saved = device.parse(JSON.parse(localStorage.getItem(storageKey) || "null"));
+      if (saved.token !== session.token || saved.room !== session.room) return false;
+      const next = device.parse({ ...saved, playbackDay: enabled ? today : undefined });
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      connect(next);
+      return true;
+    } catch {
+      return false;
+    }
+  }
   function changeWeek(week?: Device["week"]) {
     if (!session || status?.status !== "active" || running.current)
       return false;
@@ -398,6 +425,8 @@ export function useFamily(
     sentQuestion,
     tomorrow: questionOpen(peer?.tomorrow, today) ? peer?.tomorrow : undefined,
     changeWeek,
+    canReport,
+    sharePlayback,
     incomingQuestion:
       peer?.question && peer.question.id !== session?.dismissed
         ? peer.question.text

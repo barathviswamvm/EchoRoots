@@ -302,3 +302,28 @@
     gap: 16px;
   }
 }
+.proofRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  background: #f6ebcf;
+  border-radius: 22px;
+  padding: 8px;
+  gap: 4px;
+}
+.page .proofRow a {
+  display: block;
+  padding: 16px 20px;
+  border-radius: 17px;
+  line-height: 1.45;
+  font-size: 15px;
+}
+.proofRow a:hover,
+.proofRow a:focus-visible {
+  background: #fffcf0;
+}
+.proofRow b {
+  display: block;
+  font: 550 26px/1.4 var(--serif);
+  color: #9a3919;
+  margin-bottom: 6px;
+}

@@ -116,3 +116,85 @@
 .compareChecks dd {
   white-space: normal;
 }
+.fieldCheck .fieldSteps {
+  padding: 14px;
+  border-radius: 14px;
+  background: #edf1e1;
+  line-height: 1.57;
+}
+.fieldAid {
+  border: 0;
+  margin: 12px 0;
+  padding: 0;
+}
+.fieldAid legend {
+  font-size: 14px;
+  font-weight: 700;
+}
+.fieldAid button {
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: #edefe3;
+  font-size: 14px;
+  min-height: 44px;
+  margin: 6px 5px 2px 0;
+}
+.fieldAid button[aria-pressed="true"],
+.studyChoices .fieldFile[data-ok="true"] {
+  color: white;
+  background: #165242;
+}
+.fieldStudy {
+  margin-top: 18px;
+  border-top: 1px solid #c6d1be;
+  padding: 14px 0;
+}
+.fieldStudy summary {
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 1.5;
+}
+.studyChoices {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(auto-fit, minmax(106px, 1fr));
+}
+.fieldStudy .fieldFile {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 14px;
+  padding: 7px;
+  background: #e9ecdf;
+  overflow: hidden;
+  cursor: pointer;
+}
+.fieldStudy .fieldFile input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.fieldStudy .fieldFile:focus-within {
+  outline: 3px solid #b1401c;
+}
+.fieldStudy input[type="checkbox"] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: #124b41;
+}
+.fieldStudy dl div {
+  flex-wrap: wrap;
+}
+.fieldStudy dt {
+  flex: 1 1 128px;
+}
+.fieldCheck .fieldStart:disabled {
+  opacity: 0.57;
+  cursor: not-allowed;
+}

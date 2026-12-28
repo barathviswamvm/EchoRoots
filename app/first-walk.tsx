@@ -1,4 +1,5 @@
 "use client";
+import { homeActions } from "../lib/home-options";
 import { welcomeCopy } from "../lib/welcome-copy";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -76,6 +77,7 @@ export function Halfway({
   const sample = storyFor(language);
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false),
+    [heard, mark] = useState(false),
     [progress, setProgress] = useState(0),
     [error, warn] = useState(false);
   useEffect(() => {
@@ -84,8 +86,9 @@ export function Halfway({
   }, []);
   if (!sample) return null;
   const label = welcomeCopy(language);
+  const actions = homeActions(language);
   return (
-    <div className="halfPreview">
+    <div className="halfPreview" data-heard={heard}>
       <button
         type="button"
         data-start="message"
@@ -109,21 +112,21 @@ export function Halfway({
           )}
         </span>
         <span className="halfInfo">
-          <strong>{playing ? sample.title : label.hear}</strong>
+          <strong>{playing ? sample.title : actions.hear}</strong>
           <span>
             {sample.mom} 175/350 <Heart size={12} fill="currentColor" />{" "}
-            {copy("You")} 750/1,500
+            {copy("You")} {heard ? 750 : 749}/1,500
           </span>
           <span>{label.sample} · {Math.ceil(sample.seconds)}s</span>
         </span>
-        <span className="halfBadge">50%</span>
+        <span className="halfBadge">{heard ? "50%" : "+1"}</span>
         <i style={{ width: progress + "%" }} />
       </button>
       <audio
         ref={audio}
         preload="none"
         src={sample.audio}
-        onPlay={() => setPlaying(true)}
+        onPlaying={() => {mark(true);setPlaying(true);}}
         onPause={() => setPlaying(false)}
         onEnded={() => setProgress(0)}
         onTimeUpdate={(e) => {
@@ -133,8 +136,8 @@ export function Halfway({
         }}
       />
       {error && <small role="alert">{copy("Sample unavailable. Check your connection.")}</small>}
-      {playing && (
-        <div className="halfCaption">
+      {heard && (
+        <div className="halfCaption" role="status">
           {sample.words.map((w) => w.text).join(" ")}
         </div>
       )}
@@ -399,7 +402,7 @@ export function WalkTools({
           <UserRound size={16} />
           <span dir="auto">{name || text.profile}</span>
         </button>
-        {tab!=="conversation" && <button onClick={() => open("film")}>
+        {tab!=="conversation" && tab!=="future" && tab!=="childhood" && <button onClick={() => open("film")}>
           <CirclePlay size={17} />
           {text.guide}
         </button>}

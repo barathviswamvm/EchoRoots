@@ -234,7 +234,12 @@ export function VoicePath({
         onPlay={() => onPlaying?.(true)}
         onPause={() => onPlaying?.(false)}
         onError={() => onPlaying?.(false)}
-        onPlaying={() => window.dispatchEvent(new CustomEvent("beside:heard",{detail:chosen ? threshold(chosen,target):undefined}))}
+        onPlaying={() => {
+          if (!chosen) return;
+          window.dispatchEvent(new CustomEvent("beside:heard", {detail:threshold(chosen,target)}));
+          // Local event only. No playback data is published by the player.
+          window.dispatchEvent(new CustomEvent("beside:played", {detail:{room:session.room,date:today}}));
+        }}
         onEnded={(event) => {
           onPlaying?.(false);
           event.currentTarget.removeAttribute("src");

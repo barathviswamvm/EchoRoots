@@ -509,3 +509,67 @@
     min-height: 44px;
   }
 }
+
+/* Three primary choices on a first visit. Extras remain keyboard accessible. */
+.homeExplore {
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.homeExplore summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: #366255;
+}
+.homeExplore summary::-webkit-details-marker { display: none }
+.homeExplore[open] summary svg { transform: rotate(180deg) }
+.homeExplore button + button { margin-top: 7px }
+.homeWelcome .halfPreview .halfBadge {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.homeWelcome .halfPreview[data-heard=true] .halfBadge {
+  color: #f9ffe9;
+  background: #125343;
+}
+.homeWelcome .halfCaption { line-height: 1.55; text-wrap: pretty }
+.homeWelcome .homeIntroCopy { overflow-wrap: anywhere }
+.homeWelcome .homeIntroCopy .homeChoices button { min-height: 52px }
+.homeWelcome .homeIntroCopy .halfPreview { margin: 12px 0 0 }
+.homeWelcome .homeIntroCopy .halfPreview button { min-height: 86px }
+.homeWelcome .homeIntroCopy .halfInfo span { flex-wrap: wrap }
+.homeWelcome .homeIntroCopy .halfInfo strong { line-height: 1.42 }
+@media(max-width:760px) {
+  .homeWelcome .homeIntro .homeIntroCopy {
+    align-self: start;
+    margin: 0 auto;
+    padding-top: clamp(18px, 3.5svh, 34px);
+  }
+  .homeWelcome .homeIntro .homeIntroArt {height:clamp(172px,37svh,348px)}
+  .homeWelcome:not([lang="en"]) .homeIntro .homeIntroArt {height:clamp(153px,32svh,310px)}
+  .homeWelcome .homeChoices {gap:10px}
+  .homeWelcome .homeIntroCopy .homeLead { margin:12px 0 18px }
+  .homeWelcome .homeIntroCopy .halfInfo span {line-height:1.43}
+}
+@media(max-width:760px) and (max-height:730px) {
+  .homeWelcome .homeIntro .homeIntroArt,
+  .homeWelcome:not([lang="en"]) .homeIntro .homeIntroArt {height: 25svh;min-height:145px}
+  .homeWelcome .homeIntro .homeIntroCopy {padding-top:14px}
+  .homeWelcome .homeIntroCopy .homeLead {margin:8px 0 12px}
+  .homeWelcome .homeIntroCopy .homeChoices button {min-height:46px}
+  .homeWelcome .homeIntroCopy .halfPreview button {min-height:76px}
+}
+@media(max-width:360px) {
+  .homeWelcome .halfPreview button {padding-inline:8px;gap:6px}
+  .homeWelcome .halfPreview .halfBadge {padding:4px 6px;font-size:13px}
+}

@@ -6,6 +6,7 @@ import type { z } from "zod";
 import { useLanguage } from "./ui";
 import { trial, observe, exportTrial, compareCounts } from "../lib/pilot.mjs";
 import "./field.css";
+import FieldStudy, { studyWords } from "./field-study";
 import FieldCompare from "./field-compare";
 import { parseManualCount } from "../lib/device-check.mjs";
 const text: Record<string, string> = {
@@ -25,12 +26,14 @@ const key = "amma:field:v1";
 type Run = z.infer<typeof trial>;
 export default function Field({
   day,
+  goal,
   paired,
   walking,
   steps,
   go,
 }: {
   day: string;
+  goal: number;
   paired: boolean;
   walking: boolean;
   steps: number;
@@ -38,6 +41,7 @@ export default function Field({
 }) {
   const { copy: ui, language } = useLanguage(),
     ref = useRef<HTMLDialogElement>(null);
+  const labels = studyWords(language);
   const [run, set] = useState<Run | null>(null),
     [manual, count] = useState(""),
     [failed, warn] = useState(false);
@@ -57,7 +61,7 @@ export default function Field({
   }, []);
   const live = run?.stopped === null && run.date === day;
   function close() {
-    ref.current?.querySelectorAll("details").forEach(el=>el.open=false);
+    ref.current?.querySelectorAll("details").forEach((el) => (el.open = false));
     ref.current?.close();
     if (location.hash === "#field")
       history.replaceState(null, "", location.pathname + location.search);
@@ -74,14 +78,15 @@ export default function Field({
       return false;
     }
   }
-  function update(heard = false, stop = false, unlockedAt?:number) {
+  function update(heard = false, stop = false, unlockedAt?: number) {
     if (!run || !day) return;
     const next = observe(run, {
       day,
       steps,
       paired,
       walking,
-      heard, unlockedAt,
+      heard,
+      unlockedAt,
       now: Date.now(),
       stop,
       manual: parseManualCount(manual, 5),
@@ -92,9 +97,16 @@ export default function Field({
     update();
   }, [day, steps, paired, walking, run?.started]);
   useEffect(() => {
-    const heard = (e: Event) => update(true,false,(e as CustomEvent).detail);
+    const heard = (e: Event) => update(true, false, (e as CustomEvent).detail);
     window.addEventListener("beside:heard", heard);
     return () => window.removeEventListener("beside:heard", heard);
+  });
+  useEffect(() => {
+    const mark = () => {
+      if (live && run) save({ ...run, imported: true });
+    };
+    window.addEventListener("amma:step-import", mark);
+    return () => window.removeEventListener("amma:step-import", mark);
   });
   function start() {
     if (
@@ -106,6 +118,7 @@ export default function Field({
         heard: null,
         phone: 0,
         startCount: steps,
+        startGoal: goal,
         manual: null,
         returned: false,
         stopped: null,
@@ -164,6 +177,7 @@ export default function Field({
           <X />
         </button>
         <h2 id="fieldTitle">{ui("Check two phones")}</h2>
+        {!run && <p className="fieldSteps">{labels[1]}</p>}
         <p>{text[language]}</p>
         {failed && (
           <p role="alert">
@@ -182,7 +196,18 @@ export default function Field({
                 [ui("Walk with family"), clock(run.paired)],
                 [ui("Start walking"), clock(run.walking)],
                 [ui("Play original recording"), clock(run.heard)],
-                [impactWords(language).playStep,run.unlockedAt!==undefined && run.playbackStep!=null ? "🔓 "+run.unlockedAt+" → ▶ "+run.playbackStep+" (+"+(run.playbackStep-run.unlockedAt)+")":run.playbackStep ?? "—"],
+                [
+                  impactWords(language).playStep,
+                  run.unlockedAt !== undefined && run.playbackStep != null
+                    ? "🔓 " +
+                      run.unlockedAt +
+                      " → ▶ " +
+                      run.playbackStep +
+                      " (+" +
+                      (run.playbackStep - run.unlockedAt) +
+                      ")"
+                    : (run.playbackStep ?? "—"),
+                ],
                 [ui("Phone count"), run.phone],
                 [ui("Your count"), run.manual ?? "—"],
                 [ui("Walk complete"), clock(run.stopped)],
@@ -214,6 +239,26 @@ export default function Field({
             )}
             {live ? (
               <>
+                {run.paired !== null && (
+                  <fieldset className="fieldAid">
+                    <legend>{labels[2]}</legend>
+                    {[false, true].map((a, i) => (
+                      <button
+                        type="button"
+                        key={i}
+                        aria-pressed={run.aided === a}
+                        onClick={() =>
+                          save({
+                            ...run,
+                            aided: run.aided === a ? undefined : a,
+                          })
+                        }
+                      >
+                        {labels[3 + i]}
+                      </button>
+                    ))}
+                  </fieldset>
+                )}
                 <label>
                   {ui("How many did you count?")}
                   <input
@@ -251,7 +296,8 @@ export default function Field({
             </button>
           </>
         )}
-      <FieldCompare/>
+        <FieldCompare />
+        <FieldStudy />
       </dialog>
     </>
   );

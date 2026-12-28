@@ -42,32 +42,32 @@ export default function Judge() {
         <Experience />
         <section id="film" className={s.reel} aria-labelledby="feature-film">
           <small>60 SECONDS · ENGLISH CAPTIONS</small>
-          <h2 id="feature-film">Walk Through My Childhood</h2>
+          <h2 id="feature-film">One walk, two clocks</h2>
           <video
-            aria-label="Walk Through My Childhood, a family walking demo"
-            poster="/childhood.jpg"
+            aria-label="Halfway, a walking story in English, Hindi and Tamil"
+            poster="/two-clocks.jpg"
             width="1920"
             height="1080"
             controls
             playsInline
             preload="none"
-            src="/childhood.mp4"
+            src="/two-clocks.mp4"
           >
             <track
               default
               label="English"
               kind="captions"
               srcLang="en"
-              src="/childhood.vtt"
+              src="/two-clocks.vtt"
             />
           </video>
           <p>
-            A bakery, a cricket pitch and a market. Hear a different memory at
-            each stop. This preview uses fictional voices in English, Hindi and
-            Tamil with simulated steps.
+            Follow one family from 175 to 750. Listen for the Hindi note and the
+            Tamil coach. Two browsers, simulated motion and fictional voices.
+            The weekly report uses example days.
           </p>
-          <a href="/#childhood">
-            Try the three stops <ArrowUpRight size={16} />
+          <a href="/#future">
+            Leave a note for a future walk <ArrowUpRight size={16} />
           </a>
           <a href="#proof">
             Check the continuous paired walk <ArrowUpRight size={16} />
@@ -78,11 +78,11 @@ export default function Judge() {
         </section>
       </div>
       <div className={s.paths}>
-        <a href="/#voice-goal">
-          Set a voice goal <ArrowUpRight size={16} />
+        <a href="/?lang=ta#workout">
+          Try the Tamil workout <ArrowUpRight size={16} />
         </a>
-        <a href="/#impact">
-          Compare your walks <ArrowUpRight size={16} />
+        <a href="/#family-report-demo">
+          Read the family report <ArrowUpRight size={16} />
         </a>
         <a href="#tomorrow">
           See you tomorrow <ArrowUpRight size={16} />
@@ -91,6 +91,17 @@ export default function Judge() {
           Watch in 4K <ArrowUpRight size={16} />
         </a>
       </div>
+      <section className={s.proofRow} aria-label="What we tested">
+        <a href="#proof">
+          <b>749 → 750</b> Watch a paired unlock in two browsers
+        </a>
+        <a href="https://github.com/barathviswamvm/EchoRoots/blob/walk-with-amma/docs/goal-checks.md">
+          <b>9 of 9</b> Spoken goals in the latest synthetic test
+        </a>
+        <a href="/#field">
+          <b>Two phones</b> Run the field check. Volunteer results pending.
+        </a>
+      </section>
       <h2 id="full-film">The full walk in 4K</h2>
       <Film />
       <div className={s.paths}>
@@ -107,7 +118,7 @@ export default function Judge() {
           Compare two phones <ArrowUpRight size={16} />
         </a>
         <a href="/#workout">
-          Try a workout <ArrowUpRight size={16} />
+          Walk outdoors <ArrowUpRight size={16} />
         </a>
         <a href="/#generations">
           Walk with three generations <ArrowUpRight size={16} />
@@ -216,6 +227,10 @@ export default function Judge() {
         <a href="https://github.com/barathviswamvm/EchoRoots/blob/walk-with-amma/docs/goal-checks.md">
           Goal checks
         </a>
+        <a href="/#voice-goal">Set a voice goal</a>
+        <a href="/#impact">Compare your walks</a>
+        <a href="/#childhood">Try the three stops</a>
+        <a href="/childhood.mp4">Walk Through My Childhood</a>
         <a href="/one-more-step.mp4">One More Step</a>
         <a href="/#family-week-demo">Sample week</a>
         <a href="/family-workout.mp4">Earlier workout · 1:30</a>

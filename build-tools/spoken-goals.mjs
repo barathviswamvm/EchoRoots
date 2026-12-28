@@ -1,5 +1,5 @@
 // Run explicitly on macOS with these installed voices, ffmpeg, Node 22 and
-// a deployment you control. Makes nine live calls that consume API credits.
+// a deployment you control. Makes nine live calls (three with --mixed) that consume API credits.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -8,34 +8,45 @@ import { performance } from "node:perf_hooks";
 const origin = process.env.WALK_TEST_ORIGIN;
 if (!origin) throw new Error("Set WALK_TEST_ORIGIN to your test deployment.");
 const dir = mkdtempSync(join(tmpdir(), "walk-"));
-const tests = [
-  [
-    "en",
-    "Aman",
-    "I want to walk three hundred and fifty steps today",
-    "My goal is seven hundred and fifty steps",
-    "I want to walk one thousand steps today",
-  ],
-  [
-    "hi",
-    "Lekha",
-    "आज मैं तीन सौ पचास कदम चलना चाहती हूँ",
-    "आज मेरा लक्ष्य सात सौ पचास कदम है",
-    "आज मुझे एक हज़ार कदम चलना है",
-  ],
-  [
-    "ta",
-    "Vani (Tamil (India))",
-    "இன்று முந்நூற்று ஐம்பது அடிகள் நடக்க வேண்டும்",
-    "இன்று எழுநூற்று ஐம்பது அடிகள் நடக்க வேண்டும்",
-    "இன்று ஆயிரம் அடிகள் நடக்க வேண்டும்",
-  ],
-];
+const mixed = process.argv.includes("--mixed");
+const tests = mixed
+  ? [
+      ["en", "Aman", "I’m tired today. Let’s do five hundred steps."],
+      ["hi", "Lekha", "माँ, आज थोड़ा टायर्ड हूँ। Let's do five hundred steps."],
+      [
+        "ta",
+        "Vani (Tamil (India))",
+        "அம்மா, இன்னிக்கு கொஞ்சம் டயர்டா இருக்கேன். Let's do five hundred steps.",
+      ],
+    ]
+  : [
+      [
+        "en",
+        "Aman",
+        "I want to walk three hundred and fifty steps today",
+        "My goal is seven hundred and fifty steps",
+        "I want to walk one thousand steps today",
+      ],
+      [
+        "hi",
+        "Lekha",
+        "आज मैं तीन सौ पचास कदम चलना चाहती हूँ",
+        "आज मेरा लक्ष्य सात सौ पचास कदम है",
+        "आज मुझे एक हज़ार कदम चलना है",
+      ],
+      [
+        "ta",
+        "Vani (Tamil (India))",
+        "இன்று முந்நூற்று ஐம்பது அடிகள் நடக்க வேண்டும்",
+        "இன்று எழுநூற்று ஐம்பது அடிகள் நடக்க வேண்டும்",
+        "இன்று ஆயிரம் அடிகள் நடக்க வேண்டும்",
+      ],
+    ];
 const samples = [];
 try {
   for (const [language, voice, ...phrases] of tests) {
     for (const [i, phrase] of phrases.entries()) {
-      const expected = [350, 750, 1000][i];
+      const expected = mixed ? 500 : [350, 750, 1000][i];
       const file = join(dir, "test.aiff");
       execFileSync("say", ["-v", voice, "-o", file, phrase]);
       const pcm = execFileSync("ffmpeg", [
@@ -100,8 +111,9 @@ try {
     JSON.stringify(
       {
         date: new Date().toISOString(),
-        metric:
-          "Exact spoken step goal, synthetic speech in a quiet digital channel",
+        metric: mixed
+          ? "Fatigue and a proposed goal, synthetic speech in a quiet digital channel"
+          : "Exact spoken step goal, synthetic speech in a quiet digital channel",
         correct: samples.filter((s) => s.correct).length,
         total: samples.length,
         samples,

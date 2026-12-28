@@ -250,6 +250,7 @@ export default function PaceGuide({
           <small>
             {walk.resting
               ? ui("Keep my rest day")
+              : steps === 0 && !open ? ui("Today’s effort")
               : ui("Next walk") +
                 " · " +
                 format(walk.target) +

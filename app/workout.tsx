@@ -11,6 +11,8 @@ import {
   CircleCheck,
   Footprints,
   Headphones,
+  Sun,
+  Vibrate,
   Pause,
   Play,
   RotateCcw,
@@ -40,6 +42,8 @@ import { walkCopy } from "../lib/walk-talk.mjs";
 import type { Memory } from "../lib/archive";
 import WalkTalk from "./walk-talk";
 import EncourageRest from "./encourage-rest";
+import { outdoorCopy } from "../lib/outdoor-copy.mjs";
+import { directGoal, goalSpeech } from "../lib/voice-goal.mjs";
 import { restWords } from "../lib/encourage-copy.mjs";
 import { simulatedPace } from "../lib/encourage-walk.mjs";
 import { Leaf } from "lucide-react";
@@ -53,6 +57,8 @@ type Props = {
   walk: ReturnType<typeof useWalk>;
   language: string;
   onClose: () => void;
+  saveGoal?: (goal: number) => void;
+  saveError?: boolean;
   duration?: number;
   stories: Memory[];
   liveVoice: boolean;
@@ -254,6 +260,8 @@ export default function Workout({
   language,
   onClose,
   duration = 10,
+  saveGoal,
+  saveError,
   stories,
   liveVoice,
   agent,
@@ -299,6 +307,22 @@ export default function Workout({
   const { unlock, stop, speak, source, proof } = useVoice();
   const familyWords = useWorkoutWords();
   const appLanguage = useLanguage().language;
+  const outside = outdoorCopy(appLanguage);
+  const [outdoor, switchMode] = useState(false);
+  const [buzz, vibrate] = useState(false);
+  const [canBuzz, support] = useState(false);
+  const [proposal, propose] = useState<{
+    text: string;
+    goal: number;
+    saved: boolean;
+  } | null>(null);
+  const review = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    support(typeof navigator.vibrate === "function");
+  }, []);
+  useEffect(() => {
+    if (proposal) review.current?.scrollIntoView({ block: "center" });
+  }, [proposal]);
   const [playing, setPlaying] = useState(false);
   const [drafting, setDrafting] = useState(false);
   const noteFocus = useRef(false);
@@ -368,6 +392,28 @@ export default function Workout({
   const cadence = preview ? simulation.cadence : sessionCadence(stats);
   const still = !preview && (walk.autoPaused || !moving);
   const active = running && (preview || (walk.active && !still));
+  const stage = part.done ? 3 : part.index;
+  const priorStage = useRef(stage);
+  useEffect(() => {
+    const previous = priorStage.current;
+    priorStage.current = stage;
+    if (
+      !canBuzz ||
+      !buzz ||
+      !outdoor ||
+      !active ||
+      document.hidden ||
+      previous >= stage
+    )
+      return;
+    // Vibration is optional. The visible phase, timer and speech always work
+    // independently of OS support and device preferences.
+    try {
+      navigator.vibrate(stage === 3 ? [110, 70, 110] : 95);
+    } catch {
+      support(false);
+    }
+  }, [outdoor, canBuzz, buzz, stage, active]);
   const tracking = useRef(false);
   const pauseWalk = walk.pause;
   const pause = useCallback(() => {
@@ -460,11 +506,15 @@ export default function Workout({
     else stop();
     return stop;
   }, [audible, lang, speak, stop]);
-  function restNow() {
+  function restNow(command?: string) {
+    const goal = command && directGoal(lang, command);
+    if (command && typeof goal === "number")
+      propose({ text: command, goal, saved: false });
     offerRest(true);
     pause();
   }
   function begin(demo: boolean) {
+    propose(null);
     offerRest(false);
     stop();
     if (voice) unlock();
@@ -554,6 +604,7 @@ export default function Workout({
     <dialog
       className={[
         "wo",
+        outdoor && "woOutdoor",
         (talk || (paused && resting)) && "talking",
         !setup && !summary && (family.partner || preview) && "woDuet",
       ]
@@ -587,6 +638,32 @@ export default function Workout({
           voiceToggle
         )}
       </div>
+      {!summary && (
+        <div className="woMode">
+          <button
+            type="button"
+            data-outdoor-toggle=""
+            aria-pressed={outdoor}
+            onClick={() => switchMode(!outdoor)}
+          >
+            <Sun size={20} />
+            <span>{outside.title}</span>
+            <i aria-hidden="true" />
+          </button>
+          {outdoor && canBuzz && (
+            <button
+              type="button"
+              data-outdoor-vibrate=""
+              aria-pressed={buzz}
+              onClick={() => vibrate(!buzz)}
+            >
+              <Vibrate size={18} />
+              <span>{outside.buzz}</span>
+              <i aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
       {setup ? (
         <div className="woSetup">
           <div className="woIntro">
@@ -690,6 +767,25 @@ export default function Workout({
             </h2>
             {summary ? (
               <CircleCheck size={66} strokeWidth={1.4} />
+            ) : outdoor ? (
+              <div data-outdoor-stats="" className="woOutdoorStats">
+                <b>{stats.steps.toLocaleString(appLanguage + "-IN")}</b>
+                <span>
+                  <Footprints size={18} />
+                  {ui("Steps")}
+                </span>
+                <div>
+                  <span role="status">
+                    {paused
+                      ? ui("Paused")
+                      : !preview && walk.autoPaused
+                        ? ui("Resting")
+                        : ui("Phase ") + (part.index + 1) + ui(" of 3")}
+                  </span>
+                  <strong role="timer">{clock(part.left)}</strong>
+                  <span>{ui("left in this phase")}</span>
+                </div>
+              </div>
             ) : (
               <Dial
                 part={part}
@@ -759,6 +855,71 @@ export default function Workout({
               selectEasy={selectEasy}
             />
           )}
+          {paused && resting && proposal && (
+            <div
+              ref={review}
+              className="woRest"
+              data-mixed-review=""
+              role="status"
+            >
+              <small lang={lang} dir="auto">
+                “{proposal.text}”
+              </small>
+              {!proposal.saved && !preview && (
+                <small>
+                  {ui("Voice goal")} · {proposal.goal}?
+                </small>
+              )}
+              <b>{goalSpeech(appLanguage, proposal.goal)}</b>
+              {preview ? (
+                <small>
+                  {ui("Simulated workout. Your daily steps are unchanged.")}
+                </small>
+              ) : proposal.saved ? (
+                <p>
+                  {saveError ? (
+                    ui("Couldn’t save. Check the date and browser storage.")
+                  ) : (
+                    <>
+                      <CircleCheck size={18} /> {ui("Goal")} · {proposal.goal}
+                    </>
+                  )}
+                </p>
+              ) : (
+                saveGoal && (
+                  <div className="woRestChoices">
+                    <button
+                      type="button"
+                      className="woRestEasy"
+                      data-goal-accept=""
+                      onClick={() => {
+                        if (!preview && !walk.demo) {
+                          saveGoal(proposal.goal);
+                          propose({ ...proposal, saved: true });
+                        }
+                      }}
+                    >
+                      {outside.save}
+                    </button>
+                    <button
+                      className="woRestPlay"
+                      onClick={() => propose(null)}
+                    >
+                      {ui("Cancel")}
+                    </button>
+                  </div>
+                )
+              )}
+            </div>
+          )}
+          {paused && !preview && walk.notice && (
+            <div role="alert" data-motion-help="" className="woRest">
+              <b>{ui(walk.notice)}</b>
+              {!walk.notice.startsWith("Progress updated in another tab") && (
+                <p>{outside.motion}</p>
+              )}
+            </div>
+          )}
           {!summary && (
             <FamilyWorkout
               family={family}
@@ -789,7 +950,7 @@ export default function Workout({
               />
             ) : (
               <div className="woCoachRow" lang={lang}>
-                <button className="woTired" onClick={restNow}>
+                <button className="woTired" onClick={() => restNow()}>
                   <Leaf size={18} />
                   {restWords(lang).tired.split("|")[0]}
                 </button>
@@ -804,17 +965,20 @@ export default function Workout({
                 </button>
               </div>
             ))}
-          {!talk && !playing && hint && (
-            <div className="woCue" role="status">
-              <p lang={alert ? appLanguage : lang}>{ui(hint)}</p>
-              {!alert && (
-                <small>
-                  {guides[lang].native} ·{" "}
-                  {voice ? ui(source) || ui("Voice on") : ui("Captions")}
-                </small>
-              )}
-            </div>
-          )}
+          {!talk &&
+            !playing &&
+            hint &&
+            !(paused && !preview && walk.notice) && (
+              <div className="woCue" role="status">
+                <p lang={alert ? appLanguage : lang}>{ui(hint)}</p>
+                {!alert && (
+                  <small>
+                    {guides[lang].native} ·{" "}
+                    {voice ? ui(source) || ui("Voice on") : ui("Captions")}
+                  </small>
+                )}
+              </div>
+            )}
           {summary ? (
             <div className="woActions">
               <p>

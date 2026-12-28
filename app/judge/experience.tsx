@@ -18,6 +18,7 @@ import { storyFor } from "../../lib/family-stories";
 import { welcomeCopy } from "../../lib/welcome-copy";
 import { threshold } from "../../lib/beside.mjs";
 import { impactExample } from "../../lib/walking-impact.mjs";
+import future from "../../lib/future-copy.json";
 import voice from "../../lib/voice-goal-copy.json";
 import words from "../../lib/impact-copy.json";
 import walk from "../../lib/beside-copy.json";
@@ -214,6 +215,10 @@ export default function Experience() {
           <p>{t.caution}</p>
           <a href={href + "#impact"}>
             {t.mine}
+            <ArrowRight size={17} />
+          </a>
+          <a href={href + "#future"}>
+            {future[language].title}
             <ArrowRight size={17} />
           </a>
           <a href={href + "#tomorrow"}>

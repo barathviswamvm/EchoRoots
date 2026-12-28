@@ -19,6 +19,7 @@ import { listeningHint } from "../lib/listening.mjs";
 import { intent, remainingId, replyText, walkCopy } from "../lib/walk-talk.mjs";
 import Proof, { operations, type ProofItem } from "./proof";
 import "./walk-talk.css";
+import { outdoorCopy } from "../lib/outdoor-copy.mjs";
 import { restWords } from "../lib/encourage-copy.mjs";
 
 type Props = {
@@ -29,7 +30,7 @@ type Props = {
   stories: Memory[];
   preview: boolean;
   close: () => void;
-  onPause: () => void;
+  onPause: (command?: string) => void;
   onSlow: () => void;
 };
 type Caption = { source: string; text: string; lang?: string };
@@ -62,6 +63,7 @@ export default function WalkTalk({
   const pending = useRef<AbortController | null>(null);
   const [active, setActive] = useState(false);
   const [recording, setRecording] = useState(false);
+  const [micBlocked, blocked] = useState(false);
   const [status, setStatus] = useState("");
   const [query, setQuery] = useState("");
   const [caption, setCaption] = useState<Caption | null>(null);
@@ -119,6 +121,7 @@ export default function WalkTalk({
     pending.current = control;
     const { signal } = control;
     const handsFree = !command;
+    blocked(false);
     setRecording(handsFree);
     setActive(true);
     setStatus(handsFree ? "Waiting for mic…" : "");
@@ -140,7 +143,7 @@ export default function WalkTalk({
       audio = new AudioContext();
     } catch {
       stop("Audio unavailable. Try again or follow the text.");
-      if (command && intent(command, lang) === "rest") onPause();
+      if (command && intent(command, lang) === "rest") onPause(command);
       if (command && intent(command, lang) === "slow") onSlow();
       return;
     }
@@ -163,7 +166,7 @@ export default function WalkTalk({
       }
       if (action === "rest") {
         stop();
-        onPause();
+        onPause(input);
         return;
       }
       if (action === "slow") onSlow();
@@ -255,7 +258,10 @@ export default function WalkTalk({
         if (!signal.aborted) stop();
         return;
       }
-      const stream = await openMic(signal);
+      const stream = await openMic(signal).catch((error) => {
+        if (!signal.aborted) blocked(true);
+        throw error;
+      });
       while (!signal.aborted && !document.hidden) {
         const recording = await captureQuestion(
           context,
@@ -340,6 +346,19 @@ export default function WalkTalk({
           );
         })}
       </div>
+      {preview && !active && (
+        <button
+          className="woMixedTry"
+          lang={lang}
+          data-mixed-try=""
+          onClick={() => void run(outdoorCopy(lang).example)}
+        >
+          <AudioLines size={18} />
+          <span>
+            {ui("Try demo")} · “{outdoorCopy(lang).example}”
+          </span>
+        </button>
+      )}
       {script && (
         <small>
           {script.q1} · {script.q2}
@@ -373,7 +392,13 @@ export default function WalkTalk({
         </button>
       )}
       <div role="status">
-        {status && <small className="wtStatus">{ui(status)}</small>}
+        {micBlocked ? (
+          <small className="wtStatus" data-mic-help="">
+            {outdoorCopy(language).mic}
+          </small>
+        ) : (
+          status && <small className="wtStatus">{ui(status)}</small>
+        )}
         {query && <small lang={lang}>“{query}”</small>}
         {caption && (
           <div className="wtCaption">
