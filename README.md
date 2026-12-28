@@ -46,7 +46,7 @@ For your own route, choose a saved recording with word timings. A passage opens 
 
 For a real walk, open Together and invite family to a private marathon. Joining the weekly challenge is a separate choice. Each day, the group averages the fraction each participant has walked toward their own goal. Rest days sit out and each contribution stops at 100%. Five full days of progress by Sunday light the beacon. Open Together to sync. A weekly recap can be read aloud using a voice installed on the device.
 
-[Read the goal checks](docs/goal-checks.md) for the halfway calculation and three live tests using the same nine synthetic commands. We fixed two Hindi patterns. The scores went from 8/9 to 8/9 to 9/9.
+[Read the goal checks](docs/goal-checks.md) for the halfway calculation and repeatable speech tests. One English request was transcribed as “seven hundred and fifty” but interpreted as 575. We now parse standard English step counts locally. All three synthetic requests combining fatigue and a goal returned 500 on the repeat run.
 
 ## Can a familiar voice help me finish a walk?
 

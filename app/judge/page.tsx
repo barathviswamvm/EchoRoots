@@ -96,7 +96,7 @@ export default function Judge() {
           <b>749 → 750</b> Watch a paired unlock in two browsers
         </a>
         <a href="https://github.com/barathviswamvm/EchoRoots/blob/walk-with-amma/docs/goal-checks.md">
-          <b>9 of 9</b> Spoken goals in the latest synthetic test
+          <b>3 of 3</b> Synthetic 500-step requests after a phrasing fix
         </a>
         <a href="/#field">
           <b>Two phones</b> Run the field check. Volunteer results pending.

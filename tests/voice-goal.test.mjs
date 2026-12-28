@@ -169,3 +169,68 @@ test("extracts an explicit Hindi target without choosing among alternatives", ()
   assert.equal(directGoal("hi", "मेरा लक्ष्य 750 या 850 कदम है।"), null);
   assert.equal(directGoal("hi", "मेरा लक्ष्य ५१,००० कदम है।"), null);
 });
+
+import { spokenCardinal } from "../lib/spoken-cardinal.mjs";
+test("written counts and numeric counts agree without a model conversion", async (t) => {
+  const spy = t.mock.method(globalThis, "fetch", async () => {
+    throw Error("No service should be needed");
+  });
+  for (const [words, n] of [
+    ["seven hundred and fifty", 750],
+    ["three hundred fifty", 350],
+    ["five hundred and seventy-five", 575],
+    ["fifty", 50],
+    ["forty-nine thousand nine hundred and ninety-nine", 49999],
+    ["one thousand and one", 1001],
+    ["fifty thousand", 50000],
+  ]) {
+    assert.equal(
+      await interpretGoal("en", "My goal is " + words + " steps."),
+      n,
+    );
+    assert.equal(
+      directGoal("en", "I want to walk " + words + " steps today"),
+      n,
+    );
+    assert.equal(directGoal("en", "My goal is " + n + " steps."), n);
+  }
+  assert.equal(spy.mock.callCount(), 0);
+  for (const phrase of [
+    "",
+    "one thousand thousand",
+    "ten or twelve",
+    "fifty to sixty",
+    "two hundreds",
+    "sixty - five",
+    "five hundred and",
+    "not one hundred",
+    "two and three",
+    "hundred",
+    "a hundred fifty hundred",
+  ])
+    assert.equal(spokenCardinal(phrase), null, phrase);
+  assert.equal(
+    directGoal("en", "My goal is fifty thousand and one steps"),
+    null,
+  );
+});
+test("a correctly quoted English number cannot be changed by model inference", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify({
+              steps: 575,
+              numberWords: "seven hundred and fifty",
+            }),
+          },
+        },
+      ],
+    }),
+  );
+  assert.equal(
+    await interpretGoal("en", "I'm thinking of seven hundred and fifty steps"),
+    null,
+  );
+});

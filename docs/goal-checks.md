@@ -25,3 +25,9 @@ The [initial synthetic run](mixed-before.json) on the previous release used an E
 The [command interpreter](../lib/mixed-walk.mjs) now matches the whole request, including common spellings of “let’s do” in different scripts. [Regression tests](../tests/outdoor.test.mjs) replay the observed transcripts, vary the count and include ambiguous or negated commands. The preview can pause without storing a change. A valid goal on a real walk requires confirmation.
 
 To repeat the three metered requests on the same macOS setup, set `WALK_TEST_ORIGIN` to your own deployment and run `node build-tools/spoken-goals.mjs --mixed`. This checks transcription and extraction of the proposed number. Pause, microphone state and manual confirmation are tested separately in browser simulations. Recognition of unfamiliar phrasing or outdoor speech can vary.
+
+The [repeat on the live release](mixed-after.json) returned 500 for all three synthetic recordings. This comparison uses the same prompts as the initial run.
+
+## Checking spoken numbers
+
+A [further nine-command run](english-cardinal-check.json) scored 8/9. “My goal is seven hundred and fifty steps” was transcribed correctly but the model proposed 575. We added a [local English number parser](../lib/spoken-cardinal.mjs) for explicit step requests and a separate check when a model quotes a written-out number. A quoted number that disagrees with the proposed goal is rejected. [Tests](../tests/voice-goal.test.mjs) cover 575 versus 750, hundreds, thousands, invalid ranges and an inconsistent model answer. Always check the proposed number before saving.
