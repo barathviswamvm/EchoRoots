@@ -16,9 +16,12 @@
 | Outcome | A simulated first playback at 760 and finish at 990 yielded 230, including in the details panel | Both engines, 11 languages |
 | Android pocket companion | Started at 0, locked the emulator, injected 16 acceleration cycles, woke it and saved 16 | Pixel Fold emulator, no physical sensor validation |
 | Weekly export | Downloaded 720 × 1280 H.264 films with AAC audio, approximately 30 seconds each | Chromium and WebKit on a Mac, example week |
-| [Demo](https://walk-with-amma.vercel.app/final-walk.mp4) | 100 seconds, 24 fps, H.264 and AAC in 3840 × 2160 and 1920 × 1080. The [player](https://walk-with-amma.vercel.app/demo) includes 37 English captions and seven optional tap targets | Animation and app recordings with simulated motion, simulated microphone input and fictional voices |
+| [Demo](https://walk-with-amma.vercel.app/final-walk.mp4) | 116 seconds, 24 fps, H.264 and AAC in 3840 × 2160 and 1920 × 1080. The [player](https://walk-with-amma.vercel.app/demo) includes 46 English captions and seven optional tap targets | Animation and app recordings with simulated motion, simulated microphone input and fictional voices |
 | Tap along | Paused on all seven targets, used both the ring and the labelled controls, restarted, switched to uninterrupted playback and toggled captions | Mobile viewport simulations and desktop windows in Chromium and WebKit. Layouts checked from 320 to 1440 px |
-| Paired recording, 00:23–00:47 | The receiver decrypted the same audio bytes sent by the first browser. Playback started at 750/1,500 for a note sent at 175/350 | Two separate local browser profiles. The Tamil transcript and Hindi translation that follow use a separate recording of a Sarvam response with the wait removed. The Hindi draft uses a masculine verb for Amma |
+| Tamil voice goal, 00:11 | Saaras transcribed the spoken goal as 1,000 steps and Bulbul read it back in Tamil | Simulated microphone with a fictional sample. The recording shortens processing time |
+| Hindi story, 01:11 | Sarvam 105B selected words 0 through 7 and Prism verified the answer. The app played the original Hindi audio from 0.06 s to 2.38 s | The film replays the recorded service result for the same English question |
+| Cowork challenge, 01:24 | Two fictional stories produced “Yellow bag and last bench” and the cue “Find a flash of yellow.” The challenge was pinned to Today | Recorded service result. The film does not show a real 500-step completion |
+| Paired recording, 00:39–00:49 | The receiver decrypted the same audio bytes sent by the first browser. Playback started at 750/1,500 for a note sent at 175/350 | Two separate local browser profiles. The Tamil transcript and Hindi translation that follow use a separate recording of a Sarvam response with the wait removed. The Hindi draft uses a masculine verb for Amma |
 
 ## What remains unproven
 

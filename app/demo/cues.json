@@ -1,42 +1,42 @@
 [
   {
-    "at": 14.403,
+    "at": 12.53,
     "x": 50,
-    "y": 70.41,
-    "label": "Walk with someone"
+    "y": 32.52,
+    "label": "Say a goal in Tamil"
   },
   {
-    "at": 18.435,
-    "x": 50,
-    "y": 78.594,
-    "label": "Save goal"
-  },
-  {
-    "at": 33.889,
-    "x": 45.336,
-    "y": 66.366,
-    "label": "Send privately"
-  },
-  {
-    "at": 58.44,
-    "x": 50,
-    "y": 55.759,
-    "label": "Translate the Tamil sample"
-  },
-  {
-    "at": 63.88,
-    "x": 48.806,
-    "y": 52.829,
-    "label": "Replay the Tamil phrase"
-  },
-  {
-    "at": 75.28,
+    "at": 32.53,
     "x": 54.64,
     "y": 49.464,
     "label": "Ease up for a minute"
   },
   {
-    "at": 88.264,
+    "at": 36.153,
+    "x": 50,
+    "y": 70.41,
+    "label": "Walk with someone"
+  },
+  {
+    "at": 60.69,
+    "x": 50,
+    "y": 55.759,
+    "label": "Translate the Tamil sample"
+  },
+  {
+    "at": 75.5,
+    "x": 50,
+    "y": 59.195,
+    "label": "Find the answer in Hindi"
+  },
+  {
+    "at": 87.5,
+    "x": 50,
+    "y": 78.767,
+    "label": "Plan a walk with Cowork"
+  },
+  {
+    "at": 104.264,
     "x": 50,
     "y": 38.858,
     "label": "Open the weekly report"

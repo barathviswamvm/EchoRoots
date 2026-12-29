@@ -4,7 +4,7 @@ import s from "./page.module.css";
 
 const title = "Walk with Amma · Meet me halfway · Narration by ElevenLabs";
 const description =
-  "A walking app for families who live apart. Watch Anu unlock her mum’s voice note halfway through a walk, or tap along with the demo.";
+  "A walking app for families who live apart. Set a goal by voice, follow a guided workout and ask a question in English to hear the answer in the original Hindi recording.";
 const images = [
   {
     url: "https://walk-with-amma.vercel.app/meet-me-halfway.jpg",
@@ -42,25 +42,27 @@ export default function Demo() {
       <div className={s.story}>
         <div>
           <div className={s.meta}>
-            1:40 &nbsp; / &nbsp; English &amp; Tamil &nbsp; / &nbsp; English
+            1:56 &nbsp; / &nbsp; English, Tamil &amp; Hindi &nbsp; / &nbsp; English
             captions
           </div>
           <h1>
             Walk together, <span>hours apart.</span>
           </h1>
           <p>
-            When I moved away, I lost my walking partner. Now Amma leaves a
-            voice note halfway through her morning walk, at 175 of 350 steps.
-            I hear it halfway through mine, at 750 of 1,500. Today I called her
-            back, and we talked the rest of the way home.
+            Set a goal in Tamil, ease the pace during a guided workout and
+            pair up with someone who walks at a different time. Ask in English
+            and hear the answer in the original Hindi story.
           </p>
           <p className={s.detail}>
-            Anu’s English narration was created with ElevenLabs. The film
-            combines animation and app recordings with fictional voices.
-            The illustration shows an ordinary phone call outside the app.
-            Two browsers simulated steps and microphone input. The translation
-            uses a separate recorded Sarvam response. The weekly report uses
-            example data.
+            Saaras transcribes the goal and Bulbul reads it back. Mayura
+            translates a Tamil sample. Sarvam 105B finds a passage, Prism
+            checks the answer and Cowork plans a walk from two stories.
+          </p>
+          <p className={s.detail}>
+            Anu’s narration was created with ElevenLabs. The film uses
+            fictional voices, simulated steps and microphone input, recorded
+            Sarvam responses and an example week. Processing waits are
+            shortened. Anu calls her mum outside the app.
           </p>
         </div>
         <div className={s.more}>

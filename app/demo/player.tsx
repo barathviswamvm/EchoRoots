@@ -191,7 +191,7 @@ export default function Player() {
           <a
             className={s.cover}
             href="/final-walk.mp4"
-            aria-label="Play the 100-second film"
+            aria-label="Play the 116-second film"
             onClick={(event) => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
                 return;

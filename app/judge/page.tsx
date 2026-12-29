@@ -43,10 +43,10 @@ export default function Judge() {
       <div className={s.spotlight}>
         <Experience />
         <section id="film" className={s.reel} aria-labelledby="feature-film">
-          <small>1:40 · ENGLISH CAPTIONS</small>
+          <small>1:56 · ENGLISH CAPTIONS</small>
           <h2 id="feature-film">Meet me halfway</h2>
           <video
-            aria-label="Meet me halfway, a simulated walk with English narration and a fictional Tamil voice note"
+            aria-label="Meet me halfway, a guided workout, spoken Tamil goal, Hindi story search and Cowork challenge"
             poster="/meet-me-halfway.jpg"
             width="1920"
             height="1080"
@@ -64,10 +64,10 @@ export default function Judge() {
             />
           </video>
           <p>
-            Watch Anu unlock a Tamil voice note at step 750, replay a phrase
-            and check the week’s shared goals. The film uses simulated steps,
-            fictional voices and English narration by ElevenLabs. Physical
-            phone-pair results are pending.
+            Hear a goal in Tamil, adjust a workout and search a Hindi story in
+            English. Watch Sarvam Cowork create a walking challenge. The film
+            uses recorded Sarvam responses, simulated steps, fictional voices
+            and English narration by ElevenLabs.
           </p>
           <a href="/demo">
             Tap along with the film <ArrowUpRight size={16} />
