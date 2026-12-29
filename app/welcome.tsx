@@ -220,7 +220,7 @@ export function Welcome({
                       {copy("Try a walk in 60 seconds")}
                       <ArrowUpRight size={16} />
                     </a>
-                    <a href={"/judge?lang=" + language + "#film"}>
+                    <a href="/demo">
                       {copy("Watch the film")}
                       <ArrowUpRight size={16} />
                     </a>

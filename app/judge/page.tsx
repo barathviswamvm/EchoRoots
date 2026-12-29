@@ -43,11 +43,11 @@ export default function Judge() {
       <div className={s.spotlight}>
         <Experience />
         <section id="film" className={s.reel} aria-labelledby="feature-film">
-          <small>2 MINUTES · ENGLISH CAPTIONS</small>
-          <h2 id="feature-film">One halfway</h2>
+          <small>1:52 · ENGLISH CAPTIONS</small>
+          <h2 id="feature-film">Meet me halfway</h2>
           <video
-            aria-label="One halfway, a simulated walk with fictional English, Tamil and Hindi voices"
-            poster="/one-halfway.jpg"
+            aria-label="Meet me halfway, a simulated walk with English narration and a fictional Tamil voice note"
+            poster="/meet-me-halfway.jpg"
             width="1920"
             height="1080"
             controls
@@ -68,6 +68,9 @@ export default function Judge() {
             walks into a film. Simulated motion and fictional voices. Real
             phone-pair results are pending.
           </p>
+          <a href="/demo">
+            Tap along with the film <ArrowUpRight size={16} />
+          </a>
           <a href="/final-walk-4k.mp4">
             Watch in 4K <ArrowUpRight size={16} />
           </a>

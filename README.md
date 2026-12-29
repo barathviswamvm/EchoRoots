@@ -4,9 +4,9 @@
 
 Amma walks at sunrise. I walk after work. At 175 of her 350 steps, she stops to tell me who she saw on the first bus to the beach. I hear her at 750 of my 1,500. **Different goals. The same halfway.**
 
-[Try the walk](https://walk-with-amma.vercel.app/#welcome) · [Two-minute demo with captions](https://walk-with-amma.vercel.app/judge#film) · [4K video](https://walk-with-amma.vercel.app/final-walk-4k.mp4) · [Interactive tour](https://walk-with-amma.vercel.app/judge#minute) · [Run locally](#run-locally)
+[Try the walk](https://walk-with-amma.vercel.app/#welcome) · [Watch or tap along · 1:52](https://walk-with-amma.vercel.app/demo) · [4K video](https://walk-with-amma.vercel.app/final-walk-4k.mp4) · [Interactive tour](https://walk-with-amma.vercel.app/judge#minute) · [Run locally](#run-locally)
 
-[![One halfway. Two walkers in different cities at sunrise and dusk.](public/one-halfway.jpg)](https://walk-with-amma.vercel.app/judge#film)
+[![Meet me halfway. Two walkers in different cities at sunrise and dusk.](public/meet-me-halfway.jpg)](https://walk-with-amma.vercel.app/demo)
 
 ## One walk in 60 seconds
 
@@ -18,7 +18,9 @@ No account, microphone or motion permission needed for the [interactive example]
 4. **Ask tomorrow’s question.** Choose a prompt to preview it in a second language. Only the paired experience sends a message.
 5. **Walk a week together.** [Explore seven days](https://walk-with-amma.vercel.app/#family-week-demo), including two rest days. [Make a private 30-second film](https://walk-with-amma.vercel.app/#family-report-demo) from an example week.
 
-The demo uses fictional voices and simulated steps and leaves your walking history unchanged. The video includes a continuous two-browser test at **00:55**, a guided recovery at **01:18**, source playback at **01:29** and a weekly film excerpt at **01:42**. Personal paired notes are limited to five seconds. Story library recordings and sample excerpts can be longer.
+The [film](https://walk-with-amma.vercel.app/demo) plays straight through or pauses for seven guided taps. At **00:18**, two browser profiles exchange a note. Listen at **00:36** when the second walker reaches 750. At **00:42**, a separate live sample shows Tamil transcription and a Hindi draft that needs a gender correction. Tap a word at **01:02** to hear the source, ease the pace at **01:08** and see the weekly film at **01:35**.
+
+The demo uses fictional voices and simulated steps and leaves your walking history unchanged. Personal paired notes are limited to five seconds. Story library recordings and sample excerpts can be longer.
 
 ## A real walk
 

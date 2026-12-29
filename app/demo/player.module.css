@@ -1,0 +1,225 @@
+.player {
+  color: #103f35;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(12px, 1.8vw, 22px);
+  background: #103f35;
+  box-shadow: 0 10px 32px #123d3217;
+}
+
+.stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.ring {
+  position: absolute;
+  width: clamp(44px, 5vw, 60px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  justify-content: center;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+
+.ring::before,
+.ring::after {
+  content: "";
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #ef683c;
+  box-shadow:
+    0 0 0 2px #fffbed,
+    inset 0 0 0 2px #fffbed,
+    0 1px 8px #103f3544;
+}
+
+.ring::after {
+  animation: ripple 1.75s ease-out 3 forwards;
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+.controls,
+.modes,
+.prompt {
+  display: flex;
+  align-items: center;
+}
+
+.controls {
+  margin-top: 16px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 24px;
+  justify-content: center;
+  line-height: 1.35;
+  gap: 7px;
+  touch-action: manipulation;
+}
+
+.modes {
+  padding: 3px;
+  border-radius: 30px;
+  background: #e6eadd;
+}
+
+.modes button {
+  padding: 7px clamp(10px, 1.5vw, 18px);
+  white-space: nowrap;
+}
+
+.controls button:hover {
+  color: #9e3a1a;
+  background-color: #f3e7d6;
+}
+
+.modes [aria-pressed="true"],
+.modes [aria-pressed="true"]:hover {
+  color: #fffaf0;
+  background: #103f35;
+}
+
+.controls .reset {
+  flex: none;
+}
+
+.prompt {
+  flex: 1 1 300px;
+  justify-content: flex-end;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #385b51;
+}
+
+.prompt:empty {
+  display: none;
+}
+
+.prompt button {
+  padding: 9px 18px;
+  color: #fffaf0;
+  background: #a63d1a;
+  overflow-wrap: anywhere;
+}
+
+.prompt button:hover {
+  background: #802c13;
+  color: white;
+}
+
+.prompt button span {
+  white-space: nowrap;
+  font-size: 13px;
+  border-right: 1px solid #ffffff75;
+  padding-right: 10px;
+  margin-right: 3px;
+}
+
+.prompt a {
+  color: inherit;
+}
+
+.player button:focus-visible {
+  outline: 3px solid #a63d1a;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+
+@media (max-width: 680px) {
+  .controls {
+    margin-top: 12px;
+    gap: 8px 4px;
+    justify-content: space-between;
+  }
+
+  .modes button {
+    font-size: 14px;
+  }
+
+  .prompt {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .prompt button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player button {
+    transition: none;
+  }
+  .ring::after {
+    display: none;
+  }
+}
+
+.controls .reset[aria-pressed="true"] {
+  background-color: #103f35;
+  color: white;
+}
+@media (max-width: 380px) {
+  .modes button {
+    padding: 6px 8px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .controls {
+    gap: 4px 1px;
+  }
+}
+
+.caption {
+  display: grid;
+  place-items: center;
+  margin-top: 8px;
+  min-height: 2.95em;
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: clamp(16px, 1.6vw, 21px);
+  line-height: 1.32;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 500;
+  color: #fffaf0;
+  background: #103f35;
+}
+@media (max-width: 620px) {
+  .caption {
+    min-height: 3.4em;
+  }
+}
+@media (max-width: 389px) {
+  .caption {
+    min-height: 4.6em;
+  }
+}
+
+.caption:empty {
+  background: transparent;
+}
