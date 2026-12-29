@@ -2,7 +2,7 @@ import { ArrowUpRight, Footprints, Download } from "lucide-react";
 import Player from "./player";
 import s from "./page.module.css";
 
-const title = "Walk with Amma · Meet me halfway · Narration by ElevenLabs";
+const title = "Walk with Amma · Meet me halfway · 11.ai";
 const description =
   "A walking app for families who live apart. Set a goal by voice, follow a guided workout and ask a question in English to hear the answer in the original Hindi recording.";
 const images = [
