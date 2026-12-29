@@ -10,6 +10,8 @@ export default function Player() {
   const tapButton = useRef<HTMLButtonElement>(null);
   const [guided, setGuided] = useState(false);
   const [stop, setStop] = useState<number | null>(null);
+  const [started, setStarted] = useState(false);
+  const [starting, setStarting] = useState(false);
   const [ended, setEnded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [blocked, setBlocked] = useState(false);
@@ -123,6 +125,7 @@ export default function Player() {
   function run(tap: boolean, restart = false) {
     const video = player.current;
     if (!video) return;
+    if (!started) setStarting(true);
     setGuided(tap);
     setStop(null);
     setEnded(false);
@@ -133,7 +136,10 @@ export default function Player() {
     }
     if (restart || video.ended) video.currentTime = 0;
     void video.play().catch((error) => {
-      if (error.name !== "AbortError" && !video.error) setBlocked(true);
+      if (error.name !== "AbortError" && !video.error) {
+        setStarting(false);
+        setBlocked(true);
+      }
     });
   }
 
@@ -149,13 +155,15 @@ export default function Player() {
           ref={player}
           width="1920"
           height="1080"
-          controls={!cue}
+          controls={started && !cue}
           playsInline
           preload="metadata"
           aria-label="Walk with Amma demo with simulated steps and fictional voices"
           poster="/meet-me-halfway.jpg"
           src="/final-walk.mp4"
           onPlaying={() => {
+            setStarted(true);
+            setStarting(false);
             setBlocked(false);
             setEnded(false);
           }}
@@ -165,6 +173,7 @@ export default function Player() {
             setEnded(true);
           }}
           onError={() => {
+            setStarting(false);
             setStop(null);
             setFailed(true);
           }}
@@ -176,6 +185,20 @@ export default function Player() {
             src="/final-walk.vtt"
           />
         </video>
+        {!started && !failed && (
+          <a
+            className={s.cover}
+            href="/final-walk.mp4"
+            aria-label="Play the 95-second film"
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              run(false);
+            }}
+          >
+            <span><Play aria-hidden fill="currentColor" /></span>
+          </a>
+        )}
         {cue && (
           <button
             type="button"
@@ -238,6 +261,8 @@ export default function Player() {
               Can’t load the film. <a href="/final-walk.mp4">Open the video</a>{" "}
               or restart.
             </span>
+          ) : starting ? (
+            <span>Starting the film…</span>
           ) : blocked ? (
             <span>Press play on the video to continue.</span>
           ) : ended ? (

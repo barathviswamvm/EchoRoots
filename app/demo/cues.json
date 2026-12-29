@@ -1,44 +1,44 @@
 [
   {
-    "at": 11.47,
-    "x": 85.357,
-    "y": 17.355,
-    "label": "Switch to Tamil"
+    "at": 14.403,
+    "x": 73.073,
+    "y": 86.306,
+    "label": "Walk with someone"
   },
   {
-    "at": 28.16,
-    "x": 45.157,
-    "y": 71.242,
+    "at": 18.435,
+    "x": 73.073,
+    "y": 84.641,
+    "label": "Save goal"
+  },
+  {
+    "at": 33.889,
+    "x": 65.415,
+    "y": 74.685,
     "label": "Send privately"
   },
   {
-    "at": 45.55,
-    "x": 53.78,
-    "y": 75.701,
-    "label": "Translate the Tamil note"
+    "at": 51.94,
+    "x": 27.708,
+    "y": 73.76,
+    "label": "Translate the Tamil sample"
   },
   {
-    "at": 61.64,
-    "x": 69.076,
-    "y": 59.043,
-    "label": "Hear the original word"
+    "at": 57.38,
+    "x": 25.077,
+    "y": 66.513,
+    "label": "Replay the Tamil phrase"
   },
   {
-    "at": 67.05,
-    "x": 81.34,
-    "y": 75.304,
-    "label": "Choose an easier minute"
+    "at": 68.78,
+    "x": 39.003,
+    "y": 74.555,
+    "label": "Ease up for a minute"
   },
   {
-    "at": 92.43,
-    "x": 70.677,
-    "y": 65.185,
-    "label": "Create the weekly film"
-  },
-  {
-    "at": 101.93,
-    "x": 70.703,
-    "y": 30.959,
-    "label": "Choose tomorrow’s question"
+    "at": 81.764,
+    "x": 27.5,
+    "y": 21.42,
+    "label": "Open the weekly report"
   }
 ]

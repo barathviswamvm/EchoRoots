@@ -43,7 +43,7 @@ export default function Judge() {
       <div className={s.spotlight}>
         <Experience />
         <section id="film" className={s.reel} aria-labelledby="feature-film">
-          <small>1:52 · ENGLISH CAPTIONS</small>
+          <small>1:35 · ENGLISH CAPTIONS</small>
           <h2 id="feature-film">Meet me halfway</h2>
           <video
             aria-label="Meet me halfway, a simulated walk with English narration and a fictional Tamil voice note"
@@ -64,8 +64,9 @@ export default function Judge() {
             />
           </video>
           <p>
-            Hear a Tamil voice at step 750, follow Anu to 990 and turn a week of
-            walks into a film. Simulated motion and fictional voices. Real
+            Watch Anu unlock a Tamil voice note at step 750, replay a phrase
+            and check the week’s shared goals. The film uses simulated steps,
+            fictional voices and English narration by ElevenLabs. Physical
             phone-pair results are pending.
           </p>
           <a href="/demo">

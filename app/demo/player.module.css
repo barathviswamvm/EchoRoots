@@ -17,6 +17,40 @@
   border-radius: inherit;
 }
 
+.stage .cover {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: grid;
+  place-items: center;
+  background: #103f35 url("/meet-me-halfway.jpg") center / cover no-repeat;
+  touch-action: manipulation;
+}
+
+.cover span {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 12%, 86px);
+  aspect-ratio: 1;
+  box-shadow: 0 6px 24px #103f353d;
+  background: #fff9e9;
+  color: #103f35;
+  border-radius: 50%;
+}
+
+.cover svg {
+  width: 43%;
+  height: 43%;
+  margin-left: 6%;
+}
+
+.cover:hover span,
+.cover:focus-visible span {
+  background: #103f35;
+  color: #fff9e9;
+  outline: 3px solid #fff9e9;
+}
+
 .ring {
   position: absolute;
   width: clamp(44px, 5vw, 60px);

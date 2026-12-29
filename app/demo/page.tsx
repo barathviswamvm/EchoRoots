@@ -2,9 +2,9 @@ import { ArrowUpRight, Footprints, Download } from "lucide-react";
 import Player from "./player";
 import s from "./page.module.css";
 
-const title = "Meet me halfway · Walk with Amma";
+const title = "Walk with Amma · Meet me halfway · Narration by ElevenLabs";
 const description =
-  "Amma walks at sunrise. Anu walks after work. Watch how one voice note brings them together at step 175 and step 750.";
+  "A walking app for families who live apart. Watch Anu unlock her mum’s voice note halfway through a walk, or tap along with the demo.";
 const images = [
   {
     url: "https://walk-with-amma.vercel.app/meet-me-halfway.jpg",
@@ -42,21 +42,23 @@ export default function Demo() {
       <div className={s.story}>
         <div>
           <div className={s.meta}>
-            1:52 &nbsp; / &nbsp; English &amp; Tamil &nbsp; / &nbsp; English
+            1:35 &nbsp; / &nbsp; English &amp; Tamil &nbsp; / &nbsp; English
             captions
           </div>
           <h1>
-            Her step 175. <span>My step 750.</span>
+            Walk together, <span>hours apart.</span>
           </h1>
           <p>
-            Amma walks at sunrise. I walk after work, 400 kilometres away. She
-            leaves a voice note halfway through her walk. I hear it halfway
-            through mine.
+            When I moved away, I lost my walking partner. Now Amma leaves a
+            voice note halfway through her morning walk, at 175 of 350 steps.
+            I hear it halfway through mine, at 750 of 1,500.
           </p>
           <p className={s.detail}>
-            These are recordings of the app with fictional voices and simulated
-            steps. The paired walk uses two browser sessions with simulated
-            microphone input. The weekly report uses example data.
+            Anu’s English narration was created with ElevenLabs. The film
+            combines animation and app recordings with fictional voices.
+            Two browsers simulated steps and microphone input. The translation
+            uses a separate recorded Sarvam response. The weekly report uses
+            example data.
           </p>
         </div>
         <div className={s.more}>
