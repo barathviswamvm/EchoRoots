@@ -10,6 +10,7 @@ export default function Player() {
   const tapButton = useRef<HTMLButtonElement>(null);
   const [guided, setGuided] = useState(false);
   const [stop, setStop] = useState<number | null>(null);
+  const [ready, setReady] = useState(false);
   const [started, setStarted] = useState(false);
   const [starting, setStarting] = useState(false);
   const [ended, setEnded] = useState(false);
@@ -21,6 +22,7 @@ export default function Player() {
   useEffect(() => {
     const video = player.current;
     if (!video) return;
+    setReady(true);
     const track = video.textTracks[0];
     if (!track) return;
     let restoreInline = false;
@@ -191,12 +193,15 @@ export default function Player() {
             href="/final-walk.mp4"
             aria-label="Play the 95-second film"
             onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                return;
               event.preventDefault();
               run(false);
             }}
           >
-            <span><Play aria-hidden fill="currentColor" /></span>
+            <span>
+              <Play aria-hidden fill="currentColor" />
+            </span>
           </a>
         )}
         {cue && (
@@ -218,6 +223,7 @@ export default function Player() {
         <div className={s.modes} role="group" aria-label="Demo playback">
           <button
             type="button"
+            disabled={!ready}
             aria-pressed={!guided}
             onClick={() => run(false)}
           >
@@ -226,6 +232,7 @@ export default function Player() {
           <button
             ref={tapButton}
             type="button"
+            disabled={!ready}
             aria-pressed={guided}
             onClick={() => run(true)}
           >
@@ -234,6 +241,7 @@ export default function Player() {
         </div>
         <button
           type="button"
+          disabled={!ready}
           className={s.reset}
           aria-label="English captions"
           title="English captions"
@@ -248,6 +256,7 @@ export default function Player() {
         </button>
         <button
           type="button"
+          disabled={!ready}
           className={s.reset}
           aria-label="Restart film"
           title="Restart film"

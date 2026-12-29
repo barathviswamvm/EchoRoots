@@ -8,6 +8,7 @@
 | First walk | Play a sample, read captions, enter the large controls and listen | 11 languages, mobile Chromium and WebKit simulations |
 | Network interruption | Blocking the English sample showed text. After restoring access, retry reached 750 | Browser request failure, not a full offline walk |
 | Five-scene tour | Both original passages, playback count, next question, weekly links and audio timer | All 11 languages at 320 px WebKit and 390 px Chromium, plus English and Hindi desktop Chromium |
+| Tour on a slow connection | Delayed the app scripts and checked that the language selector only became available once the tour could respond. Switched through all 11 languages, reloaded the Tamil link and played the halfway note | Chromium and WebKit, simulated mobile viewports |
 | Story library | 33 recordings and 66 prepared answer ranges checked in both engines | Fictional Bulbul audio, indexed passages |
 | Paired next day | Audio stayed locked one step before 50/100, 75/150 and 100/200 and played at each threshold | Three local two-profile runs, simulated movement, date and mic |
 | Timed caption | Sender at 175/350, listener locked at 749/1,500. At 750, voice and caption available. Reply reversed the languages | Two profiles, real local relay and browser encryption, synthetic sensors and stubbed speech responses |

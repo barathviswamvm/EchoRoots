@@ -47,6 +47,8 @@ const prepared: Record<Code, string> = {
   or: "ଦିଆଯାଇଥିବା ପ୍ରଶ୍ନରୁ ଗୋଟିଏ ବାଛି ମୂଳ ସ୍ୱରରେ ଉତ୍ତର ଶୁଣନ୍ତୁ।",
 };
 export default function Experience() {
+  // A native selection made before React attaches would leave the text in English.
+  const [ready, setReady] = useState(false);
   const [language, choose] = useState<Code>("en");
   const [page, go] = useState(0);
   const [playing, set] = useState(false);
@@ -60,6 +62,7 @@ export default function Experience() {
   useEffect(() => {
     const l = new URLSearchParams(location.search).get("lang");
     if (l && Object.hasOwn(words, l)) choose(l as Code);
+    setReady(true);
   }, []);
   const intro = welcomeCopy(language),
     family = walk[language],
@@ -120,6 +123,7 @@ export default function Experience() {
   return (
     <section
       id="minute"
+      aria-busy={!ready}
       data-minute={page}
       lang={language}
       className={s.box}
@@ -132,11 +136,16 @@ export default function Experience() {
         <label>
           <Languages size={18} />
           <select
+            disabled={!ready}
             aria-label={guides[language].native}
             value={language}
             onChange={(e) => {
+              const next = e.currentTarget.value as Code;
               change(page);
-              choose(e.target.value as Code);
+              choose(next);
+              const url = new URL(window.location.href);
+              url.searchParams.set("lang", next);
+              window.history.replaceState(null, "", url);
             }}
           >
             {Object.entries(guides).map(([code, g]) => (
@@ -151,6 +160,7 @@ export default function Experience() {
         {stages.map((_, i) => (
           <button
             key={i}
+            disabled={!ready}
             aria-label={label[i]}
             aria-current={i === page ? "step" : undefined}
             onClick={() => change(i)}
@@ -187,7 +197,12 @@ export default function Experience() {
           </div>
           {
             <>
-              <button className={s.hear} data-hear="" onClick={() => play()}>
+              <button
+                className={s.hear}
+                data-hear=""
+                disabled={!ready}
+                onClick={() => play()}
+              >
                 {playing ? (
                   <Pause size={20} />
                 ) : heard ? (
@@ -402,7 +417,11 @@ export default function Experience() {
             <ArrowLeft size={20} />
           </button>
         )}
-        <button data-next="" onClick={() => change((page + 1) % 5)}>
+        <button
+          data-next=""
+          disabled={!ready}
+          onClick={() => change((page + 1) % 5)}
+        >
           {page === 4 ? <RotateCcw size={20} /> : null}
           {page < 4 && <strong>{page + 2}/5</strong>} {label[(page + 1) % 5]}
           {page !== 4 && <ArrowRight size={19} />}
