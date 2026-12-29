@@ -92,7 +92,7 @@ export function Welcome({
           <HomeLandscape language={language} />
           <div className="homeIntroHeader">
             <strong translate="no">
-              <AudioLines size={24} />
+              <Footprints size={24} />
               {brand}
             </strong>
             <label aria-busy={pending}>

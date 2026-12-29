@@ -311,7 +311,4 @@ html:not([lang="en"]) .verifyMotion svg {
   html:not([lang="en"]) .mnBrand svg {
     display: none;
   }
-  html:not([lang="en"]) .appHead .top .brand svg {
-    display: none;
-  }
 }

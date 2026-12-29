@@ -85,7 +85,6 @@ footer,
   font: 500 29px var(--serif);
   letter-spacing: -1.2px;
 }
-.brand svg,
 .kicker svg {
   color: var(--red);
 }

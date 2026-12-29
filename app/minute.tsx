@@ -604,7 +604,7 @@ export default function Minute({
     >
       <div className="mnTop">
         <span className="mnBrand">
-          <Blossom />
+          <Footprints />
           <bdi translate="no">{brand}</bdi>
         </span>
         <button

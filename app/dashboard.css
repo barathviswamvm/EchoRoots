@@ -621,12 +621,12 @@
     padding: 11px 10px;
     gap: 3px;
   }
-  .appHead .top .brand svg {
-    width: 20px;
+  .appHead .top .brand {
+    gap: 4px;
+    min-width: 0;
   }
 }
 @media (max-width: 375px) {
-  .appHead .top .brand svg,
   .appHead .top .ink svg {
     display: none;
   }

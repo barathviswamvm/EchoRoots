@@ -326,7 +326,7 @@ export default function Tour({ close, walk, pair, film }: Props) {
     >
       <div className="tourTop">
         <div>
-          <Jasmine size={24} />
+          <Footprints size={24} />
           Walk with Amma
         </div>
         <button aria-label={ui("Close tour")} onClick={() => finish(close)}>

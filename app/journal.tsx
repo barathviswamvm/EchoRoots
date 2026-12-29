@@ -653,7 +653,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
       <header className="appHead">
         <div className="wrap top">
           <button className="brand" onClick={() => navigate("walk")}>
-            <Mark />
+            <Footprints />
             <span className="familyBrand" translate="no">{brand}</span>
           </button>
           <nav aria-label={ui("Main")}>

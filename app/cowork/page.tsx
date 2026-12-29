@@ -1,7 +1,6 @@
 import {
   ArrowLeft,
   ArrowUpRight,
-  AudioLines,
   BadgeCheck,
   Download,
   Footprints,
@@ -36,7 +35,7 @@ export default function Cowork() {
     <main className={s.page} lang="en">
       <div className={s.top}>
         <a href="/" className={s.brand}>
-          <AudioLines aria-hidden size={25} /> Walk with Amma
+          <Footprints aria-hidden size={25} /> Walk with Amma
         </a>
         <a href="/#sunday">
           <ArrowLeft size={16} aria-hidden /> Open the letter

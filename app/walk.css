@@ -15,7 +15,8 @@ body {
   font-size: 28px;
 }
 .brand svg {
-  height: 37px;
+  flex: none;
+  height: 1em;
 }
 nav {
   gap: 26px;

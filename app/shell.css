@@ -14,7 +14,7 @@
   gap: 5px;
 }
 .appHead .brand svg {
-  width: 32px;
+  width: 1em;
 }
 .appHead .top nav {
   position: static;
@@ -281,10 +281,6 @@
   .appHead .brand {
     font-size: 21px;
   }
-  .appHead .brand svg {
-    width: 25px;
-    height: 30px;
-  }
   .headTools .parentSwitch {
     font-size: 13px;
     gap: 5px;
@@ -312,8 +308,7 @@
   }
 }
 @media (max-width: 389px) {
-  .headTools .parentSwitch svg,
-  .appHead .brand svg {
+  .headTools .parentSwitch svg {
     display: none;
   }
   .appHead .top .ink {

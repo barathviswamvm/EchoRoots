@@ -12,7 +12,7 @@ import {
 import { showFirstWalk } from "../lib/welcome.mjs";
 import { FamilyNames } from "./family-name";
 import { Welcome } from "./welcome";
-import { AudioLines, Languages } from "lucide-react";
+import { Footprints, Languages } from "lucide-react";
 import { guides } from "../lib/guides";
 import { localizer } from "../lib/localizer.mjs";
 
@@ -115,7 +115,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   if (!value)
     return (
       <div className="homeLoad" aria-busy="true" role="status">
-        <AudioLines size={44} />
+        <Footprints size={44} />
       </div>
     );
   return (

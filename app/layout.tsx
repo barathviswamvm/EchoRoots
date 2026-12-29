@@ -29,7 +29,10 @@ const description =
 const image = "https://walk-with-amma.vercel.app/one-more-step.jpg";
 export const metadata = {
   appleWebApp: { capable: true, title: "Walk with Amma" },
-  icons: { apple: "/apple-touch-icon.png" },
+  icons: {
+    icon: { url: "/icon.svg?v=steps", type: "image/svg+xml", sizes: "any" },
+    apple: "/apple-touch-icon.png?v=steps",
+  },
   title,
   description,
   openGraph: {

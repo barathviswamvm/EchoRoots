@@ -56,9 +56,6 @@
   font: 500 clamp(19px, 3.2vw, 26px)/1.15 var(--serif);
   letter-spacing: -0.045em;
 }
-.brand svg {
-  color: var(--red);
-}
 .hero {
   padding: clamp(25px, 4.3vw, 53px);
   border-radius: 30px;

@@ -2,7 +2,7 @@
   display: grid;
   min-height: 85svh;
   place-items: center;
-  color: #b44421;
+  color: #124534;
 }
 .homeLoad svg {
   animation: welcomePulse 1.3s ease-in-out infinite alternate;
@@ -71,7 +71,9 @@
   gap: 7px;
 }
 .homeIntroHeader strong svg {
-  color: #a93717;
+  flex: none;
+  width: 1em;
+  height: 1em;
 }
 .homeIntroHeader label {
   position: relative;
@@ -355,8 +357,7 @@
   }
 }
 @media (max-width: 360px) {
-  .homeIntroHeader label > svg:first-child,
-  .homeIntroHeader strong svg {
+  .homeIntroHeader label > svg:first-child {
     display: none;
   }
   .homeIntroHeader strong {
@@ -430,9 +431,6 @@
 @media (max-width: 400px) {
   .homeWelcome:not([lang="en"]) .homeIntroHeader strong {
     font-size: 16px;
-  }
-  .homeWelcome:not([lang="en"]) .homeIntroHeader strong svg {
-    display: none;
   }
 }
 @media (max-height: 700px) and (max-width: 380px) {
