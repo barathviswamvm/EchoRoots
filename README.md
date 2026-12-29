@@ -4,7 +4,7 @@
 
 **Walk with Amma helps families keep a walking routine when they live apart.** Amma walks at sunrise. I walk after work. She leaves me a voice note at 175 of her 350 steps. I hear it at 750 of my 1,500. We meet halfway, even when we walk hours apart.
 
-[Try the walk](https://walk-with-amma.vercel.app/#welcome) · [Watch or tap along · 1:35](https://walk-with-amma.vercel.app/demo) · [4K video](https://walk-with-amma.vercel.app/final-walk-4k.mp4) · [Interactive tour](https://walk-with-amma.vercel.app/judge#minute) · [Run locally](#run-locally)
+[Try the walk](https://walk-with-amma.vercel.app/#welcome) · [Watch or tap along · 1:40](https://walk-with-amma.vercel.app/demo) · [4K video](https://walk-with-amma.vercel.app/final-walk-4k.mp4) · [Interactive tour](https://walk-with-amma.vercel.app/judge#minute) · [Run locally](#run-locally)
 
 [![Meet me halfway. Two walkers in different cities at sunrise and dusk.](public/meet-me-halfway.jpg)](https://walk-with-amma.vercel.app/demo)
 
@@ -18,7 +18,7 @@ No account, microphone or motion permission needed for the [interactive example]
 4. **Ask tomorrow’s question.** Choose a prompt to preview it in a second language. Only the paired experience sends a message.
 5. **Walk a week together.** [Explore seven days](https://walk-with-amma.vercel.app/#family-week-demo), including two rest days. [Make a private 30-second film](https://walk-with-amma.vercel.app/#family-report-demo) from an example week.
 
-The [film](https://walk-with-amma.vercel.app/demo) plays straight through or pauses for seven guided taps. Start at **00:23** to see a voice note travel between two browsers. At **00:41**, watch the lock open at step 750. A separate translation example at **00:50** uses a recorded Sarvam response with the wait cut. The Hindi draft uses a masculine verb for Amma. Tap a Tamil word at **00:57** to hear her original phrasing, ease the workout pace at **01:09** and open the weekly report at **01:22**.
+The [film](https://walk-with-amma.vercel.app/demo) plays straight through or pauses for seven guided taps. Start at **00:23** to see a voice note travel between two browsers. At **00:41**, watch the lock open at step 750. At **00:47**, Anu calls her mum. The illustrated call takes place outside the app. A separate translation example at **00:56** uses a recorded Sarvam response with the wait cut. The Hindi draft uses a masculine verb for Amma. Tap a Tamil word at **01:04** to hear her original phrasing, ease the workout pace at **01:15** and open the weekly report at **01:28**.
 
 The film combines original animation with app recordings. Anu’s English narration was generated with [ElevenLabs](https://elevenlabs.io/). The family voices are fictional. Steps and microphone input are simulated. The weekly results are examples. Personal paired notes are limited to five seconds. Story library recordings and sample excerpts can be longer.
 

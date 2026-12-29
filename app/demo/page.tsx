@@ -42,7 +42,7 @@ export default function Demo() {
       <div className={s.story}>
         <div>
           <div className={s.meta}>
-            1:35 &nbsp; / &nbsp; English &amp; Tamil &nbsp; / &nbsp; English
+            1:40 &nbsp; / &nbsp; English &amp; Tamil &nbsp; / &nbsp; English
             captions
           </div>
           <h1>
@@ -51,11 +51,13 @@ export default function Demo() {
           <p>
             When I moved away, I lost my walking partner. Now Amma leaves a
             voice note halfway through her morning walk, at 175 of 350 steps.
-            I hear it halfway through mine, at 750 of 1,500.
+            I hear it halfway through mine, at 750 of 1,500. Today I called her
+            back, and we talked the rest of the way home.
           </p>
           <p className={s.detail}>
             Anu’s English narration was created with ElevenLabs. The film
             combines animation and app recordings with fictional voices.
+            The illustration shows an ordinary phone call outside the app.
             Two browsers simulated steps and microphone input. The translation
             uses a separate recorded Sarvam response. The weekly report uses
             example data.

@@ -6,7 +6,6 @@
   position: relative;
   aspect-ratio: 16 / 9;
   border-radius: clamp(12px, 1.8vw, 22px);
-  background: #103f35;
   box-shadow: 0 10px 32px #123d3217;
 }
 

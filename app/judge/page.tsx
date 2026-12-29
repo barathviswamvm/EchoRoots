@@ -43,7 +43,7 @@ export default function Judge() {
       <div className={s.spotlight}>
         <Experience />
         <section id="film" className={s.reel} aria-labelledby="feature-film">
-          <small>1:35 · ENGLISH CAPTIONS</small>
+          <small>1:40 · ENGLISH CAPTIONS</small>
           <h2 id="feature-film">Meet me halfway</h2>
           <video
             aria-label="Meet me halfway, a simulated walk with English narration and a fictional Tamil voice note"
