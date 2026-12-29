@@ -1,0 +1,102 @@
+.chapter,
+.film {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 16px;
+  border-radius: 22px;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+.chapter {
+  background: #f9ecd4;
+  color: #153e36;
+}
+.chapter span {
+  font-family: Fraunces, serif;
+  font-size: 19px;
+}
+.chapter strong,
+.film strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.chapter svg,
+.film svg {
+  flex-shrink: 0;
+}
+.chapter strong {
+  color: #963e24;
+  font-size: 14px;
+}
+.film {
+  background: linear-gradient(152deg, #103e37, #246557);
+  color: #fff8e9;
+}
+.film strong {
+  color: #ffdb9f;
+  font-size: 17px;
+}
+.film video,
+.film canvas {
+  border-radius: 14px;
+  margin: auto;
+  width: min(100%, 26vh);
+  aspect-ratio: 9/16;
+  outline: 1px solid #ffefdf4f;
+}
+.film [hidden] {
+  display: none;
+}
+.film small,
+.film label {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #fff8e9;
+}
+.film select {
+  width: 100%;
+  color: #103e37;
+  display: block;
+  min-height: 44px;
+  min-width: 0;
+  border-radius: 10px;
+  margin-block: 6px;
+  padding: 6px;
+  background: #fff8e9;
+}
+.film input {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  accent-color: #b96034;
+}
+.film a,
+.film.film button,
+.chapter.chapter button {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  text-align: center;
+  background: #ffdea5;
+  color: #153e36;
+  border-radius: 14px;
+  padding: 9px 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.chapter.chapter button {
+  background: #153e36;
+  color: #fff8e9;
+}
+.film.film button:disabled {
+  opacity: 0.6;
+}
+.film progress {
+  width: 100%;
+  accent-color: #ffdea5;
+}

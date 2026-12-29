@@ -1,9 +1,11 @@
 "use client";
+import { useCopy } from "./ui";
 import { ParentFilm } from "./first-walk";
 import { isDemoStory } from "../lib/journey.mjs";
 import { useEffect, useState, useRef } from "react";
 import {
   Mic,
+  Camera,
   Footprints,
   Volume2,
   ArrowLeft,
@@ -20,6 +22,10 @@ import { operations } from "./proof";
 import type useWalk from "./use-walk";
 import type { Family } from "./family";
 import "./parent.css";
+import "./parent-access.css";
+import meet from "../lib/meet-halfway.json";
+import { storyFor } from "../lib/family-stories";
+import { welcomeCopy } from "../lib/welcome-copy";
 
 type Lang = keyof typeof parentCopy;
 type Props = {
@@ -78,7 +84,42 @@ export default function Parent({
   const mic = useRef<MediaRecorder | null>(null),
     tick = useRef(0),
     livePage = useRef(false);
-  const { speak, stop } = useSpoken(lang, false);
+  const {
+    speak,
+    stop,
+    busy: speaking,
+    error: voiceError,
+  } = useSpoken(lang, false);
+  const [photo, setPhoto] = useState("");
+  const [showGuide, displayGuide] = useState(false);
+  const sample = storyFor(lang);
+  const copy = useCopy();
+  const requested = useRef(false);
+  useEffect(() => {
+    if (w.notice || page !== "home") {
+      requested.current = false;
+      stop();
+      return;
+    }
+    if (w.active && requested.current) {
+      requested.current = false;
+      if (live) void speak("start");
+    }
+  }, [w.active, w.notice, live, page, speak, stop]);
+  const input = useRef<HTMLInputElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const choosePhoto = meet[lang][2],
+    removePhoto = meet[lang][3];
+  useEffect(
+    () => () => {
+      if (photo) URL.revokeObjectURL(photo);
+    },
+    [photo],
+  );
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    heading.current?.focus({ preventScroll: true });
+  }, [page]);
   const steps = w.days[w.today]?.steps || 0;
   const prev = useRef(steps);
   useEffect(() => {
@@ -248,7 +289,7 @@ export default function Parent({
           {page === "home" ? t.back : t.close}
         </button>
         <select
-          aria-label={t.title}
+          aria-label={copy("Change app language")}
           disabled={locked || !!audio}
           value={lang}
           onChange={(e) => onLanguage(e.target.value)}
@@ -304,21 +345,51 @@ export default function Parent({
       ) : page === "home" ? (
         <>
           <div className="parentLand">
-            <h1>{t.title}</h1>
-            <p>{t.daily}</p>
-            <b>{steps.toLocaleString("en-IN")}</b>
+            <div>
+              <h1 tabIndex={-1} ref={heading}>
+                {t.title}
+              </h1>
+              <p>{t.daily}</p>
+              <b>{steps.toLocaleString("en-IN")}</b>
+            </div>
+            {photo && (
+              <span
+                className="parentPortrait"
+                aria-hidden="true"
+                style={{ backgroundImage: "url(" + photo + ")" }}
+              />
+            )}
           </div>
           <button
-            className="parentGuide"
-            onClick={async () => {
+            className="parentGuide parentInstructions"
+            aria-pressed={speaking}
+            onClick={() => {
               fail(false);
-              if (!live || !(await speak("parent"))) fail(true);
+              if (speaking) {
+                stop();
+                return;
+              }
+              displayGuide(true);
+              if (live) void speak("parent");
             }}
           >
-            <Volume2 />
-            {t.hear}
+            {speaking ? <Square /> : <Volume2 />}
+            {speaking ? t.stop : t.hear}
           </button>
-          <ParentFilm />
+          {showGuide && (
+            <div className="parentCue" role="status">
+              {voiceError && <strong>{t.retry} · </strong>}
+              {t.talk}
+              <button
+                onClick={() => {
+                  stop();
+                  displayGuide(false);
+                }}
+              >
+                {t.clear}
+              </button>
+            </div>
+          )}
           {f.incomingQuestion && (
             <section>
               <strong>
@@ -330,14 +401,17 @@ export default function Parent({
           )}
           <div className="threeTasks">
             <button
+              aria-pressed={w.active}
               disabled={w.loading}
               onClick={() => {
+                displayGuide(false);
                 if (w.active) {
                   w.pause();
                   stop();
                 } else {
+                  stop();
+                  requested.current = true;
                   void w.start();
-                  if (live) void speak("start");
                 }
               }}
             >
@@ -364,7 +438,37 @@ export default function Parent({
               {t.listen}
             </button>
           </div>
-          <p>{w.notice ? t.problem : w.active ? t.help : g.intro}</p>
+          <p className="parentStatus" role="status">
+            {w.notice ? t.problem : w.active ? t.help : g.intro}
+          </p>
+          <div className="parentExtras">
+            <ParentFilm />
+            <input
+              type="file"
+              ref={input}
+              hidden
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (!file) return;
+                if (
+                  !["image/jpeg", "image/png", "image/webp"].includes(file.type)
+                ) {
+                  fail(true);
+                  return;
+                }
+                setPhoto(URL.createObjectURL(file));
+              }}
+            />
+            <button
+              className="parentGuide"
+              onClick={() => (photo ? setPhoto("") : input.current?.click())}
+            >
+              <Camera size={20} />
+              {photo ? removePhoto : choosePhoto}
+            </button>
+          </div>
           {f.session ? (
             <section>
               <b>{f.partner?.name || t.wait}</b>
@@ -390,7 +494,9 @@ export default function Parent({
         </>
       ) : page === "mic" ? (
         <section>
-          <h1>{t.record}</h1>
+          <h1 ref={heading} tabIndex={-1}>
+            {t.record}
+          </h1>
           <p>{t.pre}</p>
           {f.incomingQuestion && <p>{f.incomingQuestion}</p>}
           {!f.session && (
@@ -469,7 +575,9 @@ export default function Parent({
         </section>
       ) : (
         <section>
-          <h1>{t.listen}</h1>
+          <h1 ref={heading} tabIndex={-1}>
+            {t.listen}
+          </h1>
           {saved && <b>{t.saved}</b>}
           {note ? (
             <>
@@ -488,7 +596,9 @@ export default function Parent({
                     <option key={m.id} value={m.id}>
                       {m.id.startsWith("amma")
                         ? t.sample + " " + (1 + Number(m.id.slice(-1)))
-                        : isDemoStory(m)? t.sample+" · "+m.title:m.title}
+                        : isDemoStory(m)
+                          ? t.sample + " · " + m.title
+                          : m.title}
                     </option>
                   ))}
                 </select>
@@ -531,7 +641,25 @@ export default function Parent({
                 ))}
             </>
           ) : (
-            <p>{t.no}</p>
+            <>
+              <p>{t.no}</p>
+              {sample && (
+                <>
+                  <strong>{sample.title}</strong>
+                  <small>
+                    {welcomeCopy(lang).sample} · {Math.ceil(sample.seconds)}s
+                  </small>
+                  <audio
+                    key={lang}
+                    aria-label={sample.title}
+                    preload="none"
+                    controls
+                    src={sample.audio}
+                  />
+                  <p>{sample.words.map((w) => w.text).join(" ")}</p>
+                </>
+              )}
+            </>
           )}
         </section>
       )}

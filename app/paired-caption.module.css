@@ -1,0 +1,99 @@
+.editor,
+.caption {
+  border: 1px solid #b7d2c1;
+  border-radius: 14px;
+  background: #fffefa;
+  color: #173e36;
+  padding: 0 12px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: start;
+}
+.editor summary {
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 48px;
+}
+.editor summary:after {
+  content: "+";
+  margin-inline-start: auto;
+  font-size: 20px;
+}
+.editor[open] summary:after {
+  content: "−";
+}
+.editor .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.editor .pair label {
+  display: block;
+  font-size: 13px;
+}
+.editor .pair select {
+  min-width: 0;
+  border-radius: 10px;
+  width: 100%;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  padding: 6px 4px;
+  min-height: 44px;
+  border: 1px solid #829e92;
+}
+.editor .opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 12px 0 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+.editor .opt input {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  margin: 1px 0;
+  accent-color: #146151;
+}
+.editor button.action {
+  background: #164b3e;
+  color: white;
+  border-radius: 12px;
+  min-height: 46px;
+  width: 100%;
+  padding: 8px;
+  justify-content: center;
+  margin: 10px 0 14px;
+}
+.editor button.action:disabled {
+  color: #56665f;
+  background: #e8ece9;
+}
+.caption {
+  padding: 12px 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.caption small,
+.editor small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3c6053;
+  margin: 0 0 4px;
+}
+.editor .original {
+  margin-top: 12px;
+}

@@ -1,0 +1,24 @@
+# What we checked on December 29
+
+[Reproduce the step check](https://walk-with-amma.vercel.app/judge#checks) · [View the continuous recording](https://walk-with-amma.vercel.app/judge#proof) · [Run a consented field test](field-test.md)
+
+| Test | Observation | Scope |
+| --- | --- | --- |
+| Automated tests | 277 passed, no skipped tests | Node 22, `npm test` |
+| First walk | Play a sample, read captions, enter the large controls and listen | 11 languages, mobile Chromium and WebKit simulations |
+| Network interruption | Blocking the English sample showed text. After restoring access, retry reached 750 | Browser request failure, not a full offline walk |
+| Five-scene tour | Both original passages, playback count, next question, weekly links and audio timer | All 11 languages at 320 px WebKit and 390 px Chromium, plus English and Hindi desktop Chromium |
+| Story library | 33 recordings and 66 prepared answer ranges checked in both engines | Fictional Bulbul audio, indexed passages |
+| Paired next day | Audio stayed locked one step before 50/100, 75/150 and 100/200 and played at each threshold | Three local two-profile runs, simulated movement, date and mic |
+| Timed caption | Sender at 175/350, listener locked at 749/1,500. At 750, voice and caption available. Reply reversed the languages | Two profiles, real local relay and browser encryption, synthetic sensors and stubbed speech responses |
+| Live language services | Tamil to English and English to Tamil both returned a transcript and translation. One English question about taking the long route became a Tamil question about distance | Fictional clips. AI captions can be imprecise. Sender review and original playback remain essential |
+| Outcome | A simulated first playback at 760 and finish at 990 yielded 230, including in the details panel | Both engines, 11 languages |
+| Android pocket companion | Started at 0, locked the emulator, injected 16 acceleration cycles, woke it and saved 16 | Pixel Fold emulator, no physical sensor validation |
+| Weekly export | Downloaded 720 × 1280 H.264 films with AAC audio, approximately 30 seconds each | Chromium and WebKit on a Mac, example week |
+| Demo | Two 120-second H.264 cuts, 3840 × 2160 and 1920 × 1080, with English WebVTT available in the web player | Edited demonstration, simulated steps and fictional people |
+
+## What remains unproven
+
+An early first-time tester found the distinction between a fitness app and a memory archive unclear. The opening now demonstrates the halfway rule and puts solo and paired walking within reach. This is one usability observation. We have not run a controlled outcome study. No physical phone-pair success rate, iPhone background step count, native-speaker approval or increase in walking is claimed.
+
+To repeat the browser checks, start the application with local pairing enabled as described in the README. Use isolated browser profiles on localhost. Try a walk with personal goals of 350 and 1,500. Pause the first browser at 175, review a note and send. With automatic playback enabled on the second, check 749, then 750. The [field protocol](field-test.md) separates automatically logged events from the manual count and requires consent for sharing results.

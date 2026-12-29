@@ -1,5 +1,4 @@
 "use client";
-import { homeActions } from "../lib/home-options";
 import { welcomeCopy } from "../lib/welcome-copy";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -30,6 +29,8 @@ import {
 import { clockKey, elapsed, readClock } from "../lib/solo-clock.mjs";
 import type useWalk from "./use-walk";
 import "./first-walk.css";
+import PracticeReply from "./practice-reply";
+import meet from "../lib/meet-halfway.json";
 
 type Walk = ReturnType<typeof useWalk>;
 const profileKey = "amma:local-name:v1";
@@ -76,6 +77,9 @@ export function Halfway({
 }) {
   const sample = storyFor(language);
   const audio = useRef<HTMLAudioElement>(null);
+  const [activeWord, setActiveWord] = useState(-1);
+  const [recording, setRecording] = useState(false);
+  const [buffering, setBuffering] = useState(false);
   const [playing, setPlaying] = useState(false),
     [heard, mark] = useState(false),
     [progress, setProgress] = useState(0),
@@ -84,12 +88,73 @@ export function Halfway({
     const el = audio.current;
     return () => el?.pause();
   }, []);
+  useEffect(() => {
+    if (!heard) return;
+    // The reply preview expands above both actions. Keep the note and
+    // both ways to walk in view without moving keyboard focus.
+    const preview = audio.current?.closest(".halfPreview");
+    const choices = preview?.parentElement?.querySelector(".homeChoices");
+    const dialog = preview?.closest("dialog");
+    if (!preview || !choices || !dialog) return;
+    const top = preview.getBoundingClientRect().top;
+    const bottom = choices.getBoundingClientRect().bottom;
+    const panel = dialog.getBoundingClientRect();
+    const shift = Math.min(bottom - panel.bottom + 12, top - panel.top - 12);
+    if (shift > 0) dialog.scrollTop += shift;
+  }, [heard]);
   if (!sample) return null;
   const label = welcomeCopy(language);
-  const actions = homeActions(language);
+
   return (
     <div className="halfPreview" data-heard={heard}>
+      <div className="meetProgress">
+        {[sample.mom, copy("You")].map((who, i) => (
+          <div key={i} className="meetSide">
+            <svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46">
+              <circle
+                cx="23"
+                cy="23"
+                r="19"
+                fill="none"
+                stroke="#d8ddcb"
+                strokeWidth="5"
+              />
+              <circle
+                cx="23"
+                cy="23"
+                r="19"
+                fill="none"
+                stroke={i ? "#b8491d" : "#176353"}
+                strokeWidth="5"
+                transform="rotate(-90 23 23)"
+                pathLength="100"
+                strokeDasharray={i && !heard ? "49.93 100" : "50 100"}
+                strokeLinecap="round"
+              />
+              <circle
+                cx="23"
+                cy="23"
+                r="3.2"
+                fill={i ? "#b8491d" : "#176353"}
+              />
+            </svg>
+            <div>
+              <strong>{who}</strong>
+              <span>
+                {i ? (heard ? "750" : "749") + " / 1,500" : "175 / 350"}
+              </span>
+            </div>
+          </div>
+        ))}
+        <Heart
+          aria-hidden="true"
+          size={19}
+          fill={heard ? "currentColor" : "none"}
+        />
+      </div>
       <button
+        disabled={recording}
+        aria-busy={buffering}
         type="button"
         data-start="message"
         onClick={() => {
@@ -99,8 +164,16 @@ export function Halfway({
             el.pause();
             return;
           }
+          el.closest(".halfPreview")
+            ?.querySelector<HTMLAudioElement>(".meetReply audio")
+            ?.pause();
           warn(false);
-          void el.play().catch(() => warn(true));
+          if (el.error) el.load();
+          setBuffering(true);
+          void el.play().catch((cause) => {
+            setBuffering(false);
+            if (cause?.name !== "AbortError") warn(true);
+          });
         }}
         aria-pressed={playing}
       >
@@ -112,16 +185,22 @@ export function Halfway({
           )}
         </span>
         <span className="halfInfo">
-          <strong>{playing ? sample.title : actions.hear}</strong>
-          <span>
-            {sample.mom} 175/350 <Heart size={12} fill="currentColor" />{" "}
-            {copy("You")} {heard ? 750 : 749}/1,500
-          </span>
+          <strong>
+            {playing
+              ? copy("Pause")
+              : heard
+                ? progress
+                  ? copy("Play")
+                  : copy("Replay")
+                : (meet[language as keyof typeof meet] ?? meet.en)[0]}
+          </strong>
           <span>
             {label.sample} · {Math.ceil(sample.seconds)}s
           </span>
         </span>
-        <span className="halfBadge">{heard ? "50%" : "+1"}</span>
+        <span className="halfBadge">
+          {buffering ? "…" : heard ? "50%" : "+1"}
+        </span>
         <i style={{ width: progress + "%" }} />
       </button>
       <audio
@@ -129,26 +208,62 @@ export function Halfway({
         preload="none"
         src={sample.audio}
         onPlaying={() => {
+          setBuffering(false);
+          if (
+            !heard &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          )
+            navigator.vibrate?.(24);
           mark(true);
           setPlaying(true);
         }}
-        onPause={() => setPlaying(false)}
+        onPause={() => {
+          setBuffering(false);
+          setPlaying(false);
+        }}
+        onError={() => {
+          setBuffering(false);
+          setPlaying(false);
+          warn(true);
+        }}
         onEnded={() => setProgress(0)}
         onTimeUpdate={(e) => {
           const a = e.currentTarget;
+          setActiveWord(
+            a.ended
+              ? -1
+              : sample.words.findIndex(
+                  (w) => w.start <= a.currentTime && a.currentTime < w.end,
+                ),
+          );
           if (a.duration && !a.ended)
             setProgress((100 * a.currentTime) / a.duration);
         }}
       />
+      <span className="meetLabel">
+        {copy("Simulated steps · Nothing saved")}
+      </span>
       {error && (
         <small role="alert">
           {copy("Sample unavailable. Check your connection.")}
         </small>
       )}
-      {heard && (
-        <div className="halfCaption" role="status">
-          {sample.words.map((w) => w.text).join(" ")}
+      {(heard || error) && (
+        <div className="halfCaption" lang={language}>
+          {sample.words.map((w, i) => (
+            <span key={i} data-now={playing && activeWord === i}>
+              {w.text}{" "}
+            </span>
+          ))}
         </div>
+      )}
+      {heard && (
+        <PracticeReply
+          language={language}
+          label={copy("Record a reply")}
+          pause={() => audio.current?.pause()}
+          lock={setRecording}
+        />
       )}
     </div>
   );

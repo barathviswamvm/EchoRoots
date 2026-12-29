@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { AudioLines, LockKeyhole, Play, Volume2 } from "lucide-react";
 import { useLanguage } from "./ui";
 import labels from "../lib/beside-copy.json";
-import { available, threshold, readMarker, readClip } from "../lib/beside.mjs";
+import { available, threshold, readMarker, readNote } from "../lib/beside.mjs";
 import type { Family } from "./family";
+import { NoteCaption, type Caption } from "./paired-caption";
 import { tomorrowCopy } from "./tomorrow";
 
 export function useBeside() {
@@ -17,6 +18,7 @@ type Row = Awaited<ReturnType<typeof readMarker>>;
 type Api = (op: string, fields: object) => Promise<any>;
 
 export function VoicePath({
+  onLanguageSwap,
   onPlaying,
   onAnswer,
   session,
@@ -28,6 +30,7 @@ export function VoicePath({
   name,
   api,
 }: {
+  onLanguageSwap?: (value: Caption | null) => void;
   onPlaying?: (value: boolean) => void;
   onAnswer?: (id: string) => void;
   session: Device;
@@ -46,6 +49,10 @@ export function VoicePath({
     [error, warn] = useState(false);
   const [open, show] = useState(""),
     [busy, loading] = useState(false);
+  const [lastText, setLastText] = useState<{
+    id: string;
+    caption: Caption;
+  } | null>(null);
   const audio = useRef<HTMLAudioElement>(null),
     played = useRef(new Set<string>()),
     manual = useRef(false);
@@ -65,6 +72,14 @@ export function VoicePath({
   }, [onAnswer, answered]);
   const activeRows = rows.filter((x) => available(x, today, steps, target));
   const chosen = activeRows.find((row) => row.id === open);
+  const visible =
+    lastText && activeRows.some((row) => row.id === lastText.id)
+      ? lastText
+      : null;
+  useEffect(() => {
+    if (lastText && !visible) setLastText(null);
+    onLanguageSwap?.(visible?.caption ?? null);
+  }, [lastText, visible, onLanguageSwap]);
   const latest = useRef({ activeRows, active, quiet, auto });
   latest.current = { activeRows, active, quiet, auto };
   useEffect(() => {
@@ -134,7 +149,7 @@ export function VoicePath({
         token: session.token,
         message: id,
       });
-      const clip = await readClip(session, id, voice);
+      const { clip, caption } = await readNote(session, id, voice);
       const now = latest.current;
       if (
         !live.current ||
@@ -145,6 +160,7 @@ export function VoicePath({
       )
         return;
       onPlaying?.(true);
+      setLastText(caption ? { id, caption } : null);
       show(id);
       player.src = "data:audio/wav;base64," + clip;
       await player.play().catch(() => {
@@ -236,9 +252,17 @@ export function VoicePath({
         onError={() => onPlaying?.(false)}
         onPlaying={() => {
           if (!chosen) return;
-          window.dispatchEvent(new CustomEvent("beside:heard", {detail:threshold(chosen,target)}));
+          window.dispatchEvent(
+            new CustomEvent("beside:heard", {
+              detail: threshold(chosen, target),
+            }),
+          );
           // Local event only. No playback data is published by the player.
-          window.dispatchEvent(new CustomEvent("beside:played", {detail:{room:session.room,date:today}}));
+          window.dispatchEvent(
+            new CustomEvent("beside:played", {
+              detail: { room: session.room, date: today },
+            }),
+          );
         }}
         onEnded={(event) => {
           onPlaying?.(false);
@@ -247,6 +271,7 @@ export function VoicePath({
           show("");
         }}
       />
+      {visible && <NoteCaption caption={visible.caption} />}
       {error && (
         <small role="status">
           {ui(

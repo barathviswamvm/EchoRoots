@@ -23,6 +23,7 @@ import { HomeLandscape, place } from "./home-landscape";
 import { homeActions } from "../lib/home-options";
 import { Halfway } from "./first-walk";
 import "./welcome.css";
+import "./meet-halfway.css";
 import { firstTwentyTitle } from "./first-twenty";
 
 export function Welcome({
@@ -112,7 +113,19 @@ export function Welcome({
               </select>
             </label>
           </div>
-          <div className="homePostmark">{copy(place(language))}</div>
+          {custom ? (
+            <div className="homePostmark">{copy(place(language))}</div>
+          ) : (
+            <button
+              className="homePostmark parentQuick"
+              data-start="amma"
+              onClick={() => begin("amma")}
+            >
+              <AudioLines size={18} />
+              {copy("Amma mode")}
+              <ArrowRight size={16} />
+            </button>
+          )}
         </div>
         <div className="homeIntroCopy">
           {custom ? (
@@ -132,6 +145,7 @@ export function Welcome({
                 <em>{words.accent}</em>
               </h1>
               <p className="homeLead">{words.why}</p>
+              <Halfway key={language} language={language} copy={copy} />
               <div className="homeChoices">
                 {(route === "beside"
                   ? ["beside", "walk"]
@@ -147,13 +161,7 @@ export function Welcome({
                     <ArrowRight />
                   </button>
                 ))}
-                <button data-start="progress" onClick={() => begin("insights")}>
-                  <ChartNoAxesColumn />
-                  {copy("Insights")}
-                  <ArrowRight />
-                </button>
               </div>
-              <Halfway key={language} language={language} copy={copy} />
               <div className="homeOptional">
                 <button
                   type="button"
@@ -181,6 +189,16 @@ export function Welcome({
                   </summary>
                   <button
                     className="homePractice"
+                    data-start="progress"
+                    onClick={() => begin("insights")}
+                  >
+                    <ChartNoAxesColumn />
+                    {copy("Insights")}
+                    <ArrowRight />
+                  </button>
+
+                  <button
+                    className="homePractice"
                     data-start="future"
                     onClick={() => begin("future")}
                   >
@@ -198,9 +216,10 @@ export function Welcome({
                     <ArrowRight size={17} />
                   </button>
                   <div className="homeIntroLinks">
-                    <button onClick={() => begin("minute")}>
+                    <a href={"/judge?lang=" + language + "#minute"}>
                       {copy("Try a walk in 60 seconds")}
-                    </button>
+                      <ArrowUpRight size={16} />
+                    </a>
                     <a href={"/judge?lang=" + language + "#film"}>
                       {copy("Watch the film")}
                       <ArrowUpRight size={16} />

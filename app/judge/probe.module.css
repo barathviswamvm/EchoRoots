@@ -1,0 +1,85 @@
+.panel {
+  scroll-margin-top: 15px;
+  margin: 34px 0;
+  background: #e6eddf;
+  border-radius: 26px;
+  padding: clamp(14px, 3vw, 34px);
+  overflow-wrap: anywhere;
+}
+.panel > small {
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+.panel h2 {
+  font: 500 clamp(28px, 4vw, 48px)/1.1 var(--serif);
+  margin: 10px 0 14px;
+  letter-spacing: -0.035em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 12px;
+}
+.grid article {
+  min-width: 0;
+  padding: 20px;
+  background: #fffdf5;
+  border-radius: 18px;
+}
+.grid h3 {
+  margin: 0 0 16px;
+  font-size: 21px;
+}
+.grid input,
+.grid select,
+.grid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  accent-color: #10473a;
+  margin: 4px 0 10px;
+}
+.grid button,
+.grid select {
+  background: #10473a;
+  color: #fffdf4;
+  border-radius: 20px;
+  padding: 9px 12px;
+  font-size: 16px;
+}
+.grid select {
+  background: white;
+  color: inherit;
+  border: 1px solid #869b8c;
+}
+.grid output {
+  display: block;
+  color: #913519;
+  font-weight: 700;
+  margin: 12px 0;
+}
+.grid summary,
+.grid a {
+  min-height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #10473a;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.grid a {
+  justify-content: space-between;
+  border-top: 1px solid #d6dfd6;
+}
+.grid a svg {
+  flex: none;
+  width: 17px;
+}
+.grid p {
+  font-size: 16px;
+  margin: 12px 0;
+}

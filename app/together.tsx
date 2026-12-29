@@ -37,6 +37,8 @@ import { journey, recordDay } from "../lib/generations.mjs";
 import { GoalSheet, useTraining } from "./fitness";
 import type { Days } from "./use-walk";
 import { Presence, usePartnerMotion } from "./presence";
+import { guides } from "../lib/guides";
+import { CaptionEditor, type Caption } from "./paired-caption";
 import { useBeside, VoicePath } from "./beside";
 import Tomorrow, { tomorrowCopy } from "./tomorrow";
 import { tomorrowPoint } from "../lib/tomorrow.mjs";
@@ -351,9 +353,9 @@ export function Cheers({
 }: {
   reply?: { question: NonNullable<Family["tomorrow"]>; delivered: () => void };
   otherEditing?: boolean;
-  onAnswer?: (id: string)=>void;
-  onEditing?: (editing: boolean)=>void;
-  workout?: {onPlaying:(v:boolean)=>void;onDraft:(v:boolean)=>void};
+  onAnswer?: (id: string) => void;
+  onEditing?: (editing: boolean) => void;
+  workout?: { onPlaying: (v: boolean) => void; onDraft: (v: boolean) => void };
   beside?: {
     daily: number;
     target: number;
@@ -367,7 +369,7 @@ export function Cheers({
   const ui = useCopy();
 
   const text = useBeside();
-  const { language }=useLanguage();
+  const { language } = useLanguage();
   const tomorrow = tomorrowCopy(language);
   const [later, delay] = useState(false);
   const [point, mark] = useState<ReturnType<typeof placeMarker> | null>(null);
@@ -381,10 +383,20 @@ export function Cheers({
     timer = useRef(0),
     alive = useRef(true);
   const auth = { room: session.room, token: session.token };
+  const [caption, updateCaption] = useState<Caption | null>(null);
+  const [latestCaption, rememberCaption] = useState<Caption | null>(null);
+  const [translating, translate] = useState(false);
   const editing = recording || loading || !!draft;
+  function clearDraft() {
+    setDraft("");
+    updateCaption(null);
+    translate(false);
+  }
   const setEditing = workout?.onDraft ?? onEditing;
-  useEffect(()=>()=>onEditing?.(false), [onEditing]);
-  useEffect(()=>{setEditing?.(editing)},[editing,setEditing]);
+  useEffect(() => () => onEditing?.(false), [onEditing]);
+  useEffect(() => {
+    setEditing?.(editing);
+  }, [editing, setEditing]);
   useEffect(() => {
     alive.current = true;
     const refresh = async () => {
@@ -462,14 +474,23 @@ export function Cheers({
     }
   }
   async function send() {
+    if (translating) return;
     busy(true);
     tell("");
     try {
       if (beside && point) {
-        const at = reply ? tomorrowPoint(reply.question) : placeMarker(point.from, point.count, point.goal, later);
-        const envelope = await packMarker(session, random(), at, draft);
+        const at = reply
+          ? tomorrowPoint(reply.question)
+          : placeMarker(point.from, point.count, point.goal, later);
+        const envelope = await packMarker(
+          session,
+          random(),
+          at,
+          draft,
+          caption,
+        );
         await api("mark", { ...auth, ...envelope });
-        setDraft("");
+        clearDraft();
         if (reply) reply.delivered();
         tell(reply ? tomorrow.ready : text.sent);
         delay(false);
@@ -505,13 +526,14 @@ export function Cheers({
     }
   }
   return (
-    <div className="ttCheers" data-tomorrow-reply={reply ? true:undefined}>
+    <div className="ttCheers" data-tomorrow-reply={reply ? true : undefined}>
       {reply ? (
         <p>{beside?.active ? ui("Pause walk") : tomorrow.voice}</p>
       ) : beside ? (
         <>
           {!workout && <h3>{text.here}</h3>}
           <VoicePath
+            onLanguageSwap={rememberCaption}
             session={session}
             name={name}
             api={api}
@@ -523,7 +545,9 @@ export function Cheers({
             onAnswer={onAnswer}
             onPlaying={workout?.onPlaying}
           />
-          {!draft && (!workout || !beside.active) && <p>{beside.daily ? text.hint : text.start}</p>}
+          {!draft && (!workout || !beside.active) && (
+            <p>{beside.daily ? text.hint : text.start}</p>
+          )}
         </>
       ) : (
         <>
@@ -564,27 +588,38 @@ export function Cheers({
                 {Math.floor((100 * point.count) / point.goal)}% · {name} ·{" "}
                 {fmt(threshold(point, beside.otherGoal))} {ui("steps")}
               </div>
-              {!reply && <label className="bmTomorrow">
-                <input
-                  type="checkbox"
-                  checked={later}
-                  onChange={(e) => delay(e.target.checked)}
-                />
-                {text.later}
-              </label>}
+              {!reply && (
+                <label className="bmTomorrow">
+                  <input
+                    type="checkbox"
+                    checked={later}
+                    onChange={(e) => delay(e.target.checked)}
+                  />
+                  {text.later}
+                </label>
+              )}
               <small>{text.private}</small>
+              <CaptionEditor
+                draft={draft}
+                update={updateCaption}
+                busy={translating}
+                start={translate}
+                locked={loading}
+                reply={latestCaption}
+              />
             </>
           )}
           <div className="ttRow">
-            <button className="ttMain" onClick={send} disabled={loading}>
+            <button
+              className="ttMain"
+              onClick={send}
+              disabled={loading || translating}
+            >
               <Send />
               {beside ? text.send : ui("Send cheer")}
+              {caption && " · " + guides[caption.to].native + " ✓"}
             </button>
-            <button
-              className="ttQuiet"
-              onClick={() => setDraft("")}
-              disabled={loading}
-            >
+            <button className="ttQuiet" onClick={clearDraft} disabled={loading}>
               {ui("Discard")}
             </button>
           </div>
@@ -594,7 +629,9 @@ export function Cheers({
           disabled={
             loading ||
             !!otherEditing ||
-            (!!beside && !recording && ((!reply && beside.daily < 1) || beside.active))
+            (!!beside &&
+              !recording &&
+              ((!reply && beside.daily < 1) || beside.active))
           }
           className="ttQuiet"
           onClick={() => (recording ? own.current?.stop() : begin())}
@@ -607,12 +644,14 @@ export function Cheers({
           ) : (
             <>
               <Mic />
-              {reply ? tomorrow.reply : beside
-                ? text.record +
-                  " · " +
-                  Math.floor(100 * progress(beside.daily, beside.target)) +
-                  "%"
-                : ui("Record a cheer")}
+              {reply
+                ? tomorrow.reply
+                : beside
+                  ? text.record +
+                    " · " +
+                    Math.floor(100 * progress(beside.daily, beside.target)) +
+                    "%"
+                  : ui("Record a cheer")}
             </>
           )}
         </button>
@@ -622,7 +661,12 @@ export function Cheers({
   );
 }
 
-export function GroupWalk({ total, today, days, onGoal }: Pick<Props, "today" | "days" | "onGoal"> & { total: number }) {
+export function GroupWalk({
+  total,
+  today,
+  days,
+  onGoal,
+}: Pick<Props, "today" | "days" | "onGoal"> & { total: number }) {
   const settings = useTraining(today, onGoal);
   return (
     <div className="ttTogether">
@@ -631,9 +675,17 @@ export function GroupWalk({ total, today, days, onGoal }: Pick<Props, "today" | 
   );
 }
 
-function Race({ total, today, days, settings }: Pick<Props, "today" | "days"> & { total: number; settings: ReturnType<typeof useTraining> }) {
-  const [trails,setTrails]=useState<Trail[]>([]);
-  const [mine,own]=useState(-1);
+function Race({
+  total,
+  today,
+  days,
+  settings,
+}: Pick<Props, "today" | "days"> & {
+  total: number;
+  settings: ReturnType<typeof useTraining>;
+}) {
+  const [trails, setTrails] = useState<Trail[]>([]);
+  const [mine, own] = useState(-1);
   const ui = useCopy();
 
   const [session, set] = useState<Runner | null>(null),
@@ -661,7 +713,8 @@ function Race({ total, today, days, settings }: Pick<Props, "today" | "days"> & 
         tell("Enable browser storage to join.");
       }
       update([]);
-      setTrails([]); own(-1);
+      setTrails([]);
+      own(-1);
       setLink("");
       sent.current = -1;
       at(0);
@@ -695,7 +748,8 @@ function Race({ total, today, days, settings }: Pick<Props, "today" | "days"> & 
     localStorage.removeItem(storage);
     set(null);
     update([]);
-    setTrails([]); own(-1);
+    setTrails([]);
+    own(-1);
     setLink("");
     sent.current = -1;
     at(0);
@@ -741,9 +795,19 @@ function Race({ total, today, days, settings }: Pick<Props, "today" | "days"> & 
         const previous = trails[mine];
         if (action === "leave") sealedJourney = null;
         else if (settings.plan && today && (previous || action === "join")) {
-          const next = recordDay(previous, today, settings.plan, days, action === "heart");
+          const next = recordDay(
+            previous,
+            today,
+            settings.plan,
+            days,
+            action === "heart",
+          );
           if (JSON.stringify(previous) !== JSON.stringify(next))
-            sealedJourney = await seal(box, "generations", JSON.stringify(next));
+            sealedJourney = await seal(
+              box,
+              "generations",
+              JSON.stringify(next),
+            );
         }
       }
       const result = await api(op, {
@@ -795,16 +859,23 @@ function Race({ total, today, days, settings }: Pick<Props, "today" | "days"> & 
           member.parse(JSON.parse(await unseal(box, "progress", value))),
         ),
       );
-      const paths = await Promise.all((result.journeys || []).map(async(value:string|null)=>{
-        if(!value) return null;
-        try {
-          return journey.parse(JSON.parse(await unseal(box,"generations",value)));
-        } catch {
-          // A damaged optional week must not break marathon profiles.
-          return null;
-        }
-      }));
-      if (JSON.parse(localStorage.getItem(storage) || "null")?.token !== s.token) return;
+      const paths = await Promise.all(
+        (result.journeys || []).map(async (value: string | null) => {
+          if (!value) return null;
+          try {
+            return journey.parse(
+              JSON.parse(await unseal(box, "generations", value)),
+            );
+          } catch {
+            // A damaged optional week must not break marathon profiles.
+            return null;
+          }
+        }),
+      );
+      if (
+        JSON.parse(localStorage.getItem(storage) || "null")?.token !== s.token
+      )
+        return;
       setTrails(paths);
       own(result.mine ?? 0);
       update(members);
@@ -840,270 +911,290 @@ function Race({ total, today, days, settings }: Pick<Props, "today" | "days"> & 
       document.removeEventListener("visibilitychange", tick);
     };
   }, [session]);
-  useEffect(()=>{
+  useEffect(() => {
     if (!session || !trails[mine] || !today || !settings.plan) return;
-    const expected = recordDay(trails[mine],today,settings.plan,days);
+    const expected = recordDay(trails[mine], today, settings.plan, days);
     if (JSON.stringify(trails[mine]) !== JSON.stringify(expected))
-      void ref.current("sync",true);
+      void ref.current("sync", true);
     // Step changes use the existing 20s polling interval.
-  },[session,mine,trails,today,settings.plan]);
+  }, [session, mine, trails, today, settings.plan]);
   const { steps, km, progress, stop } = marathon(people);
   return (
     <div className="gnRail">
-    <Generations today={today} people={people} trails={trails} mine={mine} busy={busy || !settings.plan} session={!!session}
-      action={(a)=>void run("sync",false,a)}
-      start={()=>{show(true); requestAnimationFrame(()=>document.getElementById("marathon")?.scrollIntoView({block:"start"}));}}
-      rest={()=>{
-        if(settings.plan) {
-          settings.save({...settings.plan,rest:settings.resting?"":today});
-          window.dispatchEvent(new Event("amma-plan-change"));
-        }
-      }}/>
-    <section className="ttRace" id="marathon">
-      <div className="ttLabel">
-        <Users /> {ui("Family marathon")}
-      </div>
-      <h2>{ui("Along the Coromandel")}</h2>
-      <p>
-        {session
-          ? ui("One virtual marathon, shared by your family.")
-          : ui(
-              "Invite up to seven more walkers. Travel from Marina Beach to Kovalam over 30 days. Every step moves the whole family.",
-            )}
-      </p>
-      <div className="ttCoast">
-        <div>
-          <strong>{km.toFixed(2)}</strong> / 42.195 km
+      <Generations
+        today={today}
+        people={people}
+        trails={trails}
+        mine={mine}
+        busy={busy || !settings.plan}
+        session={!!session}
+        action={(a) => void run("sync", false, a)}
+        start={() => {
+          show(true);
+          requestAnimationFrame(() =>
+            document
+              .getElementById("marathon")
+              ?.scrollIntoView({ block: "start" }),
+          );
+        }}
+        rest={() => {
+          if (settings.plan) {
+            settings.save({
+              ...settings.plan,
+              rest: settings.resting ? "" : today,
+            });
+            window.dispatchEvent(new Event("amma-plan-change"));
+          }
+        }}
+      />
+      <section className="ttRace" id="marathon">
+        <div className="ttLabel">
+          <Users /> {ui("Family marathon")}
         </div>
-        <svg viewBox="0 0 328 90" aria-hidden="true">
-          <path
-            fill="#b9d6bc"
-            d="M0 0h328v49Q260 29 217 54T105 47Q63 31 0 61Z"
-          />
-          <path
-            fill="#75b1a2"
-            d="M0 70Q66 38 105 56T217 64Q279 38 328 62V90H0Z"
-          />
-          <path
-            fill="none"
-            d="M14 47Q58 23 113 38T214 43Q256 18 314 35"
-            strokeDasharray="3 5"
-            stroke="#15453a"
-            strokeWidth="2"
-          />
-          {[14, 113, 214, 314].map((x, i) => (
-            <circle
-              key={i}
-              cx={x}
-              cy={[47, 38, 43, 35][i]}
-              r="6"
-              stroke="#134437"
-              strokeWidth="2"
-              fill={stop >= i ? "#15453a" : "#fff9df"}
-            />
-          ))}
-          <g
-            transform={
-              "translate(" +
-              (14 + progress * 300) +
-              " " +
-              (progress < 0.34
-                ? 46 - progress * 31
-                : progress < 0.67
-                  ? 37 + (progress - 0.34) * 18
-                  : 43 - (progress - 0.67) * 30) +
-              ")"
-            }
-          >
-            <circle r="11" fill="#ba431e" stroke="#fff6de" strokeWidth="3" />
-            <path
-              d="M-4 0h8m-3 -3 3 3 -3 3"
-              stroke="white"
-              strokeWidth="2"
-              fill="none"
-            />
-          </g>
-        </svg>
-        <div className="ttStops">
-          {stops.map((s, i) => (
-            <span key={s} aria-current={i === stop ? "step" : undefined}>
-              {s}
-            </span>
-          ))}
-        </div>
-      </div>
-      <small>
-        {ui("Virtual course · 0.7 m per step · No location tracking")}
-      </small>
-      {session ? (
-        <>
-          {invite && (
-            <p role="alert">
-              {ui(
-                "You’re already in a marathon. Leave it before joining another.",
+        <h2>{ui("Along the Coromandel")}</h2>
+        <p>
+          {session
+            ? ui("One virtual marathon, shared by your family.")
+            : ui(
+                "Invite up to seven more walkers. Travel from Marina Beach to Kovalam over 30 days. Every step moves the whole family.",
               )}
-            </p>
-          )}
-          <div className="ttCrew">
-            <b>
-              {fmt(steps)} {ui("shared steps")}
-            </b>
-            {people.map((p, i) => (
-              <div key={i}>
-                <span>{p.name}</span>
-                <strong>{fmt(p.steps)}</strong>
-              </div>
+        </p>
+        <div className="ttCoast">
+          <div>
+            <strong>{km.toFixed(2)}</strong> / 42.195 km
+          </div>
+          <svg viewBox="0 0 328 90" aria-hidden="true">
+            <path
+              fill="#b9d6bc"
+              d="M0 0h328v49Q260 29 217 54T105 47Q63 31 0 61Z"
+            />
+            <path
+              fill="#75b1a2"
+              d="M0 70Q66 38 105 56T217 64Q279 38 328 62V90H0Z"
+            />
+            <path
+              fill="none"
+              d="M14 47Q58 23 113 38T214 43Q256 18 314 35"
+              strokeDasharray="3 5"
+              stroke="#15453a"
+              strokeWidth="2"
+            />
+            {[14, 113, 214, 314].map((x, i) => (
+              <circle
+                key={i}
+                cx={x}
+                cy={[47, 38, 43, 35][i]}
+                r="6"
+                stroke="#134437"
+                strokeWidth="2"
+                fill={stop >= i ? "#15453a" : "#fff9df"}
+              />
+            ))}
+            <g
+              transform={
+                "translate(" +
+                (14 + progress * 300) +
+                " " +
+                (progress < 0.34
+                  ? 46 - progress * 31
+                  : progress < 0.67
+                    ? 37 + (progress - 0.34) * 18
+                    : 43 - (progress - 0.67) * 30) +
+                ")"
+              }
+            >
+              <circle r="11" fill="#ba431e" stroke="#fff6de" strokeWidth="3" />
+              <path
+                d="M-4 0h8m-3 -3 3 3 -3 3"
+                stroke="white"
+                strokeWidth="2"
+                fill="none"
+              />
+            </g>
+          </svg>
+          <div className="ttStops">
+            {stops.map((s, i) => (
+              <span key={s} aria-current={i === stop ? "step" : undefined}>
+                {s}
+              </span>
             ))}
           </div>
-          {progress === 1 && <h3>{ui("We reached Kovalam together!")}</h3>}
-          <p>
-            {ui("Ends")}{" "}
-            {new Date(session.expires).toLocaleDateString(displayLocale())}{" "}
-            {ui("· Updates here every 20s")}
-            {last
-              ? ui(" · Last sync ") + new Date(last).toLocaleTimeString("en-GB")
-              : ""}
-          </p>
-          {session.owner &&
-            people.length < 8 &&
-            (!link ? (
-              <button
-                className="ttMain"
-                disabled={busy}
-                onClick={() => run("invite")}
-              >
-                <Users />
-                {ui("Invite a walker")}
-              </button>
-            ) : (
+        </div>
+        <small>
+          {ui("Virtual course · 0.7 m per step · No location tracking")}
+        </small>
+        {session ? (
+          <>
+            {invite && (
+              <p role="alert">
+                {ui(
+                  "You’re already in a marathon. Leave it before joining another.",
+                )}
+              </p>
+            )}
+            <div className="ttCrew">
+              <b>
+                {fmt(steps)} {ui("shared steps")}
+              </b>
+              {people.map((p, i) => (
+                <div key={i}>
+                  <span>{p.name}</span>
+                  <strong>{fmt(p.steps)}</strong>
+                </div>
+              ))}
+            </div>
+            {progress === 1 && <h3>{ui("We reached Kovalam together!")}</h3>}
+            <p>
+              {ui("Ends")}{" "}
+              {new Date(session.expires).toLocaleDateString(displayLocale())}{" "}
+              {ui("· Updates here every 20s")}
+              {last
+                ? ui(" · Last sync ") +
+                  new Date(last).toLocaleTimeString("en-GB")
+                : ""}
+            </p>
+            {session.owner &&
+              people.length < 8 &&
+              (!link ? (
+                <button
+                  className="ttMain"
+                  disabled={busy}
+                  onClick={() => run("invite")}
+                >
+                  <Users />
+                  {ui("Invite a walker")}
+                </button>
+              ) : (
+                <>
+                  <label>
+                    {ui("One-use private invite · 15 minutes")}
+                    <input
+                      aria-label={ui("Marathon invite link")}
+                      readOnly
+                      value={link}
+                      onFocus={(e) => e.target.select()}
+                    />
+                  </label>
+                  <div className="ttRow">
+                    <button
+                      className="ttMain"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(link);
+                          tell(
+                            "Link copied. Share only with someone you trust.",
+                          );
+                        } catch {
+                          tell("Select and copy the link above.");
+                        }
+                      }}
+                    >
+                      <Copy />
+                      {ui("Copy link")}
+                    </button>
+                    <button
+                      className="ttQuiet"
+                      disabled={busy}
+                      onClick={() => run("invite")}
+                    >
+                      {ui("Replace link")}
+                    </button>
+                  </div>
+                </>
+              ))}
+            {confirm ? (
               <>
-                <label>
-                  {ui("One-use private invite · 15 minutes")}
-                  <input
-                    aria-label={ui("Marathon invite link")}
-                    readOnly
-                    value={link}
-                    onFocus={(e) => e.target.select()}
-                  />
-                </label>
+                <p>
+                  {session.owner
+                    ? ui(
+                        "End this marathon for everyone and delete its progress?",
+                      )
+                    : ui("Leave and remove your steps from the family total?")}
+                </p>
                 <div className="ttRow">
-                  <button
-                    className="ttMain"
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(link);
-                        tell("Link copied. Share only with someone you trust.");
-                      } catch {
-                        tell("Select and copy the link above.");
-                      }
-                    }}
-                  >
-                    <Copy />
-                    {ui("Copy link")}
+                  <button className="ttQuiet" onClick={() => ask(false)}>
+                    {ui("Cancel")}
                   </button>
                   <button
                     className="ttQuiet"
+                    onClick={() => run("leave")}
                     disabled={busy}
-                    onClick={() => run("invite")}
                   >
-                    {ui("Replace link")}
+                    {session.owner
+                      ? ui("End for everyone")
+                      : ui("Leave marathon")}
                   </button>
                 </div>
               </>
-            ))}
-          {confirm ? (
-            <>
-              <p>
-                {session.owner
-                  ? ui(
-                      "End this marathon for everyone and delete its progress?",
-                    )
-                  : ui("Leave and remove your steps from the family total?")}
-              </p>
+            ) : (
               <div className="ttRow">
-                <button className="ttQuiet" onClick={() => ask(false)}>
-                  {ui("Cancel")}
-                </button>
                 <button
                   className="ttQuiet"
-                  onClick={() => run("leave")}
                   disabled={busy}
+                  onClick={() => run("sync")}
                 >
-                  {session.owner
-                    ? ui("End for everyone")
-                    : ui("Leave marathon")}
+                  <RefreshCw />
+                  {ui("Refresh steps")}
+                </button>
+                <button className="ttQuiet" onClick={() => ask(true)}>
+                  {session.owner ? ui("End marathon") : ui("Leave")}
                 </button>
               </div>
-            </>
-          ) : (
+            )}
+          </>
+        ) : !open ? (
+          <button className="ttMain" onClick={() => show(true)}>
+            <Goal />
+            {ui("Start a family marathon")}
+          </button>
+        ) : (
+          <>
+            <label>
+              {ui("Nickname")}
+              <input
+                maxLength={24}
+                placeholder={ui("e.g. Paati")}
+                value={name}
+                onChange={(e) => label(e.target.value)}
+              />
+            </label>
+            <label className="ttPermit">
+              <input
+                type="checkbox"
+                checked={ok}
+                onChange={(e) => allow(e.target.checked)}
+              />
+              {ui(
+                "Share my nickname and steps since joining with all marathon members. The host can invite others. Only share links with people you trust.",
+              )}
+            </label>
             <div className="ttRow">
+              <button
+                className="ttMain"
+                disabled={!ok || !name.trim() || busy}
+                onClick={() => run(invite ? "join" : "host")}
+              >
+                <LockKeyhole />
+                {invite
+                  ? ui("Join family marathon")
+                  : ui("Create private marathon")}
+              </button>
               <button
                 className="ttQuiet"
                 disabled={busy}
-                onClick={() => run("sync")}
+                onClick={() => {
+                  show(false);
+                  inv(null);
+                  allow(false);
+                }}
               >
-                <RefreshCw />
-                {ui("Refresh steps")}
-              </button>
-              <button className="ttQuiet" onClick={() => ask(true)}>
-                {session.owner ? ui("End marathon") : ui("Leave")}
+                {ui("Cancel")}
               </button>
             </div>
-          )}
-        </>
-      ) : !open ? (
-        <button className="ttMain" onClick={() => show(true)}>
-          <Goal />
-          {ui("Start a family marathon")}
-        </button>
-      ) : (
-        <>
-          <label>
-            {ui("Nickname")}
-            <input
-              maxLength={24}
-              placeholder={ui("e.g. Paati")}
-              value={name}
-              onChange={(e) => label(e.target.value)}
-            />
-          </label>
-          <label className="ttPermit">
-            <input
-              type="checkbox"
-              checked={ok}
-              onChange={(e) => allow(e.target.checked)}
-            />
-            {ui(
-              "Share my nickname and steps since joining with all marathon members. The host can invite others. Only share links with people you trust.",
-            )}
-          </label>
-          <div className="ttRow">
-            <button
-              className="ttMain"
-              disabled={!ok || !name.trim() || busy}
-              onClick={() => run(invite ? "join" : "host")}
-            >
-              <LockKeyhole />
-              {invite
-                ? ui("Join family marathon")
-                : ui("Create private marathon")}
-            </button>
-            <button
-              className="ttQuiet"
-              disabled={busy}
-              onClick={() => {
-                show(false);
-                inv(null);
-                allow(false);
-              }}
-            >
-              {ui("Cancel")}
-            </button>
-          </div>
-        </>
-      )}
-      {notice && <p role="status">{ui(notice || "")}</p>}
-    </section>
+          </>
+        )}
+        {notice && <p role="status">{ui(notice || "")}</p>}
+      </section>
     </div>
   );
 }
@@ -1198,20 +1289,31 @@ export default function Together({
             today={today}
             answerId={answerId}
             target={target}
-            reply={partner && f.session && f.tomorrow && (
-              <Cheers
-                key={f.session.room + f.tomorrow.id}
-                session={f.session}
-                name={partner.name}
-                beside={{target, daily:f.daily, today, active, otherGoal:otherTarget}}
-                otherEditing={noteEditing}
-                onEditing={editReply}
-                reply={{
-                  question:f.tomorrow,
-                  delivered:()=>f.changeTomorrow({answered:f.tomorrow!.id}),
-                }}
-              />
-            )}
+            reply={
+              partner &&
+              f.session &&
+              f.tomorrow && (
+                <Cheers
+                  key={f.session.room + f.tomorrow.id}
+                  session={f.session}
+                  name={partner.name}
+                  beside={{
+                    target,
+                    daily: f.daily,
+                    today,
+                    active,
+                    otherGoal: otherTarget,
+                  }}
+                  otherEditing={noteEditing}
+                  onEditing={editReply}
+                  reply={{
+                    question: f.tomorrow,
+                    delivered: () =>
+                      f.changeTomorrow({ answered: f.tomorrow!.id }),
+                  }}
+                />
+              )
+            }
           />
         )}
         <div className="bmScene">
@@ -1259,7 +1361,12 @@ export default function Together({
           </div>
         </div>
         {partner && !classic && (
-          <Presence key={partner.id + today} family={f} today={today} pulse={pulse} />
+          <Presence
+            key={partner.id + today}
+            family={f}
+            today={today}
+            pulse={pulse}
+          />
         )}
         {demo && (
           <div className="bmDemo">
@@ -1307,7 +1414,17 @@ export default function Together({
         )}
         {partner && (
           <>
-            {!classic && !active && <button className="ttMain fwGuided" onClick={()=>{location.hash="workout"}}><Footprints size={18}/>{ui("Guided workout")} · {partner.name}</button>}
+            {!classic && !active && (
+              <button
+                className="ttMain fwGuided"
+                onClick={() => {
+                  location.hash = "workout";
+                }}
+              >
+                <Footprints size={18} />
+                {ui("Guided workout")} · {partner.name}
+              </button>
+            )}
             <div className="ttRow">
               <button className="ttMain" onClick={onWalk}>
                 {active ? (

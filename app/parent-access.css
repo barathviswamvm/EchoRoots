@@ -1,0 +1,88 @@
+.parentView .parentLand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  background:
+    linear-gradient(90deg, #ffe5b7 10%, #ffe5b7eb 47%, #ffe5b744),
+    url(/river.webp) center 55% / cover;
+}
+.parentView .parentLand h1 {
+  margin-bottom: 3px;
+  font-size: clamp(28px, 7vw, 36px);
+}
+.parentView .parentPortrait {
+  width: clamp(74px, 20vw, 100px);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  border: 4px solid #fff9ed;
+  background: #fff9ed center / cover;
+  box-shadow: 0 4px 16px #57310030;
+}
+.parentView .parentExtras input[hidden] {
+  display: none;
+}
+.parentView .parentCue {
+  padding: 15px;
+  border-radius: 15px;
+  background: #fbf0d9;
+  margin-bottom: 14px;
+}
+.parentView .parentCue button {
+  display: flex;
+  margin-left: auto;
+  text-decoration: underline;
+}
+.parentView .parentStatus {
+  text-align: center;
+  margin: 12px 0;
+}
+.parentView .parentExtras {
+  border-block: 1px solid #d9dac8;
+}
+.parentView .parentExtras .parentGuide {
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.parentView .parentInstructions {
+  min-height: 56px;
+  font-size: 20px;
+}
+.parentView .threeTasks button {
+  text-align: left;
+  justify-content: start;
+  padding: 14px 22px;
+  gap: 20px;
+  font-size: clamp(23px, 6vw, 28px);
+  line-height: 1.45;
+}
+.parentView .threeTasks button[aria-pressed="true"] {
+  background: #1b634d;
+  box-shadow: inset 0 0 0 3px #97b487;
+}
+.parentView :is(button, select, input, textarea):focus-visible {
+  outline: 4px solid #6d4a19;
+  outline-offset: 3px;
+}
+.parentView .parentTools select {
+  max-width: 49%;
+  min-width: 0;
+}
+.parentView .parentTools button {
+  min-width: 0;
+}
+.parentView .threeTasks svg {
+  flex-shrink: 0;
+}
+@media (max-width: 355px) {
+  .parentView .parentLand {
+    padding: 16px;
+  }
+  .parentView .threeTasks button {
+    gap: 13px;
+    padding-inline: 16px;
+  }
+}

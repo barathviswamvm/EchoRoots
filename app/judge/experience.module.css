@@ -186,3 +186,58 @@
 .box [data-after-note] p {
   color: #fff9e9;
 }
+.box .question {
+  width: 100%;
+  margin: 0 0 10px;
+  text-align: left;
+  border-radius: 15px;
+  justify-content: flex-start;
+}
+.box .question[aria-pressed="true"] {
+  background: #103f37;
+  color: #fffae8;
+}
+.mark {
+  background: #ffd594;
+  color: #143a33;
+  border-radius: 4px;
+}
+.calendar {
+  display: flex;
+  gap: 4px;
+  margin: 18px 0;
+}
+.calendar b {
+  background: #104936;
+  color: white;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  min-height: 42px;
+}
+.calendar b:nth-child(3n) {
+  background: #e6dcc5;
+  color: #69421a;
+}
+.box .track button {
+  min-height: 44px;
+}
+.box .nav button {
+  min-width: 44px;
+}
+.box .head span {
+  font-size: 14px;
+}
+.box blockquote small {
+  margin: 8px 0;
+}
+.nav button strong {
+  white-space: nowrap;
+  flex: none;
+  font: 600 13px/1.2 var(--sans, sans-serif);
+  opacity: 0.9;
+}
+.nav button:last-child {
+  border-radius: 18px;
+}

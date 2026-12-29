@@ -1,0 +1,60 @@
+.box {
+  padding: 10px 12px;
+  background: #f1ebdc;
+  color: #203d32;
+  border-radius: 15px;
+  margin: 10px 0;
+  text-align: start;
+  line-height: 1.4;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.box[data-recovering="true"] {
+  background: #d8ebdf;
+}
+.box > small {
+  display: block;
+  text-align: start;
+  color: #40574c;
+  margin-top: 4px;
+  font-size: 13px;
+}
+.choices {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 8px;
+}
+.choices button {
+  min-height: 46px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 106px;
+  min-width: 0;
+  color: #164536;
+  background: #fffefa;
+  font-weight: 650;
+  border-radius: 12px;
+  line-height: 1.35;
+  font-size: 15px;
+  padding: 7px 9px;
+  overflow-wrap: anywhere;
+}
+.choices button:last-child {
+  color: #fff;
+  background: #195741;
+}
+.choices button span {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.box progress {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  accent-color: #226650;
+  height: 10px;
+}

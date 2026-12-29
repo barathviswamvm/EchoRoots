@@ -36,7 +36,7 @@ const stages = [
     tools: [
       [
         "Web Crypto",
-        "Encrypts the clip and its position separately, without sending audio to a speech model.",
+        "The default path encrypts the clip and position locally. If the sender requests a caption, Saaras processes the clip and Mayura and 105B process the text before local encryption.",
         "lib/beside.mjs",
       ],
       [

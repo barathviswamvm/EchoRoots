@@ -906,7 +906,7 @@ function JournalBody({ live, voice }: { live: boolean; voice: boolean }) {
           <a className="fnProof" href="/judge">
             <Play size={16} /> {ui("Watch the film")}
           </a>
-          <FamilyWeek family={family} days={walk.days} today={walk.today} goal={dailyGoal} />
+          <FamilyWeek stories={usable} family={family} days={walk.days} today={walk.today} goal={dailyGoal} />
           <Field goal={dailyGoal} day={walk.today} paired={!!family.partner} walking={walk.active && !walk.demo} steps={walk.days[walk.today]?.steps??0} go={()=>{if(walk.demo)walk.toggleDemo();navigate("together")}}/>
           <button onClick={() => setView("privacy")}>
             <ShieldCheck /> {ui("Privacy & storage")}

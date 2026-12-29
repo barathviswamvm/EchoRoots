@@ -7,6 +7,7 @@ import {
   Headphones,
   LockKeyhole,
   Languages,
+  CalendarHeart,
   Play,
   Pause,
   HeartPulse,
@@ -18,6 +19,9 @@ import { storyFor } from "../../lib/family-stories";
 import { welcomeCopy } from "../../lib/welcome-copy";
 import { threshold } from "../../lib/beside.mjs";
 
+import film from "../../lib/week-film.json";
+import chapters from "../../lib/chapters.json";
+import seven from "../../lib/family-week-copy.json";
 import week from "../../lib/motivation-copy.json";
 import { motivationExample } from "../../lib/walking-impact.mjs";
 import future from "../../lib/future-copy.json";
@@ -29,12 +33,29 @@ import first from "../../lib/first-twenty.json";
 import tomorrow from "../../lib/tomorrow-copy.json";
 import s from "./experience.module.css";
 type Code = keyof typeof words;
+const prepared: Record<Code, string> = {
+  en: "Choose a prepared question to play the original passage.",
+  ta: "தயாராக உள்ள கேள்வியைத் தேர்ந்தெடுத்து அசல் குரலில் பதிலைக் கேளுங்கள்.",
+  hi: "दिए गए सवालों में से एक चुनें और असली रिकॉर्डिंग में जवाब सुनें।",
+  te: "ఇచ్చిన ప్రశ్నను ఎంచుకుని అసలు రికార్డింగ్‌లో సమాధానం వినండి.",
+  kn: "ನೀಡಿರುವ ಪ್ರಶ್ನೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಮೂಲ ಧ್ವನಿಯಲ್ಲಿ ಉತ್ತರ ಕೇಳಿ.",
+  ml: "നൽകിയ ചോദ്യങ്ങളിലൊന്ന് തിരഞ്ഞെടുത്ത് യഥാർഥ ശബ്ദത്തിൽ ഉത്തരം കേൾക്കൂ.",
+  mr: "दिलेला प्रश्न निवडा आणि मूळ आवाजात उत्तर ऐका.",
+  bn: "দেওয়া প্রশ্ন থেকে একটি বেছে নিয়ে মূল রেকর্ডিংয়ে উত্তর শুনুন।",
+  gu: "આપેલા પ્રશ્નોમાંથી એક પસંદ કરીને મૂળ અવાજમાં જવાબ સાંભળો.",
+  pa: "ਦਿੱਤੇ ਸਵਾਲਾਂ ਵਿੱਚੋਂ ਇੱਕ ਚੁਣ ਕੇ ਅਸਲੀ ਆਵਾਜ਼ ਵਿੱਚ ਜਵਾਬ ਸੁਣੋ।",
+  or: "ଦିଆଯାଇଥିବା ପ୍ରଶ୍ନରୁ ଗୋଟିଏ ବାଛି ମୂଳ ସ୍ୱରରେ ଉତ୍ତର ଶୁଣନ୍ତୁ।",
+};
 export default function Experience() {
   const [language, choose] = useState<Code>("en");
   const [page, go] = useState(0);
   const [playing, set] = useState(false);
   const [heard, listen] = useState(false);
   const [failed, warn] = useState(false);
+  const [time, tick] = useState(0);
+  const [answer, selectAnswer] = useState(-1);
+  const [topic, pick] = useState<"joy" | "street" | "dream">("joy");
+  const until = useRef(Infinity);
   const player = useRef<HTMLAudioElement>(null);
   useEffect(() => {
     const l = new URLSearchParams(location.search).get("lang");
@@ -46,8 +67,16 @@ export default function Experience() {
     q = tomorrow[language],
     story = storyFor(language)!,
     demo = first[language];
-  const label = [intro.accent, demo.unlocked, finish[language][0], q.title];
-  const stages = [HeartHandshake, Headphones, HeartPulse, Mic],
+  const book = chapters[story.id as keyof typeof chapters];
+  const w = seven[language];
+  const label = [
+    intro.accent,
+    story.title,
+    finish[language][0],
+    q.title,
+    w.title,
+  ];
+  const stages = [HeartHandshake, Headphones, HeartPulse, Mic, CalendarHeart],
     Icon = stages[page];
   const data = motivationExample("2026-12-24")!.result;
   const target = threshold({ count: 175, goal: 350 }, 1500);
@@ -58,11 +87,17 @@ export default function Experience() {
     warn(false);
     listen(false);
     go(n);
+    selectAnswer(-1);
+    tick(0);
+    until.current = Infinity;
+    const box = document.getElementById("minute");
+    if (box && box.getBoundingClientRect().top < 0)
+      box.scrollIntoView({ block: "start" });
   }
-  function play() {
+  function play(idx = -1) {
     const a = player.current;
     if (!a) return;
-    if (!a.paused) {
+    if (!a.paused && idx === answer) {
       a.pause();
       return;
     }
@@ -72,7 +107,15 @@ export default function Experience() {
         if (el !== a) el.pause();
       });
     warn(false);
-    a.play().catch(() => warn(true));
+    if (idx >= 0) {
+      const cue = book.cues[book.answers[idx]];
+      a.currentTime = cue.start;
+      until.current = cue.end;
+      selectAnswer(idx);
+    }
+    a.play().catch(() => {
+      if (player.current === a) warn(true);
+    });
   }
   return (
     <section
@@ -84,7 +127,7 @@ export default function Experience() {
     >
       <div className={s.head}>
         <span>
-          <Icon size={19} /> {page + 1} / 4
+          <Icon size={19} /> {page + 1} / 5 · 60 s
         </span>
         <label>
           <Languages size={18} />
@@ -119,9 +162,9 @@ export default function Experience() {
       <h2 id="chapter-name" aria-live="polite">
         {label[page]}
       </h2>
-      {page < 2 && (
+      {page === 0 && (
         <>
-          <p>{page === 0 ? family.intro : intro.half}</p>
+          <p>{family.intro}</p>
           <div className={s.walk}>
             <span>
               <b>{story.mom}</b>175 / 350
@@ -142,9 +185,9 @@ export default function Experience() {
               {intro.sample} · {demo.simulated}
             </small>
           </div>
-          {page === 1 && (
+          {
             <>
-              <button className={s.hear} data-hear="" onClick={play}>
+              <button className={s.hear} data-hear="" onClick={() => play()}>
                 {playing ? (
                   <Pause size={20} />
                 ) : heard ? (
@@ -152,14 +195,18 @@ export default function Experience() {
                 ) : (
                   <LockKeyhole size={20} />
                 )}
-                {!heard ? "+1 · " : ""}
-                {playing ? story.title : family.unlocked}
+                {!heard
+                  ? "+1 · " + q.step
+                  : playing
+                    ? story.title
+                    : family.unlocked}
               </button>
               <audio
                 ref={player}
                 key={language}
                 src={story.audio}
                 preload="none"
+                onTimeUpdate={(e) => tick(e.currentTarget.currentTime)}
                 onPlaying={() => {
                   set(true);
                   listen(true);
@@ -168,13 +215,80 @@ export default function Experience() {
                 onEnded={() => set(false)}
               />
               {failed && <a href={story.audio}>{family.unlocked}</a>}
-              {heard && (
+              {(heard || failed) && (
                 <blockquote>
-                  “{story.words.map((w) => w.text).join(" ")}”
+                  {story.words.map((w, i) => (
+                    <span
+                      key={i}
+                      className={
+                        time >= w.start && time < w.end ? s.mark : undefined
+                      }
+                    >
+                      {w.text}{" "}
+                    </span>
+                  ))}
+                  {language !== "en" && (
+                    <small lang="en">{story.translated}</small>
+                  )}
                 </blockquote>
               )}
             </>
-          )}
+          }
+        </>
+      )}
+      {page === 1 && (
+        <>
+          <p>
+            {prepared[language]}{" "}
+            <small>
+              {intro.sample} · {Math.round(book.seconds)} s
+            </small>
+          </p>
+          <audio
+            key={language}
+            ref={player}
+            preload="metadata"
+            src={book.audio}
+            onTimeUpdate={(e) => {
+              if (e.currentTarget.currentTime >= until.current)
+                e.currentTarget.pause();
+            }}
+            onPlay={() => set(true)}
+            onPause={() => set(false)}
+            onEnded={() => set(false)}
+          />
+          {[story.q1, story.q2].map((question, i) => {
+            const cue = book.cues[book.answers[i]];
+            return (
+              <div key={i}>
+                <button
+                  data-passage={i}
+                  className={s.question}
+                  aria-pressed={i === answer}
+                  onClick={() => play(i)}
+                >
+                  {i === answer && playing ? (
+                    <Pause size={18} />
+                  ) : (
+                    <Play size={18} />
+                  )}
+                  {question}
+                </button>
+                {answer === i && (
+                  <blockquote aria-live="polite">
+                    <small>
+                      {cue.start.toFixed(1)} – {cue.end.toFixed(1)} s
+                    </small>
+                    {cue.text}
+                  </blockquote>
+                )}
+              </div>
+            );
+          })}
+          {failed && <a href={book.audio}>{family.unlocked}</a>}
+          <a href={href + "#stories"}>
+            {story.title} <Headphones size={18} />
+          </a>
         </>
       )}
       {page === 2 && (
@@ -202,9 +316,26 @@ export default function Experience() {
       {page === 3 && (
         <>
           <p>{q.intro}</p>
-          <blockquote>“{q.joy}”</blockquote>
-          <a className={s.hear} href={href + "#tomorrow"}>
-            {q.reply}
+          {(["joy", "street", "dream"] as const).map((k) => (
+            <button
+              key={k}
+              className={s.question}
+              onClick={() => pick(k)}
+              aria-pressed={topic === k}
+            >
+              {q[k]}
+            </button>
+          ))}
+          <small>
+            {t.sample} · {q.language}
+          </small>
+          {language !== "en" ? (
+            <blockquote lang="en">{tomorrow.en[topic]}</blockquote>
+          ) : (
+            <blockquote lang="ta">{tomorrow.ta[topic]}</blockquote>
+          )}
+          <a href={href + "#tomorrow"}>
+            {q.reply} ↗
             <ArrowRight size={18} />
           </a>
           <details>
@@ -239,16 +370,42 @@ export default function Experience() {
           </a>
         </>
       )}
+      {page === 4 && (
+        <>
+          <p>{w.intro}</p>
+          <div className={s.calendar} aria-hidden>
+            {Array.from({ length: 7 }, (_, i) => (
+              <b key={i}>{[2, 5].includes(i) ? "☾" : i + 1}</b>
+            ))}
+          </div>
+          <a className={s.hear} href={href + "#family-report-demo"}>
+            {film[language][1]} · {t.sample}
+            <ArrowRight size={18} />
+          </a>
+          <a href={href + "#family-week-demo"}>
+            {w.title}
+            <ArrowRight size={18} />
+          </a>
+          <a href={href + "#workout"}>
+            {demo.start}
+            <ArrowRight size={18} />
+          </a>
+          <a href="#checks">
+            {t.how}
+            <ArrowRight size={18} />
+          </a>
+        </>
+      )}
       <div className={s.nav}>
         {page !== 0 && (
           <button aria-label={label[page - 1]} onClick={() => change(page - 1)}>
             <ArrowLeft size={20} />
           </button>
         )}
-        <button data-next="" onClick={() => change((page + 1) % 4)}>
-          {page === 3 ? <RotateCcw size={20} /> : null}
-          {label[(page + 1) % 4]}
-          {page !== 3 && <ArrowRight size={19} />}
+        <button data-next="" onClick={() => change((page + 1) % 5)}>
+          {page === 4 ? <RotateCcw size={20} /> : null}
+          {page < 4 && <strong>{page + 2}/5</strong>} {label[(page + 1) % 5]}
+          {page !== 4 && <ArrowRight size={19} />}
         </button>
       </div>
     </section>

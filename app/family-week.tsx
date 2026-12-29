@@ -25,13 +25,15 @@ import {
 } from "../lib/family-week.mjs";
 import "./family-week.css";
 import FamilyReport from "./family-report";
+import WeekFilm,{Chapter,filmCopy} from "./week-film";
+import type { Memory } from "../lib/archive";
 
-const labels = (code: string) => words[code as keyof typeof words] ?? words.en;
+const labels = (code: string) => ({ ...(words[code as keyof typeof words] ?? words.en),title:filmCopy(code)[0] });
 export const familyWeekTitle = (language: string) => labels(language).title;
 const routes = ["#family-week", "#family-week-demo", "#family-report", "#family-report-demo"];
 
-type Props = { family: Family; days: Days; today: string; goal: number };
-export default function FamilyWeek({ family, days, today, goal }: Props) {
+type Props = { stories?: Memory[]; family: Family; days: Days; today: string; goal: number };
+export default function FamilyWeek({ stories=[], family, days, today, goal }: Props) {
   const { language } = useLanguage(),
     ui = useCopy(),
     t = labels(language);
@@ -162,6 +164,7 @@ export default function FamilyWeek({ family, days, today, goal }: Props) {
           {started && !report && <button className="fwMain" data-toggle-report="" onClick={() => read(true)}><CalendarHeart size={18}/>{ui("Weekly report")}</button>}
           {started && report ? (
             <>
+              <WeekFilm view={view} days={days} stories={stories} demo={demo} key={"film"+plan.start+String(demo)+language} />
               <FamilyReport view={view} days={days} demo={demo} key={plan.start+String(demo)} />
               <button className="fwMain" data-toggle-report="" onClick={() => read(false)}><CalendarHeart size={18}/>{t.title}</button>
             </>
@@ -289,6 +292,7 @@ export default function FamilyWeek({ family, days, today, goal }: Props) {
               )}
             </div>
           </div>
+          {row.joined && <Chapter index={row.i} onGo={row.i===6&&started?()=>{read(true);sheet.current?.scrollTo(0,0)}:!demo&&started&&!row.future&&row.active?()=>{close();location.hash="together"}:undefined}/>}
           {started && (
             <section className="fwCompare">
               <h3>{t.compare}</h3>

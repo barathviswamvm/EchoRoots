@@ -4,7 +4,7 @@ import { tomorrowCopy } from "./tomorrow";
 import { useCopy, useLanguage } from "./ui";
 import { familyWeekTitle } from "./family-week";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AudioLines,
   Activity,
@@ -53,7 +53,14 @@ import EncourageRest from "./encourage-rest";
 import { outdoorCopy } from "../lib/outdoor-copy.mjs";
 import { directGoal, goalSpeech } from "../lib/voice-goal.mjs";
 import { restWords } from "../lib/encourage-copy.mjs";
-import { simulatedPace } from "../lib/encourage-walk.mjs";
+import {
+  aboveUsual,
+  easyWindow,
+  intervalPreview,
+  usualRhythm,
+} from "../lib/comfort-coach.mjs";
+import comfort from "../lib/comfort-coach.json";
+import comfortStyle from "./comfort-coach.module.css";
 import { Leaf } from "lucide-react";
 import Mira from "./mira";
 import type { Family } from "./family";
@@ -304,6 +311,10 @@ export default function Workout({
   const [screen, setScreen] = useState<Screen>("setup");
   const [talk, chat] = useState(false);
   const [easySince, ease] = useState<number | null>(null);
+  const [recoveries, setRecoveries] = useState<
+    { start: number; end: number }[]
+  >([]);
+  const [comfortableUntil, holdUntil] = useState(0);
   const gentle = easySince !== null;
   const [resting, offerRest] = useState(false);
   const [rehearse, reflect] = useState(false);
@@ -402,7 +413,19 @@ export default function Workout({
     if (live) measured.current = combined;
   }, [live, combined]);
 
-  const simulation = simulatedPace(part.total, seconds, easySince);
+  const usual = useMemo(
+    () => (preview ? null : usualRhythm(walk.days, walk.today)),
+    [preview, walk.days, walk.today],
+  );
+  const comfortWords = comfort[lang as keyof typeof comfort] ?? comfort.en;
+  const recovery = recoveries.at(-1);
+  const recovering = !!recovery && recovery.end > seconds && !gentle;
+  const simulation = intervalPreview(
+    part.total,
+    seconds,
+    easySince,
+    recoveries,
+  );
   const stats = preview
     ? {
         steps: simulation.steps,
@@ -413,6 +436,7 @@ export default function Workout({
       ? combined
       : measured.current;
   const cadence = preview ? simulation.cadence : sessionCadence(stats);
+  const faster = !preview && aboveUsual(usual, cadence, stats.intervals);
   const still = !preview && (walk.autoPaused || !moving);
   const active = running && (preview || (walk.active && !still));
   const stage = part.done ? 3 : part.index;
@@ -502,19 +526,23 @@ export default function Workout({
   useEffect(() => {
     if (!running) return;
     if (part.index === 0) warm.current = stats;
+    // Sample the pace once for speech. Near the threshold the live prompt
+    // can change on every step, but it must not interrupt a spoken cue.
     if (part.index === 1 && !check && part.elapsed >= part.total / 2)
-      choose(preview ? "lift" : paceCheck(warm.current, stats));
-  }, [check, running, part.index, part.elapsed, part.total, preview, stats]);
+      choose(preview ? "lift" : faster ? "ease" : paceCheck(warm.current, stats));
+  }, [check, running, part.index, part.elapsed, part.total, preview, faster, stats]);
 
   const cue =
     summary || part.done
       ? part.done
         ? "done"
         : ""
-      : gentle && phase.key === "brisk"
+      : (gentle || recovering) && phase.key === "brisk"
         ? "cool"
         : phase.key === "brisk" && check
-          ? check
+          ? recoveries.length
+            ? "steady"
+            : check
           : phase.key;
   const audible =
     voice &&
@@ -553,6 +581,8 @@ export default function Workout({
     if (!paused) {
       tick(0);
       ease(slow ? 0 : null);
+      setRecoveries([]);
+      holdUntil(0);
       choose("");
       measured.current = sessionStats(null, null);
       warm.current = sessionStats(null, null);
@@ -618,7 +648,7 @@ export default function Workout({
         : part.done
           ? "Walk complete"
           : "Workout ended"
-      : gentle && phase.key === "brisk"
+      : (gentle || recovering) && phase.key === "brisk"
         ? words.easy
         : phase.name;
   const hint =
@@ -935,7 +965,7 @@ export default function Workout({
                   data-active={i <= part.index}
                 >
                   <i />
-                  {gentle && !setup && p.key === "brisk"
+                  {(gentle || recovering) && !setup && p.key === "brisk"
                     ? words.easy
                     : ui(p.name)}
                 </div>
@@ -971,6 +1001,66 @@ export default function Workout({
               </div>
             </div>
           </div>
+          {!summary &&
+            !talk &&
+            !playing &&
+            !gentle &&
+            phase.key === "brisk" &&
+            (recovering ||
+              (active &&
+                seconds >= part.total * 0.3 &&
+                seconds >= comfortableUntil &&
+                part.left >= 15)) && (
+              <section
+                className={comfortStyle.box}
+                data-recovering={recovering}
+                lang={lang}
+                aria-label={comfortWords[0]}
+              >
+                {recovering ? (
+                  <>
+                    <b>
+                      {comfortWords[4]} · {clock(Math.min(60, recovery.end - seconds))}
+                    </b>
+                    <progress
+                      aria-label={comfortWords[4]}
+                      value={Math.max(0, seconds - recovery.start)}
+                      max={recovery.end - recovery.start}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <b>{comfortWords[faster ? 1 : 0]}</b>
+                    {usual && (
+                      <small>
+                        {comfortWords[5]} · {usual} {ui("Steps/min")}
+                      </small>
+                    )}
+                    <div className={comfortStyle.choices}>
+                      <button
+                        type="button"
+                        onClick={() => holdUntil(seconds + 90)}
+                      >
+                        {comfortWords[2]}
+                      </button>
+                      <button
+                        type="button"
+                        data-recover-interval=""
+                        onClick={() => {
+                          setRecoveries((old) =>
+                            easyWindow(part.total, seconds, old),
+                          );
+                          holdUntil(seconds + 90);
+                        }}
+                      >
+                        {comfortWords[3]}{" "}
+                        <span>{clock(Math.min(60, part.left))}</span>
+                      </button>
+                    </div>
+                  </>
+                )}
+              </section>
+            )}
           {paused && resting && (
             <EncourageRest
               lang={lang}
@@ -1123,6 +1213,28 @@ export default function Workout({
                     ? ui("Step totals could not be saved on this device.")
                     : ui("Your workout steps count towards today’s goal.")}
               </p>
+              {!preview && stats.steps > 0 && !restDay && (
+                <section className={comfortStyle.box} lang={lang}>
+                  <b>
+                    {
+                      comfortWords[
+                        recoveries.length ||
+                        gentle ||
+                        faster ||
+                        resting ||
+                        !part.done
+                          ? 6
+                          : 7
+                      ]
+                    }
+                  </b>
+                  {usual && (
+                    <small>
+                      {comfortWords[5]} · {usual} {ui("Steps/min")}
+                    </small>
+                  )}
+                </section>
+              )}
               {!preview && (
                 <AfterNote
                   language={finishLang}

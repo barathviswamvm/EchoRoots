@@ -116,5 +116,5 @@ export function useSpoken(language: string, covered: boolean) {
       <Proof items={proof} />
     </div>
   );
-  return { controls, enabled, stop, speak };
+  return { controls, enabled, stop, speak, busy, error };
 }

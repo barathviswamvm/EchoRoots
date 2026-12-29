@@ -116,6 +116,24 @@ test("Same-weekday comparison uses a fixed personal goal and excludes today, lat
   );
 });
 
+test("a weekly comparison requires a valid previous count on every comparable day, including explicit zeros", () => {
+  const priorStart = weekDate(start, -7);
+  const history = {
+    ...days([1500, 1500, 0, 1500, 1500, 0, 1500]),
+    ...days([1500], priorStart),
+  };
+  assert.equal(weekReport(mine, history, next).prior, null);
+  assert.equal(weekReport(mine, history, start).prior, null);
+  for (const slot of [1, 3, 4, 6])
+    history[weekDate(priorStart, slot)] = { steps: 0 };
+  const report = weekReport(mine, history, next);
+  assert.equal(report.prior, 1);
+  assert.equal(report.current, 5);
+  assert.equal(report.compared, 5);
+  history[weekDate(priorStart, 6)] = { steps: NaN };
+  assert.equal(weekReport(mine, history, next).prior, null);
+});
+
 test("A fictional sample shows four shared successes without a paired profile", () => {
   const sample = exampleWeek(start);
   assert.equal(sample.report.mine, 5);

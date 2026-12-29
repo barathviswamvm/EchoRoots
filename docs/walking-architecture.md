@@ -45,6 +45,12 @@ flowchart TB
 
 ## Two walkers, one meeting point
 
+![The real-time and asynchronous paths](../public/architecture.svg)
+
+A sender can opt into captions before encryption. The outgoing WAV is transcribed with Saaras. The transcript goes to Mayura and 105B. Review the text before sending. The relay receives an encrypted payload with the original audio and optional target-language text. The receiving player can reverse language preferences for the next reply without re-uploading the received note. A failed translation still permits voice-only delivery.
+
+The browser estimates usual cadence from the median of at least two prior measured days in the last week. A check-in can start up to 60 seconds at an easier pace during the brisk phase. Only the simulation derives step counts from the planned pace. Challenge films use local rendering and an optional approved audio excerpt. [Release evidence](release-checks.md)
+
 [Explore the interactive map](https://walk-with-amma.vercel.app/judge#how-it-works) · [Private delivery and expiry](walk-beside-me.md) · [Conversation and mic controls](walk-talk.md) · [Two-phone protocol](field-test.md)
 
 A phone estimates steps from motion events while the app remains visible. The approved pair exchanges encrypted goal and step summaries. A separate encrypted marker carries a frozen fraction and the earliest local date. The recipient checks the fraction against their own goal before asking for the WAV. A fresh server membership check precedes a replay. The incentive depends on browser-controlled step data. The classic 500-step archive gate is independent.

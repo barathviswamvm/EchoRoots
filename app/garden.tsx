@@ -1,6 +1,7 @@
 "use client";
 import {storyById,storyFor} from "../lib/family-stories";
-import { displayLocale, useCopy } from "./ui";
+import { filmCopy } from "./week-film";
+import { displayLocale, useCopy, useLanguage } from "./ui";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -100,6 +101,7 @@ function GardenNote({ m, ask }: { m: Memory; ask: Props["ask"] }) {
 }
 
 export default function Garden({ w, stories, partner, ask }: Props) {
+  const {language}=useLanguage();
   const ui = useCopy();
 
   const { today, days } = w;
@@ -136,6 +138,9 @@ export default function Garden({ w, stories, partner, ask }: Props) {
               "Walk 500 steps in a day to grow a flower. Nothing wilts on a day off.",
             )}
           </p>
+          <button className="gardenPill" onClick={()=>{location.hash="family-week"}} style={{marginTop:12,minHeight:44,whiteSpace:"normal"}}>
+            <UsersRound size={18} aria-hidden /> {filmCopy(language)[0]} →
+          </button>
         </div>
         <div className="gardenTally">
           <span>

@@ -30,7 +30,7 @@ Dates use the sender’s local calendar when setting the earliest date and the l
 
 ## Privacy and limits
 
-Pairing shares the walker’s nickname, goal and daily steps with the approved partner. Only send your own voice. The browser converts the short recording to WAV and encrypts the audio and timing separately using the private pair key. These clips stay outside Sarvam transcription, voice generation and the story archive. Keep invitations private.
+Pairing shares the walker’s nickname, goal and daily steps with the approved partner. Only send your own voice. The browser converts the short recording to WAV and encrypts the audio and timing separately using the private pair key. By default these clips stay outside speech services and the story archive. If the sender explicitly opts in for one clip, the app sends the draft to its transcription route for Saaras and the text to Mayura and 105B before encryption. Review the approximate caption alongside the transcript, then send it with the original or cancel the translation for voice alone. The receiver hears the original audio. Keep invitations private.
 
 The service keeps up to four available notes per sender. It checks the pairing and membership whenever a phone lists or requests a note. The listening phone checks the date and step threshold. That step check is a walking incentive under the user’s control. A paired person who controls their browser can access shared data. Do not use it to keep a secret from the listener.
 

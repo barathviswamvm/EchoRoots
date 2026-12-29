@@ -1,0 +1,250 @@
+/* A first visit is a single gesture. Real walking stays one tap away. */
+.homeWelcome[data-personal="false"] .homeIntro .homeIntroCopy {
+  padding-block: clamp(20px, 3vh, 42px);
+}
+.homeWelcome[data-personal="false"] .homeIntroCopy h1 {
+  font-size: clamp(29px, 3.2vw, 42px);
+}
+.homeWelcome[data-personal="false"] .homeIntroCopy .homeLead {
+  margin: 10px 0 14px;
+  text-wrap: pretty;
+}
+.homeWelcome[data-personal="false"] .homeIntroCopy .halfPreview {
+  margin: 0 0 14px;
+}
+.meetProgress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 9px;
+}
+.meetProgress > svg {
+  grid-area: 1/2;
+  color: #ad421c;
+}
+.meetSide {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #134c3d;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.meetSide:nth-child(2) {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.meetSide svg {
+  flex: none;
+}
+.meetSide span {
+  display: block;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.meetSide > div {
+  min-width: 0;
+}
+.homeWelcome .homeIntroCopy .halfPreview > button[data-start="message"] {
+  background: #124c3d;
+  color: #fffdf5;
+  min-height: 70px;
+  gap: 11px;
+  border-radius: 19px;
+  padding: 11px 14px;
+}
+.homeWelcome .homeIntroCopy .halfPreview > button[data-start="message"]:hover {
+  background: #0c392f;
+}
+.homeWelcome .homeIntroCopy .halfPreview .halfPlay {
+  background: #ffe4aa;
+  color: #174133;
+}
+.homeWelcome .homeIntroCopy .halfPreview .halfInfo span {
+  color: #f2e9cb;
+  font-size: 13px;
+}
+.homeWelcome .homeIntroCopy .halfPreview .halfBadge {
+  color: #ffe4aa;
+  background: #ffffff16;
+  border: 1px solid #fffffe40;
+  font-size: 16px;
+  min-width: 46px;
+}
+.homeWelcome .halfPreview > button i {
+  background: #f6ae48;
+}
+.homeWelcome .halfPreview .meetLabel {
+  display: block;
+  color: #506154;
+  text-align: center;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.homeWelcome .halfCaption {
+  font-size: 16px;
+  margin-block: 8px;
+}
+.homeWelcome .halfCaption [data-now="true"] {
+  background: #fada9e;
+  color: #132f20;
+  border-radius: 3px;
+}
+.homeWelcome .halfPreview .meetReply {
+  display: grid;
+  gap: 6px;
+  background: #fbf2df;
+  padding: 12px;
+  border-radius: 16px;
+}
+.homeWelcome .halfPreview .meetReply button {
+  min-height: 46px;
+  justify-content: center;
+  background: #fdfbf5;
+  border: 1px solid #ddcfb4;
+  color: #7f300e;
+  border-radius: 12px;
+  padding: 8px;
+  font-size: 15px;
+}
+.homeWelcome .halfPreview .meetReply small {
+  font-size: 14px;
+  color: #52402e;
+  line-height: 1.45;
+  padding: 0;
+}
+.meetReply audio {
+  width: 100%;
+}
+.homeWelcome[data-personal="false"] .homeChoices button:first-child {
+  border: 1px solid #bccfbd;
+  color: #134639;
+  background: #edf4e9;
+}
+.homeWelcome[data-personal="false"] .homeChoices button:hover {
+  background: #deecd9;
+}
+.homeWelcome .halfPreview button:focus-visible {
+  outline: 3px solid #a24114;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .halfPreview[data-heard="true"] .meetProgress > svg {
+    animation: meetPulse 0.58s ease-out;
+  }
+  .halfPreview[data-heard="true"] .meetSide {
+    animation: meetNear 0.66s ease-in-out;
+  }
+  .halfPreview[data-heard="true"] .meetSide:nth-child(2) {
+    --near: -7px;
+  }
+  @keyframes meetPulse {
+    50% {
+      transform: scale(1.36);
+    }
+  }
+  @keyframes meetNear {
+    50% {
+      transform: translateX(var(--near, 7px));
+    }
+  }
+}
+@media (max-width: 760px) {
+  .homeWelcome[data-personal="false"] .homeIntro .homeIntroArt {
+    height: clamp(148px, 27svh, 270px);
+  }
+  .homeWelcome[data-personal="false"] .homeIntro .homeIntroCopy {
+    padding: 15px 5% max(8px, env(safe-area-inset-bottom));
+  }
+  .homeWelcome[data-personal="false"] .homeIntroCopy h1 {
+    font-size: clamp(25px, 7vw, 32px);
+  }
+  .homeWelcome[data-personal="false"]:not([lang="en"]) .homeIntroCopy h1 {
+    font-size: clamp(21px, 6.4vw, 26px);
+  }
+  .homeWelcome[data-personal="false"] .homeIntroCopy .homeLead {
+    font-size: 15px;
+    margin-block: 8px 10px;
+  }
+}
+@media (max-width: 395px), (min-width: 761px) and (max-width: 935px) {
+  .meetProgress {
+    gap: 4px;
+  }
+  .meetSide {
+    gap: 6px;
+  }
+  .meetSide svg {
+    width: 36px;
+  }
+  .meetSide span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 340px) {
+  .meetSide svg {
+    width: 30px;
+  }
+  .homeWelcome .homeIntroCopy .halfPreview > button[data-start="message"] {
+    padding: 9px;
+    gap: 8px;
+  }
+  .homeWelcome .halfPreview .halfPlay {
+    width: 32px;
+    height: 32px;
+  }
+}
+.homeWelcome .halfPreview .meetSide strong {
+  display: block;
+  font:
+    700 17px/1.45 "DM Sans",
+    var(--scripts);
+  letter-spacing: normal;
+}
+.homeWelcome .halfPreview .meetSide span {
+  font:
+    600 14px/1.5 "DM Sans",
+    var(--scripts);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 360px) {
+  .homeWelcome .halfPreview .meetSide span {
+    font-size: 13px;
+  }
+  .homeWelcome .halfPreview .meetSide strong {
+    font-size: 15px;
+  }
+}
+.homeWelcome .homeIntroArt button.parentQuick {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0d4237;
+  color: #fffaeb;
+  font-weight: 650;
+  font-size: 15px;
+  min-height: 44px;
+  border: 1px solid #fff8e7;
+  border-radius: 24px;
+  max-width: 96%;
+  padding: 6px 13px;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.homeWelcome .homeIntroLinks {
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.homeWelcome .homeIntroLinks a {
+  flex-shrink: 1;
+  min-width: 0;
+}
+.homeWelcome .homeIntroLinks a svg {
+  flex: none;
+}

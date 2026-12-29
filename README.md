@@ -2,20 +2,53 @@
 
 **Hit the Gym · Sarvam Year-End Hackathon 2026**
 
-Amma walks at sunrise. I walk after work. She pauses at step 175 of 350 to leave a voice note. I hear her at step 750 of 1,500. **Halfway is the same place for both of us.**
+Amma walks at sunrise. I walk after work. At 175 of her 350 steps, she stops to tell me who she saw on the first bus to the beach. I hear her at 750 of my 1,500. **Different goals. The same halfway.**
 
-[Start walking](https://walk-with-amma.vercel.app/#welcome) · [Try the interactive walkthrough](https://walk-with-amma.vercel.app/judge#minute) · [After Amma spoke · 60 seconds](https://walk-with-amma.vercel.app/farther.mp4) · [Full walk in 4K](https://walk-with-amma.vercel.app/judge#full-film)
+[Try the walk](https://walk-with-amma.vercel.app/#welcome) · [Two-minute demo with captions](https://walk-with-amma.vercel.app/judge#film) · [4K video](https://walk-with-amma.vercel.app/final-walk-4k.mp4) · [Interactive tour](https://walk-with-amma.vercel.app/judge#minute) · [Run locally](#run-locally)
 
-[![After Amma spoke A voice from home, halfway through my walk.](public/farther.jpg)](https://walk-with-amma.vercel.app/judge#film)
+[![One halfway. Two walkers in different cities at sunrise and dusk.](public/one-halfway.jpg)](https://walk-with-amma.vercel.app/judge#film)
 
 ## One walk in 60 seconds
 
-1. [Open the walkthrough](https://walk-with-amma.vercel.app/judge#minute), choose your language and turn on sound. Amma has walked 175 steps. Anu has walked 749.
-2. Tap **+1**. At 750, listen to the fictional note. In English, follow the bakery lights to [The long way home](https://walk-with-amma.vercel.app/?lang=en#stories).
-3. Select **After Amma spoke**. Anu stopped at 990. Open **How we count** to see why the answer is 240. If playback had started at 760, the answer would be 230.
-4. Ask **What made you smile today?** [Try tomorrow’s reply](https://walk-with-amma.vercel.app/#tomorrow) or [leave yourself a note](https://walk-with-amma.vercel.app/#future).
+No account, microphone or motion permission needed for the [interactive example](https://walk-with-amma.vercel.app/judge#minute).
 
-The walkthrough simulates movement and leaves your history unchanged. Real workouts use the first incoming playback recorded that day. Pausing and replaying do not move that starting point. The count includes later walks the same day. It cannot tell you what motivated those steps. The optional Bulbul recap uses a fixed template with numbers. Your family audio stays in its original voice.
+1. **Meet halfway.** Pick a language, turn up the sound and tap **+1**. At 750, hear a fictional voice. In [Tamil](https://walk-with-amma.vercel.app/judge?lang=ta#minute), follow the words and the English caption.
+2. **Ask about the memory.** Go to scene 2. Choose a prepared question to hear the source passage in a longer story. These passages are pre-indexed. [Translate a sample live](https://walk-with-amma.vercel.app/?lang=ta#conversation) to see Sarvam process new input.
+3. **See what followed.** Playback started at 750. Anu stopped at 990. That’s 240 steps after playback. [Change the goals yourself](https://walk-with-amma.vercel.app/judge#checks) and time a real audio start in your browser.
+4. **Ask tomorrow’s question.** Choose a prompt to preview it in a second language. Only the paired experience sends a message.
+5. **Walk a week together.** [Explore seven days](https://walk-with-amma.vercel.app/#family-week-demo), including two rest days. [Make a private 30-second film](https://walk-with-amma.vercel.app/#family-report-demo) from an example week.
+
+The demo uses fictional voices and simulated steps and leaves your walking history unchanged. The video includes a continuous two-browser test at **00:55**, a guided recovery at **01:18**, source playback at **01:29** and a weekly film excerpt at **01:42**. Personal paired notes are limited to five seconds. Story library recordings and sample excerpts can be longer.
+
+## A real walk
+
+- **Solo or paired.** Start a walk, or privately invite someone and compare codes. Each person sets their own goal. To avoid confusing a family message with a story reward, the first experience teaches one rule, percentage of goal. The separate library uses 500-step milestones.
+- **Choose a pace.** A guided session includes warm-up, brisk walking and cool-down. After two eligible days, the coach can compare your rhythm with the median of recent measured days. Choose up to a minute at an easier pace. Pausing freezes the interval. The app never infers a medical condition.
+- **Keep the original voice.** Stop safely, pause, record and review a short note. Optional captions require per-clip permission before processing. Review the AI translation or remove it. The listener gets the original voice and can reply with the languages reversed.
+- **Use larger controls.** [Amma mode](https://walk-with-amma.vercel.app/#amma) puts walk, record and listen first. A picture is optional and lasts for that visit. Sensor step tracking requires a visible browser page. The screen-off timer only records time.
+- **Measure carefully.** The first incoming playback that day sets the reference step. Replays do not reset it. A later walk that day can add steps. Timing alone cannot establish what motivated them. Weekly comparisons need matching observations. A missing day is not recorded as zero.
+
+## Architecture and Sarvam
+
+![From a 350-step walk through encrypted delivery to a 1,500-step walk, with optional caption processing](public/architecture.svg)
+
+| Product | What it does |
+| --- | --- |
+| Saaras | Transcribes consented drafts and supplies word timing for saved memories |
+| Mayura | Translates a transcript for the other walker |
+| Sarvam 105B | Checks language and resolves follow-up questions against a transcript |
+| Bulbul | Voices cues, optional recaps and fictional samples |
+| Sarvam Prism | Checks relevance before playing an answer from a saved recording |
+| Dictate | Turns a spoken diary entry into editable text |
+| Voice Agents | Runs a separate live conversation with Mira to rehearse a message |
+| Cowork | A Managed Agent turns two fictional stories into a walking challenge |
+| Document AI | Reads a selected page of a family letter for review |
+| Token Factory | Runs Gemma 4 to suggest a challenge from a reviewed excerpt |
+| Content Studio | Creates a separate optional dub while retaining the source recording |
+
+[Interactive data paths](https://walk-with-amma.vercel.app/judge#how-it-works) · [Technical design](docs/walking-architecture.md) · [Release checks](docs/release-checks.md) · [Privacy and expiry](docs/walk-beside-me.md)
+
+The weekly video is rendered locally in a supported browser. It can include an explicitly selected and approved personal excerpt. Rendering it does not upload the film or request a new voice. Real phone trials and independent native-language review remain pending.
 
 ### A different memory in each language
 
@@ -77,7 +110,7 @@ For a real walk, open **Together → Group** and invite family to a private mara
 
 ## Can a familiar voice help me finish a walk?
 
-[Try the last step](https://walk-with-amma.vercel.app/judge#minute) in any of 11 languages. Advance to the locked note and tap **+1**. At 750, the original sample plays. No account, microphone or motion access needed. The walkthrough uses fictional voices and simulated counts.
+[Try the last step](https://walk-with-amma.vercel.app/judge#minute) in any of 11 languages. Tap **+1**. At 750, the original sample plays. No account, microphone or motion access needed. The walkthrough uses fictional voices and simulated counts.
 
 [See a seven-day example](https://walk-with-amma.vercel.app/?experiment=example#impact). In this fictional week, the walker finished on three of three days with a family note and one of three without. The seventh day had no eligible walk. Start your own week to see your numbers. The app waits for seven complete days and at least three in each group before drawing a comparison.
 
@@ -101,9 +134,9 @@ After a walk, pause and open **Your walk, in words**. Preview the recap and opt 
 
 Each walker can choose English, Tamil, Hindi, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi or Odia. Choose one of three prompts and the other person sees it in their language. A custom question stays in your own words.
 
-Private paired clips are encrypted on the device. The relay makes up to four notes per sender available for up to 48 hours. The listening browser handles step eligibility. [How pairing and deletion work](docs/walk-beside-me.md)
+Paired clips are encrypted on the device before relay. When a sender requests a caption, the app first sends the draft to Saaras and the transcript to Mayura and 105B. No translation is requested by default. The relay makes up to four notes per sender available for up to 48 hours. The listening browser handles step eligibility. [How pairing and deletion work](docs/walk-beside-me.md)
 
-Live translation is a separate, optional activity on one device. Use a fictional sample or give permission to process a recording. Saaras transcribes it, Mayura translates it and Sarvam 105B checks the wording against the transcript and suggests a follow-up. Review the text against the original. Paired notes never enter this flow automatically.
+For an optional standalone translation on one device, open **Two languages, one walk**. Use a fictional sample or give permission to process a recording. Saaras transcribes it, Mayura translates it and Sarvam 105B checks the wording against the transcript and suggests a follow-up. Review the text against the original. Paired notes never enter this flow automatically.
 
 ## Verify the build
 

@@ -29,3 +29,11 @@ The real challenge reads recorded or imported daily steps. The simulated walk ha
 ## Verification
 
 Run `node --test tests/family-week.test.mjs tests/pair.test.mjs tests/stepfile.test.mjs` from the repository root. The tests cover New Year rollover, unequal goals, independent recovery choices, late joiners, mismatched dates, prior-week comparisons, malformed data, both paired profile formats and all eleven language catalogs.
+
+### A story for each day
+
+Choose any day for its prompt. The prompts include a place to notice, the way to school, a sound from home, a question, encouragement, a rest-day memory and the week in review. A prior-week comparison only appears when every eligible prior date has a recorded count. A recorded zero remains valid.
+
+### Keep the week
+
+Open the weekly report in a browser that supports video capture and recording. Tap the film button and keep the page visible during the 30-second render. Save the result locally. The example uses fictional audio. For a personal film, choose no voice or select a permitted excerpt and explicitly confirm sharing rights before including it. The browser combines local numbers, joint goal days and optionally the first ten seconds of that recording. A private export does not publish anything. If the browser lacks recording support, the report remains available.

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 936" role="img" aria-labelledby="t d">
+<title id="t">Walk with Amma · private relay and optional captions</title><desc id="d">Two devices at different step goals exchange encrypted notes. The sender may explicitly request translation before encrypting. Calculations and the weekly film run on the device.</desc>
+<style>text{font-family:Arial,sans-serif} .title{font-family:Georgia,serif}</style>
+<rect x="0" y="0" width="1440" height="936" fill="#fff8e8" rx="0"/>
+<text x="52" y="60" font-size="18" font-weight="700" fill="#a64020" class="">WALK WITH AMMA     /     SYSTEM ARCHITECTURE</text>
+<text x="52" y="130" font-size="56" font-weight="400" fill="#0b4138" class="title">One message, two different goals</text>
+<rect x="50" y="172" width="410" height="276" fill="#e4ebdb" rx="20"/>
+<text x="74" y="213" font-size="18" font-weight="700" fill="#a64020" class="">01    /    SENDER</text>
+<text x="74" y="267" font-size="33" font-weight="400" fill="#0b4138" class="title">175 of 350 steps</text>
+<text x="74" y="313" font-size="21" font-weight="400" fill="#0b4138" class="">Pause and record up to 5 seconds.</text>
+<text x="74" y="346" font-size="21" font-weight="400" fill="#0b4138" class="">Optionally request captions below.</text>
+<text x="74" y="379" font-size="21" font-weight="400" fill="#0b4138" class="">Preview the original and any text.</text>
+<text x="74" y="412" font-size="21" font-weight="400" fill="#0b4138" class="">Encrypt note and marker locally.</text>
+<path d="M469 310h36m-10 -9l10 9 -10 9" stroke="#bd4c26" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="514" y="172" width="410" height="276" fill="#0b4138" rx="20"/>
+<text x="538" y="213" font-size="18" font-weight="700" fill="#ffd190" class="">02    /    PRIVATE RELAY</text>
+<text x="538" y="267" font-size="33" font-weight="400" fill="#fff8e8" class="title">Encrypted delivery</text>
+<text x="538" y="313" font-size="21" font-weight="400" fill="#fff8e8" class="">Next.js checks pair membership.</text>
+<text x="538" y="346" font-size="21" font-weight="400" fill="#fff8e8" class="">Private Vercel Blob stores ciphertext.</text>
+<text x="538" y="379" font-size="21" font-weight="400" fill="#fff8e8" class="">Four timed notes per sender.</text>
+<text x="538" y="412" font-size="21" font-weight="400" fill="#fff8e8" class="">Available for up to 48 hours.</text>
+<path d="M933 310h36m-10 -9l10 9 -10 9" stroke="#bd4c26" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="978" y="172" width="410" height="276" fill="#e4ebdb" rx="20"/>
+<text x="1002" y="213" font-size="18" font-weight="700" fill="#a64020" class="">03    /    LISTENER</text>
+<text x="1002" y="267" font-size="33" font-weight="400" fill="#0b4138" class="title">750 of 1,500 steps</text>
+<text x="1002" y="313" font-size="21" font-weight="400" fill="#0b4138" class="">Check local date and step count.</text>
+<text x="1002" y="346" font-size="21" font-weight="400" fill="#0b4138" class="">Round up 175 ÷ 350 × 1,500.</text>
+<text x="1002" y="379" font-size="21" font-weight="400" fill="#0b4138" class="">Play the original at the threshold.</text>
+<text x="1002" y="412" font-size="21" font-weight="400" fill="#0b4138" class="">Mark the step when audio starts.</text>
+<text x="52" y="502" font-size="18" font-weight="700" fill="#a64020" class="">OPTIONAL     /     BEFORE ENCRYPTION     /     PER-CLIP PERMISSION</text>
+<rect x="50" y="527" width="311" height="105" fill="#f9dfbc" rx="15"/>
+<text x="68" y="571" font-size="26" font-weight="700" fill="#0b4138" class="">Saaras</text>
+<text x="68" y="605" font-size="20" font-weight="400" fill="#17473e" class="">Transcribe the voice draft</text>
+<path d="M365 581h23m-10 -9l10 9 -10 9" stroke="#bd4c26" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="393" y="527" width="311" height="105" fill="#f9dfbc" rx="15"/>
+<text x="411" y="571" font-size="26" font-weight="700" fill="#0b4138" class="">Mayura</text>
+<text x="411" y="605" font-size="20" font-weight="400" fill="#17473e" class="">Translate the transcript</text>
+<path d="M708 581h23m-10 -9l10 9 -10 9" stroke="#bd4c26" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="736" y="527" width="311" height="105" fill="#f9dfbc" rx="15"/>
+<text x="754" y="571" font-size="26" font-weight="700" fill="#0b4138" class="">Sarvam 105B</text>
+<text x="754" y="605" font-size="20" font-weight="400" fill="#17473e" class="">Check the wording</text>
+<path d="M1051 581h23m-10 -9l10 9 -10 9" stroke="#bd4c26" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="1079" y="527" width="311" height="105" fill="#f9dfbc" rx="15"/>
+<text x="1097" y="571" font-size="26" font-weight="700" fill="#0b4138" class="">Sender review</text>
+<text x="1097" y="605" font-size="20" font-weight="400" fill="#17473e" class="">Keep or cancel the caption</text>
+<rect x="50" y="676" width="1338" height="192" fill="#0b4138" rx="20"/>
+<text x="80" y="732" font-size="29" font-weight="400" fill="#ffd190" class="title">During the walk</text>
+<text x="80" y="778" font-size="22" font-weight="400" fill="#fff8e8" class="">Cadence and effort check-ins</text>
+<text x="80" y="812" font-size="22" font-weight="400" fill="#fff8e8" class="">guide a recovery interval.</text>
+<text x="520" y="732" font-size="29" font-weight="400" fill="#ffd190" class="title">After the note</text>
+<text x="520" y="778" font-size="22" font-weight="400" fill="#fff8e8" class="">990 − 750 = 240 later steps.</text>
+<text x="520" y="812" font-size="22" font-weight="400" fill="#fff8e8" class="">Optional Bulbul recap.</text>
+<text x="960" y="732" font-size="29" font-weight="400" fill="#ffd190" class="title">After seven days</text>
+<text x="960" y="778" font-size="22" font-weight="400" fill="#fff8e8" class="">Render a private portrait film</text>
+<text x="960" y="812" font-size="22" font-weight="400" fill="#fff8e8" class="">in the browser. No upload.</text>
+<text x="52" y="911" font-size="20" font-weight="400" fill="#17473e" class="">The listening device enforces the step rule. Keep invite links private. Simulations never count towards daily steps.</text>
+</svg>

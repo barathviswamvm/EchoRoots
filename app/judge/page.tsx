@@ -1,3 +1,4 @@
+import Probe from "./probe";
 import { ArrowUpRight, Footprints } from "lucide-react";
 import { guides } from "../../lib/guides";
 import Film from "./film";
@@ -33,51 +34,55 @@ export default function Judge() {
         </a>
         <span>Hit the Gym · Sarvam Year-End Hackathon</span>
       </header>
-      <h1>Would I walk farther for a voice from home?</h1>
+      <h1>Two walks. One halfway.</h1>
       <p>
         Amma leaves a note at 175 of 350 steps. Anu hears it at 750 of 1,500.
-        Turn on sound and take the last step to halfway.
+        Turn up the sound and tap +1. Try five scenes in a minute, at your own
+        pace.
       </p>
       <div className={s.spotlight}>
         <Experience />
         <section id="film" className={s.reel} aria-labelledby="feature-film">
-          <small>60 SECONDS · ENGLISH CAPTIONS</small>
-          <h2 id="feature-film">After Amma spoke</h2>
+          <small>2 MINUTES · ENGLISH CAPTIONS</small>
+          <h2 id="feature-film">One halfway</h2>
           <video
-            aria-label="After Amma spoke, a guided walk with a fictional English voice"
-            poster="/farther.jpg"
+            aria-label="One halfway, a simulated walk with fictional English, Tamil and Hindi voices"
+            poster="/one-halfway.jpg"
             width="1920"
             height="1080"
             controls
             playsInline
             preload="none"
-            src="/farther.mp4"
+            src="/final-walk.mp4"
           >
             <track
               default
               label="English"
               kind="captions"
               srcLang="en"
-              src="/farther.vtt"
+              src="/final-walk.vtt"
             />
           </video>
           <p>
-            Follow Anu from step 749 to 990. Hear an excerpt, see how the app
-            counts steps after playback and leave a question for tomorrow.
-            Simulated motion and fictional voices. Real phone-pair results are
-            pending.
+            Hear a Tamil voice at step 750, follow Anu to 990 and turn a week of
+            walks into a film. Simulated motion and fictional voices. Real
+            phone-pair results are pending.
           </p>
-          <a href="/#personal">
-            Pick a name and hear a note <ArrowUpRight size={16} />
+          <a href="/final-walk-4k.mp4">
+            Watch in 4K <ArrowUpRight size={16} />
           </a>
-          <a href="#proof">
-            Check the continuous paired walk <ArrowUpRight size={16} />
+          <a href="/one-halfway.mp4">
+            Watch the 60-second cut <ArrowUpRight size={16} />
+          </a>
+          <a href="#checks">
+            Test the step rules and audio <ArrowUpRight size={16} />
           </a>
           <a href="#how-it-works">
             Explore the eleven integrations <ArrowUpRight size={16} />
           </a>
         </section>
       </div>
+      <Probe />
       <div className={s.paths}>
         <a href="/#routine">
           Preview a routine <ArrowUpRight size={16} />
@@ -101,7 +106,7 @@ export default function Judge() {
           See you tomorrow <ArrowUpRight size={16} />
         </a>
         <a href="#full-film">
-          Watch in 4K <ArrowUpRight size={16} />
+          Earlier walkthrough <ArrowUpRight size={16} />
         </a>
       </div>
       <section className={s.proofRow} aria-label="What we tested">
@@ -115,7 +120,7 @@ export default function Judge() {
           <b>Two phones</b> Run the field check. Volunteer results pending.
         </a>
       </section>
-      <h2 id="full-film">The full walk in 4K</h2>
+      <h2 id="full-film">Earlier walkthrough · 96 seconds</h2>
       <Film />
       <div className={s.paths}>
         <a href="/#twenty">
