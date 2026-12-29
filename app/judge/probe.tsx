@@ -151,7 +151,7 @@ export default function Probe() {
         </article>
         <article>
           <h3>See the evidence</h3>
-          <a href="/?lang=ta#conversation">
+          <a href="/?lang=en#conversation">
             Translate a Tamil sample live <ArrowUpRight />
           </a>
           <a href="/architecture.svg">

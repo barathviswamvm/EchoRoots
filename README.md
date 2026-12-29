@@ -13,7 +13,7 @@ Amma walks at sunrise. I walk after work. At 175 of her 350 steps, she stops to 
 No account, microphone or motion permission needed for the [interactive example](https://walk-with-amma.vercel.app/judge#minute).
 
 1. **Meet halfway.** Pick a language, turn up the sound and tap **+1**. At 750, hear a fictional voice. In [Tamil](https://walk-with-amma.vercel.app/judge?lang=ta#minute), follow the words and the English caption.
-2. **Ask about the memory.** Go to scene 2. Choose a prepared question to hear the source passage in a longer story. These passages are pre-indexed. [Translate a sample live](https://walk-with-amma.vercel.app/?lang=ta#conversation) to see Sarvam process new input.
+2. **Ask about the memory.** Go to scene 2. Choose a prepared question to hear the source passage in a longer story. These passages are pre-indexed. [Translate a sample live](https://walk-with-amma.vercel.app/?lang=en#conversation) to see Sarvam process new input.
 3. **See what followed.** Playback started at 750. Anu stopped at 990. That’s 240 steps after playback. [Change the goals yourself](https://walk-with-amma.vercel.app/judge#checks) and time a real audio start in your browser.
 4. **Ask tomorrow’s question.** Choose a prompt to preview it in a second language. Only the paired experience sends a message.
 5. **Walk a week together.** [Explore seven days](https://walk-with-amma.vercel.app/#family-week-demo), including two rest days. [Make a private 30-second film](https://walk-with-amma.vercel.app/#family-report-demo) from an example week.
